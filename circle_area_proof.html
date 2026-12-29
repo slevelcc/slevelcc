@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>पाई (π) क्या है और 2πr, πr² कहाँ से आते हैं?</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Bauhaus) */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+      --surface-white: #ffffff;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      /* Fonts (Devanagari listed first per non-Latin guidelines) */
+      --font-headline: 'Noto Sans Devanagari', 'Space Grotesk', sans-serif;
+      --font-body: 'Noto Sans Devanagari', 'Inter', sans-serif;
+      --font-label: 'Noto Sans Devanagari', 'Space Grotesk', sans-serif;
+      --font-num: 'Space Grotesk', 'Noto Sans Devanagari', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --border-hairline: 1px solid var(--outline-variant);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Shared semantic tokens */
+      --positive: #157347;
+      --warning: #9a7300;
+      --focus: var(--tertiary);
+
+      /* Narrative type scale */
+      --display-size: clamp(2.15rem, 1.35rem + 3.2vw, 3.85rem);
+      --headline-size: clamp(1.65rem, 1.15rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.15rem);
+      --label-size: clamp(0.78rem, 0.74rem + 0.15vw, 0.875rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .num {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      letter-spacing: 0;
+      text-transform: none;
+      margin-bottom: var(--space-sm);
+    }
+    .kicker.yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+    .kicker.blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    /* Bauhaus Hero */
+    .hero {
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-heavy);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 24ch;
+    }
+    .title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 var(--space-sm);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      border: var(--border-thick);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.6;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 58ch;
+    }
+
+    .jump-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: var(--label-size);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover {
+      background: var(--primary-container);
+      transform: translate(-1px, -1px);
+    }
+    .jump-link:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+
+    /* Bauhaus Block (Treatment 1) */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .block.yellow-fill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .block.surface-alt {
+      background: var(--surface-container);
+    }
+    .block.white-fill {
+      background: var(--surface-white);
+    }
+
+    .summary-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0 0 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .summary-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--border-medium);
+      font-weight: 600;
+    }
+    .summary-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    /* Section openings (Treatment 3) */
+    .section-open {
+      --accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--accent);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .section-open.accent-blue { --accent: var(--tertiary); }
+    .section-open.accent-red { --accent: var(--secondary); }
+    .section-open.accent-yellow { --accent: var(--primary-container); }
+    .section-open.accent-black { --accent: var(--primary); }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 var(--space-md) 0;
+      max-width: 34ch;
+    }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-layout.reverse-ratio {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    }
+
+    .prose {
+      max-width: 62ch;
+    }
+    .prose p {
+      margin: 0 0 var(--space-md) 0;
+    }
+    .prose strong {
+      font-weight: 700;
+    }
+
+    /* Formula & callout blocks */
+    .formula-box {
+      border: var(--border-thick);
+      background: var(--surface-white);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+      box-shadow: var(--offset-shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .formula-eq {
+      font-family: var(--font-num);
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.1;
+      font-size: 0.9em;
+    }
+    .frac .num-part {
+      border-bottom: 2px solid var(--outline);
+      padding: 0 var(--space-xs) 2px;
+    }
+    .frac .den-part {
+      padding: 2px var(--space-xs) 0;
+    }
+
+    /* Interactive lab shell */
+    .lab-panel {
+      container-type: inline-size;
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-thick);
+      margin-bottom: var(--space-md);
+    }
+    .lab-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+
+    /* Controls */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 200px;
+    }
+    .control-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .bau-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-weight: 700;
+      font-size: var(--label-size);
+      background: var(--surface-white);
+      color: var(--on-surface);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .bau-btn:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .bau-btn.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .bau-btn.active:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .bau-btn.primary-action {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .bau-btn.primary-action:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .bau-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+    .bau-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-high);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      margin: var(--space-sm) 0;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      background: var(--primary-container);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      background: var(--primary-container);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+
+    .viz-stage {
+      background: var(--surface-white);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-md);
+      overflow: hidden;
+    }
+    .viz-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Key figures strip inside labs */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+      gap: var(--space-sm);
+      border-top: var(--border-thick);
+      padding-top: var(--space-md);
+    }
+    .metric-tile {
+      background: var(--surface-container);
+      border: var(--border-medium);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .metric-tile.highlight {
+      background: var(--primary-container);
+    }
+    .metric-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .metric-tile.highlight .metric-label {
+      color: var(--on-primary-container);
+    }
+    .metric-val {
+      font-family: var(--font-num);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Comparison cards & tables */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border-thick);
+      background: var(--surface-white);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      background: var(--surface-container-high);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-thick);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-hairline);
+      vertical-align: top;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    tr.row-highlight {
+      background: var(--primary-container);
+      font-weight: 700;
+    }
+
+    /* Quiz cards */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-q {
+      font-weight: 700;
+      font-size: 1.08rem;
+      margin: 0;
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-white);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      background: var(--surface-container-high);
+    }
+    .quiz-opt.correct {
+      background: var(--primary-container);
+      border: var(--border-thick);
+      color: var(--on-primary-container);
+    }
+    .quiz-opt.wrong {
+      background: var(--surface-container-high);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      font-size: 0.95rem;
+      padding: var(--space-sm) var(--space-md);
+      border-left: 4px solid var(--outline);
+      background: var(--surface-container);
+      display: none;
+    }
+    .quiz-feedback.visible {
+      display: block;
+    }
+    .quiz-feedback.is-correct {
+      border-left-color: var(--positive);
+    }
+    .quiz-feedback.is-wrong {
+      border-left-color: var(--error);
+    }
+
+    /* Divider & Footer */
+    .divider {
+      border-top: var(--rule-heavy);
+      margin-block: var(--space-lg);
+    }
+
+    .source-footer {
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateX(-12px);
+      transition: opacity var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Container & Media queries */
+    @container (max-width: 460px) {
+      .lab-header { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 880px) {
+      .hero-grid,
+      .split-layout,
+      .split-layout.reverse-ratio {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .block {
+        padding: var(--space-md);
+        box-shadow: var(--offset-shadow-sm);
+      }
+      .viz-stage {
+        min-height: 210px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HERO HEADER -->
+    <header class="hero">
+      <span class="kicker">ज्यामिति और तर्क • बिना रटे समझें</span>
+      <h1 class="title"><mark>पाई (π)</mark> क्या है और 2πr, πr² कहाँ से आते हैं?</h1>
+      <div class="hero-grid">
+        <div>
+          <p class="lede">
+            एक समान वृत्तीय गति (वृत्तीय पथ पर चक्कर लगाना) को समझने से पहले <strong>वृत्त (Circle)</strong> की बुनियाद समझना ज़रूरी है।
+            ज़्यादातर लोग 2πr, πr² और π = 3.14 को बस रट लेते हैं — लेकिन एक वर्ग, एक रोटी और एक मापने वाले फीते की मदद से आप इनका असली तर्क खुद देख सकते हैं।
+          </p>
+          <nav class="jump-strip" aria-label="अध्याय सूची">
+            <a class="jump-link" href="#sec-anatomy">1. वृत्त बनाम गोला</a>
+            <a class="jump-link" href="#sec-pi-origin">2. 2πr और π की खोज</a>
+            <a class="jump-link" href="#sec-irrational">3. π अपरिमेय क्यों?</a>
+            <a class="jump-link" href="#sec-area">4. रोटी से πr² का प्रमाण</a>
+            <a class="jump-link" href="#sec-quiz">5. अभ्यास जाँच</a>
+          </nav>
+        </div>
+
+        <aside class="block yellow-fill" aria-label="तीन मुख्य सूत्र">
+          <span class="kicker">तीन मुख्य निष्कर्ष</span>
+          <ul class="summary-list">
+            <li><span>त्रिज्या (आधी मोटाई)</span> <span class="num">r = d / 2</span></li>
+            <li><span>परिधि (बाहरी किनारा)</span> <span class="num">C = πd = 2πr</span></li>
+            <li><span>क्षेत्रफल (भीतरी जगह)</span> <span class="num">A = πr²</span></li>
+          </ul>
+        </aside>
+      </div>
+    </header>
+
+    <!-- SECTION 1: CIRCLE VS SPHERE & ANATOMY -->
+    <section id="sec-anatomy" class="section-open accent-blue reveal">
+      <span class="kicker blue">चरण 01 • बुनियादी पहचान</span>
+      <h2 class="section-title">रोटी चपटी है पर गेंद तीनों दिशाओं से गोल: वृत्त और गोले का अंतर समझें</h2>
+
+      <div class="split-layout">
+        <div class="prose">
+          <p>
+            <strong>वृत्त की परिभाषा:</strong> एक निश्चित बिंदु (केंद्र) से समान और निश्चित दूरी पर स्थित बिंदुओं के समूह से बनी आकृति को <strong>वृत्त (Circle)</strong> कहते हैं।
+            जैसे रोटी या साइकिल का पहिया — ये किनारे से गोल होते हैं, लेकिन एक तरफ़ से चपटे (केवल दो दिशाओं में फैले) होते हैं।
+          </p>
+          <p>
+            इसके उलट, खेलने वाली गेंद या मिट्टी का गोला तीनों दिशाओं से गोल होता है — उसे <strong>गोला (Sphere)</strong> कहते हैं, वृत्त नहीं।
+          </p>
+          <div class="formula-box">
+            <div>
+              <strong>वृत्त के तीन मुख्य अंग:</strong>
+              <div style="font-size: 0.95rem; color: var(--on-surface-variant);">मोटाई का आधा हिस्सा ही त्रिज्या होती है</div>
+            </div>
+            <div class="formula-eq">
+              <span>r =</span>
+              <span class="frac"><span class="num-part">d</span><span class="den-part">2</span></span>
+              <span style="margin-inline: var(--space-xs);">या</span>
+              <span>d = 2r</span>
+            </div>
+          </div>
+          <p>
+            वृत्त की सबसे बड़ी मोटाई को <strong>व्यास (Diameter, d)</strong>, उसकी आधी मोटाई को <strong>त्रिज्या (Radius, r)</strong> और उसके बाहरी किनारे की लंबाई को <strong>परिधि (Circumference, C)</strong> कहते हैं।
+          </p>
+        </div>
+
+        <div class="block white-fill lab-panel">
+          <div class="lab-header">
+            <h3 class="lab-title">प्रयोगशाला 1: वृत्त बनाम गोला और त्रिज्या-व्यास</h3>
+            <div class="btn-group" role="group" aria-label="आकृति चुनें">
+              <button type="button" class="bau-btn active" id="btn-mode-circle" onclick="setShapeMode('circle')">2D वृत्त (रोटी / पहिया)</button>
+              <button type="button" class="bau-btn" id="btn-mode-sphere" onclick="setShapeMode('sphere')">3D गोला (गेंद)</button>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <div class="control-group">
+              <label class="control-label" for="slider-r-anat">त्रिज्या बदलकर देखें (r): <span class="num" id="label-r-anat">4.0</span> इकाई</label>
+              <input type="range" id="slider-r-anat" min="1.5" max="8" step="0.5" value="4" oninput="updateAnatomy(this.value)">
+            </div>
+          </div>
+
+          <div class="viz-stage" style="min-height: 280px;">
+            <svg id="svg-anatomy" viewBox="0 0 440 270" role="img" aria-label="वृत्त और गोले का चित्र"></svg>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-tile">
+              <span class="metric-label">त्रिज्या (r)</span>
+              <span class="metric-val num" id="out-anat-r">4.0</span>
+            </div>
+            <div class="metric-tile highlight">
+              <span class="metric-label">व्यास (d = 2r)</span>
+              <span class="metric-val num" id="out-anat-d">8.0</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">परिधि (C ≈ 2πr)</span>
+              <span class="metric-val num" id="out-anat-c">25.13</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: WHERE PI AND 2πr COME FROM -->
+    <section id="sec-pi-origin" class="section-open accent-red reveal">
+      <span class="kicker">चरण 02 • 2πr की असली वजह</span>
+      <h2 class="section-title">परिधि हमेशा 2d से बड़ी और 4d से छोटी होती है — यहीं से π का जन्म होता है</h2>
+
+      <div class="split-layout reverse-ratio">
+        <div class="block white-fill lab-panel">
+          <div class="lab-header">
+            <h3 class="lab-title">प्रयोगशाला 2: वर्ग और व्यास के बीच π को पकड़ें</h3>
+            <div class="btn-group" role="group" aria-label="व्यास उदाहरण">
+              <button type="button" class="bau-btn" onclick="setDiameterPreset(2)">d = 2</button>
+              <button type="button" class="bau-btn active" onclick="setDiameterPreset(4)">d = 4</button>
+              <button type="button" class="bau-btn" onclick="setDiameterPreset(6)">d = 6</button>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <div class="control-group">
+              <label class="control-label" for="slider-d-proof">व्यास (d) बढ़ाएँ या घटाएँ: <span class="num" id="label-d-proof">4.0</span> इकाई</label>
+              <input type="range" id="slider-d-proof" min="2" max="10" step="0.5" value="4" oninput="updateProofLab(this.value)">
+            </div>
+            <div class="btn-group" role="group" aria-label="प्रमाण चरण">
+              <button type="button" class="bau-btn" id="btn-stage-1" onclick="setProofStage(1)">1. सीधी दूरी 2d</button>
+              <button type="button" class="bau-btn" id="btn-stage-2" onclick="setProofStage(2)">2. वर्ग घेरा 4d</button>
+              <button type="button" class="bau-btn active" id="btn-stage-3" onclick="setProofStage(3)">3. परिधि खोलें</button>
+            </div>
+          </div>
+
+          <div class="viz-stage" style="min-height: 345px;">
+            <svg id="svg-proof" viewBox="0 0 480 345" role="img" aria-label="2d और 4d के बीच परिधि की तुलना"></svg>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-tile">
+              <span class="metric-label">न्यूनतम सीमा (2d)</span>
+              <span class="metric-val num" id="out-proof-2d">8.00</span>
+            </div>
+            <div class="metric-tile highlight">
+              <span class="metric-label">परिधि (C = πd)</span>
+              <span class="metric-val num" id="out-proof-c">12.57</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">वर्ग का परिमाप (4d)</span>
+              <span class="metric-val num" id="out-proof-4d">16.00</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">अनुपात (C ÷ d)</span>
+              <span class="metric-val num">3.14159…</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="prose">
+          <p>
+            मान लीजिए बिना किसी रटे हुए सूत्र के हमें वृत्त के बाहरी किनारे (परिधि C) को नापना है।
+            अगर हम वृत्त की मोटाई यानी व्यास (d) के बराबर दो सीधी रेखाएँ (<strong>2d</strong>) जोड़ें, तो घूमकर जाने वाला वृत्त का किनारा उससे बड़ा ही होगा — यानी <strong>C &gt; 2d</strong>।
+          </p>
+          <p>
+            अब इसी वृत्त को <strong>d भुजा वाले एक वर्ग</strong> के अंदर बंद कर दें। वर्ग में चार भुजाएँ होती हैं, इसलिए उसका परिमाप <strong>4 × d = 4d</strong> होगा। साफ़ दिखता है कि वर्ग का बाहरी घेरा वृत्त से बड़ा है — यानी <strong>C &lt; 4d</strong>।
+          </p>
+          <p>
+            मतलब कोई भी वृत्त हो, उसका किनारा हमेशा <strong>2d से ज़्यादा और 4d से कम</strong> होता है। जब हम व्यास बड़ा करते हैं तो परिधि भी ठीक उसी निश्चित अनुपात में बढ़ती है। हर बार परिधि में व्यास का भाग देने पर एक ही स्थिर संख्या आती है — लगभग <strong>3.14</strong>। इसी निश्चित अनुपात को <strong>पाई (π)</strong> कहते हैं:
+          </p>
+          <div class="formula-box">
+            <div class="formula-eq">
+              <span class="frac"><span class="num-part">परिधि (C)</span><span class="den-part">व्यास (d)</span></span>
+              <span>= π</span>
+              <span style="margin-inline: var(--space-xs);">⇒</span>
+              <span>C = π × d = π × 2r = 2πr</span>
+            </div>
+          </div>
+          <p>
+            उदाहरण के लिए, अगर किसी लकड़ी की गोलाई का व्यास d = 4 है, तो उसका किनारा 4 × 3.14 ≈ <strong>12.56</strong> के करीब होगा (जो 8 और 16 के ठीक बीच बैठता है)।
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: WHY PI IS IRRATIONAL & NOT 22/7 -->
+    <section id="sec-irrational" class="section-open accent-yellow reveal">
+      <span class="kicker yellow">चरण 03 • सटीकता की सीमा</span>
+      <h2 class="section-title">घुमावदार किनारे को फीते से सटीक क्यों नहीं नाप सकते — और π = 22/7 क्यों नहीं है?</h2>
+
+      <div class="split-layout">
+        <div class="prose">
+          <p>
+            बहुत लोग समझते हैं कि π का मान 3.14 या 22/7 है, लेकिन यह <strong>शुद्ध मान नहीं, केवल लगभग मान (≈)</strong> है। π एक <strong>अपरिमेय संख्या (Irrational Number)</strong> है — यानी इसे कभी भी बटे (भिन्न) के रूप में सटीकता से नहीं लिख सकते।
+          </p>
+          <p>
+            <strong>ऐसा क्यों होता है?</strong> सीधी रेखा को हम फीते से सटीक नाप सकते हैं क्योंकि उसके दोनों सिरे आपस में सीध में चिपक जाते हैं। लेकिन वृत्त की सतह घुमावदार होती है! फीते की अपनी कुछ मोटाई होती है — घुमावदार किनारे पर लपेटते समय फीते का <strong>निचला सिरा पहले जुड़ जाता है और ऊपरी सिरा थोड़ा बाद में</strong>।
+          </p>
+          <p>
+            अगर आप फीते को पतला करते-करते एक <strong>परमाणु (Atom)</strong> के आकार का भी कर दें, तब भी परमाणु गोलाकार होगा: गोले का निचला भाग पहले जुड़ेगा और ऊपरी भाग बाद में। इसीलिए दशमलव के बाद अंक अनंत तक बढ़ते रहते हैं और इस अनंत मान को लिखने के लिए हम एक चिन्ह <strong>π</strong> का उपयोग करते हैं।
+          </p>
+
+          <div class="table-wrap" aria-label="π के मानों की तुलना">
+            <table>
+              <thead>
+                <tr>
+                  <th>मान का रूप</th>
+                  <th>संख्यात्मक मान</th>
+                  <th>प्रकृति और सटीकता</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-highlight">
+                  <td>वास्तविक π</td>
+                  <td class="num">3.1415926535…</td>
+                  <td>अपरिमेय (अनंत दशमलव, भिन्न में असंभव)</td>
+                </tr>
+                <tr>
+                  <td>22 / 7 (लगभग)</td>
+                  <td class="num">3.1428571428…</td>
+                  <td>परिमेय भिन्न (असली π से थोड़ा बड़ा)</td>
+                </tr>
+                <tr>
+                  <td>3.14 (संक्षिप्त)</td>
+                  <td class="num">3.1400000000</td>
+                  <td>कामचलाऊ दशमलव (असली π से थोड़ा छोटा)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="block white-fill lab-panel">
+          <div class="lab-header">
+            <h3 class="lab-title">प्रयोगशाला 3: घुमावदार सतह पर फीता ज़ूम-इन</h3>
+          </div>
+
+          <div class="controls-row">
+            <div class="control-group">
+              <label class="control-label">मापने का स्तर चुनें:</label>
+              <div class="btn-group" role="group" aria-label="ज़ूम स्तर">
+                <button type="button" class="bau-btn active" id="btn-zoom-tape" onclick="setZoomMode('tape')">1. मोटा फीता</button>
+                <button type="button" class="bau-btn" id="btn-zoom-thin" onclick="setZoomMode('thin')">2. पतला फीता</button>
+                <button type="button" class="bau-btn" id="btn-zoom-atom" onclick="setZoomMode('atom')">3. परमाणु स्तर</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="viz-stage" style="min-height: 270px;">
+            <svg id="svg-zoom" viewBox="0 0 460 270" role="img" aria-label="घुमावदार सतह पर फीते और परमाणु का संपर्क"></svg>
+          </div>
+
+          <div class="block surface-alt" style="box-shadow: none; border-width: 2px; padding: var(--space-md);">
+            <strong id="zoom-caption-title">मोटा फीता (सामान्य स्तर):</strong>
+            <p id="zoom-caption-text" style="margin: var(--space-xs) 0 0 0; font-size: 0.95rem;">
+              फीते की मोटाई के कारण वक्र के अंदरूनी हिस्से पर सिरे पहले मिल जाते हैं, जबकि बाहरी किनारों के बीच खाली अंतर रह जाता है।
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: AREA PROOF (ROTI TO RECTANGLE) -->
+    <section id="sec-area" class="section-open accent-black reveal">
+      <span class="kicker">चरण 04 • πr² का प्रमाण</span>
+      <h2 class="section-title">रोटी को छोटे टुकड़ों में काटकर सजाएँ तो वह πr × r का आयत बन जाती है</h2>
+
+      <div class="prose" style="max-width: 72ch; margin-bottom: var(--space-lg);">
+        <p>
+          अब देखते हैं कि वृत्त का क्षेत्रफल (वह कितनी जगह घेरता है) <strong>πr²</strong> कैसे आता है। एक गोल रोटी लीजिए और उसे पहले <strong>4 बराबर भागों</strong> में काटिए। अब एक टुकड़े का घुमावदार सिरा नीचे और अगले का ऊपर रखकर इन्हें आपस में सजाइए।
+        </p>
+        <p>
+          पूरा बाहरी किनारा <strong>2πr</strong> होता है — सजाने पर आधा किनारा (<strong>πr</strong>) ऊपर की ओर और आधा किनारा (<strong>πr</strong>) नीचे की ओर आ जाता है। 4 टुकड़ों में यह थोड़ा उबड़-खाबड़ और झुका हुआ दिखता है। लेकिन जैसे-जैसे आप रोटी को <strong>8, 16, 32 या अनंत छोटे-छोटे टुकड़ों</strong> में काटकर सजाते जाएँगे, लहरें सीधी होकर एक शुद्ध <strong>आयत (Rectangle)</strong> बन जाएँगी!
+        </p>
+      </div>
+
+      <div class="block white-fill lab-panel">
+        <div class="lab-header">
+          <div>
+            <h3 class="lab-title">प्रयोगशाला 4: रोटी से आयत रूपांतरण (क्षेत्रफल प्रमाण)</h3>
+            <span style="font-size: var(--label-size); color: var(--on-surface-variant);">टुकड़ों की संख्या बढ़ाकर देखें कि उबड़-खाबड़ किनारे कैसे सीधी रेखा बनते हैं</span>
+          </div>
+          <div class="btn-group" role="group" aria-label="रोटी के टुकड़ों की संख्या">
+            <button type="button" class="bau-btn active" id="btn-slices-4" onclick="setSlices(4)">4 टुकड़े</button>
+            <button type="button" class="bau-btn" id="btn-slices-8" onclick="setSlices(8)">8 टुकड़े</button>
+            <button type="button" class="bau-btn" id="btn-slices-16" onclick="setSlices(16)">16 टुकड़े</button>
+            <button type="button" class="bau-btn" id="btn-slices-32" onclick="setSlices(32)">32 टुकड़े</button>
+            <button type="button" class="bau-btn" id="btn-slices-64" onclick="setSlices(64)">64 टुकड़े</button>
+          </div>
+        </div>
+
+        <div class="viz-stage" style="min-height: 310px;">
+          <svg id="svg-area" viewBox="0 0 680 300" role="img" aria-label="रोटी को टुकड़ों में काटकर आयत के रूप में सजाने का चित्र"></svg>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-tile">
+            <span class="metric-label">रोटी के टुकड़े (N)</span>
+            <span class="metric-val num" id="out-area-n">4</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">ऊपरी/निचली लंबाई</span>
+            <span class="metric-val num" id="out-area-len">≈ πr (झुकाव अधिक)</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">खड़ी ऊँचाई (चौड़ाई)</span>
+            <span class="metric-val num" id="out-area-h">0.71 r → r</span>
+          </div>
+          <div class="metric-tile highlight">
+            <span class="metric-label">क्षेत्रफल = लंबाई × चौड़ाई</span>
+            <span class="metric-val num">πr × r = πr²</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="formula-box" style="margin-top: var(--space-lg);">
+        <div>
+          <strong>तर्क स्पष्ट है:</strong>
+          <span>हमने रोटी का कोई हिस्सा काटकर हटाया नहीं, केवल उसी के टुकड़ों को सजाया है — इसलिए नए आयत का क्षेत्रफल ही वृत्त का क्षेत्रफल है।</span>
+        </div>
+        <div class="formula-eq">
+          <span>वृत्त का क्षेत्रफल = आयत का क्षेत्रफल = πr × r = πr²</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: QUICK INTERACTIVE CHECK -->
+    <section id="sec-quiz" class="section-open accent-blue reveal">
+      <span class="kicker blue">चरण 05 • अपनी समझ परखें</span>
+      <h2 class="section-title">तर्क के आधार पर त्वरित अभ्यास</h2>
+
+      <div class="quiz-grid">
+        <!-- Q1 -->
+        <article class="block white-fill quiz-card">
+          <p class="quiz-q">1. यदि किसी गोल लकड़ी का व्यास (मोटाई) d = 4 इकाई है, तो उसकी परिधि (बाहरी किनारा) किसके करीब होगी?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="answerQuiz(1, this, false)">लगभग 8 (यानी 2d)</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(1, this, true)">लगभग 12.56 (यानी 3.14 × 4)</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(1, this, false)">लगभग 16 (यानी 4d)</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-1">
+            परिधि हमेशा व्यास का π गुना (लगभग 3.14 गुना) होती है। इसलिए 4 × 3.14 = 12.56, जो 8 (2d) और 16 (4d) के बीच बैठता है।
+          </div>
+        </article>
+
+        <!-- Q2 -->
+        <article class="block white-fill quiz-card">
+          <p class="quiz-q">2. पाई (π) और 22/7 के बारे में कौन सा कथन बिल्कुल सही है?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="answerQuiz(2, this, false)">π बिल्कुल 22/7 के बराबर होता है</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(2, this, true)">22/7 केवल लगभग मान है, π अपरिमेय संख्या है</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(2, this, false)">3.14 ही π का पूरा और अंतिम मान है</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-2">
+            π एक अपरिमेय संख्या है जिसे बटे (भिन्न) के रूप में सटीकता से नहीं लिख सकते। 22/7 और 3.14 गणना के लिए केवल लगभग मान (≈) हैं।
+          </div>
+        </article>
+
+        <!-- Q3 -->
+        <article class="block white-fill quiz-card">
+          <p class="quiz-q">3. रोटी को अनंत छोटे टुकड़ों में काटकर ऊपर-नीचे सजाने पर बने आयत की लंबाई और चौड़ाई क्या होती है?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="answerQuiz(3, this, false)">लंबाई 2πr और चौड़ाई r</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(3, this, false)">लंबाई d और चौड़ाई πr</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(3, this, true)">लंबाई πr और चौड़ाई r</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-3">
+            पूरी परिधि 2πr में से आधा किनारा (πr) ऊपर और आधा (πr) नीचे जाता है। आयत की चौड़ाई त्रिज्या r होती है, जिससे क्षेत्रफल πr × r = πr² मिलता है।
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <span>स्रोत: यूट्यूब चैनल "s level c" के व्याख्यान "पाई (π) क्या है और 2πr कहाँ से आता है? जानिए असली वजह!" पर आधारित।</span>
+      <span>ज्यामितीय इंटरैक्टिव पाठ • हिंदी</span>
+    </footer>
+  </div>
+
+  <script>
+    // State
+    let anatMode = 'circle';
+    let anatR = 4.0;
+    let proofD = 4.0;
+    let proofStage = 3;
+    let zoomMode = 'tape';
+    let sliceCount = 4;
+
+    // SVG helper
+    function svgEl(tag, attrs, text) {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      if (attrs) {
+        for (const k of Object.keys(attrs)) {
+          el.setAttribute(k, attrs[k]);
+        }
+      }
+      if (text !== undefined) {
+        el.textContent = text;
+      }
+      return el;
+    }
+
+    // Lab 1: Circle vs Sphere + Radius/Diameter
+    function setShapeMode(mode) {
+      anatMode = mode;
+      const btnCircle = document.getElementById('btn-mode-circle');
+      const btnSphere = document.getElementById('btn-mode-sphere');
+      if (btnCircle) btnCircle.classList.toggle('active', mode === 'circle');
+      if (btnSphere) btnSphere.classList.toggle('active', mode === 'sphere');
+      renderAnatomy();
+    }
+
+    function updateAnatomy(val) {
+      anatR = parseFloat(val) || 4;
+      const lbl = document.getElementById('label-r-anat');
+      if (lbl) lbl.textContent = anatR.toFixed(1);
+      renderAnatomy();
+    }
+
+    function renderAnatomy() {
+      const svg = document.getElementById('svg-anatomy');
+      if (!svg) return;
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+      const cx = 195;
+      const cy = 135;
+      const pxR = 18 + anatR * 10.5; // scales smoothly from ~34 to ~102
+
+      // Grid backdrop marks
+      svg.appendChild(svgEl('line', {
+        x1: 20, y1: cy, x2: 420, y2: cy,
+        stroke: 'var(--outline-variant)', 'stroke-width': 1, 'stroke-dasharray': '4 4'
+      }));
+      svg.appendChild(svgEl('line', {
+        x1: cx, y1: 15, x2: cx, y2: 255,
+        stroke: 'var(--outline-variant)', 'stroke-width': 1, 'stroke-dasharray': '4 4'
+      }));
+
+      if (anatMode === 'circle') {
+        // 2D Circle
+        svg.appendChild(svgEl('circle', {
+          cx: cx, cy: cy, r: pxR,
+          fill: 'var(--surface-container)',
+          stroke: 'var(--tertiary)',
+          'stroke-width': 4
+        }));
+
+        // Equidistant dotted spokes
+        for (let a = 0; a < 360; a += 45) {
+          const rad = (a * Math.PI) / 180;
+          const ex = cx + Math.cos(rad) * pxR;
+          const ey = cy + Math.sin(rad) * pxR;
+          svg.appendChild(svgEl('circle', {
+            cx: ex, cy: ey, r: 3.5,
+            fill: 'var(--primary)'
+          }));
+        }
+
+        // Diameter line (horizontal)
+        svg.appendChild(svgEl('line', {
+          x1: cx - pxR, y1: cy, x2: cx + pxR, y2: cy,
+          stroke: 'var(--outline)', 'stroke-width': 3
+        }));
+        // Diameter end caps
+        svg.appendChild(svgEl('line', {
+          x1: cx - pxR, y1: cy - 8, x2: cx - pxR, y2: cy + 8,
+          stroke: 'var(--outline)', 'stroke-width': 3
+        }));
+        svg.appendChild(svgEl('line', {
+          x1: cx + pxR, y1: cy - 8, x2: cx + pxR, y2: cy + 8,
+          stroke: 'var(--outline)', 'stroke-width': 3
+        }));
+
+        // Radius line (angled -40 deg)
+        const angle = -0.68;
+        const rx = cx + Math.cos(angle) * pxR;
+        const ry = cy + Math.sin(angle) * pxR;
+        svg.appendChild(svgEl('line', {
+          x1: cx, y1: cy, x2: rx, y2: ry,
+          stroke: 'var(--secondary)', 'stroke-width': 4
+        }));
+
+        // Center point
+        svg.appendChild(svgEl('circle', {
+          cx: cx, cy: cy, r: 6,
+          fill: 'var(--primary-container)', stroke: 'var(--outline)', 'stroke-width': 2.5
+        }));
+
+        // Radius tag
+        const midRx = (cx + rx) / 2;
+        const midRy = (cy + ry) / 2 - 14;
+        svg.appendChild(svgEl('rect', {
+          x: midRx - 22, y: midRy - 12, width: 44, height: 22, rx: 2,
+          fill: 'var(--primary-container)', stroke: 'var(--outline)', 'stroke-width': 2
+        }));
+        svg.appendChild(svgEl('text', {
+          x: midRx, y: midRy + 3, 'text-anchor': 'middle',
+          'font-size': 12, 'font-weight': 700, fill: 'var(--on-primary-container)'
+        }, `r = ${anatR.toFixed(1)}`));
+
+        // Diameter tag below horizontal line
+        svg.appendChild(svgEl('rect', {
+          x: cx - 54, y: cy + 10, width: 108, height: 24, rx: 2,
+          fill: 'var(--surface-white)', stroke: 'var(--outline)', 'stroke-width': 2
+        }));
+        svg.appendChild(svgEl('text', {
+          x: cx, y: cy + 26, 'text-anchor': 'middle',
+          'font-size': 12, 'font-weight': 700, fill: 'var(--on-surface)'
+        }, `व्यास d = ${(anatR * 2).toFixed(1)}`));
+
+        // Side explanatory badge
+        svg.appendChild(svgEl('rect', {
+          x: 315, y: 24, width: 112, height: 64, rx: 2,
+          fill: 'var(--primary-container)', stroke: 'var(--outline)', 'stroke-width': 2.5
+        }));
+        svg.appendChild(svgEl('text', {
+          x: 371, y: 48, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: 'var(--on-primary-container)'
+        }, `2D वृत्त (चपटा)`));
+        svg.appendChild(svgEl('text', {
+          x: 371, y: 70, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 600, fill: 'var(--on-primary-container)'
+        }, `रोटी / पहिया`));
+
+      } else {
+        // 3D Sphere diagram
+        svg.appendChild(svgEl('circle', {
+          cx: cx, cy: cy, r: pxR,
+          fill: 'var(--surface-container)',
+          stroke: 'var(--outline)',
+          'stroke-width': 3.5
+        }));
+
+        // Horizontal 3D equator ellipse
+        svg.appendChild(svgEl('ellipse', {
+          cx: cx, cy: cy, rx: pxR, ry: pxR * 0.32,
+          fill: 'none', stroke: 'var(--tertiary)', 'stroke-width': 2.5
+        }));
+
+        // Vertical 3D meridian ellipse
+        svg.appendChild(svgEl('ellipse', {
+          cx: cx, cy: cy, rx: pxR * 0.34, ry: pxR,
+          fill: 'none', stroke: 'var(--secondary)', 'stroke-width': 2.5
+        }));
+
+        // Center point
+        svg.appendChild(svgEl('circle', {
+          cx: cx, cy: cy, r: 5,
+          fill: 'var(--primary-container)', stroke: 'var(--outline)', 'stroke-width': 2
+        }));
+
+        // Side explanatory badge
+        svg.appendChild(svgEl('rect', {
+          x: 310, y: 24, width: 118, height: 64, rx: 2,
+          fill: 'var(--tertiary)', stroke: 'var(--outline)', 'stroke-width': 2.5
+        }));
+        svg.appendChild(svgEl('text', {
+          x: 369, y: 48, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: 'var(--on-primary)'
+        }, `3D गोला (ठोस)`));
+        svg.appendChild(svgEl('text', {
+          x: 369, y: 70, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 600, fill: 'var(--on-primary)'
+        }, `तीनों दिशाओं से गोल`));
+      }
+
+      // Update numeric readouts
+      const d = anatR * 2;
+      const c = Math.PI * d;
+      const outR = document.getElementById('out-anat-r');
+      const outD = document.getElementById('out-anat-d');
+      const outC = document.getElementById('out-anat-c');
+      if (outR) outR.textContent = anatR.toFixed(1);
+      if (outD) outD.textContent = d.toFixed(1);
+      if (outC) outC.textContent = c.toFixed(2);
+    }
+
+    // Lab 2: 2d < C < 4d and Unrolling Pi
+    function setDiameterPreset(dVal) {
+      proofD = dVal;
+      const slider = document.getElementById('slider-d-proof');
+      if (slider) slider.value = dVal;
+      const lbl = document.getElementById('label-d-proof');
+      if (lbl) lbl.textContent = dVal.toFixed(1);
+
+      const presetBtns = document.querySelectorAll('#sec-pi-origin .lab-header .bau-btn');
+      presetBtns.forEach(function (btn, idx) {
+        const val = idx === 0 ? 2 : idx === 1 ? 4 : 6;
+        btn.classList.toggle('active', val === dVal);
+      });
+      renderProofLab();
+    }
+
+    function updateProofLab(val) {
+      proofD = parseFloat(val) || 4;
+      const lbl = document.getElementById('label-d-proof');
+      if (lbl) lbl.textContent = proofD.toFixed(1);
+      const presetBtns = document.querySelectorAll('#sec-pi-origin .lab-header .bau-btn');
+      presetBtns.forEach(function (btn, idx) {
+        const valPreset = idx === 0 ? 2 : idx === 1 ? 4 : 6;
+        btn.classList.toggle('active', Math.abs(valPreset - proofD) < 0.01);
+      });
+      renderProofLab();
+    }
+
+    function setProofStage(stage) {
+      proofStage = stage;
+      for (let i = 1; i <= 3; i++) {
+        const b = document.getElementById('btn-stage-' + i);
+        if (b) b.classList.toggle('active', i === stage);
+      }
+      renderProofLab();
+    }
+
+    function renderProofLab() {
+      const svg = document.getElementById('svg-proof');
+      if (!svg) return;
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+      // Scale square/circle diameter in pixels (d from 2..10 maps cleanly)
+      const pxD = 54 + proofD * 9.5; // 73px to 149px
+      const pxR = pxD / 2;
+      const cx = 110;
+      const cy = 94;
+
+      // Bounding square of side d (shown in stage 2 & 3)
+      if (proofStage >= 2) {
+        svg.appendChild(svgEl('rect', {
+          x: cx - pxR, y: cy - pxR, width: pxD, height: pxD,
+          fill: 'var(--primary-container)', 'fill-opacity': '0.35',
+          stroke: 'var(--secondary)', 'stroke-width': 3.5
+        }));
+        svg.appendChild(svgEl('text', {
+          x: cx, y: cy - pxR - 7, 'text-anchor': 'middle',
+          'font-size': 12, 'font-weight': 700, fill: 'var(--on-surface)'
+        }, `वर्ग (भुजा = d, परिमाप = 4d)`));
+      }
+
+      // Circle
+      svg.appendChild(svgEl('circle', {
+        cx: cx, cy: cy, r: pxR,
+        fill: 'var(--surface-white)',
+        stroke: 'var(--tertiary)',
+        'stroke-width': 4
+      }));
+
+      // Diameter line inside circle
+      svg.appendChild(svgEl('line', {
+        x1: cx - pxR, y1: cy, x2: cx + pxR, y2: cy,
+        stroke: 'var(--outline)', 'stroke-width': 2.5, 'stroke-dasharray': '5 3'
+      }));
+      svg.appendChild(svgEl('text', {
+        x: cx, y: cy - 6, 'text-anchor': 'middle',
+        'font-size': 12, 'font-weight': 700, fill: 'var(--on-surface)'
+      }, `d = ${proofD.toFixed(1)}`));
+
+      // Stage 1: Show 2d crossing path visually
+      if (proofStage === 1) {
+        svg.appendChild(svgEl('line', {
+          x1: cx - pxR, y1: cy + 12, x2: cx + pxR, y2: cy + 12,
+          stroke: 'var(--primary-container)', 'stroke-width': 6
+        }));
+        svg.appendChild(svgEl('text', {
+          x: cx, y: cy + pxR + 22, 'text-anchor': 'middle',
+          'font-size': 12, 'font-weight': 700, fill: 'var(--on-surface)'
+        }, `दो बार व्यास (2d) भी किनारे से छोटा है`));
+      }
+
+      // Right/Bottom Comparison Ruler in multiples of d
+      const barX = 40;
+      const maxBarW = 390; // represents 4d
+      const unitD = maxBarW / 4; // 1d in pixels
+
+      // Section label for ruler
+      svg.appendChild(svgEl('text', {
+        x: barX, y: 215, 'font-size': 12.5, 'font-weight': 800, fill: 'var(--on-surface)'
+      }, `व्यास (d) के गुणज में लंबाई की तुलना:`));
+
+      // Vertical d tick lines (0, 1d, 2d, 3d, 4d)
+      for (let m = 0; m <= 4; m++) {
+        const tx = barX + m * unitD;
+        svg.appendChild(svgEl('line', {
+          x1: tx, y1: 228, x2: tx, y2: 320,
+          stroke: m === 2 || m === 4 ? 'var(--outline)' : 'var(--outline-variant)',
+          'stroke-width': m === 2 || m === 4 ? 1.5 : 1,
+          'stroke-dasharray': '3 3'
+        }));
+        svg.appendChild(svgEl('text', {
+          x: tx, y: 336, 'text-anchor': 'middle',
+          'font-size': 11.5, 'font-weight': 700, fill: 'var(--on-surface)'
+        }, m === 0 ? `0` : `${m}d`));
+      }
+
+      // Bar 1: 2d (yellow fill, navy ink)
+      svg.appendChild(svgEl('rect', {
+        x: barX, y: 232, width: 2 * unitD, height: 24,
+        fill: 'var(--primary-container)', stroke: 'var(--outline)', 'stroke-width': 2.5
+      }));
+      svg.appendChild(svgEl('text', {
+        x: barX + unitD, y: 248, 'text-anchor': 'middle',
+        'font-size': 12, 'font-weight': 700, fill: 'var(--on-primary-container)'
+      }, `2d = ${(2 * proofD).toFixed(2)} (छोटा)`));
+
+      // Bar 2: Circumference C = pi * d (blue fill, white ink)
+      const cWidth = proofStage === 3 ? Math.PI * unitD : 2.3 * unitD;
+      svg.appendChild(svgEl('rect', {
+        x: barX, y: 262, width: cWidth, height: 26,
+        fill: 'var(--tertiary)', stroke: 'var(--outline)', 'stroke-width': 2.5
+      }));
+      svg.appendChild(svgEl('text', {
+        x: barX + cWidth / 2, y: 279, 'text-anchor': 'middle',
+        'font-size': 12, 'font-weight': 700, fill: 'var(--on-primary)'
+      }, proofStage === 3 ? `परिधि C = πd ≈ ${(Math.PI * proofD).toFixed(2)}` : `परिधि C > 2d`));
+
+      // Highlight marker at 3.14159d
+      if (proofStage === 3) {
+        const piX = barX + Math.PI * unitD;
+        svg.appendChild(svgEl('line', {
+          x1: piX, y1: 226, x2: piX, y2: 320,
+          stroke: 'var(--outline)', 'stroke-width': 2.5
+        }));
+        svg.appendChild(svgEl('rect', {
+          x: piX - 30, y: 204, width: 60, height: 20, rx: 2,
+          fill: 'var(--primary)', stroke: 'var(--outline)', 'stroke-width': 1.5
+        }));
+        svg.appendChild(svgEl('text', {
+          x: piX, y: 218, 'text-anchor': 'middle',
+          'font-size': 11, 'font-weight': 700, fill: 'var(--on-primary)'
+        }, `3.1416 d`));
+      }
+
+      // Bar 3: 4d (red bar -- label placed on white badge per Bauhaus color rule)
+      svg.appendChild(svgEl('rect', {
+        x: barX, y: 294, width: 4 * unitD, height: 20,
+        fill: 'var(--secondary)', stroke: 'var(--outline)', 'stroke-width': 2.5
+      }));
+      svg.appendChild(svgEl('rect', {
+        x: barX + 8, y: 295, width: 162, height: 18,
+        fill: 'var(--surface-white)'
+      }));
+      svg.appendChild(svgEl('text', {
+        x: barX + 14, y: 308, 'text-anchor': 'start',
+        'font-size': 11.5, 'font-weight': 700, fill: 'var(--on-surface)'
+      }, `वर्ग 4d = ${(4 * proofD).toFixed(2)} (बड़ा)`));
+
+      // Right-top info card in SVG explaining C/d
+      svg.appendChild(svgEl('rect', {
+        x: 245, y: 24, width: 215, height: 120, rx: 2,
+        fill: 'var(--surface-container)', stroke: 'var(--outline)', 'stroke-width': 2.5
+      }));
+      svg.appendChild(svgEl('text', {
+        x: 260, y: 50, 'font-size': 13, 'font-weight': 800, fill: 'var(--on-surface)'
+      }, `हर साइज के वृत्त के लिए:`));
+      svg.appendChild(svgEl('text', {
+        x: 260, y: 76, 'font-size': 13, 'font-weight': 700, fill: 'var(--tertiary)'
+      }, `C ÷ d = ${(Math.PI * proofD).toFixed(2)} ÷ ${proofD.toFixed(1)}`));
+      svg.appendChild(svgEl('text', {
+        x: 260, y: 102, 'font-size': 16, 'font-weight': 800, fill: 'var(--on-surface)'
+      }, `= 3.14159… = π`));
+      svg.appendChild(svgEl('text', {
+        x: 260, y: 126, 'font-size': 11.5, 'font-weight': 600, fill: 'var(--on-surface-variant)'
+      }, `2 और 4 के बीच एक निश्चित अनुपात`));
+
+      // Update tiles
+      const o2 = document.getElementById('out-proof-2d');
+      const oc = document.getElementById('out-proof-c');
+      const o4 = document.getElementById('out-proof-4d');
+      if (o2) o2.textContent = (2 * proofD).toFixed(2);
+      if (oc) oc.textContent = (Math.PI * proofD).toFixed(2);
+      if (o4) o4.textContent = (4 * proofD).toFixed(2);
+    }
+
+    // Lab 3: Zoom-in Tape & Atom on Curved Edge
+    function setZoomMode(mode) {
+      zoomMode = mode;
+      const bTape = document.getElementById('btn-zoom-tape');
+      const bThin = document.getElementById('btn-zoom-thin');
+      const bAtom = document.getElementById('btn-zoom-atom');
+      if (bTape) bTape.classList.toggle('active', mode === 'tape');
+      if (bThin) bThin.classList.toggle('active', mode === 'thin');
+      if (bAtom) bAtom.classList.toggle('active', mode === 'atom');
+
+      const title = document.getElementById('zoom-caption-title');
+      const text = document.getElementById('zoom-caption-text');
+      if (title && text) {
+        if (mode === 'tape') {
+          title.textContent = `1. मोटा फीता (सामान्य स्तर):`;
+          text.textContent = `फीते की मोटाई के कारण घुमावदार किनारे पर उसका निचला सिरा पहले जुड़ जाता है और ऊपरी सिरा बाद में — बीच में अंतर रह जाता है।`;
+        } else if (mode === 'thin') {
+          title.textContent = `2. पतला फीता (बारीक स्तर):`;
+          text.textContent = `फीता जितना पतला होगा, अंतर उतना ही कम होगा, लेकिन वक्र पर मोटाई की वजह से त्रुटि पूरी तरह शून्य फिर भी नहीं होगी।`;
+        } else {
+          title.textContent = `3. परमाणु स्तर (Atomic Scale):`;
+          text.textContent = `परमाणु खुद एक गोले जैसा होता है — गोले का निचला भाग वक्र से पहले जुड़ता है और ऊपरी हिस्सा थोड़ा बाद में। इसलिए शुद्ध माप असंभव है!`;
+        }
+      }
+      renderZoomLab();
+    }
+
+    function renderZoomLab() {
+      const svg = document.getElementById('svg-zoom');
+      if (!svg) return;
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+      // Inset top-left: Straight line comparison
+      svg.appendChild(svgEl('rect', {
+        x: 16, y: 14, width: 170, height: 64, rx: 2,
+        fill: 'var(--surface-container)', stroke: 'var(--outline)', 'stroke-width': 2
+      }));
+      svg.appendChild(svgEl('text', {
+        x: 26, y: 34, 'font-size': 11.5, 'font-weight': 700, fill: 'var(--on-surface)'
+      }, `सीधी रेखा: सिरे बिल्कुल चिपके`));
+      for (let i = 0; i < 4; i++) {
+        svg.appendChild(svgEl('rect', {
+          x: 28 + i * 34, y: 46, width: 34, height: 14,
+          fill: i % 2 === 0 ? 'var(--primary-container)' : 'var(--tertiary)',
+          stroke: 'var(--outline)', 'stroke-width': 2
+        }));
+      }
+      svg.appendChild(svgEl('line', {
+        x1: 24, y1: 60, x2: 170, y2: 60,
+        stroke: 'var(--outline)', 'stroke-width': 3
+      }));
+
+      // Main magnified curve on bottom
+      const arcCx = 240;
+      const arcCy = 440;
+      const arcR = 290;
+
+      // Draw curved surface arc
+      const startA = -2.08;
+      const endA = -1.06;
+      const x1 = arcCx + Math.cos(startA) * arcR;
+      const y1 = arcCy + Math.sin(startA) * arcR;
+      const x2 = arcCx + Math.cos(endA) * arcR;
+      const y2 = arcCy + Math.sin(endA) * arcR;
+
+      svg.appendChild(svgEl('path', {
+        d: `M ${x1} ${y1} A ${arcR} ${arcR} 0 0 1 ${x2} ${y2}`,
+        fill: 'none', stroke: 'var(--outline)', 'stroke-width': 5
+      }));
+
+      svg.appendChild(svgEl('text', {
+        x: 240, y: 246, 'text-anchor': 'middle',
+        'font-size': 13, 'font-weight': 800, fill: 'var(--on-surface)'
+      }, `वृत्त की घुमावदार सतह (ज़ूम किया गया दृश्य)`));
+
+      if (zoomMode === 'tape' || zoomMode === 'thin') {
+        const segCount = zoomMode === 'tape' ? 5 : 10;
+        const thickness = zoomMode === 'tape' ? 30 : 12;
+        const stepA = (endA - startA) / segCount;
+
+        for (let i = 0; i < segCount; i++) {
+          const aMid = startA + (i + 0.5) * stepA;
+          const aL = startA + i * stepA;
+          const aR = startA + (i + 1) * stepA;
+
+          const p1x = arcCx + Math.cos(aL) * arcR;
+          const p1y = arcCy + Math.sin(aL) * arcR;
+          const p2x = arcCx + Math.cos(aR) * arcR;
+          const p2y = arcCy + Math.sin(aR) * arcR;
+
+          const nx = Math.cos(aMid);
+          const ny = Math.sin(aMid);
+          const p3x = p2x + nx * thickness;
+          const p3y = p2y + ny * thickness;
+          const p4x = p1x + nx * thickness;
+          const p4y = p1y + ny * thickness;
+
+          svg.appendChild(svgEl('polygon', {
+            points: `${p1x},${p1y} ${p2x},${p2y} ${p3x},${p3y} ${p4x},${p4y}`,
+            fill: i % 2 === 0 ? 'var(--primary-container)' : 'var(--tertiary)',
+            stroke: 'var(--outline)', 'stroke-width': 2
+          }));
+        }
+
+        // Annotation arrow pointing to wedge gap
+        svg.appendChild(svgEl('rect', {
+          x: 215, y: 38, width: 228, height: 42, rx: 2,
+          fill: 'var(--primary-container)', stroke: 'var(--outline)', 'stroke-width': 2.5
+        }));
+        svg.appendChild(svgEl('text', {
+          x: 329, y: 56, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: 'var(--on-primary-container)'
+        }, `अंदरूनी सिरा सटा, बाहरी सिरे खुले!`));
+        svg.appendChild(svgEl('text', {
+          x: 329, y: 72, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 600, fill: 'var(--on-primary-container)'
+        }, `यही मोटाई सटीक माप रोकती है`));
+      } else {
+        // Atomic scale: circular atoms along curved boundary
+        const atomR = 14;
+        const count = 9;
+        const stepA = (endA - startA) / count;
+        for (let i = 0; i < count; i++) {
+          const a = startA + (i + 0.5) * stepA;
+          const cxAtom = arcCx + Math.cos(a) * (arcR + atomR);
+          const cyAtom = arcCy + Math.sin(a) * (arcR + atomR);
+
+          svg.appendChild(svgEl('circle', {
+            cx: cxAtom, cy: cyAtom, r: atomR,
+            fill: i % 2 === 0 ? 'var(--primary-container)' : 'var(--tertiary)',
+            stroke: 'var(--outline)', 'stroke-width': 2.2
+          }));
+          // Inner contact point
+          const tx = arcCx + Math.cos(a) * arcR;
+          const ty = arcCy + Math.sin(a) * arcR;
+          svg.appendChild(svgEl('circle', {
+            cx: tx, cy: ty, r: 3, fill: 'var(--secondary)'
+          }));
+        }
+
+        svg.appendChild(svgEl('rect', {
+          x: 215, y: 38, width: 228, height: 42, rx: 2,
+          fill: 'var(--primary-container)', stroke: 'var(--outline)', 'stroke-width': 2.5
+        }));
+        svg.appendChild(svgEl('text', {
+          x: 329, y: 56, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: 'var(--on-primary-container)'
+        }, `परमाणु भी गोल — नीचे पहले सटता है`));
+        svg.appendChild(svgEl('text', {
+          x: 329, y: 72, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 600, fill: 'var(--on-primary-container)'
+        }, `ऊपरी हिस्से में सूक्ष्म अंतर बाकी`));
+      }
+    }
+
+    // Lab 4: Roti to Rectangle (Area = pi * r^2)
+    function setSlices(n) {
+      sliceCount = n;
+      const opts = [4, 8, 16, 32, 64];
+      opts.forEach(function (val) {
+        const b = document.getElementById('btn-slices-' + val);
+        if (b) b.classList.toggle('active', val === n);
+      });
+      renderAreaLab();
+    }
+
+    function renderAreaLab() {
+      const svg = document.getElementById('svg-area');
+      if (!svg) return;
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+      const R = 78;
+      const rotiCx = 105;
+      const rotiCy = 154;
+      const N = sliceCount;
+      const theta = (2 * Math.PI) / N;
+      const halfAngle = theta / 2;
+
+      // Left title
+      svg.appendChild(svgEl('text', {
+        x: rotiCx, y: 30, 'text-anchor': 'middle',
+        'font-size': 14, 'font-weight': 800, fill: 'var(--on-surface)'
+      }, `1. गोल रोटी (${N} बराबर टुकड़े)`));
+
+      // Draw sliced Roti on left
+      for (let i = 0; i < N; i++) {
+        const a1 = -Math.PI / 2 + i * theta;
+        const a2 = a1 + theta;
+        const x1 = rotiCx + Math.cos(a1) * R;
+        const y1 = rotiCy + Math.sin(a1) * R;
+        const x2 = rotiCx + Math.cos(a2) * R;
+        const y2 = rotiCy + Math.sin(a2) * R;
+
+        const isEven = i % 2 === 0;
+        const dPath = `M ${rotiCx} ${rotiCy} L ${x1} ${y1} A ${R} ${R} 0 0 1 ${x2} ${y2} Z`;
+        svg.appendChild(svgEl('path', {
+          d: dPath,
+          fill: isEven ? 'var(--primary-container)' : 'var(--tertiary)',
+          stroke: 'var(--outline)',
+          'stroke-width': N > 32 ? 1.1 : 2
+        }));
+      }
+
+      // Arrow connecting Left to Right
+      svg.appendChild(svgEl('line', {
+        x1: 202, y1: rotiCy, x2: 234, y2: rotiCy,
+        stroke: 'var(--outline)', 'stroke-width': 3.5
+      }));
+      svg.appendChild(svgEl('polygon', {
+        points: `234,${rotiCy - 7} 248,${rotiCy} 234,${rotiCy + 7}`,
+        fill: 'var(--outline)'
+      }));
+
+      // Right side: Rearranged interlocking wedges
+      const stepW = R * Math.sin(halfAngle);
+      const heightH = R * Math.cos(halfAngle);
+      const spanW = (N + 1) * stepW;
+      const leftX = 415 - spanW / 2;
+      const startX = leftX + stepW;
+      const rightX = leftX + spanW;
+      const bottomY = 200;
+      const topY = bottomY - heightH;
+
+      svg.appendChild(svgEl('text', {
+        x: 425, y: 30, 'text-anchor': 'middle',
+        'font-size': 14, 'font-weight': 800, fill: 'var(--on-surface)'
+      }, N >= 32 ? `2. सीधा आयत (लगभग पूर्ण)` : `2. टुकड़ों की सजावट`));
+
+      // Draw each interlocking wedge
+      for (let k = 0; k < N; k++) {
+        const isEven = k % 2 === 0;
+        if (isEven) {
+          const tipX = startX + k * stepW;
+          const tipY = bottomY;
+          const lx = startX + (k - 1) * stepW;
+          const rx = startX + (k + 1) * stepW;
+          const dPath = `M ${tipX} ${tipY} L ${lx} ${topY} A ${R} ${R} 0 0 1 ${rx} ${topY} Z`;
+          svg.appendChild(svgEl('path', {
+            d: dPath,
+            fill: 'var(--primary-container)',
+            stroke: 'var(--outline)',
+            'stroke-width': N > 32 ? 1.1 : 2
+          }));
+        } else {
+          const tipX = startX + k * stepW;
+          const tipY = topY;
+          const rx = startX + (k + 1) * stepW;
+          const lx = startX + (k - 1) * stepW;
+          const dPath = `M ${tipX} ${tipY} L ${rx} ${bottomY} A ${R} ${R} 0 0 1 ${lx} ${bottomY} Z`;
+          svg.appendChild(svgEl('path', {
+            d: dPath,
+            fill: 'var(--tertiary)',
+            stroke: 'var(--outline)',
+            'stroke-width': N > 32 ? 1.1 : 2
+          }));
+        }
+      }
+
+      // Dimension brackets for rearranged rectangle
+      const topLenEnd = leftX + N * stepW;
+      const midTopX = (leftX + topLenEnd) / 2;
+
+      // Top bracket (length ~ pi * r)
+      svg.appendChild(svgEl('line', {
+        x1: leftX, y1: topY - 22, x2: topLenEnd, y2: topY - 22,
+        stroke: 'var(--outline)', 'stroke-width': 2.5
+      }));
+      svg.appendChild(svgEl('rect', {
+        x: midTopX - 74, y: topY - 46, width: 148, height: 22, rx: 2,
+        fill: 'var(--primary-container)', stroke: 'var(--outline)', 'stroke-width': 2
+      }));
+      svg.appendChild(svgEl('text', {
+        x: midTopX, y: topY - 31, 'text-anchor': 'middle',
+        'font-size': 12, 'font-weight': 800, fill: 'var(--on-primary-container)'
+      }, `आधा किनारा (लंबाई) ≈ πr`));
+
+      // Bottom bracket label
+      svg.appendChild(svgEl('text', {
+        x: 415, y: bottomY + 34, 'text-anchor': 'middle',
+        'font-size': 12, 'font-weight': 700, fill: 'var(--on-surface)'
+      }, `निचला आधा किनारा ≈ πr (कुल = 2πr)`));
+
+      // Right height bracket (radius = r)
+      const bracketX = rightX + 14;
+      svg.appendChild(svgEl('line', {
+        x1: bracketX, y1: topY, x2: bracketX, y2: bottomY,
+        stroke: 'var(--secondary)', 'stroke-width': 3
+      }));
+      svg.appendChild(svgEl('rect', {
+        x: bracketX + 8, y: (topY + bottomY) / 2 - 12, width: 68, height: 24, rx: 2,
+        fill: 'var(--surface-white)', stroke: 'var(--outline)', 'stroke-width': 2
+      }));
+      svg.appendChild(svgEl('text', {
+        x: bracketX + 42, y: (topY + bottomY) / 2 + 4, 'text-anchor': 'middle',
+        'font-size': 12, 'font-weight': 800, fill: 'var(--on-surface)'
+      }, `चौड़ाई ≈ r`));
+
+      // Update metric tiles
+      const outN = document.getElementById('out-area-n');
+      const outLen = document.getElementById('out-area-len');
+      const outH = document.getElementById('out-area-h');
+      const hRatio = (Math.cos(halfAngle)).toFixed(3);
+      if (outN) outN.textContent = String(N);
+      if (outLen) {
+        outLen.textContent = N === 4 ? `≈ πr (लहरदार)` : N < 32 ? `≈ πr (सीधा हो रहा)` : `πr (लगभग समतल)`;
+      }
+      if (outH) outH.textContent = `${hRatio} r`;
+    }
+
+    // Quiz interaction
+    function answerQuiz(qId, btn, isCorrect) {
+      const card = btn ? btn.closest('.quiz-card') : null;
+      if (!card) return;
+      const buttons = card.querySelectorAll('.quiz-opt');
+      buttons.forEach(function (b) {
+        b.classList.remove('correct', 'wrong');
+      });
+      btn.classList.add(isCorrect ? 'correct' : 'wrong');
+
+      const fb = document.getElementById('quiz-fb-' + qId);
+      if (fb) {
+        fb.classList.add('visible');
+        fb.classList.toggle('is-correct', isCorrect);
+        fb.classList.toggle('is-wrong', !isCorrect);
+      }
+    }
+
+    // Scroll reveal observer
+    function initRevealObserver() {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('in-view'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.02 });
+
+      items.forEach(function (el) { observer.observe(el); });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      renderAnatomy();
+      renderProofLab();
+      renderZoomLab();
+      renderAreaLab();
+      initRevealObserver();
+    });
+  </script>
+</body>
+</html>
