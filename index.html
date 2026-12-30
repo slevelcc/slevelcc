@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>slevelcc — सभी पेज</title>
+</head>
+<body>
+  <h1>slevelcc Pages</h1>
+  <ul id="pages-list"></ul>
+
+  <script>
+    const owner = 'slevelcc';
+    const repo = 'slevelcc';
+    const list = document.getElementById('pages-list');
+
+    fetch(`https://api.github.com/repos/${owner}/${repo}/contents/`)
+      .then(r => r.json())
+      .then(files => {
+        const htmlFiles = files
+          .filter(f => f.type === 'file' && f.name.endsWith('.html') && f.name.toLowerCase() !== 'index.html')
+          .sort((a, b) => a.name.localeCompare(b.name));
+
+        list.innerHTML = htmlFiles.map(f =>
+          `<li><a href="./${encodeURIComponent(f.name)}">${f.name}</a></li>`
+        ).join('');
+      })
+      .catch(() => {
+        list.innerHTML = '<li>लिस्ट लोड नहीं हो सकी।</li>';
+      });
+  </script>
+</body>
+</html>
