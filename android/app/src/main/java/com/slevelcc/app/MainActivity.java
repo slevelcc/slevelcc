@@ -459,7 +459,12 @@ public final class MainActivity extends Activity {
                 "return await new Promise(resolve=>{" +
                 "const channel=new MessageChannel();let finished=false;" +
                 "const done=value=>{if(finished)return;finished=true;clearTimeout(timer);resolve(value)};" +
-                "const timer=setTimeout(()=>done({error:'डाउनलोड का जवाब नहीं मिला। फिर कोशिश करें।'}),120000);" +
+                "const timer=setTimeout(async()=>{" +
+                "try{const matches=await Promise.all(urls.map(url=>caches.match(url)));" +
+                "const cached=matches.filter(Boolean).length;" +
+                "done({total:urls.length,cached,failed:urls.length-cached});" +
+                "}catch(error){done({error:'ऑफलाइन स्थिति जाँची नहीं जा सकी: '+String(error)})}" +
+                "},30000);" +
                 "channel.port1.onmessage=event=>done(event.data);" +
                 "registration.active.postMessage({type:'CACHE_LESSONS',urls},[channel.port2]);" +
                 "});" +
