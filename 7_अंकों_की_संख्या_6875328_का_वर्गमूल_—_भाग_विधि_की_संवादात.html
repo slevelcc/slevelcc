@@ -273,6 +273,21 @@
     .section-block--yellow { --section-accent: var(--primary-container); }
     .section-block--ink { --section-accent: var(--primary); }
 
+    .video-section {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-high);
+    }
+
     .section-header {
       display: flex;
       flex-direction: column;
@@ -825,6 +840,19 @@
         </div>
       </div>
     </header>
+
+    <section class="video-section" aria-labelledby="video-heading">
+      <h2 id="video-heading" class="section-heading">इस पाठ का वीडियो देखें</h2>
+      <iframe
+        class="video-frame"
+        src="https://www.youtube-nocookie.com/embed/QnaTPhztdE8"
+        title="7 अंकों की संख्या 6875328 का वर्गमूल — भाग विधि की संवादात्मक कार्यशाला"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen></iframe>
+      <p class="muted">वीडियो नहीं चल रहा? <a href="https://youtu.be/QnaTPhztdE8" target="_blank" rel="noopener noreferrer">YouTube पर देखें</a>।</p>
+    </section>
 
     <!-- SECTION 1: GEOMETRY & SIGNS -->
     <section class="section-block section-block--blue" aria-labelledby="sec1-heading">
