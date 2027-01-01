@@ -148,6 +148,21 @@
       border-bottom: var(--ink-rule);
     }
 
+    .video-section {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+    }
+
     .kicker {
       display: inline-block;
       font-family: var(--font-label);
@@ -984,6 +999,19 @@
         </div>
       </div>
     </header>
+
+    <section class="video-section" aria-labelledby="video-heading">
+      <h2 id="video-heading" class="chapter-title">इस पाठ का वीडियो देखें</h2>
+      <iframe
+        class="video-frame"
+        src="https://www.youtube-nocookie.com/embed/BT5ZPu978Qg"
+        title="p का मान अद्वितीय हल के लिए — संवादात्मक मार्ग"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen></iframe>
+      <p>वीडियो नहीं चल रहा? <a href="https://youtu.be/BT5ZPu978Qg" target="_blank" rel="noopener noreferrer">YouTube पर देखें</a>।</p>
+    </section>
 
     <!-- Chapter 1: Interactive Graph Anchor -->
     <section class="chapter reveal">
