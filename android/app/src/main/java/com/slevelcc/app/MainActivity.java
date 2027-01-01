@@ -9,6 +9,7 @@ import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Message;
 import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -81,7 +82,25 @@ public final class MainActivity extends Activity {
         settings.setDatabaseEnabled(true);
         settings.setMediaPlaybackRequiresUserGesture(true);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-        webView.setWebChromeClient(new WebChromeClient());
+        settings.setSupportMultipleWindows(true);
+        webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, Message resultMsg) {
+                WebView popup = new WebView(MainActivity.this);
+                popup.setWebViewClient(new WebViewClient() {
+                    @Override
+                    public boolean shouldOverrideUrlLoading(WebView popupView, WebResourceRequest request) {
+                        openExternal(request.getUrl());
+                        popupView.destroy();
+                        return true;
+                    }
+                });
+                WebView.WebViewTransport transport = (WebView.WebViewTransport) resultMsg.obj;
+                transport.setWebView(popup);
+                resultMsg.sendToTarget();
+                return true;
+            }
+        });
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
@@ -364,7 +383,7 @@ public final class MainActivity extends Activity {
         addPanelTitle("मेरी पढ़ाई", "कितने अलग-अलग पाठ आपने खोले हैं, यह डिवाइस पर सेव रहता है।");
 
         TextView count = new TextView(this);
-        count.setText(entries.size() + " / " + total + " पाठ पढ़े");
+        count.setText(entries.size() + " / " + total + " पाठ खोले");
         count.setTextColor(INK);
         count.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
         count.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
@@ -378,7 +397,7 @@ public final class MainActivity extends Activity {
         nativePanel.addView(bar, panelItemParams());
 
         TextView percentage = new TextView(this);
-        percentage.setText(percent + "% पूरा");
+        percentage.setText(percent + "% पाठ देखे");
         percentage.setTextColor(MUTED);
         percentage.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
         nativePanel.addView(percentage, panelItemParams());
@@ -394,7 +413,11 @@ public final class MainActivity extends Activity {
 
         Button reset = smallButton("प्रगति रीसेट करें");
         reset.setOnClickListener(view -> {
-            preferences.edit().remove(PROGRESS).commit();
+            if (!preferences.edit().remove(PROGRESS).commit()) {
+                Log.e(TAG, "पढ़ाई की प्रगति रीसेट नहीं हो सकी।");
+                Toast.makeText(this, "प्रगति रीसेट नहीं हो सकी।", Toast.LENGTH_SHORT).show();
+                return;
+            }
             renderProgress();
         });
         nativePanel.addView(reset, panelItemParams());
