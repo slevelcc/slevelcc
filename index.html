@@ -3,31 +3,882 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>slevelcc — सभी पेज</title>
+  <meta name="theme-color" content="#17152c">
+  <meta name="description" content="slevelcc के इंटरैक्टिव हिंदी गणित और विज्ञान पाठ पढ़ें।">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>slevelcc — Hindi Learning Library</title>
+  <style>
+    :root {
+      --ink: #17152c;
+      --muted: #77738e;
+      --paper: #f7f5ef;
+      --surface: #ffffff;
+      --line: #e8e4d9;
+      --purple: #6c63ff;
+      --purple-soft: #eeecff;
+      --pink: #f05d9a;
+      --yellow: #ffd84d;
+      --mint: #64d2ad;
+      --blue: #51a7ff;
+      --shadow: 0 18px 45px rgba(27, 24, 62, 0.09);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Noto Sans Devanagari", "Mangal", "Arial", sans-serif;
+      background:
+        radial-gradient(circle at 10% 2%, rgba(108, 99, 255, 0.11), transparent 24rem),
+        radial-gradient(circle at 95% 12%, rgba(240, 93, 154, 0.10), transparent 20rem),
+        var(--paper);
+    }
+
+    button, input { font: inherit; }
+
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(23, 21, 44, 0.08);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 1.08rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-logo {
+      display: block;
+      width: 170px;
+      height: 48px;
+    }
+
+    .github-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.72);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .github-link svg { width: 17px; height: 17px; }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .install-button {
+      min-height: 40px;
+      padding: 0 15px;
+      border: 0;
+      border-radius: 999px;
+      color: white;
+      background: var(--purple);
+      box-shadow: 3px 3px 0 var(--yellow);
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
+    .install-button[hidden] { display: none; }
+
+    .hero {
+      min-height: 280px;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      align-items: center;
+      gap: 32px;
+      padding: 58px 0 44px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: #5953bd;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--purple);
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(2.35rem, 5.5vw, 5.2rem);
+      line-height: 1.02;
+      letter-spacing: -0.055em;
+    }
+
+    h1 em {
+      position: relative;
+      color: var(--purple);
+      font-style: normal;
+      white-space: nowrap;
+    }
+
+    h1 em::after {
+      content: "";
+      position: absolute;
+      left: 2%;
+      right: -2%;
+      bottom: -4px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--yellow);
+      z-index: -1;
+      transform: rotate(-1deg);
+    }
+
+    .hero-copy {
+      max-width: 650px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.6vw, 1.14rem);
+      line-height: 1.75;
+    }
+
+    .hero-orbit {
+      position: relative;
+      width: 250px;
+      height: 250px;
+      justify-self: end;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      inset: 22px;
+      border: 2px dashed #d8d3ef;
+      border-radius: 50%;
+      animation: spin 30s linear infinite;
+    }
+
+    .orbit-core {
+      position: absolute;
+      inset: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: white;
+      background: var(--ink);
+      box-shadow: 12px 12px 0 var(--pink);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .orbit-core strong {
+      display: block;
+      text-align: center;
+      line-height: 1;
+    }
+
+    .orbit-core strong span {
+      display: block;
+      margin-top: 8px;
+      color: #d8d4f8;
+      font-size: 0.7rem;
+    }
+
+    .orbit-dot {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      background: var(--yellow);
+      box-shadow: 4px 4px 0 var(--ink);
+      font-size: 1.15rem;
+      animation: float 3.5s ease-in-out infinite;
+    }
+
+    .orbit-dot.one { top: 18px; right: 5px; transform: rotate(8deg); }
+    .orbit-dot.two { left: 0; bottom: 32px; background: var(--mint); animation-delay: -1.2s; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes float {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -7px; }
+    }
+
+    .library {
+      padding: 20px 0 70px;
+    }
+
+    .controls {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: minmax(260px, 1fr) auto;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 10px;
+      border: 1px solid rgba(232, 228, 217, 0.9);
+      border-radius: 18px;
+      background: rgba(247, 245, 239, 0.92);
+      box-shadow: 0 10px 30px rgba(27, 24, 62, 0.07);
+      backdrop-filter: blur(14px);
+    }
+
+    .search-wrap {
+      position: relative;
+      min-width: 0;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      width: 20px;
+      height: 20px;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    #search {
+      width: 100%;
+      height: 52px;
+      padding: 0 42px 0 46px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      outline: none;
+      color: var(--ink);
+      background: var(--surface);
+      transition: border-color 160ms, box-shadow 160ms;
+    }
+
+    #search:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.10);
+    }
+
+    #clear-search {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      width: 32px;
+      height: 32px;
+      border: 0;
+      border-radius: 50%;
+      color: var(--muted);
+      background: transparent;
+      transform: translateY(-50%);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #clear-search.visible { opacity: 1; pointer-events: auto; }
+
+    #sort {
+      height: 52px;
+      min-width: 150px;
+      padding: 0 38px 0 14px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      outline: none;
+      color: var(--ink);
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      margin: 18px 0 24px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .filters::-webkit-scrollbar { display: none; }
+
+    .filter {
+      flex: 0 0 auto;
+      min-height: 40px;
+      padding: 8px 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: var(--surface);
+      cursor: pointer;
+      font-weight: 800;
+      transition: 160ms ease;
+    }
+
+    .filter:hover { transform: translateY(-2px); border-color: #bbb5d1; }
+
+    .filter.active {
+      border-color: var(--ink);
+      color: white;
+      background: var(--ink);
+      box-shadow: 3px 3px 0 var(--yellow);
+    }
+
+    .results-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    #result-count {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    #topic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .topic-card {
+      position: relative;
+      min-height: 205px;
+      display: flex;
+      flex-direction: column;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: var(--ink);
+      background: var(--surface);
+      text-decoration: none;
+      box-shadow: 0 3px 0 rgba(23, 21, 44, 0.025);
+      overflow: hidden;
+      transition: transform 220ms cubic-bezier(.2,.8,.2,1), box-shadow 220ms, border-color 220ms;
+      animation: reveal 480ms both;
+      animation-delay: calc(var(--order, 0) * 28ms);
+    }
+
+    .topic-card::after {
+      content: "";
+      position: absolute;
+      width: 92px;
+      height: 92px;
+      right: -38px;
+      bottom: -48px;
+      border: 16px solid var(--card-accent);
+      border-radius: 50%;
+      opacity: 0.13;
+      transition: transform 260ms ease;
+    }
+
+    .topic-card:hover {
+      transform: translateY(-7px) rotate(-0.25deg);
+      border-color: #cfcadf;
+      box-shadow: var(--shadow);
+    }
+
+    .topic-card:hover::after { transform: scale(1.18); }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .topic-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(23, 21, 44, 0.08);
+      border-radius: 14px;
+      background: var(--card-soft);
+      font-size: 1.35rem;
+    }
+
+    .topic-category {
+      max-width: 130px;
+      padding: 6px 9px;
+      border-radius: 999px;
+      color: #5d5972;
+      background: #f4f2eb;
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .topic-title {
+      max-width: 92%;
+      margin: auto 0 12px;
+      font-size: 1.08rem;
+      line-height: 1.45;
+      letter-spacing: -0.015em;
+      overflow-wrap: anywhere;
+    }
+
+    .card-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .card-action span {
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      color: white;
+      background: var(--ink);
+      transition: transform 180ms ease;
+    }
+
+    .topic-card:hover .card-action span { transform: translateX(4px); }
+
+    .empty {
+      grid-column: 1 / -1;
+      padding: 64px 20px;
+      border: 1px dashed #cfcadf;
+      border-radius: var(--radius);
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--ink);
+      font-size: 1.2rem;
+    }
+
+    .video-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-top: 40px;
+      padding: clamp(22px, 4vw, 36px);
+      border-radius: var(--radius);
+      color: white;
+      background: var(--ink);
+      box-shadow: 8px 8px 0 var(--pink);
+    }
+
+    .video-card h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.25rem, 3vw, 1.8rem);
+    }
+
+    .video-card p {
+      max-width: 580px;
+      margin: 0;
+      color: #d3d0e3;
+      line-height: 1.7;
+    }
+
+    .youtube-link {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 12px;
+      color: white;
+      background: #e62117;
+      text-decoration: none;
+      font-weight: 900;
+    }
+
+    .youtube-link svg { width: 21px; height: 21px; }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 24px 0 34px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr 180px; }
+      .hero-orbit { width: 180px; height: 180px; }
+      .orbit-core { inset: 44px; }
+      #topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 620px) {
+      .shell { width: min(100% - 24px, 1180px); }
+      .topbar { height: 68px; }
+      .github-link span { display: none; }
+      .github-link { width: 40px; padding: 0; justify-content: center; }
+      .install-button { width: 40px; padding: 0; overflow: hidden; font-size: 0; }
+      .install-button::after { content: "↓"; font-size: 18px; }
+      .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        padding: 38px 0 28px;
+      }
+      .hero-orbit { display: none; }
+      h1 { font-size: clamp(2.45rem, 14vw, 4rem); }
+      .controls { grid-template-columns: 1fr; position: static; }
+      #sort { width: 100%; }
+      .filters { margin-bottom: 18px; }
+      #topic-grid { grid-template-columns: 1fr; }
+      .topic-card { min-height: 188px; }
+      .video-card { align-items: flex-start; flex-direction: column; }
+      footer { flex-direction: column; }
+    }
+  </style>
 </head>
 <body>
-  <h1>slevelcc Pages</h1>
-  <ul id="pages-list"></ul>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="slevelcc मुख्य पेज">
+        <img class="brand-logo" src="./logo.svg" alt="slevelcc">
+      </a>
+      <div class="top-actions">
+        <button class="install-button" id="install-button" type="button" aria-label="slevelcc ऐप इंस्टॉल करें" hidden>ऐप इंस्टॉल करें</button>
+        <a class="github-link" href="https://github.com/slevelcc/slevelcc" target="_blank" rel="noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .7a11.3 11.3 0 0 0-3.57 22.02c.57.1.78-.24.78-.54v-2.1c-3.18.69-3.85-1.35-3.85-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.73-1.52-2.54-.29-5.21-1.27-5.21-5.68 0-1.25.45-2.28 1.17-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.13 1.18A10.9 10.9 0 0 1 12 6.3c.96 0 1.93.13 2.84.38 2.17-1.49 3.12-1.18 3.12-1.18.62 1.58.23 2.75.12 3.04.73.81 1.17 1.84 1.17 3.09 0 4.42-2.68 5.39-5.23 5.67.41.35.78 1.05.78 2.12v3.2c0 .3.21.65.79.54A11.3 11.3 0 0 0 12 .7Z"/>
+          </svg>
+          <span>GitHub पर देखें</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <div class="eyebrow">Interactive Learning Library</div>
+          <h1 id="page-title">सीखें.<br><em>खोजें.</em> समझें.</h1>
+          <p class="hero-copy">गणित और विज्ञान की अवधारणाओं को चित्रों, चरणों और छोटे-छोटे इंटरैक्शन के साथ समझने के लिए अपना टॉपिक चुनें।</p>
+        </div>
+        <div class="hero-orbit" aria-hidden="true">
+          <div class="orbit-ring"></div>
+          <div class="orbit-core">
+            <strong id="orbit-count">41<span>टॉपिक्स</span></strong>
+          </div>
+          <div class="orbit-dot one">π</div>
+          <div class="orbit-dot two">√</div>
+        </div>
+      </section>
+
+      <section class="library" aria-label="टॉपिक लाइब्रेरी">
+        <div class="controls">
+          <label class="search-wrap" for="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="6"></circle>
+              <path d="m16 16 4 4"></path>
+            </svg>
+            <input id="search" type="search" placeholder="कोई टॉपिक या सूत्र खोजें…" autocomplete="off" spellcheck="false">
+            <button id="clear-search" type="button" aria-label="खोज साफ़ करें">×</button>
+          </label>
+          <select id="sort" aria-label="टॉपिक क्रम बदलें">
+            <option value="name">नाम के अनुसार</option>
+            <option value="newest">रिपॉज़िटरी क्रम</option>
+            <option value="category">श्रेणी के अनुसार</option>
+          </select>
+        </div>
+
+        <nav class="filters" id="filters" aria-label="टॉपिक श्रेणियाँ"></nav>
+
+        <div class="results-row">
+          <div id="result-count" aria-live="polite">टॉपिक्स लोड हो रहे हैं…</div>
+        </div>
+        <div id="topic-grid"></div>
+        <aside class="video-card" aria-label="slevelcc YouTube चैनल">
+          <div>
+            <h2>वीडियो से भी सीखें <span aria-hidden="true">▶</span></h2>
+            <p>किसी विषय को वीडियो में समझना है? slevelcc चैनल पर जाएँ और YouTube पर पाठ देखें।</p>
+          </div>
+          <a class="youtube-link" href="https://www.youtube.com/@slevelcc" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+            चैनल खोलें
+          </a>
+        </aside>
+      </section>
+    </main>
+
+    <footer>
+      <span>पहले से कैश किए पाठ ऑफलाइन पढ़ें; कुछ बाहरी सुविधाओं के लिए इंटरनेट चाहिए।</span>
+      <span id="footer-count">slevelcc learning pages</span>
+    </footer>
+  </div>
 
   <script>
-    const owner = 'slevelcc';
-    const repo = 'slevelcc';
-    const list = document.getElementById('pages-list');
+    const fallbackFiles = [
+      "7_अंकों_की_संख्या_6875328_का_वर्गमूल_—_भाग_विधि_की_संवादात.html",
+      "APclass10.html",
+      "circle_area_proof.html",
+      "samikaran5x-6y _=_2_aur_cramik_yugm _(4,_ 3)_ki_janch.html",
+      "sin_और_cos_का_मान_हमेशा_1_से_कम_क्यों_होता_है_.html",
+      "sin–cos_के_बिना_(1_-_tan²θ)___(1_-_cot²θ)_हल_करने_की_आसान_.html",
+      "tan_θ_=_sin_θ___cos_θ_कैसे_सिद्ध_करें__—_त्रिकोणमिति_का_सर.html",
+      "अद्वितीय_हल_के_लिए_समीकरणों_में_p_का_मान_—_संवादात्मक_मार्.html",
+      "अभाज्य_गुणनखंड_विधि_से_म.स._(HCF)_और_ल.स._(LCM).html",
+      "आधार,_लंब_और_कर्ण_से_cot²θ_−_1_sin²θ_=_−1_कैसे_सिद्ध_करें_.html",
+      "उत्तल_लेंस_के_सामने_40_cm_पर_रखी_वस्तु_का_प्रतिबिंब_—_प्रक.html",
+      "एक_टावर,_दो_कोण_(30°,_60°)_और_चार_सवाल_—_त्रिकोणमिति_का_दृ.html",
+      "कर्ण_निकालते_ही_पूरा_सवाल_हल!_—_tan_θ_=_24_7_से_sin_θ_ _co.html",
+      "कैलकुलेटर_चलाते_समय_‘=’_दबाना_क्यों_ज़रूरी_है_.html",
+      "क्या_sec_A_=_12_5_संभव_है__—_समकोण_त्रिभुज_और_त्रिकोणमिति_.html",
+      "गणित_की_जड़ें__गुणा,_भाग,_घात,_ब्रैकेट_और_बीजगणित_के_नियम.html",
+      "ग्राफ_विधि_से_त्रिभुज_के_शीर्षों_के_निर्देशांक_और_क्षेत्रफ.html",
+      "घन_और_घनमूल__675_को_पूर्ण_घन_बनाना_सीखें.html",
+      "तार_की_प्रतिरोधकता_(Resistivity)_—_चरण-दर-चरण_भौतिकी_मार्ग.html",
+      "त्रिकोणमिति_की_शुरुआत_—_3_भुजाएँ,_6_अनुपात_और_0°_का_तर्क.html",
+      "त्रिकोणमिति_प्रमाण_मार्गदर्शिका__cos_A___(1_ _sin_A)_ _(1_.html",
+      "त्रिकोणमिति_सारणी_की_जादुई_ट्रिक_—_पैटर्न_से_बनाना_सीखें.html",
+      "दूरी_सूत्र_की_उपपत्ति__पाइथागोरस_प्रमेय_से_निर्देशांक_ज्या.html",
+      "दूरी_सूत्र_से_वृत्त_के_केंद्र_में_x_का_मान_—_संवादात्मक_ज्.html",
+      "दो_अंकीय_संख्या_(10x_ _y)_का_रहस्य_और_हल_—_इंटरैक्टिव_गणित.html",
+      "दो_पासों_की_प्रायिकता__समान_और_भिन्न_संख्या_का_गणित.html",
+      "दो_वर्गों_के_क्षेत्रफल_(640_m²)_का_हल_—_एक_छोटी_सी_गलती_और.html",
+      "दो_संकेंद्रीय_वृत्तों_में_बड़े_वृत्त_की_जीवा_की_लंबाई_—_इं.html",
+      "द्विघात_बहुपद_के_शून्यक_और_गुणांक__सूत्र,_नियम_एवं_अवधारणा.html",
+      "द्विघात_समीकरण_और_ट्रेन_की_चाल__x²_−_10x_−_2000_=_0_का_संप.html",
+      "पाइथागोरस_प्रमेय_से_sin²θ_ _cos²θ_=_1_का_संपूर्ण_प्रमाण.html",
+      "बस_एक_पक्षांतर_और_पूरा_सवाल_हल!_—_चरण-दर-चरण_सिद्धि.html",
+      "बाह्य_बिंदु_P_से_स्पर्श_रेखा_PA_में_∠APO_कैसे_ज्ञात_करें_.html",
+      "बिना_रटे_समझें__म.स._(HCF)_और_ल.स._(LCM)_का_असली_अंतर.html",
+      "माध्यिका_(Median)__बीच_का_मान_खोजने_से_सूत्र_तक_की_पूरी_या.html",
+      "लड्डू_के_टुकड़ों_से_भिन्न_का_पूरा_गणित_—_जोड़,_घटाना,_गुणा.html",
+      "संख्या_के_वर्ग_का_इकाई_अंक_पहचानने_का_नियम.html",
+      "समरूप_त्रिभुज_(△ADE_~_△ABC)_से_x_का_मान_निकालना_सीखें.html",
+      "समीकरण_2mx_ _3y_=_7_और_4x_ _ny_=_-10_में_m_और_n_का_मान.html",
+      "समीकरण_में_पक्षांतर_के_५_आसान_नियम_—_संतुलन_से_घात_तक.html"
+    ];
 
-    fetch(`https://api.github.com/repos/${owner}/${repo}/contents/`)
-      .then(r => r.json())
-      .then(files => {
-        const htmlFiles = files
-          .filter(f => f.type === 'file' && f.name.endsWith('.html') && f.name.toLowerCase() !== 'index.html')
-          .sort((a, b) => a.name.localeCompare(b.name));
+    const categoryStyle = {
+      "बीजगणित": { icon: "x", accent: "#6c63ff", soft: "#eeecff" },
+      "ज्यामिति": { icon: "△", accent: "#51a7ff", soft: "#eaf4ff" },
+      "त्रिकोणमिति": { icon: "θ", accent: "#f05d9a", soft: "#ffeaf3" },
+      "संख्या": { icon: "#", accent: "#ef9f2d", soft: "#fff4dd" },
+      "प्रायिकता": { icon: "◉", accent: "#64d2ad", soft: "#e7f8f1" },
+      "भौतिकी": { icon: "⚡", accent: "#8b63d7", soft: "#f1edff" },
+      "अन्य": { icon: "?", accent: "#8990a4", soft: "#eff1f5" }
+    };
 
-        list.innerHTML = htmlFiles.map(f =>
-          `<li><a href="./${encodeURIComponent(f.name)}">${f.name}</a></li>`
-        ).join('');
-      })
-      .catch(() => {
-        list.innerHTML = '<li>लिस्ट लोड नहीं हो सकी।</li>';
+    const fileTypes = ["index.html", "README.md"];
+    let activeCategory = "सभी";
+    let topics = [];
+
+    function classify(name) {
+      if (/प्रायिकता|पास/.test(name)) return "प्रायिकता";
+      if (/प्रतिरोधकता|भौतिकी|लेंस|विद्युत|तार/.test(name)) return "भौतिकी";
+      if (/त्रिकोण|sin|cos|tan|sec|cot|पाइथागोरस|θ|कोण/.test(name)) return "त्रिकोणमिति";
+      if (/त्रिभुज|वृत्त|वर्ग|क्षेत्रफल|दूरी|संकेंद्रीय|जीवा|भूमिति|लेंस|प्रतिबिंब/.test(name)) return "ज्यामिति";
+      if (/समीकरण|बहुपद|अंक|संख्या|वर्गमूल|घन|भिन्न|म\.स|LCM|HCF|पक्षांतर/.test(name)) return "बीजगणित";
+      if (/\d/.test(name)) return "संख्या";
+      return "अन्य";
+    }
+
+    function cleanTitle(file) {
+      return decodeURIComponent(file.replace(/\.html$/, ""))
+        .replace(/_/g, " ")
+        .replace(/\s+/g, " ")
+        .replace(/[—-]\s*$/, "")
+        .trim();
+    }
+
+    function makeTopic(file, index) {
+      return {
+        file,
+        title: cleanTitle(file),
+        category: classify(file),
+        order: index
+      };
+    }
+
+    function renderFilters() {
+      const counts = topics.reduce((acc, topic) => {
+        acc[topic.category] = (acc[topic.category] || 0) + 1;
+        return acc;
+      }, {});
+      const categories = ["सभी", ...Object.keys(counts).sort((a, b) => counts[b] - counts[a])];
+      const nav = document.getElementById("filters");
+      nav.innerHTML = categories.map(category => {
+        const count = category === "सभी" ? topics.length : counts[category];
+        return `<button class="filter${category === activeCategory ? " active" : ""}" type="button" data-category="${category}">
+          ${category} <span>${count}</span>
+        </button>`;
+      }).join("");
+    }
+
+    function sortTopics(list) {
+      const sort = document.getElementById("sort").value;
+      return [...list].sort((a, b) => {
+        if (sort === "category") return a.category.localeCompare(b.category, "hi") || a.title.localeCompare(b.title, "hi");
+        if (sort === "newest") return b.order - a.order;
+        return a.title.localeCompare(b.title, "hi");
       });
+    }
+
+    function renderTopics() {
+      const query = document.getElementById("search").value.trim().toLocaleLowerCase("hi");
+      let filtered = topics.filter(topic =>
+        (activeCategory === "सभी" || topic.category === activeCategory) &&
+        (!query || `${topic.title} ${topic.category}`.toLocaleLowerCase("hi").includes(query))
+      );
+      filtered = sortTopics(filtered);
+
+      const grid = document.getElementById("topic-grid");
+      document.getElementById("result-count").textContent =
+        `${filtered.length} ${filtered.length === 1 ? "टॉपिक" : "टॉपिक्स"} मिले`;
+      document.getElementById("clear-search").classList.toggle("visible", Boolean(query));
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty"><strong>कोई टॉपिक नहीं मिला</strong>कोई दूसरा शब्द या श्रेणी चुनकर देखें।</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((topic, index) => {
+        const style = categoryStyle[topic.category] || categoryStyle["अन्य"];
+        return `<a class="topic-card" style="--card-accent:${style.accent};--card-soft:${style.soft};--order:${index}"
+          href="./${encodeURIComponent(topic.file)}" aria-label="${topic.title} खोलें">
+          <div class="card-top">
+            <span class="topic-icon" aria-hidden="true">${style.icon}</span>
+            <span class="topic-category">${topic.category}</span>
+          </div>
+          <h2 class="topic-title">${topic.title}</h2>
+          <span class="card-action">पेज खोलें <span aria-hidden="true">→</span></span>
+        </a>`;
+      }).join("");
+    }
+
+    function initialize(files) {
+      topics = files
+        .filter(file => file.type === "file" && file.name.endsWith(".html") && file.name !== "index.html")
+        .map((file, index) => makeTopic(file.name, index));
+      if (!topics.length) topics = fallbackFiles.map(makeTopic);
+
+      document.getElementById("orbit-count").innerHTML =
+        `${topics.length}<span>टॉपिक्स</span>`;
+      document.getElementById("footer-count").textContent =
+        `${topics.length} interactive learning pages`;
+      renderFilters();
+      renderTopics();
+      cacheLessonsForOffline();
+    }
+
+    document.getElementById("filters").addEventListener("click", event => {
+      const button = event.target.closest(".filter");
+      if (!button) return;
+      activeCategory = button.dataset.category;
+      renderFilters();
+      renderTopics();
+    });
+
+    document.getElementById("search").addEventListener("input", renderTopics);
+    document.getElementById("sort").addEventListener("change", renderTopics);
+    document.getElementById("clear-search").addEventListener("click", () => {
+      const search = document.getElementById("search");
+      search.value = "";
+      search.focus();
+      renderTopics();
+    });
+
+    let installPrompt;
+    const installButton = document.getElementById("install-button");
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      installPrompt = event;
+      installButton.hidden = false;
+    });
+    installButton.addEventListener("click", async () => {
+      if (!installPrompt) return;
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt = null;
+      installButton.hidden = true;
+    });
+    window.addEventListener("appinstalled", () => {
+      installButton.hidden = true;
+      installPrompt = null;
+    });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./service-worker.js")
+        .catch(error => console.error("Service worker registration failed:", error));
+    }
+
+    function cacheLessonsForOffline() {
+      navigator.serviceWorker.ready.then(registration => {
+        const worker = registration.active;
+        if (worker) {
+          worker.postMessage({
+            type: "CACHE_LESSONS",
+            urls: topics.map(topic => new URL(`./${encodeURIComponent(topic.file)}`, location.href).href)
+          });
+        }
+      }).catch(error => console.error("Offline lesson setup failed:", error));
+    }
+
+    fetch("https://api.github.com/repos/slevelcc/slevelcc/contents/")
+      .then(response => {
+        if (!response.ok) throw new Error("GitHub list unavailable");
+        return response.json();
+      })
+      .then(initialize)
+      .catch(() => initialize(fallbackFiles.map((name, index) => ({
+        type: "file",
+        name,
+        index
+      }))));
   </script>
 </body>
 </html>
