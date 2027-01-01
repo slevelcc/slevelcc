@@ -271,6 +271,25 @@
       border-bottom: var(--ink-border);
     }
 
+    .video-section {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-sm-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+    }
+
     .card-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
@@ -953,6 +972,19 @@
         जब हम किसी भी संख्या को उसकी सबसे छोटी <span class="highlight-yellow">अभाज्य इकाइयों</span> (जैसे 2, 3, 5, 7, 11, 13…) में तोड़ देते हैं, तो दो संख्याओं का म.स. और ल.स. निकालना केवल <strong>जोड़े बनाने</strong> का खेल बन जाता है।
       </p>
     </header>
+
+    <section class="video-section" aria-labelledby="video-heading">
+      <h2 id="video-heading" class="section-title">इस पाठ का वीडियो देखें</h2>
+      <iframe
+        class="video-frame"
+        src="https://www.youtube-nocookie.com/embed/NCZVA_oi3k0"
+        title="अभाज्य गुणनखंड विधि से म.स. (HCF) और ल.स. (LCM)"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen></iframe>
+      <p>वीडियो नहीं चल रहा? <a href="https://youtu.be/NCZVA_oi3k0" target="_blank" rel="noopener noreferrer">YouTube पर देखें</a>।</p>
+    </section>
 
     <!-- CORE CONCEPTS STRIP -->
     <section class="section-wrap" aria-label="मुख्य परिभाषाएँ">
