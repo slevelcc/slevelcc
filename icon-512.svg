@@ -1,7 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="116" fill="#17152c"/>
-  <path d="M99 387V128l157-61 157 61v259l-157 61-157-61Z" fill="none" stroke="#fff" stroke-width="22" stroke-linejoin="round"/>
-  <path d="m99 128 157 61 157-61M256 189v259" fill="none" stroke="#fff" stroke-width="22" stroke-linejoin="round"/>
-  <circle cx="400" cy="395" r="54" fill="#ffd84d"/>
-  <path d="m373 395 19 19 37-43" fill="none" stroke="#17152c" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="256" cy="256" r="252" fill="#e9e3d4"/>
+  <g fill="none" stroke="#b7ad99" stroke-linecap="round" stroke-width="4" opacity=".42">
+    <path d="m72 105 13-38m22 28 5-22m276 59-8 29m-36 213 8 20M157 39l5 13m185 10-10 18M38 295l18 11m336 68 13-21M127 448l8 13m273-274 13-4"/>
+  </g>
+  <path d="M101 80h310v352H101z" fill="#20247f"/>
+  <text x="256" y="210" fill="#fff" font-family="Georgia, serif" font-size="172" font-style="italic" text-anchor="middle">S</text>
+  <text x="256" y="316" fill="#fff" font-family="Georgia, serif" font-size="78" font-style="italic" letter-spacing="-3" text-anchor="middle">level</text>
+  <text x="256" y="395" fill="#fff" font-family="Georgia, serif" font-size="72" font-style="italic" letter-spacing="4" text-anchor="middle">cc</text>
 </svg>
