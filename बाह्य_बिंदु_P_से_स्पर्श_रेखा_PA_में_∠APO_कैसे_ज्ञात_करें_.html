@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>बाह्य बिंदु P से स्पर्श रेखा PA में ∠APO कैसे ज्ञात करें?</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --on-tertiary: #ffffff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #7a5800;
+      --data-context: #b5afa5;
+
+      /* Semantic */
+      --positive: #0f6b3e;
+      --on-positive: #ffffff;
+      --warning: #7a5800;
+      --focus: #0055ff;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans Devanagari', 'Space Grotesk', sans-serif;
+      --font-body: 'Noto Sans Devanagari', 'Inter', sans-serif;
+      --font-label: 'Noto Sans Devanagari', 'Space Grotesk', sans-serif;
+      --font-mono-num: 'Space Grotesk', 'Noto Sans Devanagari', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 3.2vw, 3.625rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: 0;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .title mark {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-sm);
+      padding-block: 0.05em;
+      box-decoration-break: clone;
+      border: var(--border-medium);
+    }
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      letter-spacing: 0;
+      margin: 0 0 var(--space-sm) 0;
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      letter-spacing: 0;
+      margin: 0 0 var(--space-sm) 0;
+    }
+    p {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md) 0;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .num-tabular {
+      font-family: var(--font-mono-num);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    /* Bauhaus core treatments */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .block--white-paper {
+      background-color: var(--background);
+    }
+    .block--yellow {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .block--blue {
+      background-color: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    .section-open {
+      border-top: var(--space-sm) solid var(--accent, var(--tertiary));
+      padding-top: var(--space-lg);
+    }
+    .section-open--blue { --accent: var(--tertiary); }
+    .section-open--red { --accent: var(--secondary); }
+    .section-open--yellow { --accent: var(--primary-container); }
+    .section-open--black { --accent: var(--primary); }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0;
+      text-transform: none;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      margin-bottom: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .kicker--yellow {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+    .kicker--blue {
+      background-color: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    .divider {
+      border: 0;
+      border-top: var(--rule-heavy);
+      margin: var(--space-lg) 0;
+    }
+
+    /* Hero asymmetric layout */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      padding-top: var(--space-md);
+    }
+    .hero-facts {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .stat-tile {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background-color: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+    .stat-tile--answer {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .stat-tile--answer .stat-label {
+      color: var(--on-primary-container);
+    }
+    .stat-value {
+      font-family: var(--font-mono-num);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.35rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+    .stat-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .stat-tile--answer .stat-caption {
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0;
+      text-transform: none;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background-color: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .btn--primary {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn--blue {
+      background-color: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .btn--active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Section 1: Interactive Proof Workspace */
+    .proof-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+    .canvas-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-thick);
+      margin-bottom: var(--space-md);
+    }
+    .canvas-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+    .badge-tag {
+      display: inline-block;
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-weight: 700;
+      font-size: var(--label-size);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .badge-tag--blue {
+      background-color: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    .svg-stage {
+      width: 100%;
+      min-height: 310px;
+      background-color: var(--background);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      max-height: 350px;
+      display: block;
+    }
+
+    /* SVG classes using CSS tokens */
+    .geo-grid {
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+    }
+    .geo-circle {
+      fill: none;
+      stroke: var(--on-surface);
+      stroke-width: 3;
+    }
+    .geo-circle-rough {
+      fill: none;
+      stroke: var(--data-context);
+      stroke-width: 2;
+      stroke-dasharray: 6 5;
+    }
+    .geo-line {
+      stroke: var(--on-surface);
+      stroke-width: 2.5;
+      stroke-linecap: square;
+    }
+    .geo-line-muted {
+      stroke: var(--data-context);
+      stroke-width: 2;
+      stroke-dasharray: 5 4;
+    }
+    .geo-line-highlight-blue {
+      stroke: var(--data-2);
+      stroke-width: 4;
+      stroke-linecap: square;
+    }
+    .geo-line-highlight-red {
+      stroke: var(--data-1);
+      stroke-width: 4;
+      stroke-linecap: square;
+    }
+    .geo-tri-fill {
+      fill: var(--primary-container);
+      fill-opacity: 0.35;
+      stroke: none;
+    }
+    .geo-arc-pob {
+      fill: none;
+      stroke: var(--data-1);
+      stroke-width: 3.5;
+    }
+    .geo-arc-aop {
+      fill: none;
+      stroke: var(--data-2);
+      stroke-width: 3.5;
+    }
+    .geo-arc-apo {
+      fill: none;
+      stroke: var(--positive);
+      stroke-width: 3.5;
+    }
+    .geo-right-box {
+      fill: var(--primary-container);
+      stroke: var(--on-surface);
+      stroke-width: 2.5;
+    }
+    .geo-point {
+      fill: var(--on-surface);
+      stroke: var(--background);
+      stroke-width: 2;
+    }
+    .geo-point-accent {
+      fill: var(--data-1);
+      stroke: var(--on-surface);
+      stroke-width: 2;
+    }
+    .geo-label {
+      font-family: var(--font-mono-num);
+      font-weight: 700;
+      font-size: 16px;
+      fill: var(--on-surface);
+    }
+    .geo-angle-label {
+      font-family: var(--font-mono-num);
+      font-weight: 700;
+      font-size: 14px;
+      fill: var(--on-surface);
+    }
+    .geo-angle-label--blue {
+      fill: var(--tertiary);
+    }
+    .geo-angle-label--green {
+      fill: var(--positive);
+    }
+    .geo-label-bg {
+      fill: var(--background);
+      stroke: var(--on-surface);
+      stroke-width: 2;
+    }
+    .geo-label-bg--yellow {
+      fill: var(--primary-container);
+      stroke: var(--on-surface);
+      stroke-width: 2;
+    }
+
+    .canvas-footer {
+      margin-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .rough-note {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container-high);
+      border-left: 6px solid var(--secondary);
+      font-size: 0.95rem;
+    }
+
+    /* Step cards */
+    .step-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .step-tab {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      box-shadow: var(--offset-shadow-sm);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .step-tab:hover {
+      background-color: var(--surface-container-high);
+    }
+    .step-tab.is-active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+
+    .step-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .equation-box {
+      background-color: var(--background);
+      border: var(--border-thick);
+      padding: var(--space-md);
+      font-family: var(--font-mono-num);
+      font-weight: 700;
+      font-size: clamp(1rem, 0.95rem + 0.35vw, 1.2rem);
+      line-height: 1.7;
+    }
+    .equation-line {
+      display: block;
+      padding: var(--space-xs) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .equation-line:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+    .equation-result {
+      display: inline-block;
+      margin-top: var(--space-xs);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+    }
+    .step-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--border-thick);
+    }
+
+    /* Section 2: Interactive Angle Explorer */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+    .control-group {
+      display: grid;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .input-label {
+      display: block;
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .slider-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--tertiary);
+      cursor: pointer;
+    }
+    input[type="number"] {
+      height: 44px;
+      width: 100%;
+      padding: var(--space-xs) var(--space-sm);
+      border: 0;
+      border-bottom: var(--border-thick);
+      border-radius: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-mono-num);
+      font-weight: 700;
+      font-size: 1.125rem;
+      text-align: center;
+    }
+    input[type="number"]:focus-visible {
+      border-bottom-color: var(--tertiary);
+    }
+    .input-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .input-error {
+      font-size: var(--label-size);
+      color: var(--error);
+      font-weight: 700;
+      min-height: 1.25em;
+    }
+
+    .live-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .metric-card {
+      border: var(--border-thick);
+      background-color: var(--background);
+      padding: var(--space-md);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .metric-card--highlight {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .metric-card--blue {
+      background-color: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .metric-card--blue .stat-label,
+    .metric-card--blue .stat-caption {
+      color: var(--on-tertiary);
+    }
+
+    /* Reference Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border-thick);
+      background-color: var(--background);
+      box-shadow: var(--offset-shadow);
+      margin-top: var(--space-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      background-color: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-md);
+      border-bottom: var(--border-thick);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.98rem;
+    }
+    td.num-col, th.num-col {
+      text-align: right;
+      font-family: var(--font-mono-num);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+    tr.is-source-row td {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+
+    /* Section 3: MCQ Practice */
+    .quiz-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .mcq-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+    .mcq-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 54px;
+      padding: var(--space-md);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-align: left;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .mcq-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .mcq-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+    .mcq-btn.is-correct {
+      background-color: var(--positive);
+      color: var(--on-positive);
+      box-shadow: none;
+      transform: translate(2px, 2px);
+    }
+    .mcq-btn.is-wrong {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+    .mcq-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      height: 32px;
+      border: var(--border-medium);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-mono-num);
+      font-weight: 700;
+    }
+    .feedback-box {
+      padding: var(--space-md);
+      border: var(--border-thick);
+      background-color: var(--background);
+      display: none;
+    }
+    .feedback-box.is-visible {
+      display: block;
+    }
+    .feedback-box--ok {
+      border-left: 8px solid var(--positive);
+    }
+    .feedback-box--err {
+      border-left: 8px solid var(--error);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .proof-workspace,
+      .lab-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .step-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .live-metrics,
+      .mcq-options {
+        grid-template-columns: 1fr;
+      }
+      .slider-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Hero / Opening -->
+    <header>
+      <div class="hero-grid">
+        <div>
+          <span class="kicker">ज्यामिति प्रमेय · वृत्त और स्पर्श रेखा</span>
+          <h1 class="title">बाह्य बिंदु P से खींची गई स्पर्श रेखा PA में <mark>∠APO</mark> कैसे ज्ञात करें?</h1>
+          <p class="lede">
+            दी गई आकृति में <strong>O</strong> केंद्र वाले वृत्त पर बाह्य बिंदु <strong>P</strong> से स्पर्श रेखा <strong>PA</strong> खींची गई है। यदि <strong>∠POB = 125°</strong> दिया गया हो, तो केवल दो ज्यामितीय नियमों और एक सरल <em>पक्षांतर</em> (समीकरण हल) की मदद से <strong>∠APO = 35°</strong> निकलता है।
+          </p>
+        </div>
+
+        <aside class="hero-facts" aria-label="मुख्य मान सारांश">
+          <div class="stat-tile">
+            <div class="stat-label">दिया गया बाह्य कोण (सीधी रेखा AOB पर)</div>
+            <div class="stat-value">∠POB = 125°</div>
+            <div class="stat-caption">रेखा AOB वृत्त के केंद्र O से जाने वाला व्यास है</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">स्पर्श-त्रिज्या प्रमेय (सदैव निश्चित)</div>
+            <div class="stat-value">∠OAP = 90°</div>
+            <div class="stat-caption">स्पर्श बिंदु A पर त्रिज्या OA स्पर्श रेखा PA पर लंब होती है</div>
+          </div>
+          <div class="stat-tile stat-tile--answer">
+            <div class="stat-label">अंतिम उत्तर (विकल्प D)</div>
+            <div class="stat-value">∠APO = 35°</div>
+            <div class="stat-caption">ΔAOP के तीनों कोणों का योग 180° रखने पर प्राप्त मान</div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <hr class="divider">
+
+    <!-- Section 1: Step-by-Step Interactive Proof -->
+    <section class="section-open section-open--blue" aria-labelledby="sec1-heading">
+      <span class="kicker kicker--blue">भाग 1 · चरण-दर-चरण हल</span>
+      <h2 id="sec1-heading">चार आसान चरणों में ∠POB = 125° से ∠APO = 35° तक पहुँचें</h2>
+      <p>
+        नीचे दिए गए चरणों को क्रम से चुनें। बाईं ओर की आकृति में प्रत्येक चरण के साथ संबंधित रेखा, कोण और त्रिभुज अपने आप स्पष्ट होंगे।
+      </p>
+
+      <div class="proof-workspace">
+        <!-- Left: Live Interactive SVG Diagram -->
+        <div class="block block--white-paper">
+          <div class="canvas-header">
+            <h3 class="canvas-title">इंटरैक्टिव ज्यामितीय आकृति</h3>
+            <span class="badge-tag" id="proof-badge">चरण 1 / 4</span>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="proof-svg" viewBox="0 0 460 320" role="img" aria-label="केंद्र O वाले वृत्त, व्यास AOB और स्पर्श रेखा PA की आकृति">
+              <defs></defs>
+              <!-- Subtle coordinate backdrop lines -->
+              <line x1="135" y1="16" x2="135" y2="304" class="geo-grid"></line>
+              <line x1="20" y1="74" x2="440" y2="74" class="geo-grid"></line>
+
+              <!-- Rough sketch illustration (hidden unless toggled) -->
+              <g id="rough-sketch-layer" style="display:none;">
+                <ellipse cx="137" cy="158" rx="87" ry="80" class="geo-circle-rough"></ellipse>
+                <line x1="65" y1="86" x2="310" y2="62" class="geo-line-muted"></line>
+                <text x="275" y="54" class="geo-angle-label">रफ़ आकृति (तिरछी दिख सकती है)</text>
+              </g>
+
+              <!-- Triangle fill for step 4 -->
+              <polygon id="proof-tri-fill" points="135,74 135,160 258,74" class="geo-tri-fill" style="display:none;"></polygon>
+
+              <!-- Circle -->
+              <circle cx="135" cy="160" r="86" class="geo-circle"></circle>
+
+              <!-- Extended tangent line through A (180 deg straight tangent explanation) -->
+              <line id="proof-tangent-ext" x1="45" y1="74" x2="135" y2="74" class="geo-line-muted"></line>
+
+              <!-- Straight line AOB (diameter) -->
+              <line id="proof-line-ao" x1="135" y1="74" x2="135" y2="160" class="geo-line"></line>
+              <line id="proof-line-ob" x1="135" y1="160" x2="135" y2="246" class="geo-line"></line>
+
+              <!-- Tangent segment PA -->
+              <line id="proof-line-pa" x1="135" y1="74" x2="258" y2="74" class="geo-line"></line>
+
+              <!-- Segment OP -->
+              <line id="proof-line-op" x1="135" y1="160" x2="258" y2="74" class="geo-line"></line>
+
+              <!-- Right angle box at A -->
+              <rect id="proof-right-box" x="135" y="74" width="16" height="16" class="geo-right-box"></rect>
+
+              <!-- Angle Arcs -->
+              <path id="proof-arc-pob" d="" class="geo-arc-pob"></path>
+              <path id="proof-arc-aop" d="" class="geo-arc-aop"></path>
+              <path id="proof-arc-apo" d="" class="geo-arc-apo"></path>
+
+              <!-- Points -->
+              <circle cx="135" cy="160" r="5" class="geo-point"></circle>
+              <circle cx="135" cy="74" r="5" class="geo-point-accent"></circle>
+              <circle cx="135" cy="246" r="5" class="geo-point"></circle>
+              <circle id="proof-pt-p" cx="258" cy="74" r="5" class="geo-point-accent"></circle>
+
+              <!-- Vertex Labels -->
+              <text x="129" y="60" class="geo-label">A</text>
+              <text x="112" y="166" class="geo-label">O</text>
+              <text x="129" y="270" class="geo-label">B</text>
+              <text id="proof-lbl-p" x="266" y="70" class="geo-label">P</text>
+
+              <!-- Angle Value Badges inside SVG -->
+              <g id="proof-tag-pob">
+                <rect x="165" y="155" width="54" height="24" class="geo-label-bg"></rect>
+                <text x="192" y="172" text-anchor="middle" class="geo-angle-label">125°</text>
+              </g>
+              <g id="proof-tag-aop">
+                <rect x="150" y="96" width="44" height="24" class="geo-label-bg"></rect>
+                <text id="proof-txt-aop" x="172" y="113" text-anchor="middle" class="geo-angle-label geo-angle-label--blue">55°</text>
+              </g>
+              <g id="proof-tag-oap">
+                <rect x="92" y="84" width="38" height="22" class="geo-label-bg--yellow"></rect>
+                <text x="111" y="100" text-anchor="middle" class="geo-angle-label">90°</text>
+              </g>
+              <g id="proof-tag-apo">
+                <rect x="200" y="42" width="44" height="24" class="geo-label-bg--yellow"></rect>
+                <text id="proof-txt-apo" x="222" y="59" text-anchor="middle" class="geo-angle-label geo-angle-label--green">35°</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="canvas-footer">
+            <button type="button" class="btn" id="toggle-rough-btn" onclick="toggleRoughSketch()">
+              रफ़ आकृति बनाम वास्तविक 90° देखें
+            </button>
+            <span class="stat-caption" id="rough-status-text">स्थिति: सटीक ज्यामितीय आकृति</span>
+          </div>
+
+          <div class="rough-note" id="rough-explanation" style="display:none;">
+            <strong>अध्यापक की महत्वपूर्ण टिप्पणी:</strong> कॉपी या बोर्ड पर हाथ से वृत्त बनाते समय कभी-कभी स्पर्श रेखा और त्रिज्या आँखों को पूरे 90° जैसी नहीं दिखती, पर प्रमेय के अनुसार स्पर्श बिंदु से खींची गई त्रिज्या स्पर्श रेखा पर <strong>सदैव 90° (लंब)</strong> होती है।
+          </div>
+        </div>
+
+        <!-- Right: Step Controls & Explanation -->
+        <div class="block">
+          <div class="step-tabs" role="tablist" aria-label="प्रमाण के चार चरण">
+            <button type="button" class="step-tab is-active" id="tab-step-1" onclick="setProofStep(1)">चरण 1</button>
+            <button type="button" class="step-tab" id="tab-step-2" onclick="setProofStep(2)">चरण 2</button>
+            <button type="button" class="step-tab" id="tab-step-3" onclick="setProofStep(3)">चरण 3</button>
+            <button type="button" class="step-tab" id="tab-step-4" onclick="setProofStep(4)">चरण 4</button>
+          </div>
+
+          <div class="step-panel">
+            <h3 id="step-title">चरण 1: प्रश्न में दी गई आकृति को समझें</h3>
+            <p id="step-desc">
+              केंद्र O वाले वृत्त में AOB एक सीधी व्यास रेखा है। बाह्य बिंदु P से स्पर्श रेखा PA खींची गई है जो वृत्त को बिंदु A पर छूती है। रेखा OP और OB के बीच बना कोण ∠POB = 125° दिया गया है, और हमें ∠APO ज्ञात करना है।
+            </p>
+            <div class="equation-box" id="step-math">
+              <span class="equation-line">दिया है: ∠POB = 125°</span>
+              <span class="equation-line">ज्ञात करना है: ∠APO = ?</span>
+            </div>
+          </div>
+
+          <div class="step-nav">
+            <button type="button" class="btn" id="btn-prev-step" onclick="changeProofStep(-1)" disabled>पिछला चरण</button>
+            <button type="button" class="btn btn--primary" id="btn-next-step" onclick="changeProofStep(1)">अगला चरण</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Section 2: Interactive Angle Explorer -->
+    <section class="section-open section-open--red" aria-labelledby="sec2-heading">
+      <span class="kicker">भाग 2 · इंटरैक्टिव कोण प्रयोगशाला</span>
+      <h2 id="sec2-heading">∠POB का मान बदलकर देखें कि ∠APO कैसे बदलता है</h2>
+      <p>
+        परीक्षा में यदि 125° के स्थान पर कोई दूसरा कोण दे दिया जाए, तब भी तरीका बिल्कुल वही रहता है। नीचे स्लाइडर चलाकर या मान लिखकर तुरंत नया परिणाम देखें।
+      </p>
+
+      <div class="lab-grid">
+        <div class="block">
+          <div class="control-group">
+            <label class="input-label" for="pob-number">बाह्य कोण ∠POB का मान (110° से 165° के बीच)</label>
+            <div class="slider-row">
+              <input type="range" id="pob-slider" min="110" max="165" step="1" value="125" oninput="syncPobFromSlider(this.value)" aria-label="∠POB का मान चुनने के लिए स्लाइडर">
+              <input type="number" id="pob-number" min="110" max="165" step="1" value="125" oninput="syncPobFromNumber(this.value)">
+            </div>
+            <div class="input-hint">125° इस पाठ का मुख्य प्रश्न है। कोई भी मान चुनने पर आकृति और समीकरण तुरंत बदलेंगे।</div>
+            <div class="input-error" id="pob-error" aria-live="polite"></div>
+          </div>
+
+          <div class="btn-row" style="margin-bottom: var(--space-lg);">
+            <button type="button" class="btn btn--primary" onclick="applyPobPreset(125)">125° (मूल प्रश्न)</button>
+            <button type="button" class="btn" onclick="applyPobPreset(115)">115°</button>
+            <button type="button" class="btn" onclick="applyPobPreset(135)">135°</button>
+            <button type="button" class="btn" onclick="applyPobPreset(150)">150°</button>
+          </div>
+
+          <div class="live-metrics">
+            <div class="metric-card metric-card--blue">
+              <div class="stat-label">सीधी रेखा AOB पर ∠AOP</div>
+              <div class="stat-value num-tabular" id="lab-val-aop">55°</div>
+              <div class="stat-caption" id="lab-calc-aop">180° − 125° = 55°</div>
+            </div>
+            <div class="metric-card">
+              <div class="stat-label">स्पर्श बिंदु कोण ∠OAP</div>
+              <div class="stat-value num-tabular">90°</div>
+              <div class="stat-caption">स्पर्श रेखा ⊥ त्रिज्या (सदैव)</div>
+            </div>
+            <div class="metric-card">
+              <div class="stat-label">ज्ञात कोणों का योग</div>
+              <div class="stat-value num-tabular" id="lab-val-sum">145°</div>
+              <div class="stat-caption" id="lab-calc-sum">90° + 55° = 145°</div>
+            </div>
+            <div class="metric-card metric-card--highlight">
+              <div class="stat-label">परिणाम: ∠APO</div>
+              <div class="stat-value num-tabular" id="lab-val-apo">35°</div>
+              <div class="stat-caption" id="lab-calc-apo">180° − 145° = 35°</div>
+            </div>
+          </div>
+
+          <div class="equation-box" id="lab-formula-summary">
+            सीधा सूत्र: ∠APO = ∠POB − 90° = 125° − 90° = 35°
+          </div>
+        </div>
+
+        <div class="block block--white-paper">
+          <div class="canvas-header">
+            <h3 class="canvas-title">जीवंत कोण परिवर्तन</h3>
+            <span class="badge-tag badge-tag--blue" id="lab-badge-pob">∠POB = 125°</span>
+          </div>
+          <div class="svg-stage">
+            <svg id="lab-svg" viewBox="0 0 460 320" role="img" aria-label="∠POB के बदलने पर ΔAOP के आकार और कोणों का जीवंत चित्र">
+              <line x1="135" y1="16" x2="135" y2="304" class="geo-grid"></line>
+              <line x1="20" y1="74" x2="440" y2="74" class="geo-grid"></line>
+
+              <polygon id="lab-tri-fill" points="135,74 135,160 258,74" class="geo-tri-fill"></polygon>
+
+              <circle cx="135" cy="160" r="86" class="geo-circle"></circle>
+              <line x1="45" y1="74" x2="135" y2="74" class="geo-line-muted"></line>
+              <line x1="135" y1="74" x2="135" y2="246" class="geo-line"></line>
+              <line id="lab-line-pa" x1="135" y1="74" x2="258" y2="74" class="geo-line-highlight-blue"></line>
+              <line id="lab-line-op" x1="135" y1="160" x2="258" y2="74" class="geo-line-highlight-red"></line>
+
+              <rect x="135" y="74" width="16" height="16" class="geo-right-box"></rect>
+
+              <path id="lab-arc-pob" d="" class="geo-arc-pob"></path>
+              <path id="lab-arc-aop" d="" class="geo-arc-aop"></path>
+              <path id="lab-arc-apo" d="" class="geo-arc-apo"></path>
+
+              <circle cx="135" cy="160" r="5" class="geo-point"></circle>
+              <circle cx="135" cy="74" r="5" class="geo-point-accent"></circle>
+              <circle cx="135" cy="246" r="5" class="geo-point"></circle>
+              <circle id="lab-pt-p" cx="258" cy="74" r="5" class="geo-point-accent"></circle>
+
+              <text x="129" y="60" class="geo-label">A</text>
+              <text x="112" y="166" class="geo-label">O</text>
+              <text x="129" y="270" class="geo-label">B</text>
+              <text id="lab-lbl-p" x="266" y="70" class="geo-label">P</text>
+
+              <g id="lab-tag-pob">
+                <rect id="lab-box-pob" x="165" y="155" width="54" height="24" class="geo-label-bg"></rect>
+                <text id="lab-txt-pob" x="192" y="172" text-anchor="middle" class="geo-angle-label">125°</text>
+              </g>
+              <g id="lab-tag-aop">
+                <rect id="lab-box-aop" x="150" y="96" width="44" height="24" class="geo-label-bg"></rect>
+                <text id="lab-txt-aop" x="172" y="113" text-anchor="middle" class="geo-angle-label geo-angle-label--blue">55°</text>
+              </g>
+              <g id="lab-tag-apo">
+                <rect id="lab-box-apo" x="200" y="42" width="44" height="24" class="geo-label-bg--yellow"></rect>
+                <text id="lab-txt-apo" x="222" y="59" text-anchor="middle" class="geo-angle-label geo-angle-label--green">35°</text>
+              </g>
+            </svg>
+          </div>
+          <p class="stat-caption" style="margin-top: var(--space-md);">
+            ध्यान दें: जैसे-जैसे ∠POB बढ़ता है, बिंदु P वृत्त के करीब आता है और ∠APO बड़ा होता जाता है, लेकिन ∠OAP हमेशा 90° ही रहता है।
+          </p>
+        </div>
+      </div>
+
+      <!-- Summary Reference Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>उदाहरण स्थिति</th>
+              <th class="num-col">दिया गया ∠POB</th>
+              <th class="num-col">∠AOP (180° − ∠POB)</th>
+              <th class="num-col">∠OAP (स्पर्श प्रमेय)</th>
+              <th class="num-col">उत्तर ∠APO</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>न्यून कोण स्थिति</td>
+              <td class="num-col">110°</td>
+              <td class="num-col">70°</td>
+              <td class="num-col">90°</td>
+              <td class="num-col">20°</td>
+            </tr>
+            <tr>
+              <td>अभ्यास मान</td>
+              <td class="num-col">120°</td>
+              <td class="num-col">60°</td>
+              <td class="num-col">90°</td>
+              <td class="num-col">30°</td>
+            </tr>
+            <tr class="is-source-row">
+              <td>मूल प्रश्न (स्रोत वीडियो)</td>
+              <td class="num-col">125°</td>
+              <td class="num-col">55°</td>
+              <td class="num-col">90°</td>
+              <td class="num-col">35°</td>
+            </tr>
+            <tr>
+              <td>समद्विबाहु समकोण स्थिति</td>
+              <td class="num-col">135°</td>
+              <td class="num-col">45°</td>
+              <td class="num-col">90°</td>
+              <td class="num-col">45°</td>
+            </tr>
+            <tr>
+              <td>अधिक निकट बिंदु P</td>
+              <td class="num-col">150°</td>
+              <td class="num-col">30°</td>
+              <td class="num-col">90°</td>
+              <td class="num-col">60°</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Section 3: Interactive MCQ Practice -->
+    <section class="section-open section-open--yellow" aria-labelledby="sec3-heading">
+      <span class="kicker kicker--yellow">भाग 3 · बहुविकल्पी अभ्यास</span>
+      <h2 id="sec3-heading">परीक्षा शैली के प्रश्न स्वयं हल करके जाँचें</h2>
+      <p>
+        पहले मूल प्रश्न का सही विकल्प चुनें, फिर नीचे दिए गए अन्य अभ्यास प्रश्नों पर भी अपनी समझ परखें।
+      </p>
+
+      <div class="block">
+        <div class="quiz-switcher" role="group" aria-label="अभ्यास प्रश्न चुनें">
+          <button type="button" class="btn btn--active" id="q-switch-0" onclick="loadQuestion(0)">प्रश्न 1: ∠POB = 125° (मूल प्रश्न)</button>
+          <button type="button" class="btn" id="q-switch-1" onclick="loadQuestion(1)">प्रश्न 2: ∠POB = 140°</button>
+          <button type="button" class="btn" id="q-switch-2" onclick="loadQuestion(2)">प्रश्न 3: ∠POB = 112°</button>
+        </div>
+
+        <h3 id="quiz-question-text">
+          दी गई आकृति में PA, केंद्र O वाले वृत्त के बाह्य बिंदु P से खींची गई स्पर्श रेखा है। यदि ∠POB = 125° है, तो ∠APO का मान ज्ञात कीजिए:
+        </h3>
+
+        <div class="mcq-options" id="mcq-options-container"></div>
+
+        <div class="feedback-box" id="quiz-feedback" aria-live="polite">
+          <strong id="feedback-heading"></strong>
+          <p id="feedback-body" style="margin-top: var(--space-xs);"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Source Attribution Footer -->
+    <footer class="source-footer">
+      <p>
+        <strong>स्रोत संदर्भ:</strong> यह इंटरैक्टिव पाठ यूट्यूब चैनल slevelcc के वीडियो "बाह्य बिंदु P से खींची गई स्पर्श रेखा PA में ∠APO कैसे ज्ञात करें?" में प्रस्तुत ज्यामितीय हल, पक्षांतर विधि और बहुविकल्पी प्रश्न पर आधारित है।
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const PROOF_STEPS = [
+      {
+        badge: `चरण 1 / 4`,
+        title: `चरण 1: प्रश्न में दी गई आकृति को समझें`,
+        desc: `केंद्र O वाले वृत्त में AOB एक सीधी व्यास रेखा है। बाह्य बिंदु P से स्पर्श रेखा PA खींची गई है जो वृत्त को बिंदु A पर छूती है। रेखा OP और OB के बीच कोण ∠POB = 125° दिया गया है, और हमें ∠APO ज्ञात करना है।`,
+        math: [
+          `दिया है: ∠POB = 125°`,
+          `स्पर्श रेखा: PA (स्पर्श बिंदु A पर)`,
+          `ज्ञात करना है: ∠APO = ?`
+        ],
+        result: `लक्ष्य: ΔAOP में कोण P का मान निकालना`
+      },
+      {
+        badge: `चरण 2 / 4`,
+        title: `चरण 2: सीधी रेखा AOB पर 180° और पक्षांतर नियम`,
+        desc: `चूँकि AOB एक सीधी रेखा है, इस पर बना कुल कोण 180° होता है। इसलिए ∠AOP और 125° का योग 180° होगा। 125° को दोनों पक्षों से घटाने (पक्षांतर करने) पर ∠AOP निकल आता है।`,
+        math: [
+          `∠AOP + ∠POB = 180°  (सीधी रेखा का कोण)`,
+          `∠AOP + 125° = 180°`,
+          `∠AOP = 180° − 125°`
+        ],
+        result: `∠AOP = 55°`
+      },
+      {
+        badge: `चरण 3 / 4`,
+        title: `चरण 3: स्पर्श बिंदु A पर 90° का प्रमेय`,
+        desc: `स्पर्श बिंदु A से खींची गई त्रिज्या OA, स्पर्श रेखा PA पर सदैव लंब होती है। स्पर्श रेखा स्वयं 180° की सीधी रेखा होती है जिसे त्रिज्या सीधे दो बराबर 90°–90° भागों में बाँटती है। अतः ∠OAP हमेशा 90° रहता है।`,
+        math: [
+          `प्रमेय: स्पर्श बिंदु की त्रिज्या ⊥ स्पर्श रेखा`,
+          `OA ⊥ PA`,
+          `इसलिए ∠OAP (या ∠A) = 90°`
+        ],
+        result: `∠OAP = 90° (सदैव निश्चित)`
+      },
+      {
+        badge: `चरण 4 / 4`,
+        title: `चरण 4: ΔAOP के तीनों अंतः कोणों का योग 180°`,
+        desc: `अब त्रिभुज AOP के दो कोण (90° और 55°) ज्ञात हैं। त्रिभुज के तीनों अंतः कोणों का योग 180° रखने और 145° का पक्षांतर करने पर अंतिम उत्तर प्राप्त होता है।`,
+        math: [
+          `∠APO + ∠AOP + ∠OAP = 180°`,
+          `∠APO + 55° + 90° = 180°`,
+          `∠APO + 145° = 180°  ⇒  ∠APO = 180° − 145°`
+        ],
+        result: `सही उत्तर: ∠APO = 35° (विकल्प D)`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: 0,
+        prompt: `दी गई आकृति में PA, केंद्र O वाले वृत्त के बाह्य बिंदु P से खींची गई स्पर्श रेखा है। यदि ∠POB = 125° है, तो ∠APO का मान क्या होगा?`,
+        options: [
+          { letter: `A`, value: `55°`, isCorrect: false, hint: `55° तो ∠AOP का मान है (180° − 125° = 55°), न कि ∠APO का। हमें ΔAOP में कोण P निकालना है।` },
+          { letter: `B`, value: `45°`, isCorrect: false, hint: `90° और 55° का योग 145° होता है। 180° में से 145° घटाने पर 45° नहीं मिलता।` },
+          { letter: `C`, value: `65°`, isCorrect: false, hint: `कृपया दोबारा जोड़ें: ∠OAP = 90° और ∠AOP = 55° मिलकर 145° होते हैं; शेष कोण 180° − 145° होगा।` },
+          { letter: `D`, value: `35°`, isCorrect: true, hint: `बिल्कुल सही! पहले सीधी रेखा AOB से ∠AOP = 180° − 125° = 55°, फिर ∠OAP = 90° रखने पर ∠APO = 180° − (90° + 55°) = 35° प्राप्त होता है।` }
+        ]
+      },
+      {
+        id: 1,
+        prompt: `यदि इसी प्रकार की आकृति में ∠POB = 140° दिया जाए, तो ∠APO का मान कितना होगा?`,
+        options: [
+          { letter: `A`, value: `40°`, isCorrect: false, hint: `40° तो सीधी रेखा से मिला ∠AOP (180° − 140°) है। अब त्रिभुज में 90° + 40° = 130° को 180° से घटाइए।` },
+          { letter: `B`, value: `50°`, isCorrect: true, hint: `सही उत्तर! ∠AOP = 180° − 140° = 40° तथा ∠OAP = 90°। अतः ∠APO = 180° − (90° + 40°) = 50°।` },
+          { letter: `C`, value: `30°`, isCorrect: false, hint: `180° − 130° का मान 30° नहीं होता। दोबारा घटाकर देखें।` },
+          { letter: `D`, value: `60°`, isCorrect: false, hint: `त्रिज्या कोण 90° और ∠AOP = 40° का योग 130° है, इसलिए ∠APO = 180° − 130° होगा।` }
+        ]
+      },
+      {
+        id: 2,
+        prompt: `यदि बाह्य कोण ∠POB = 112° हो, तो स्पर्श रेखा PA और OP के बीच बना ∠APO कितना होगा?`,
+        options: [
+          { letter: `A`, value: `22°`, isCorrect: true, hint: `एकदम सही! ∠AOP = 180° − 112° = 68°। अब ΔAOP में ∠APO = 180° − (90° + 68°) = 180° − 158° = 22°।` },
+          { letter: `B`, value: `68°`, isCorrect: false, hint: `68° केवल ∠AOP का मान है। अंतिम कोण ∠APO निकालने के लिए 180° − (90° + 68°) करें।` },
+          { letter: `C`, value: `32°`, isCorrect: false, hint: `90° + 68° = 158° होता है; 180° − 158° = 22° होगा, 32° नहीं।` },
+          { letter: `D`, value: `18°`, isCorrect: false, hint: `गणना जांचें: 180° − 112° = 68°, फिर 180° − (90° + 68°) = 22°।` }
+        ]
+      }
+    ];
+
+    let currentProofStep = 1;
+    let roughSketchVisible = false;
+    let currentQuestionIndex = 0;
+
+    function polarPoint(cx, cy, r, degFromRight) {
+      const rad = (degFromRight * Math.PI) / 180;
+      return {
+        x: cx + r * Math.cos(rad),
+        y: cy + r * Math.sin(rad)
+      };
+    }
+
+    function describeArc(cx, cy, r, startDeg, endDeg) {
+      const start = polarPoint(cx, cy, r, startDeg);
+      const end = polarPoint(cx, cy, r, endDeg);
+      let diff = endDeg - startDeg;
+      while (diff < 0) diff += 360;
+      const largeArc = diff > 180 ? 1 : 0;
+      return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
+    }
+
+    function updateGeometrySvg(prefix, pobDeg) {
+      const cx = 135;
+      const cy = 160;
+      const radius = 86;
+      const aopDeg = 180 - pobDeg;
+      const apoDeg = 90 - aopDeg;
+      const aopRad = (aopDeg * Math.PI) / 180;
+      const px = cx + radius * Math.tan(aopRad);
+      const py = 74;
+
+      const linePa = document.getElementById(`${prefix}-line-pa`);
+      if (linePa) linePa.setAttribute(`x2`, px.toFixed(2));
+
+      const lineOp = document.getElementById(`${prefix}-line-op`);
+      if (lineOp) lineOp.setAttribute(`x2`, px.toFixed(2));
+
+      const triFill = document.getElementById(`${prefix}-tri-fill`);
+      if (triFill) triFill.setAttribute(`points`, `135,74 135,160 ${px.toFixed(2)},74`);
+
+      const ptP = document.getElementById(`${prefix}-pt-p`);
+      if (ptP) ptP.setAttribute(`cx`, px.toFixed(2));
+
+      const lblP = document.getElementById(`${prefix}-lbl-p`);
+      if (lblP) lblP.setAttribute(`x`, (px + 10).toFixed(2));
+
+      // Angle arcs in SVG coordinate degrees (0 = right, 90 = down, 180 = left, 270 = up)
+      const opAngleSvg = 270 + aopDeg; // ray OP goes up-right
+      const arcAop = document.getElementById(`${prefix}-arc-aop`);
+      if (arcAop) arcAop.setAttribute(`d`, describeArc(cx, cy, 34, 270, opAngleSvg));
+
+      const arcPob = document.getElementById(`${prefix}-arc-pob`);
+      if (arcPob) arcPob.setAttribute(`d`, describeArc(cx, cy, 28, opAngleSvg, 90));
+
+      // Arc at P between ray PA (180 deg = left) and ray PO (180 - apoDeg)
+      const arcApo = document.getElementById(`${prefix}-arc-apo`);
+      if (arcApo) {
+        const startAtP = 180 - apoDeg;
+        arcApo.setAttribute(`d`, describeArc(px, py, 32, startAtP, 180));
+      }
+
+      // Position dynamic labels for lab SVG
+      if (prefix === `lab`) {
+        const txtPob = document.getElementById(`lab-txt-pob`);
+        const boxPob = document.getElementById(`lab-box-pob`);
+        const pobMidDeg = (opAngleSvg + 450) / 2;
+        const pobPos = polarPoint(cx, cy, 56, pobMidDeg);
+        if (boxPob && txtPob) {
+          boxPob.setAttribute(`x`, (pobPos.x - 27).toFixed(1));
+          boxPob.setAttribute(`y`, (pobPos.y - 12).toFixed(1));
+          txtPob.setAttribute(`x`, pobPos.x.toFixed(1));
+          txtPob.setAttribute(`y`, (pobPos.y + 5).toFixed(1));
+          txtPob.textContent = `${pobDeg}°`;
+        }
+
+        const txtAop = document.getElementById(`lab-txt-aop`);
+        const boxAop = document.getElementById(`lab-box-aop`);
+        const aopMidDeg = 270 + aopDeg / 2;
+        const aopPos = polarPoint(cx, cy, 56, aopMidDeg);
+        if (boxAop && txtAop) {
+          boxAop.setAttribute(`x`, (aopPos.x - 22).toFixed(1));
+          boxAop.setAttribute(`y`, (aopPos.y - 12).toFixed(1));
+          txtAop.setAttribute(`x`, aopPos.x.toFixed(1));
+          txtAop.setAttribute(`y`, (aopPos.y + 5).toFixed(1));
+          txtAop.textContent = `${aopDeg}°`;
+        }
+
+        const txtApo = document.getElementById(`lab-txt-apo`);
+        const boxApo = document.getElementById(`lab-box-apo`);
+        const apoPosX = Math.max(175, px - 52);
+        if (boxApo && txtApo) {
+          boxApo.setAttribute(`x`, (apoPosX - 22).toFixed(1));
+          boxApo.setAttribute(`y`, `40`);
+          txtApo.setAttribute(`x`, apoPosX.toFixed(1));
+          txtApo.setAttribute(`y`, `57`);
+          txtApo.textContent = `${apoDeg}°`;
+        }
+      }
+    }
+
+    function setProofStep(stepNum) {
+      currentProofStep = stepNum;
+      const data = PROOF_STEPS[stepNum - 1];
+      if (!data) return;
+
+      const badge = document.getElementById(`proof-badge`);
+      const title = document.getElementById(`step-title`);
+      const desc = document.getElementById(`step-desc`);
+      const math = document.getElementById(`step-math`);
+      const prevBtn = document.getElementById(`btn-prev-step`);
+      const nextBtn = document.getElementById(`btn-next-step`);
+
+      if (badge) badge.textContent = data.badge;
+      if (title) title.textContent = data.title;
+      if (desc) desc.textContent = data.desc;
+      if (math) {
+        let html = ``;
+        for (let i = 0; i < data.math.length; i += 1) {
+          html += `<span class="equation-line">${data.math[i]}</span>`;
+        }
+        html += `<span class="equation-result">${data.result}</span>`;
+        math.innerHTML = html;
+      }
+
+      for (let i = 1; i <= 4; i += 1) {
+        const tab = document.getElementById(`tab-step-${i}`);
+        if (tab) {
+          if (i === stepNum) tab.classList.add(`is-active`);
+          else tab.classList.remove(`is-active`);
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = stepNum === 1;
+      if (nextBtn) {
+        nextBtn.disabled = stepNum === 4;
+        nextBtn.textContent = stepNum === 4 ? `पूर्ण हुआ` : `अगला चरण`;
+      }
+
+      applyProofSvgHighlights(stepNum);
+    }
+
+    function applyProofSvgHighlights(stepNum) {
+      const lineAo = document.getElementById(`proof-line-ao`);
+      const lineOb = document.getElementById(`proof-line-ob`);
+      const linePa = document.getElementById(`proof-line-pa`);
+      const lineOp = document.getElementById(`proof-line-op`);
+      const tangentExt = document.getElementById(`proof-tangent-ext`);
+      const triFill = document.getElementById(`proof-tri-fill`);
+      const rightBox = document.getElementById(`proof-right-box`);
+
+      const tagAop = document.getElementById(`proof-tag-aop`);
+      const tagOap = document.getElementById(`proof-tag-oap`);
+      const tagApo = document.getElementById(`proof-tag-apo`);
+      const arcAop = document.getElementById(`proof-arc-aop`);
+      const arcApo = document.getElementById(`proof-arc-apo`);
+
+      // Reset classes
+      if (lineAo) lineAo.setAttribute(`class`, `geo-line`);
+      if (lineOb) lineOb.setAttribute(`class`, `geo-line`);
+      if (linePa) linePa.setAttribute(`class`, `geo-line`);
+      if (lineOp) lineOp.setAttribute(`class`, `geo-line`);
+      if (tangentExt) tangentExt.setAttribute(`class`, `geo-line-muted`);
+      if (triFill) triFill.style.display = `none`;
+      if (rightBox) rightBox.style.opacity = stepNum >= 3 ? `1` : `0.25`;
+
+      if (tagAop) tagAop.style.opacity = stepNum >= 2 ? `1` : `0.2`;
+      if (arcAop) arcAop.style.opacity = stepNum >= 2 ? `1` : `0.2`;
+      if (tagOap) tagOap.style.opacity = stepNum >= 3 ? `1` : `0.2`;
+      if (tagApo) tagApo.style.opacity = stepNum >= 4 ? `1` : `0.25`;
+      if (arcApo) arcApo.style.opacity = stepNum >= 4 ? `1` : `0.25`;
+
+      if (stepNum === 1) {
+        if (lineOp) lineOp.setAttribute(`class`, `geo-line-highlight-red`);
+        if (lineOb) lineOb.setAttribute(`class`, `geo-line-highlight-red`);
+      } else if (stepNum === 2) {
+        if (lineAo) lineAo.setAttribute(`class`, `geo-line-highlight-blue`);
+        if (lineOb) lineOb.setAttribute(`class`, `geo-line-highlight-blue`);
+      } else if (stepNum === 3) {
+        if (lineAo) lineAo.setAttribute(`class`, `geo-line-highlight-blue`);
+        if (linePa) linePa.setAttribute(`class`, `geo-line-highlight-blue`);
+        if (tangentExt) tangentExt.setAttribute(`class`, `geo-line-highlight-blue`);
+      } else if (stepNum === 4) {
+        if (triFill) triFill.style.display = `block`;
+        if (linePa) linePa.setAttribute(`class`, `geo-line-highlight-blue`);
+        if (lineOp) lineOp.setAttribute(`class`, `geo-line-highlight-red`);
+        if (lineAo) lineAo.setAttribute(`class`, `geo-line-highlight-blue`);
+      }
+    }
+
+    function changeProofStep(delta) {
+      const next = Math.max(1, Math.min(4, currentProofStep + delta));
+      setProofStep(next);
+    }
+
+    function toggleRoughSketch() {
+      roughSketchVisible = !roughSketchVisible;
+      const layer = document.getElementById(`rough-sketch-layer`);
+      const note = document.getElementById(`rough-explanation`);
+      const status = document.getElementById(`rough-status-text`);
+      const btn = document.getElementById(`toggle-rough-btn`);
+
+      if (layer) layer.style.display = roughSketchVisible ? `block` : `none`;
+      if (note) note.style.display = roughSketchVisible ? `block` : `none`;
+      if (status) {
+        status.textContent = roughSketchVisible
+          ? `स्थिति: रफ़ हाथ की आकृति तुलना सक्रिय`
+          : `स्थिति: सटीक ज्यामितीय आकृति`;
+      }
+      if (btn) {
+        if (roughSketchVisible) btn.classList.add(`btn--active`);
+        else btn.classList.remove(`btn--active`);
+      }
+    }
+
+    function updateLabCalculations(pobDeg) {
+      const aop = 180 - pobDeg;
+      const sum = 90 + aop;
+      const apo = 180 - sum;
+
+      const elAop = document.getElementById(`lab-val-aop`);
+      const elCalcAop = document.getElementById(`lab-calc-aop`);
+      const elSum = document.getElementById(`lab-val-sum`);
+      const elCalcSum = document.getElementById(`lab-calc-sum`);
+      const elApo = document.getElementById(`lab-val-apo`);
+      const elCalcApo = document.getElementById(`lab-calc-apo`);
+      const elSummary = document.getElementById(`lab-formula-summary`);
+      const elBadge = document.getElementById(`lab-badge-pob`);
+
+      if (elAop) elAop.textContent = `${aop}°`;
+      if (elCalcAop) elCalcAop.textContent = `180° − ${pobDeg}° = ${aop}°`;
+      if (elSum) elSum.textContent = `${sum}°`;
+      if (elCalcSum) elCalcSum.textContent = `90° + ${aop}° = ${sum}°`;
+      if (elApo) elApo.textContent = `${apo}°`;
+      if (elCalcApo) elCalcApo.textContent = `180° − ${sum}° = ${apo}°`;
+      if (elSummary) elSummary.textContent = `सीधा सूत्र: ∠APO = ∠POB − 90° = ${pobDeg}° − 90° = ${apo}°`;
+      if (elBadge) elBadge.textContent = `∠POB = ${pobDeg}°`;
+
+      updateGeometrySvg(`lab`, pobDeg);
+    }
+
+    function syncPobFromSlider(val) {
+      const num = parseInt(val, 10);
+      const numInput = document.getElementById(`pob-number`);
+      const err = document.getElementById(`pob-error`);
+      if (numInput) numInput.value = String(num);
+      if (err) err.textContent = ``;
+      updateLabCalculations(num);
+    }
+
+    function syncPobFromNumber(val) {
+      const err = document.getElementById(`pob-error`);
+      const slider = document.getElementById(`pob-slider`);
+      const num = parseInt(val, 10);
+
+      if (Number.isNaN(num)) {
+        if (err) err.textContent = `कृपया 110 से 165 के बीच एक वैध संख्या लिखें।`;
+        return;
+      }
+      if (num < 110 || num > 165) {
+        if (err) err.textContent = `मान 110° से 165° के बीच होना चाहिए ताकि त्रिभुज स्पष्ट रहे।`;
+        return;
+      }
+      if (err) err.textContent = ``;
+      if (slider) slider.value = String(num);
+      updateLabCalculations(num);
+    }
+
+    function applyPobPreset(val) {
+      const slider = document.getElementById(`pob-slider`);
+      const numInput = document.getElementById(`pob-number`);
+      const err = document.getElementById(`pob-error`);
+      if (slider) slider.value = String(val);
+      if (numInput) numInput.value = String(val);
+      if (err) err.textContent = ``;
+      updateLabCalculations(val);
+    }
+
+    function loadQuestion(idx) {
+      currentQuestionIndex = idx;
+      const q = QUIZ_QUESTIONS[idx];
+      if (!q) return;
+
+      for (let i = 0; i < QUIZ_QUESTIONS.length; i += 1) {
+        const sw = document.getElementById(`q-switch-${i}`);
+        if (sw) {
+          if (i === idx) sw.classList.add(`btn--active`);
+          else sw.classList.remove(`btn--active`);
+        }
+      }
+
+      const qText = document.getElementById(`quiz-question-text`);
+      const container = document.getElementById(`mcq-options-container`);
+      const feedback = document.getElementById(`quiz-feedback`);
+
+      if (qText) qText.textContent = q.prompt;
+      if (feedback) {
+        feedback.classList.remove(`is-visible`, `feedback-box--ok`, `feedback-box--err`);
+      }
+
+      if (container) {
+        let html = ``;
+        for (let i = 0; i < q.options.length; i += 1) {
+          const opt = q.options[i];
+          html += `<button type="button" class="mcq-btn" id="mcq-opt-${i}" onclick="selectMcqOption(${i})">`;
+          html += `<span>विकल्प (${opt.letter}): ${opt.value}</span>`;
+          html += `<span class="mcq-letter">${opt.letter}</span>`;
+          html += `</button>`;
+        }
+        container.innerHTML = html;
+      }
+    }
+
+    function selectMcqOption(optIdx) {
+      const q = QUIZ_QUESTIONS[currentQuestionIndex];
+      if (!q) return;
+      const chosen = q.options[optIdx];
+      if (!chosen) return;
+
+      for (let i = 0; i < q.options.length; i += 1) {
+        const btn = document.getElementById(`mcq-opt-${i}`);
+        if (btn) btn.classList.remove(`is-correct`, `is-wrong`);
+      }
+
+      const chosenBtn = document.getElementById(`mcq-opt-${optIdx}`);
+      if (chosenBtn) {
+        chosenBtn.classList.add(chosen.isCorrect ? `is-correct` : `is-wrong`);
+      }
+
+      const feedback = document.getElementById(`quiz-feedback`);
+      const head = document.getElementById(`feedback-heading`);
+      const body = document.getElementById(`feedback-body`);
+
+      if (feedback) {
+        feedback.classList.add(`is-visible`);
+        feedback.classList.remove(`feedback-box--ok`, `feedback-box--err`);
+        feedback.classList.add(chosen.isCorrect ? `feedback-box--ok` : `feedback-box--err`);
+      }
+      if (head) {
+        head.textContent = chosen.isCorrect
+          ? `सही विकल्प (${chosen.letter}) — ${chosen.value}`
+          : `गलत विकल्प (${chosen.letter}) — दोबारा प्रयास करें`;
+      }
+      if (body) {
+        body.textContent = chosen.hint;
+      }
+    }
+
+    // Initialize interactive visuals on load
+    (function initPage() {
+      updateGeometrySvg(`proof`, 125);
+      setProofStep(1);
+      updateLabCalculations(125);
+      loadQuestion(0);
+    })();
+  </script>
+</body>
+</html>

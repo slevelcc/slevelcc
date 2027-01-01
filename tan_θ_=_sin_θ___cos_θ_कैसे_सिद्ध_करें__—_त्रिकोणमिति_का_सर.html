@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>tan θ = sin θ / cos θ कैसे सिद्ध करें? — त्रिकोणमिति का सरल प्रमाण</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Bauhaus) */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      /* Fonts (Devanagari first for proper Hindi rendering) */
+      --font-headline: 'Noto Sans Devanagari', 'Space Grotesk', sans-serif;
+      --font-body: 'Noto Sans Devanagari', 'Inter', sans-serif;
+      --font-label: 'Noto Sans Devanagari', 'Space Grotesk', sans-serif;
+      --font-math: 'Space Grotesk', 'Noto Sans Devanagari', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Shared semantic & focus tokens */
+      --positive: #156f36;
+      --on-positive: #ffffff;
+      --warning: #9a7300;
+      --focus: #0055ff;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.4vw, 4.1rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.425rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.78rem, 0.74rem + 0.15vw, 0.875rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Bauhaus Header & Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      border-bottom: var(--rule-heavy);
+      padding-bottom: var(--space-xl);
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+      letter-spacing: 0;
+    }
+
+    .kicker--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+
+    .kicker--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .title .math-inline {
+      font-family: var(--font-math);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-xs);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0;
+    }
+
+    .hero-formula-card {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-lg);
+    }
+
+    .hero-formula-card .card-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary);
+      color: var(--on-primary);
+      display: inline-block;
+      padding: var(--space-xs) var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .hero-eq {
+      font-family: var(--font-math);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.3;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-md);
+    }
+
+    .hero-side-note {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin: 0;
+      border-top: var(--border-medium);
+      padding-top: var(--space-sm);
+    }
+
+    /* Key takeaways row */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+
+    .block--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .block--blue .muted {
+      color: var(--on-primary);
+      opacity: 0.92;
+    }
+
+    .block--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    .block--blue .figure-label {
+      color: var(--on-primary);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .muted {
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    /* Section Openings (Treatment 3) */
+    .section-open {
+      --accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--accent);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    .section-open--red { --accent: var(--secondary); }
+    .section-open--blue { --accent: var(--tertiary); }
+    .section-open--yellow { --accent: var(--primary-container); }
+    .section-open--black { --accent: var(--primary); }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.18;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .section-intro {
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg) 0;
+      color: var(--on-surface-variant);
+    }
+
+    .divider {
+      border: 0;
+      border-top: var(--rule-heavy);
+      margin-block: var(--space-xl);
+    }
+
+    /* Asymmetric 2-column sections */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .split-grid--reverse {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    }
+
+    /* Math Fraction Components */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin-inline: var(--space-xs);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .frac-num, .frac-den {
+      padding: 0 var(--space-xs);
+      line-height: 1.25;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .frac-bar {
+      width: 100%;
+      height: 3px;
+      background: currentColor;
+      margin: 2px 0;
+    }
+
+    .frac--lg .frac-num, .frac--lg .frac-den {
+      font-size: 1.25rem;
+      padding: 2px var(--space-sm);
+    }
+
+    /* Color-coded side pills (never red text!) */
+    .term-chip {
+      display: inline-block;
+      padding: 1px 6px;
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .term-lamb {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-left: 6px solid var(--secondary);
+    }
+
+    .term-aadhar {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-left: 6px solid var(--tertiary);
+    }
+
+    .term-karn {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .term-cancel {
+      position: relative;
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      text-decoration: line-through;
+      text-decoration-thickness: 3px;
+      text-decoration-color: var(--secondary);
+    }
+
+    /* Interactive Triangle SVG Frame */
+    .svg-frame {
+      background: var(--background);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .triangle-svg {
+      width: 100%;
+      height: auto;
+      min-height: 260px;
+      max-height: 330px;
+      display: block;
+    }
+
+    /* Controls & Buttons */
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 200px;
+    }
+
+    .control-label {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-high);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      background: var(--primary-container);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      background: var(--primary-container);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn--primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: none;
+      transform: translate(3px, 3px);
+    }
+
+    .btn:hover:not(:disabled):not(.is-active) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-1px, -1px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Live Ratio Readout Grid */
+    .ratio-readout-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .ratio-tile {
+      border: var(--border-medium);
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .ratio-tile--highlight {
+      background: var(--primary-container);
+      grid-column: span 2;
+    }
+
+    .ratio-name {
+      font-family: var(--font-math);
+      font-weight: 700;
+      font-size: 1rem;
+      display: block;
+    }
+
+    .ratio-val {
+      font-family: var(--font-math);
+      font-weight: 700;
+      font-size: 1.35rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* LAL / KKA Table */
+    .lalkka-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: var(--space-md);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lalkka-table th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-sm);
+      border-bottom: var(--border-thick);
+      text-align: center;
+    }
+
+    .lalkka-table td {
+      padding: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .lalkka-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .lalkka-btn:hover {
+      background: var(--primary-container);
+    }
+
+    .lalkka-btn.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .lalkka-detail {
+      border-top: var(--border-thick);
+      padding-top: var(--space-md);
+    }
+
+    /* Proof Stage & Steps */
+    .proof-stage {
+      background: var(--surface-container-low);
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-xl) var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .proof-stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-bottom: var(--border-thick);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .proof-canvas {
+      background: var(--background);
+      border: var(--border-medium);
+      padding: var(--space-xl) var(--space-lg);
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .proof-equation {
+      font-family: var(--font-math);
+      font-size: clamp(1.2rem, 1rem + 0.9vw, 1.75rem);
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      line-height: 1.4;
+    }
+
+    .proof-explain {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .step-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .step-item:hover {
+      background: var(--surface-container-high);
+    }
+
+    .step-item.is-active {
+      background: var(--primary-container);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-math);
+      font-weight: 700;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .step-body h3 {
+      margin: 0 0 var(--space-xs) 0;
+      font-size: 1.125rem;
+      font-weight: 800;
+    }
+
+    .step-body p {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--on-surface-variant);
+    }
+
+    .step-item.is-active .step-body p {
+      color: var(--on-surface);
+    }
+
+    /* Numerical Lab */
+    .lab-compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    .lab-box {
+      border: var(--border-thick);
+      background: var(--background);
+      padding: var(--space-md);
+    }
+
+    .lab-box--accent {
+      background: var(--primary-container);
+    }
+
+    .lab-eq {
+      font-family: var(--font-math);
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .unit-blocks-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+
+    .unit-group {
+      display: inline-flex;
+      gap: 3px;
+      padding: 4px;
+      border: var(--border-medium);
+      background: var(--surface-container);
+    }
+
+    .unit-sq {
+      width: 14px;
+      height: 14px;
+      background: var(--tertiary);
+      border: 1px solid var(--outline);
+    }
+
+    .unit-sq--red {
+      background: var(--secondary);
+    }
+
+    /* Quiz Section */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .quiz-card {
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-q {
+      font-weight: 800;
+      font-size: 1.08rem;
+      margin: 0;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt {
+      text-align: left;
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt:hover {
+      background: var(--surface-container-high);
+    }
+
+    .quiz-opt.is-correct {
+      background: var(--positive);
+      color: var(--on-positive);
+      border-color: var(--outline);
+    }
+
+    .quiz-opt.is-wrong {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--outline);
+    }
+
+    .quiz-feedback {
+      margin: 0;
+      font-size: 0.95rem;
+      padding: var(--space-sm);
+      border-left: 5px solid var(--outline);
+      background: var(--surface-container);
+      min-height: 2.5rem;
+    }
+
+    .quiz-feedback--ok {
+      border-left-color: var(--positive);
+      background: var(--primary-container);
+    }
+
+    .quiz-feedback--err {
+      border-left-color: var(--error);
+    }
+
+    /* Footer / Sources */
+    .source-footer {
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Container queries for internal cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 460px) {
+      .lab-compare { grid-template-columns: minmax(0, 1fr); }
+      .ratio-readout-grid { grid-template-columns: minmax(0, 1fr); }
+      .ratio-tile--highlight { grid-column: span 1; }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 820px) {
+      .hero,
+      .split-grid,
+      .split-grid--reverse,
+      .summary-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .block,
+      .proof-stage,
+      .quiz-card {
+        padding: var(--space-md);
+      }
+      .lab-compare {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Hero Section -->
+    <header class="hero">
+      <div>
+        <span class="kicker">त्रिकोणमिति · परिभाषा से प्रमाण तक</span>
+        <h1 class="title">
+          <span class="math-inline">tan θ = sin θ / cos θ</span>
+          <mark>कैसे सिद्ध करें?</mark>
+        </h1>
+        <p class="lede">
+          त्रिकोणमिति का यह बुनियादी सूत्र रटने की चीज़ नहीं है। आइए समकोण त्रिभुज की परिभाषा, ‘लाल बटे कका’ नियम और भिन्न के भाग के पीछे का तर्क समझते हुए इसे चरण-दर-चरण सिद्ध करें।
+        </p>
+      </div>
+
+      <aside class="hero-formula-card" aria-label="मुख्य सूत्र सार">
+        <span class="card-tag">मुख्य निष्कर्ष</span>
+        <div class="hero-eq">
+          <span>tan θ</span>
+          <span>=</span>
+          <span class="frac">
+            <span class="frac-num">sin θ</span>
+            <span class="frac-bar"></span>
+            <span class="frac-den">cos θ</span>
+          </span>
+          <span>=</span>
+          <span class="frac">
+            <span class="frac-num">लंब</span>
+            <span class="frac-bar"></span>
+            <span class="frac-den">आधार</span>
+          </span>
+        </div>
+        <p class="hero-side-note">
+          जब आप <strong>sin θ</strong> और <strong>cos θ</strong> को आपस में भाग देते हैं, तो दोनों के हर में मौजूद <strong>कर्ण</strong> आपस में कट जाता है और केवल <strong>लंब / आधार</strong> बचता है।
+        </p>
+      </aside>
+    </header>
+
+    <!-- 3 Key Takeaways Strip -->
+    <section class="summary-strip" aria-label="प्रमुख बिंदु">
+      <article class="block">
+        <span class="figure-label">1. शुरुआत कहाँ से</span>
+        <h2 class="figure-value">दायाँ पक्ष (RHS) चुनें</h2>
+        <p class="muted">किसी भी सूत्र को सिद्ध करते समय बड़े या विभाजन वाले हिस्से यानी <strong>sin θ / cos θ</strong> (RHS) से शुरुआत करना सबसे सरल होता है।</p>
+      </article>
+      <article class="block block--yellow">
+        <span class="figure-label">2. मुख्य प्रक्रिया</span>
+        <h2 class="figure-value">भाग को गुणा में बदलें</h2>
+        <p class="muted">दशमलव और शेषफल के झमेले से बचने के लिए दूसरी भिन्न का क्रम पलटकर गुणा किया जाता है, जिससे दोनों <strong>कर्ण</strong> कट जाते हैं।</p>
+      </article>
+      <article class="block block--blue">
+        <span class="figure-label">3. अंतिम परिणाम</span>
+        <h2 class="figure-value">लंब / आधार = tan θ</h2>
+        <p class="muted">कर्ण के कैंसिल होने पर केवल लंब बटे आधार बचता है, जो ‘लाल बटे कका’ परिभाषा के अनुसार <strong>tan θ</strong> (LHS) है।</p>
+      </article>
+    </section>
+
+    <!-- Section 1: Right Triangle & LAL / KKA -->
+    <section class="section-open section-open--red" aria-labelledby="sec-1-title">
+      <span class="kicker">चरण 01 · बुनियादी परिभाषा</span>
+      <h2 id="sec-1-title" class="section-title">समकोण त्रिभुज और “लाल बटे कका” (LAL / KKA) को समझें</h2>
+      <p class="section-intro">
+        सूत्र सिद्ध करने से पहले यह जानना ज़रूरी है कि समकोण त्रिभुज की तीन भुजाएँ—<strong>लंब</strong>, <strong>आधार</strong> और <strong>कर्ण</strong>—मिलकर त्रिकोणमितीय अनुपात कैसे बनाती हैं। नीचे दिए गए कोण स्लाइडर को घुमाकर मानों को खुद जाँचें।
+      </p>
+
+      <div class="split-grid">
+        <!-- Interactive Triangle Explorer -->
+        <div class="block card-wrapper">
+          <div class="control-row">
+            <div class="control-group">
+              <label class="control-label" for="angle-slider">
+                <span>कोण θ बदलें</span>
+                <span id="angle-display">37°</span>
+              </label>
+              <input type="range" id="angle-slider" min="15" max="75" value="37" oninput="updateTriangleFromAngle(this.value)">
+            </div>
+            <div class="btn-row" aria-label="प्रमुख कोण चुनें">
+              <button type="button" class="btn" onclick="setAnglePreset(30)">30°</button>
+              <button type="button" class="btn" onclick="setAnglePreset(45)">45°</button>
+              <button type="button" class="btn" onclick="setAnglePreset(60)">60°</button>
+            </div>
+          </div>
+
+          <div class="svg-frame">
+            <svg id="tri-svg" class="triangle-svg" viewBox="0 0 420 280" role="img" aria-label="कोण θ के साथ समकोण त्रिभुज का चित्र">
+              <!-- Grid background lines -->
+              <line x1="40" y1="230" x2="380" y2="230" stroke="var(--outline-variant)" stroke-width="1" />
+              <line x1="40" y1="30" x2="40" y2="230" stroke="var(--outline-variant)" stroke-width="1" />
+
+              <!-- Triangle fill -->
+              <polygon id="tri-poly" points="60,230 330,230 330,70" fill="var(--surface-container-high)" stroke="none" />
+
+              <!-- Highlighted sides -->
+              <!-- Base (Aadhar - Blue) -->
+              <line id="side-aadhar" x1="60" y1="230" x2="330" y2="230" stroke="var(--data-2)" stroke-width="6" stroke-linecap="square" />
+              <!-- Perpendicular (Lamb - Red) -->
+              <line id="side-lamb" x1="330" y1="230" x2="330" y2="70" stroke="var(--data-1)" stroke-width="6" stroke-linecap="square" />
+              <!-- Hypotenuse (Karn - Black) -->
+              <line id="side-karn" x1="60" y1="230" x2="330" y2="70" stroke="var(--data-3)" stroke-width="5" stroke-linecap="square" />
+
+              <!-- Right angle square -->
+              <polyline id="right-angle-mark" points="312,230 312,212 330,212" fill="none" stroke="var(--outline)" stroke-width="2.5" />
+
+              <!-- Angle arc -->
+              <path id="theta-arc" d="M 105,230 A 45,45 0 0 0 96,203" fill="var(--primary-container)" fill-opacity="0.75" stroke="var(--outline)" stroke-width="2" />
+              <text id="theta-label" x="115" y="218" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="16" fill="var(--on-surface)">θ</text>
+
+              <!-- Side Labels in high-contrast boxes -->
+              <g id="label-aadhar-g" transform="translate(195, 256)">
+                <rect x="-56" y="-14" width="112" height="24" fill="var(--background)" stroke="var(--outline)" stroke-width="2" />
+                <text id="svg-txt-aadhar" x="0" y="3" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-weight="700" font-size="13" fill="var(--on-surface)">आधार = 4.00</text>
+              </g>
+
+              <g id="label-lamb-g" transform="translate(344, 150)">
+                <rect x="-4" y="-14" width="96" height="24" fill="var(--background)" stroke="var(--outline)" stroke-width="2" />
+                <text id="svg-txt-lamb" x="44" y="3" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-weight="700" font-size="13" fill="var(--on-surface)">लंब = 3.01</text>
+              </g>
+
+              <g id="label-karn-g" transform="translate(165, 130)">
+                <rect x="-52" y="-14" width="104" height="24" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+                <text id="svg-txt-karn" x="0" y="3" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-weight="700" font-size="13" fill="var(--on-primary-container)">कर्ण = 5.00</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="ratio-readout-grid">
+            <div class="ratio-tile">
+              <span class="ratio-name">sin θ = लंब / कर्ण</span>
+              <span id="val-sin" class="ratio-val">0.602</span>
+            </div>
+            <div class="ratio-tile">
+              <span class="ratio-name">cos θ = आधार / कर्ण</span>
+              <span id="val-cos" class="ratio-val">0.799</span>
+            </div>
+            <div class="ratio-tile ratio-tile--highlight">
+              <span class="ratio-name">जाँच: sin θ / cos θ बनाम tan θ (लंब / आधार)</span>
+              <span id="val-tan-check" class="ratio-val">0.602 / 0.799 = 0.754 = tan(37°)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAL / KKA Interactive Table -->
+        <aside class="block" aria-label="लाल बटे कका सूत्र तालिका">
+          <span class="figure-label">याद रखने की विधि · लाल / कका</span>
+          <h3 class="figure-value" style="margin-bottom: var(--space-md);">सभी 6 त्रिकोणमितीय अनुपात</h3>
+          <p class="muted" style="margin-bottom: var(--space-md);">
+            ऊपर से नीचे पढ़ने पर <strong>sin, cos, tan</strong> मिलते हैं और नीचे से ऊपर (कका / लाल) पढ़ने पर <strong>cosec, sec, cot</strong>। किसी भी बटन पर क्लिक करके उसका अनुपात देखें:
+          </p>
+
+          <table class="lalkka-table">
+            <thead>
+              <tr>
+                <th>L (लंब)</th>
+                <th>A (आधार)</th>
+                <th>L (लंब)</th>
+              </tr>
+              <tr>
+                <th>K (कर्ण)</th>
+                <th>K (कर्ण)</th>
+                <th>A (आधार)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><button type="button" class="lalkka-btn is-selected" data-ratio="sin" onclick="selectRatio('sin')">sin θ</button></td>
+                <td><button type="button" class="lalkka-btn" data-ratio="cos" onclick="selectRatio('cos')">cos θ</button></td>
+                <td><button type="button" class="lalkka-btn" data-ratio="tan" onclick="selectRatio('tan')">tan θ</button></td>
+              </tr>
+              <tr>
+                <td><button type="button" class="lalkka-btn" data-ratio="cosec" onclick="selectRatio('cosec')">cosec θ</button></td>
+                <td><button type="button" class="lalkka-btn" data-ratio="sec" onclick="selectRatio('sec')">sec θ</button></td>
+                <td><button type="button" class="lalkka-btn" data-ratio="cot" onclick="selectRatio('cot')">cot θ</button></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div id="lalkka-detail" class="lalkka-detail" aria-live="polite">
+            <div style="font-weight: 800; font-size: 1.15rem; margin-bottom: var(--space-xs);">
+              sin θ = <span class="term-chip term-lamb">लंब</span> / <span class="term-chip term-karn">कर्ण</span>
+            </div>
+            <p class="muted">‘लाल बटे कका’ के पहले स्तंभ <strong>L / K</strong> से मिलता है — यानी समकोण त्रिभुज के लंब को कर्ण से भाग देने पर sin θ प्राप्त होता है।</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Section 2: Main Proof Stepper -->
+    <section class="section-open section-open--blue" aria-labelledby="sec-2-title">
+      <span class="kicker kicker--blue">चरण 02 · मुख्य सिद्धि</span>
+      <h2 id="sec-2-title" class="section-title">RHS से LHS तक: 5 चरणों में पूरा प्रमाण</h2>
+      <p class="section-intro">
+        हम दाएँ पक्ष (RHS = Right Hand Side) यानी <strong>sin θ / cos θ</strong> को लेकर चलेंगे और परिभाषा रखकर दिखाएँगे कि यह बाएँ पक्ष (LHS = <strong>tan θ</strong>) के बराबर कैसे आता है।
+      </p>
+
+      <!-- Interactive Proof Visualizer -->
+      <div class="proof-stage">
+        <div class="proof-stage-header">
+          <div>
+            <span class="figure-label" id="proof-step-tag">चरण 1 / 5</span>
+            <h3 id="proof-step-heading" class="figure-value" style="margin: 0;">दायाँ पक्ष (RHS) चुनें और भाग रूप में लिखें</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="btn-prev-step" class="btn" onclick="changeProofStep(-1)" disabled>
+              <i data-lucide="arrow-left" aria-hidden="true"></i>
+              <span>पिछला चरण</span>
+            </button>
+            <button type="button" id="btn-next-step" class="btn btn--primary" onclick="changeProofStep(1)">
+              <span>अगला चरण</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn" onclick="setProofStep(0)">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>शुरुआत</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="proof-canvas" class="proof-canvas" aria-live="polite">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Complete Scannable Step List -->
+      <ol class="step-list" aria-label="सिद्धि के सभी 5 चरण">
+        <li class="step-item is-active" data-step="0" onclick="setProofStep(0)" tabindex="0" onkeydown="handleStepKey(event, 0)">
+          <span class="step-num">1</span>
+          <div class="step-body">
+            <h3>दाएँ पक्ष (RHS) को भाग (÷) के रूप में लिखें</h3>
+            <p>भिन्न, अनुपात और भाग एक ही चीज़ के अलग-अलग रूप हैं। इसलिए <strong>sin θ / cos θ</strong> को हम <strong>sin θ ÷ cos θ</strong> लिख सकते हैं।</p>
+          </div>
+        </li>
+        <li class="step-item" data-step="1" onclick="setProofStep(1)" tabindex="0" onkeydown="handleStepKey(event, 1)">
+          <span class="step-num">2</span>
+          <div class="step-body">
+            <h3>sin θ और cos θ की परिभाषा (मान) रखें</h3>
+            <p>‘लाल बटे कका’ से <strong>sin θ = लंब / कर्ण</strong> और <strong>cos θ = आधार / कर्ण</strong> दोनों मान समीकरण में रखें।</p>
+          </div>
+        </li>
+        <li class="step-item" data-step="2" onclick="setProofStep(2)" tabindex="0" onkeydown="handleStepKey(event, 2)">
+          <span class="step-num">3</span>
+          <div class="step-body">
+            <h3>भाग को गुणा में बदलें (दूसरी भिन्न पलटें)</h3>
+            <p>दूसरी भिन्न <strong>(आधार / कर्ण)</strong> का क्रम पलटकर <strong>(कर्ण / आधार)</strong> करने से भाग का चिह्न गुणा (×) में बदल जाता है।</p>
+          </div>
+        </li>
+        <li class="step-item" data-step="3" onclick="setProofStep(3)" tabindex="0" onkeydown="handleStepKey(event, 3)">
+          <span class="step-num">4</span>
+          <div class="step-body">
+            <h3>आमने-सामने गुणा करें और ‘कर्ण’ को काटें</h3>
+            <p>ऊपर (अंश) और नीचे (हर) दोनों जगह <strong>कर्ण</strong> गुणा में आ गया है, इसलिए वे एक-दूसरे को कैंसिल (रद्द) कर देते हैं।</p>
+          </div>
+        </li>
+        <li class="step-item" data-step="4" onclick="setProofStep(4)" tabindex="0" onkeydown="handleStepKey(event, 4)">
+          <span class="step-num">5</span>
+          <div class="step-body">
+            <h3>बचा हुआ मान = लंब / आधार = tan θ (सिद्ध हुआ)</h3>
+            <p>अंत में केवल <strong>लंब / आधार</strong> बचता है, जो परिभाषा से <strong>tan θ</strong> (LHS) के बराबर है। अतः RHS = LHS सिद्ध हुआ।</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Section 3: Why Division Becomes Multiplication & Cancellation Intuition -->
+    <section class="section-open section-open--yellow" aria-labelledby="sec-3-title">
+      <span class="kicker kicker--yellow">चरण 03 · गणितीय तर्क (क्यों और कैसे?)</span>
+      <h2 id="sec-3-title" class="section-title">भाग को गुणा में क्यों बदलते हैं, और संख्याएँ आपस में कैसे कटती हैं?</h2>
+      <p class="section-intro">
+        अक्सर छात्र यह रट लेते हैं कि “भाग के बाद वाली भिन्न पलटकर गुणा हो जाती है”, लेकिन ऐसा क्यों करते हैं? सीधे भाग देने पर दशमलव या शेषफल का झमेला आ सकता है। गुणा में बदलकर आमने-सामने काटने से गणना सरल और सटीक हो जाती है।
+      </p>
+
+      <div class="split-grid--reverse split-grid">
+        <div class="block">
+          <span class="figure-label">गुणा और काटने का नियम</span>
+          <h3 class="figure-value">उदाहरण: (4 × 3) ÷ (3 × 2)</h3>
+          <p class="muted" style="margin-bottom: var(--space-md);">
+            मान लीजिए <strong>लंब = 4</strong>, <strong>आधार = 2</strong> और दोनों के साथ जुड़ा साझा गुणक <strong>कर्ण = 3</strong> है। नीचे स्लाइडर बदलकर देखें कि दोनों तरीकों से उत्तर हमेशा एक ही क्यों आता है:
+          </p>
+
+          <div class="control-row">
+            <div class="control-group">
+              <label class="control-label" for="lab-lamb">
+                <span>लंब (अंश)</span>
+                <span id="lab-lamb-val">4</span>
+              </label>
+              <input type="range" id="lab-lamb" min="2" max="10" value="4" oninput="updateNumLab()">
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="lab-aadhar">
+                <span>आधार (हर)</span>
+                <span id="lab-aadhar-val">2</span>
+              </label>
+              <input type="range" id="lab-aadhar" min="1" max="8" value="2" oninput="updateNumLab()">
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="lab-karn">
+                <span>साझा गुणक (कर्ण)</span>
+                <span id="lab-karn-val">3</span>
+              </label>
+              <input type="range" id="lab-karn" min="2" max="9" value="3" oninput="updateNumLab()">
+            </div>
+          </div>
+
+          <div class="card-wrapper">
+            <div class="lab-compare">
+              <div class="lab-box">
+                <span class="figure-label">तरीका A · पहले गुणा, फिर भाग</span>
+                <div id="lab-way-a" class="lab-eq"></div>
+                <p id="lab-way-a-note" class="muted"></p>
+              </div>
+              <div class="lab-box lab-box--accent">
+                <span class="figure-label">तरीका B · पहले समान मान काटें</span>
+                <div id="lab-way-b" class="lab-eq"></div>
+                <p id="lab-way-b-note" class="muted"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Grouping Intuition -->
+        <aside class="block" aria-label="जोड़ और समूह के रूप में गुणा">
+          <span class="figure-label">दृश्य समझ · बार-बार जोड़</span>
+          <h3 class="figure-value">कैंसिल होने का असली मतलब</h3>
+          <p class="muted" style="margin-bottom: var(--space-md);">
+            गुणा का अर्थ है किसी संख्या को उतनी बार जोड़ना (जैसे <strong>4 × 3</strong> का अर्थ है 4 को 3 बार जोड़ना)। जब अंश और हर दोनों में समान समूह (कर्ण के बराबर) बनाए जाते हैं, तो वे समान अनुपात से घटकर रद्द हो जाते हैं।
+          </p>
+
+          <div style="border-top: var(--border-medium); padding-top: var(--space-md);">
+            <div style="font-weight: 700; margin-bottom: var(--space-xs);">
+              अंश: <span id="grp-num-label">4 × 3 = 12</span> (हर समूह में 4 इकाइयाँ, 3 समूह)
+            </div>
+            <div id="grp-num-blocks" class="unit-blocks-row" aria-hidden="true"></div>
+
+            <div style="font-weight: 700; margin: var(--space-md) 0 var(--space-xs) 0;">
+              हर: <span id="grp-den-label">2 × 3 = 6</span> (हर समूह में 2 इकाइयाँ, 3 समूह)
+            </div>
+            <div id="grp-den-blocks" class="unit-blocks-row" aria-hidden="true"></div>
+
+            <p id="grp-conclusion" class="muted" style="margin-top: var(--space-md); font-weight: 600; color: var(--on-surface);"></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Section 4: Direct Shortcut & Practice Quiz -->
+    <section class="section-open section-open--black" aria-labelledby="sec-4-title">
+      <span class="kicker">चरण 04 · संक्षिप्त रूप और अभ्यास</span>
+      <h2 id="sec-4-title" class="section-title">परीक्षा में लिखने का सीधा तरीका और अपनी समझ की जाँच</h2>
+      <p class="section-intro">
+        जब आप पूरा तर्क समझ लें, तो परीक्षा या नोटबुक में आप ‘मेन बटा’ (बड़ी विभाजन रेखा) लगाकर सीधे दोनों हरों को काट सकते हैं।
+      </p>
+
+      <div class="block block--yellow" style="margin-bottom: var(--space-xl);">
+        <span class="figure-label">त्वरित सारांश (एक नज़र में)</span>
+        <div class="proof-equation" style="margin-top: var(--space-sm);">
+          <span>sin θ / cos θ</span>
+          <span>=</span>
+          <span class="frac frac--lg">
+            <span class="frac-num">लंब / <span class="term-chip term-cancel">कर्ण</span></span>
+            <span class="frac-bar"></span>
+            <span class="frac-den">आधार / <span class="term-chip term-cancel">कर्ण</span></span>
+          </span>
+          <span>=</span>
+          <span class="frac frac--lg">
+            <span class="frac-num"><span class="term-chip term-lamb">लंब</span></span>
+            <span class="frac-bar"></span>
+            <span class="frac-den"><span class="term-chip term-aadhar">आधार</span></span>
+          </span>
+          <span>=</span>
+          <span>tan θ</span>
+        </div>
+        <p style="margin: var(--space-md) 0 0 0; font-weight: 600;">
+          दोनों भिन्नों के हर में ‘कर्ण’ समान है, इसलिए मेन बटा के ऊपर और नीचे से कर्ण सीधे कैंसिल हो जाता है और ‘आधार’ घूमकर हर बन जाता है।
+        </p>
+      </div>
+
+      <!-- 3-Question Self-Check -->
+      <div class="quiz-grid" aria-label="स्व-मूल्यांकन प्रश्न">
+        <article class="quiz-card">
+          <span class="figure-label">प्रश्न 01</span>
+          <p class="quiz-q">इस सूत्र को सिद्ध करने के लिए हम किस पक्ष से शुरुआत करते हैं?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="checkQuiz(1, 0, this)">बाएँ पक्ष (LHS) यानी tan θ से</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(1, 1, this)">दाएँ पक्ष (RHS) यानी sin θ / cos θ से</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(1, 2, this)">दोनों पक्षों को जोड़कर</button>
+          </div>
+          <p id="quiz-fb-1" class="quiz-feedback" aria-live="polite">सही विकल्प चुनें।</p>
+        </article>
+
+        <article class="quiz-card">
+          <span class="figure-label">प्रश्न 02</span>
+          <p class="quiz-q">जब (लंब / कर्ण) को (आधार / कर्ण) से भाग देते हैं, तो कौन-सी भुजा आपस में कट जाती है?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="checkQuiz(2, 0, this)">लंब</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(2, 1, this)">आधार</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(2, 2, this)">कर्ण</button>
+          </div>
+          <p id="quiz-fb-2" class="quiz-feedback" aria-live="polite">सही विकल्प चुनें।</p>
+        </article>
+
+        <article class="quiz-card">
+          <span class="figure-label">प्रश्न 03</span>
+          <p class="quiz-q">‘कका / लाल’ (उल्टे क्रम) के अनुसार यदि हम cos θ / sin θ करें, तो कौन-सा अनुपात मिलेगा?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="checkQuiz(3, 0, this)">cot θ (आधार / लंब)</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(3, 1, this)">sec θ (कर्ण / आधार)</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(3, 2, this)">cosec θ (कर्ण / लंब)</button>
+          </div>
+          <p id="quiz-fb-3" class="quiz-feedback" aria-live="polite">सही विकल्प चुनें।</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <div>
+        <strong>स्रोत संदर्भ:</strong> यह इंटरैक्टिव व्याख्या यूट्यूब चैनल <strong>slevelcc</strong> के वीडियो <em>“[भोजपुरी में] tan θ = sin θ / cos θ कैसे सिद्ध करें?”</em> की मूल अवधारणा और व्याख्या पर आधारित है।
+      </div>
+      <div>
+        अभ्यास सुझाव: स्वयं नोटबुक में कम से कम एक बार लिखकर सिद्ध अवश्य करें।
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Data definitions using backticks for defensive JS safety
+    const ratioData = {
+      sin: {
+        title: `sin θ`,
+        num: `लंब`,
+        den: `कर्ण`,
+        numClass: `term-lamb`,
+        denClass: `term-karn`,
+        desc: `‘लाल बटे कका’ के पहले स्तंभ (L / K) से मिलता है — यानी लंब को कर्ण से भाग देने पर sin θ प्राप्त होता है।`
+      },
+      cos: {
+        title: `cos θ`,
+        num: `आधार`,
+        den: `कर्ण`,
+        numClass: `term-aadhar`,
+        denClass: `term-karn`,
+        desc: `‘लाल बटे कका’ के दूसरे स्तंभ (A / K) से मिलता है — यानी आधार को कर्ण से भाग देने पर cos θ प्राप्त होता है।`
+      },
+      tan: {
+        title: `tan θ`,
+        num: `लंब`,
+        den: `आधार`,
+        numClass: `term-lamb`,
+        denClass: `term-aadhar`,
+        desc: `‘लाल बटे कका’ के तीसरे स्तंभ (L / A) से मिलता है — यही लंब और आधार का अनुपात है जिसे हमें सिद्ध करना है।`
+      },
+      cosec: {
+        title: `cosec θ`,
+        num: `कर्ण`,
+        den: `लंब`,
+        numClass: `term-karn`,
+        denClass: `term-lamb`,
+        desc: `नीचे से ऊपर (‘कका / लाल’) के पहले स्तंभ (K / L) से मिलता है — यह sin θ का ठीक उल्टा (व्युत्क्रम) है।`
+      },
+      sec: {
+        title: `sec θ`,
+        num: `कर्ण`,
+        den: `आधार`,
+        numClass: `term-karn`,
+        denClass: `term-aadhar`,
+        desc: `नीचे से ऊपर (‘कका / लाल’) के दूसरे स्तंभ (K / A) से मिलता है — यह cos θ का ठीक उल्टा (व्युत्क्रम) है।`
+      },
+      cot: {
+        title: `cot θ`,
+        num: `आधार`,
+        den: `लंब`,
+        numClass: `term-aadhar`,
+        denClass: `term-lamb`,
+        desc: `नीचे से ऊपर (‘कका / लाल’) के तीसरे स्तंभ (A / L) से मिलता है — यह tan θ का उल्टा यानी cos θ / sin θ है।`
+      }
+    };
+
+    const proofSteps = [
+      {
+        tag: `चरण 1 / 5`,
+        title: `दायाँ पक्ष (RHS) चुनें और भाग रूप में लिखें`,
+        eqHtml: `
+          <span>RHS =</span>
+          <span class="frac frac--lg"><span class="frac-num">sin θ</span><span class="frac-bar"></span><span class="frac-den">cos θ</span></span>
+          <span>=</span>
+          <span>sin θ ÷ cos θ</span>
+        `,
+        explain: `बटे (भिन्न) का मतलब भाग ही होता है। भिन्न, भाग और अनुपात एक ही बात को लिखने के अलग-अलग रूप हैं।`
+      },
+      {
+        tag: `चरण 2 / 5`,
+        title: `sin θ और cos θ की परिभाषा (मान) रखें`,
+        eqHtml: `
+          <span>=</span>
+          <span class="frac frac--lg"><span class="frac-num"><span class="term-chip term-lamb">लंब</span></span><span class="frac-bar"></span><span class="frac-den"><span class="term-chip term-karn">कर्ण</span></span></span>
+          <span>÷</span>
+          <span class="frac frac--lg"><span class="frac-num"><span class="term-chip term-aadhar">आधार</span></span><span class="frac-bar"></span><span class="frac-den"><span class="term-chip term-karn">कर्ण</span></span></span>
+        `,
+        explain: `‘लाल बटे कका’ से sin θ = लंब / कर्ण और cos θ = आधार / कर्ण दोनों मान समीकरण में रख दिए।`
+      },
+      {
+        tag: `चरण 3 / 5`,
+        title: `भाग को गुणा में बदलें (दूसरी भिन्न का क्रम पलटें)`,
+        eqHtml: `
+          <span>=</span>
+          <span class="frac frac--lg"><span class="frac-num"><span class="term-chip term-lamb">लंब</span></span><span class="frac-bar"></span><span class="frac-den"><span class="term-chip term-karn">कर्ण</span></span></span>
+          <span>×</span>
+          <span class="frac frac--lg"><span class="frac-num"><span class="term-chip term-karn">कर्ण</span></span><span class="frac-bar"></span><span class="frac-den"><span class="term-chip term-aadhar">आधार</span></span></span>
+        `,
+        explain: `दशमलव या शेषफल की उलझन से बचने के लिए भाग (÷) को गुणा (×) में बदलकर दूसरी भिन्न (आधार / कर्ण) को पलट देते हैं।`
+      },
+      {
+        tag: `चरण 4 / 5`,
+        title: `आमने-सामने गुणा और ‘कर्ण’ का कटना`,
+        eqHtml: `
+          <span>=</span>
+          <span class="frac frac--lg">
+            <span class="frac-num"><span class="term-chip term-lamb">लंब</span> × <span class="term-chip term-cancel">कर्ण</span></span>
+            <span class="frac-bar"></span>
+            <span class="frac-den"><span class="term-chip term-cancel">कर्ण</span> × <span class="term-chip term-aadhar">आधार</span></span>
+          </span>
+        `,
+        explain: `गुणा में अंश (लंब × कर्ण) और हर (कर्ण × आधार) एक साथ आ गए। ऊपर और नीचे समान ‘कर्ण’ होने से दोनों आपस में कट जाते हैं।`
+      },
+      {
+        tag: `चरण 5 / 5`,
+        title: `अंतिम परिणाम = tan θ (LHS सिद्ध हुआ)`,
+        eqHtml: `
+          <span>=</span>
+          <span class="frac frac--lg">
+            <span class="frac-num"><span class="term-chip term-lamb">लंब</span></span>
+            <span class="frac-bar"></span>
+            <span class="frac-den"><span class="term-chip term-aadhar">आधार</span></span>
+          </span>
+          <span>=</span>
+          <span class="term-chip term-karn">tan θ = LHS</span>
+        `,
+        explain: `कर्ण कटने के बाद केवल लंब / आधार बचता है, जो ‘लाल बटे कका’ के अनुसार tan θ का मान है। अतः tan θ = sin θ / cos θ सिद्ध हुआ।`
+      }
+    ];
+
+    const quizAnswers = {
+      1: {
+        correct: 1,
+        okMsg: `बिल्कुल सही! बड़ी या विभाजन वाली अभिव्यक्ति (RHS = sin θ / cos θ) को लेकर हल करना सबसे आसान होता है।`,
+        errMsg: `फिर से देखें — हम दाएँ पक्ष (RHS = sin θ / cos θ) को लेकर tan θ (LHS) के बराबर सिद्ध करते हैं।`
+      },
+      2: {
+        correct: 2,
+        okMsg: `सही जवाब! दोनों के हर में कर्ण होने के कारण गुणा में बदलने पर कर्ण आपस में कैंसिल हो जाता है।`,
+        errMsg: `ध्यान दें — sin θ और cos θ दोनों के हर में ‘कर्ण’ आता है, इसलिए कर्ण ही आपस में कटता है।`
+      },
+      3: {
+        correct: 0,
+        okMsg: `बहुत बढ़िया! cos θ / sin θ करने पर कर्ण कट जाता है और (आधार / लंब) बचता है, जो ‘कका / लाल’ से cot θ है।`,
+        errMsg: `थोड़ा और सोचें — (आधार / कर्ण) ÷ (लंब / कर्ण) से आधार / लंब बचेगा, जो cot θ होता है।`
+      }
+    };
+
+    let currentProofStep = 0;
+
+    // 1. Triangle Explorer functions
+    function updateTriangleFromAngle(degStr) {
+      const deg = Number(degStr);
+      if (Number.isNaN(deg)) return;
+
+      const rad = (deg * Math.PI) / 180;
+      const angleDisp = document.getElementById('angle-display');
+      if (angleDisp) angleDisp.textContent = `${deg}°`;
+
+      // Fixed hypotenuse = 5.00 units for intuitive reading
+      const karnVal = 5;
+      const lambVal = karnVal * Math.sin(rad);
+      const aadharVal = karnVal * Math.cos(rad);
+
+      const sinVal = Math.sin(rad);
+      const cosVal = Math.cos(rad);
+      const tanVal = Math.tan(rad);
+
+      const elSin = document.getElementById('val-sin');
+      const elCos = document.getElementById('val-cos');
+      const elTanCheck = document.getElementById('val-tan-check');
+
+      if (elSin) elSin.textContent = sinVal.toFixed(3);
+      if (elCos) elCos.textContent = cosVal.toFixed(3);
+      if (elTanCheck) {
+        elTanCheck.textContent = `${sinVal.toFixed(3)} / ${cosVal.toFixed(3)} = ${(sinVal / cosVal).toFixed(3)} = tan(${deg}°)`;
+      }
+
+      // Update SVG geometry inside 420x280 viewBox
+      // Origin vertex A (theta) at (60, 230), Hypotenuse length in px = 270 -> max base 260, max height 195
+      const hypPx = 225;
+      const ax = 65;
+      const ay = 230;
+      const bx = ax + hypPx * Math.cos(rad);
+      const by = ay;
+      const cx = bx;
+      const cy = ay - hypPx * Math.sin(rad);
+
+      const triPoly = document.getElementById('tri-poly');
+      const sideAadhar = document.getElementById('side-aadhar');
+      const sideLamb = document.getElementById('side-lamb');
+      const sideKarn = document.getElementById('side-karn');
+      const rightMark = document.getElementById('right-angle-mark');
+      const thetaArc = document.getElementById('theta-arc');
+      const thetaLabel = document.getElementById('theta-label');
+
+      if (triPoly) triPoly.setAttribute('points', `${ax},${ay} ${bx.toFixed(1)},${by} ${cx.toFixed(1)},${cy.toFixed(1)}`);
+      if (sideAadhar) {
+        sideAadhar.setAttribute('x1', ax);
+        sideAadhar.setAttribute('y1', ay);
+        sideAadhar.setAttribute('x2', bx.toFixed(1));
+        sideAadhar.setAttribute('y2', by);
+      }
+      if (sideLamb) {
+        sideLamb.setAttribute('x1', bx.toFixed(1));
+        sideLamb.setAttribute('y1', by);
+        sideLamb.setAttribute('x2', cx.toFixed(1));
+        sideLamb.setAttribute('y2', cy.toFixed(1));
+      }
+      if (sideKarn) {
+        sideKarn.setAttribute('x1', ax);
+        sideKarn.setAttribute('y1', ay);
+        sideKarn.setAttribute('x2', cx.toFixed(1));
+        sideKarn.setAttribute('y2', cy.toFixed(1));
+      }
+      if (rightMark) {
+        const s = 16;
+        rightMark.setAttribute('points', `${(bx - s).toFixed(1)},${by} ${(bx - s).toFixed(1)},${(by - s).toFixed(1)} ${bx.toFixed(1)},${(by - s).toFixed(1)}`);
+      }
+      if (thetaArc) {
+        const r = 40;
+        const arcX = ax + r * Math.cos(rad);
+        const arcY = ay - r * Math.sin(rad);
+        thetaArc.setAttribute('d', `M ${ax + r},${ay} A ${r},${r} 0 0 0 ${arcX.toFixed(1)},${arcY.toFixed(1)} L ${ax},${ay} Z`);
+      }
+      if (thetaLabel) {
+        const lr = 56;
+        const lx = ax + lr * Math.cos(rad / 2);
+        const ly = ay - lr * Math.sin(rad / 2) + 5;
+        thetaLabel.setAttribute('x', lx.toFixed(1));
+        thetaLabel.setAttribute('y', ly.toFixed(1));
+      }
+
+      // Position side labels cleanly
+      const gAadhar = document.getElementById('label-aadhar-g');
+      const gLamb = document.getElementById('label-lamb-g');
+      const gKarn = document.getElementById('label-karn-g');
+      const txtAadhar = document.getElementById('svg-txt-aadhar');
+      const txtLamb = document.getElementById('svg-txt-lamb');
+      const txtKarn = document.getElementById('svg-txt-karn');
+
+      if (gAadhar) gAadhar.setAttribute('transform', `translate(${((ax + bx) / 2).toFixed(1)}, 258)`);
+      if (gLamb) gLamb.setAttribute('transform', `translate(${(bx + 12).toFixed(1)}, ${((by + cy) / 2).toFixed(1)})`);
+      if (gKarn) {
+        const midKx = (ax + cx) / 2 - 28;
+        const midKy = (ay + cy) / 2 - 14;
+        gKarn.setAttribute('transform', `translate(${midKx.toFixed(1)}, ${midKy.toFixed(1)})`);
+      }
+      if (txtAadhar) txtAadhar.textContent = `आधार = ${aadharVal.toFixed(2)}`;
+      if (txtLamb) txtLamb.textContent = `लंब = ${lambVal.toFixed(2)}`;
+      if (txtKarn) txtKarn.textContent = `कर्ण = ${karnVal.toFixed(2)}`;
+    }
+
+    function setAnglePreset(deg) {
+      const slider = document.getElementById('angle-slider');
+      if (slider) slider.value = String(deg);
+      updateTriangleFromAngle(deg);
+    }
+
+    // 2. LAL / KKA Table selection
+    function selectRatio(key) {
+      const data = ratioData[key];
+      if (!data) return;
+
+      const btns = document.querySelectorAll('.lalkka-btn');
+      btns.forEach(function(btn) {
+        btn.classList.toggle('is-selected', btn.dataset.ratio === key);
+      });
+
+      const detail = document.getElementById('lalkka-detail');
+      if (detail) {
+        detail.innerHTML = `
+          <div style="font-weight: 800; font-size: 1.15rem; margin-bottom: var(--space-xs);">
+            ${data.title} = <span class="term-chip ${data.numClass}">${data.num}</span> / <span class="term-chip ${data.denClass}">${data.den}</span>
+          </div>
+          <p class="muted">${data.desc}</p>
+        `;
+      }
+    }
+
+    // 3. Proof Stepper
+    function setProofStep(idx) {
+      if (idx < 0 || idx >= proofSteps.length) return;
+      currentProofStep = idx;
+      const step = proofSteps[idx];
+
+      const tagEl = document.getElementById('proof-step-tag');
+      const headEl = document.getElementById('proof-step-heading');
+      const canvasEl = document.getElementById('proof-canvas');
+      const prevBtn = document.getElementById('btn-prev-step');
+      const nextBtn = document.getElementById('btn-next-step');
+
+      if (tagEl) tagEl.textContent = step.tag;
+      if (headEl) headEl.textContent = step.title;
+      if (canvasEl) {
+        canvasEl.innerHTML = `
+          <div class="proof-equation">${step.eqHtml}</div>
+          <p class="proof-explain">${step.explain}</p>
+        `;
+      }
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === proofSteps.length - 1;
+
+      const items = document.querySelectorAll('.step-item');
+      items.forEach(function(item) {
+        item.classList.toggle('is-active', Number(item.dataset.step) === idx);
+      });
+    }
+
+    function changeProofStep(delta) {
+      setProofStep(currentProofStep + delta);
+    }
+
+    function handleStepKey(event, idx) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        setProofStep(idx);
+      }
+    }
+
+    // 4. Numerical Cancellation Lab
+    function updateNumLab() {
+      const lambInput = document.getElementById('lab-lamb');
+      const aadharInput = document.getElementById('lab-aadhar');
+      const karnInput = document.getElementById('lab-karn');
+
+      const L = lambInput ? Number(lambInput.value) : 4;
+      const A = aadharInput ? Number(aadharInput.value) : 2;
+      const K = karnInput ? Number(karnInput.value) : 3;
+
+      const lValEl = document.getElementById('lab-lamb-val');
+      const aValEl = document.getElementById('lab-aadhar-val');
+      const kValEl = document.getElementById('lab-karn-val');
+      if (lValEl) lValEl.textContent = String(L);
+      if (aValEl) aValEl.textContent = String(A);
+      if (kValEl) kValEl.textContent = String(K);
+
+      const numProd = L * K;
+      const denProd = K * A;
+      const exactRes = L / A;
+      const resStr = Number.isInteger(exactRes) ? String(exactRes) : exactRes.toFixed(2);
+
+      const wayA = document.getElementById('lab-way-a');
+      const wayANote = document.getElementById('lab-way-a-note');
+      const wayB = document.getElementById('lab-way-b');
+      const wayBNote = document.getElementById('lab-way-b-note');
+
+      if (wayA) {
+        wayA.innerHTML = `
+          <span class="frac"><span class="frac-num">${L} × ${K}</span><span class="frac-bar"></span><span class="frac-den">${K} × ${A}</span></span>
+          <span>=</span>
+          <span class="frac"><span class="frac-num">${numProd}</span><span class="frac-bar"></span><span class="frac-den">${denProd}</span></span>
+          <span>=</span>
+          <span>${resStr}</span>
+        `;
+      }
+      if (wayANote) {
+        wayANote.textContent = `${numProd} में ${denProd} से भाग देने पर ${resStr} आता है।`;
+      }
+
+      if (wayB) {
+        wayB.innerHTML = `
+          <span class="frac"><span class="frac-num">${L} × <span class="term-chip term-cancel">${K}</span></span><span class="frac-bar"></span><span class="frac-den"><span class="term-chip term-cancel">${K}</span> × ${A}</span></span>
+          <span>=</span>
+          <span class="frac"><span class="frac-num">${L}</span><span class="frac-bar"></span><span class="frac-den">${A}</span></span>
+          <span>=</span>
+          <span>${resStr}</span>
+        `;
+      }
+      if (wayBNote) {
+        wayBNote.textContent = `समान गुणक ${K} को पहले ही काट देने पर सीधे ${L} ÷ ${A} = ${resStr} मिलता है।`;
+      }
+
+      // Render unit blocks visualization
+      const grpNumLbl = document.getElementById('grp-num-label');
+      const grpDenLbl = document.getElementById('grp-den-label');
+      const grpNumBlocks = document.getElementById('grp-num-blocks');
+      const grpDenBlocks = document.getElementById('grp-den-blocks');
+      const grpConc = document.getElementById('grp-conclusion');
+
+      if (grpNumLbl) grpNumLbl.textContent = `${L} × ${K} = ${numProd} (हर समूह में ${L} इकाइयाँ, कुल ${K} समूह)`;
+      if (grpDenLbl) grpDenLbl.textContent = `${A} × ${K} = ${denProd} (हर समूह में ${A} इकाइयाँ, कुल ${K} समूह)`;
+
+      if (grpNumBlocks) {
+        let html = ``;
+        for (let g = 0; g < K; g++) {
+          html += `<div class="unit-group">`;
+          for (let u = 0; u < L; u++) {
+            html += `<span class="unit-sq unit-sq--red"></span>`;
+          }
+          html += `</div>`;
+        }
+        grpNumBlocks.innerHTML = html;
+      }
+
+      if (grpDenBlocks) {
+        let html = ``;
+        for (let g = 0; g < K; g++) {
+          html += `<div class="unit-group">`;
+          for (let u = 0; u < A; u++) {
+            html += `<span class="unit-sq"></span>`;
+          }
+          html += `</div>`;
+        }
+        grpDenBlocks.innerHTML = html;
+      }
+
+      if (grpConc) {
+        grpConc.textContent = `दोनों में बराबर ${K} समूह हैं, इसलिए समूहों की संख्या (${K}) एक-दूसरे को काट देती है और अनुपात हमेशा ${L} : ${A} ही रहता है।`;
+      }
+    }
+
+    // 5. Quiz Interaction
+    function checkQuiz(qNum, optIdx, btnEl) {
+      const qData = quizAnswers[qNum];
+      if (!qData || !btnEl) return;
+
+      const card = btnEl.closest('.quiz-card');
+      if (card) {
+        const allBtns = card.querySelectorAll('.quiz-opt');
+        allBtns.forEach(function(b) {
+          b.classList.remove('is-correct', 'is-wrong');
+        });
+      }
+
+      const fb = document.getElementById(`quiz-fb-${qNum}`);
+      const isRight = optIdx === qData.correct;
+
+      btnEl.classList.add(isRight ? 'is-correct' : 'is-wrong');
+      if (fb) {
+        fb.textContent = isRight ? qData.okMsg : qData.errMsg;
+        fb.classList.toggle('quiz-feedback--ok', isRight);
+        fb.classList.toggle('quiz-feedback--err', !isRight);
+      }
+    }
+
+    // Initialize everything on DOM ready
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof lucide !== 'undefined' && lucide.createIcons) {
+        lucide.createIcons();
+      }
+      updateTriangleFromAngle(37);
+      selectRatio('sin');
+      setProofStep(0);
+      updateNumLab();
+    });
+  </script>
+</body>
+</html>

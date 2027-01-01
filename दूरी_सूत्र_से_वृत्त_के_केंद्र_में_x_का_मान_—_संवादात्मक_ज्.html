@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="figure">
+<title>दूरी सूत्र से वृत्त के केंद्र में x का मान — संवादात्मक ज्यामितीय व्याख्या</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Figure style tokens */
+  --background: #ffffff;
+  --surface-container-low: #f7f7f7;
+  --surface-container: #f2f2f2;
+  --surface-container-high: #ececec;
+
+  --on-surface: #121212;
+  --on-surface-variant: #5f5f5f;
+
+  --outline: #8a8a8a;
+  --outline-variant: #e3e3e3;
+
+  --primary: #121212;
+  --on-primary: #ffffff;
+  --primary-container: #e8e8e8;
+  --on-primary-container: #121212;
+  --secondary: #1f5fa8;
+  --tertiary: #b43c0b;
+  --error: #b42318;
+  --on-error: #ffffff;
+
+  --data-1: #e8590c;
+  --data-2: #2f6db5;
+  --data-3: #1b8a6b;
+  --data-4: #8e5bb5;
+  --data-context: #c4c4c4;
+
+  /* Devanagari-first font stacks with Figure's typographic voices */
+  --font-headline: 'Noto Sans Devanagari', 'Schibsted Grotesk', sans-serif;
+  --font-body: 'Noto Serif Devanagari', 'Newsreader', serif;
+  --font-label: 'Roboto Mono', 'Noto Sans Devanagari', monospace;
+
+  --rounded: 0.25rem;
+  --rounded-lg: 0;
+  --rounded-full: 0.25rem;
+
+  --ink-rule: 1px solid var(--on-surface);
+  --hairline: 1px solid var(--outline-variant);
+  --grid-dash: 2 3;
+  --story-stroke: 3px;
+  --compare-stroke: 2px;
+  --context-stroke: 1.4px;
+  --bar-height: 6px;
+  --highlight-1: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-1) 15%, var(--background)) 60%);
+  --highlight-2: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-2) 15%, var(--background)) 60%);
+  --highlight-3: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-3) 16%, var(--background)) 60%);
+
+  /* 2. Shared foundation tokens */
+  --positive: #1b8a6b;
+  --positive-surface: color-mix(in srgb, var(--positive) 10%, var(--background));
+  --warning: #b43c0b;
+  --warning-surface: color-mix(in srgb, var(--warning) 10%, var(--background));
+  --error-surface: color-mix(in srgb, var(--error) 8%, var(--background));
+  --focus: #1f5fa8;
+
+  /* Narrative type scale */
+  --display-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.35rem);
+  --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.05rem);
+  --subhead-size: clamp(1.125rem, 1.04rem + 0.4vw, 1.35rem);
+  --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+  max-width: 1080px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Flush-left editorial article column + wide breakout figures */
+.prose-col {
+  max-width: 66ch;
+}
+
+.article-header {
+  border-bottom: var(--ink-rule);
+  padding-bottom: var(--space-xl);
+}
+
+.kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--tertiary);
+  margin: 0 0 var(--space-sm);
+  letter-spacing: 0;
+}
+
+h1 {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--display-size);
+  line-height: 1.18;
+  letter-spacing: 0;
+  margin: 0 0 var(--space-md);
+  color: var(--on-surface);
+}
+
+.deck {
+  font-family: var(--font-body);
+  font-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.3125rem);
+  line-height: 1.58;
+  color: var(--on-surface-variant);
+  margin: 0;
+  max-width: 62ch;
+}
+
+h2 {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--headline-size);
+  line-height: 1.25;
+  letter-spacing: 0;
+  margin: var(--space-xl) 0 var(--space-md);
+  color: var(--on-surface);
+}
+
+h3 {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  line-height: 1.3;
+  letter-spacing: 0;
+  margin: var(--space-lg) 0 var(--space-sm);
+  color: var(--on-surface);
+}
+
+p {
+  margin: 0 0 var(--space-md);
+}
+
+/* Color-keyed text highlights matched to plotted series */
+.hl-1 {
+  background: var(--highlight-1);
+  color: var(--tertiary);
+  font-weight: 500;
+  padding-inline: var(--space-xs);
+}
+.hl-2 {
+  background: var(--highlight-2);
+  color: var(--secondary);
+  font-weight: 500;
+  padding-inline: var(--space-xs);
+}
+.hl-3 {
+  background: var(--highlight-3);
+  color: var(--positive);
+  font-weight: 500;
+  padding-inline: var(--space-xs);
+}
+
+.mono {
+  font-family: var(--font-label);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ink-ruled stat blocks */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.stat {
+  border-top: var(--ink-rule);
+  padding-top: var(--space-sm);
+  border-radius: var(--rounded-lg);
+}
+
+.stat-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-xs);
+}
+
+.stat-value {
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-xs);
+  line-height: 1.2;
+}
+
+.stat-note {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+.stat-delta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--tertiary);
+  font-weight: 500;
+  margin: 0;
+}
+
+.stat-delta.is-match {
+  color: var(--positive);
+}
+
+.stat-bar {
+  height: var(--bar-height);
+  background: var(--surface-container-high);
+  margin-top: var(--space-sm);
+  overflow: hidden;
+}
+
+.stat-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--data-1);
+  transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+
+.stat-bar > span.is-match {
+  background: var(--positive);
+}
+
+/* Section layout */
+.narrative-section {
+  border-top: var(--hairline);
+  padding-top: var(--space-xl);
+}
+
+.section-tag {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-xs);
+}
+
+/* Interactive Figure Panel */
+.figure-block {
+  margin-top: var(--space-lg);
+}
+
+.chart-header {
+  margin-bottom: var(--space-md);
+}
+
+.chart-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  margin: 0 0 var(--space-xs);
+  color: var(--on-surface);
+}
+
+.chart-sub, .source {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+.explorer-wrapper {
+  container-type: inline-size;
+  margin-top: var(--space-md);
+}
+
+.explorer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+@container (max-width: 760px) {
+  .explorer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.svg-stage {
+  background: var(--background);
+  border-bottom: var(--ink-rule);
+  padding-bottom: var(--space-sm);
+}
+
+.svg-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 320px;
+}
+
+/* Control Sidebar (surface-container-low only for genuine aside/tool panel) */
+.control-panel {
+  background: var(--surface-container-low);
+  padding: var(--space-lg);
+  border-top: var(--ink-rule);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.control-label {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--on-surface);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+.control-row {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: end;
+}
+
+input[type="range"] {
+  flex: 1 1 auto;
+  min-height: 44px;
+  accent-color: var(--data-1);
+  cursor: pointer;
+}
+
+input[type="number"] {
+  width: 5.5rem;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-sm);
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded);
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: 1rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  transition: border-color var(--dur-micro) var(--ease-out);
+}
+
+input[type="number"]:focus {
+  border-color: var(--on-surface);
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  border: 1px solid var(--outline);
+  background: var(--background);
+  color: var(--on-surface);
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--on-surface);
+  background: var(--surface-container);
+}
+
+.btn:active:not(:disabled) {
+  background: var(--surface-container-high);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--on-surface-variant);
+  border-color: var(--on-surface-variant);
+}
+
+.btn-chip {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  padding: var(--space-xs) var(--space-sm);
+  min-height: 44px;
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded-full);
+}
+
+.btn-chip:hover:not(:disabled) {
+  color: var(--on-surface);
+  border-color: var(--outline);
+  background: var(--surface-container-high);
+}
+
+.btn-chip.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+.status-banner {
+  padding: var(--space-sm) var(--space-md);
+  border-left: 3px solid var(--data-1);
+  background: var(--background);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.status-banner.is-match {
+  border-left-color: var(--positive);
+  background: var(--positive-surface);
+  color: var(--on-surface);
+}
+
+.live-formula-box {
+  padding: var(--space-sm) var(--space-md);
+  background: var(--background);
+  border: var(--hairline);
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+
+/* SVG Data Visualization Classes */
+.gridline {
+  stroke: var(--outline-variant);
+  stroke-width: 1;
+  stroke-dasharray: var(--grid-dash);
+}
+.baseline {
+  stroke: var(--on-surface);
+  stroke-width: 1;
+}
+.axis-line {
+  stroke: var(--outline);
+  stroke-width: 1.2;
+}
+.axis-tick {
+  font-family: var(--font-label);
+  font-size: 11px;
+  fill: var(--on-surface-variant);
+}
+.series-context {
+  stroke: var(--data-context);
+  stroke-width: var(--context-stroke);
+  fill: none;
+}
+.series-compare {
+  stroke: var(--data-2);
+  stroke-width: var(--compare-stroke);
+  fill: none;
+}
+.series-story {
+  stroke: var(--data-1);
+  stroke-width: var(--story-stroke);
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.series-story-end {
+  fill: var(--data-1);
+}
+.label-story {
+  fill: var(--tertiary);
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: 12px;
+}
+.label-compare {
+  fill: var(--secondary);
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: 12px;
+}
+.label-positive {
+  fill: var(--positive);
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: 12px;
+}
+.label-ink {
+  fill: var(--on-surface);
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: 12px;
+}
+.leader-line {
+  stroke: var(--on-surface);
+  stroke-width: 1;
+}
+
+/* Step-by-Step Algebraic Walkthrough */
+.step-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+  border-top: var(--ink-rule);
+  border-bottom: var(--hairline);
+  margin: var(--space-lg) 0;
+}
+
+.step-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.step-counter {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  padding-inline: var(--space-sm);
+}
+
+.steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.step-item {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  gap: var(--space-md);
+  padding: var(--space-lg) 0;
+  border-bottom: var(--hairline);
+  transition: opacity var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+
+.step-item.is-dimmed {
+  opacity: 0.35;
+}
+
+.step-item.is-current {
+  border-bottom-color: var(--on-surface);
+}
+
+.step-num {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--on-surface-variant);
+  padding-top: var(--space-xs);
+}
+
+.step-item.is-current .step-num {
+  color: var(--tertiary);
+}
+
+.step-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  margin: 0 0 var(--space-xs);
+  color: var(--on-surface);
+}
+
+.math-display {
+  margin: var(--space-sm) 0;
+  padding: var(--space-md);
+  background: var(--surface-container-low);
+  border-left: 2px solid var(--on-surface);
+  overflow-x: auto;
+  font-size: 1.05rem;
+}
+
+.math-display.is-accent {
+  border-left-color: var(--data-1);
+}
+
+/* Method Toggle Panel */
+.method-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+
+.method-panel {
+  background: var(--surface-container-low);
+  padding: var(--space-lg);
+  border-top: var(--ink-rule);
+}
+
+.method-panel[hidden] {
+  display: none;
+}
+
+/* Pitfall / Self-Check Callout */
+.pitfall-callout {
+  margin-top: var(--space-xl);
+  padding: var(--space-lg);
+  background: var(--warning-surface);
+  border-left: 3px solid var(--tertiary);
+}
+
+.pitfall-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  color: var(--tertiary);
+  margin: 0 0 var(--space-sm);
+}
+
+/* Verification Table (Figure style: no vertical lines, no zebra fills, ink header rule) */
+.table-wrap {
+  overflow-x: auto;
+  margin: var(--space-lg) 0 var(--space-sm);
+}
+
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.data-table th {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  text-align: left;
+  padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+  border-bottom: var(--ink-rule);
+}
+
+.data-table th.num,
+.data-table td.num {
+  text-align: right;
+  font-family: var(--font-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table td {
+  padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+  border-bottom: var(--hairline);
+  vertical-align: middle;
+}
+
+.data-table td.mono-cell {
+  font-family: var(--font-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table tr.is-solution td:first-child {
+  font-weight: 700;
+  color: var(--positive);
+}
+
+.badge-inline {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  padding: 2px var(--space-xs);
+  border-radius: var(--rounded);
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+}
+
+.badge-inline.is-pass {
+  background: var(--positive-surface);
+  color: var(--positive);
+  font-weight: 500;
+}
+
+/* Concept Check Quiz */
+.quiz-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.quiz-card {
+  border-top: var(--ink-rule);
+  padding-top: var(--space-md);
+}
+
+.quiz-question {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  margin: 0 0 var(--space-md);
+  color: var(--on-surface);
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+
+.quiz-opt {
+  text-align: left;
+  justify-content: flex-start;
+  padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
+}
+
+.quiz-opt.is-correct {
+  background: var(--positive-surface);
+  border-color: var(--positive);
+  color: var(--positive);
+}
+
+.quiz-opt.is-wrong {
+  background: var(--error-surface);
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.quiz-feedback {
+  margin-top: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.9375rem;
+  background: var(--surface-container-low);
+  border-left: 2px solid var(--outline);
+}
+
+.quiz-feedback.is-correct {
+  border-left-color: var(--positive);
+  background: var(--positive-surface);
+}
+
+.quiz-feedback.is-wrong {
+  border-left-color: var(--error);
+  background: var(--error-surface);
+}
+
+.quiz-feedback[hidden] {
+  display: none;
+}
+
+.quiz-summary {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+/* Footer Source Note */
+.article-footer {
+  border-top: var(--ink-rule);
+  padding-top: var(--space-lg);
+  margin-top: var(--space-xl);
+}
+
+/* Reveal animation (staggered via IntersectionObserver) */
+.reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Mobile breakpoint */
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-lg) var(--space-md) var(--space-2xl);
+    gap: var(--space-lg);
+  }
+  .step-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xs);
+  }
+  .control-panel {
+    padding: var(--space-md);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+<body>
+
+<main class="page-grid">
+
+  <!-- Opening Header -->
+  <header class="article-header">
+    <p class="kicker">निर्देशांक ज्यामिति · दूरी सूत्र विश्लेषण</p>
+    <h1>दूरी सूत्र से वृत्त के केंद्र में x का मान कैसे निकालें</h1>
+    <p class="deck">
+      यदि किसी वृत्त के केंद्र के निर्देशांक <span class="mono">(x − 7, 2x)</span> हैं, वृत्त बिंदु <span class="mono">(−9, 11)</span> से गुजरता है और उसकी त्रिज्या <span class="mono">5√2</span> इकाई है, तो <span class="mono">x</span> के एक नहीं बल्कि <strong>दो मान (<span class="mono">5</span> और <span class="mono">3</span>)</strong> क्यों प्राप्त होते हैं?
+    </p>
+
+    <div class="stat-row">
+      <div class="stat">
+        <p class="stat-label">वृत्त का केंद्र O</p>
+        <p class="stat-value">(x − 7, 2x)</p>
+        <p class="stat-note">x पर निर्भर गतिशील केंद्र</p>
+      </div>
+      <div class="stat">
+        <p class="stat-label">परिधि का बिंदु A</p>
+        <p class="stat-value">(−9, 11)</p>
+        <p class="stat-note">वृत्त इस स्थिर बिंदु से गुजरता है</p>
+      </div>
+      <div class="stat">
+        <p class="stat-label">त्रिज्या r (= OA)</p>
+        <p class="stat-value">5√2 इकाई</p>
+        <p class="stat-delta">r ≈ 7.07 इकाई (r² = 50)</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section 1: Interactive Geometric Explorer -->
+  <section class="narrative-section reveal" id="sec-geometry">
+    <div class="prose-col">
+      <p class="section-tag">भाग 01 · ज्यामितीय अंतर्दृष्टि</p>
+      <h2>बिंदु (−9, 11) से समान दूरी पर स्थित दो संभावित केंद्र</h2>
+      <p>
+        वृत्त की परिभाषा के अनुसार, केंद्र <span class="mono">O</span> से परिधि पर स्थित किसी भी बिंदु <span class="mono">A</span> की दूरी हमेशा वृत्त की त्रिज्या के बराबर होती है। यहाँ <span class="hl-1">केंद्र O(x − 7, 2x)</span> एक अज्ञात चर <span class="mono">x</span> पर निर्भर करता है — जैसे-जैसे <span class="mono">x</span> का मान बदलता है, केंद्र एक सीधी रेखा पर खिसकता जाता है।
+      </p>
+      <p>
+        नीचे दिए गए स्लाइडर से <span class="mono">x</span> का मान बदलकर देखें कि <span class="hl-1">रेखाखंड OA की लंबाई</span> कैसे बदलती है। जब <span class="hl-1">दूरी OA</span> ठीक <span class="hl-2">लक्ष्य त्रिज्या 5√2 (≈ 7.07)</span> के बराबर होती है, तब वृत्त की परिधि ठीक बिंदु <span class="mono">A(−9, 11)</span> को छूती हुई गुजरती है।
+      </p>
+    </div>
+
+    <div class="figure-block">
+      <div class="chart-header">
+        <p class="chart-title">कार्तीय तल पर केंद्र O(x − 7, 2x) और बिंदु A(−9, 11) का ज्यामितीय संबंध</p>
+        <p class="chart-sub">इकाई: निर्देशांक वर्ग · x का दायरा: 0 से 8 · लक्ष्य त्रिज्या: 5√2 ≈ 7.071</p>
+      </div>
+
+      <div class="explorer-wrapper">
+        <div class="explorer-grid">
+          <!-- Coordinate Plane SVG -->
+          <div class="svg-stage">
+            <svg id="geo-svg" viewBox="0 0 640 560" role="img" aria-label="निर्देशांक तल पर वृत्त के केंद्र और बिंदु A का संवादात्मक चित्र">
+              <defs>
+                <clipPath id="geo-clip">
+                  <rect x="64" y="32" width="528" height="484"></rect>
+                </clipPath>
+              </defs>
+              <g id="geo-grid"></g>
+              <g id="geo-axes"></g>
+              <g id="geo-shapes" clip-path="url(#geo-clip)"></g>
+              <g id="geo-labels"></g>
+            </svg>
+            <p class="source">स्रोत: निर्देशांक ज्यामिति मॉडल — केंद्र रेखा (x − 7, 2x) और बिंदु A(−9, 11) के बीच दूरी।</p>
+          </div>
+
+          <!-- Interactive Controls -->
+          <div class="control-panel">
+            <div class="control-group">
+              <label class="control-label" for="x-slider">
+                <span>चर x का मान चुनें</span>
+                <span class="mono" id="x-readout-badge">x = 5.0</span>
+              </label>
+              <div class="control-row">
+                <input type="range" id="x-slider" min="0" max="8" step="0.1" value="5" oninput="syncFromSlider(this.value)">
+                <input type="number" id="x-number" min="0" max="8" step="0.1" value="5" aria-label="x का संख्यात्मक मान" oninput="syncFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">प्रमुख मानों पर जाएँ</span>
+              <div class="preset-row">
+                <button type="button" class="btn btn-chip" id="preset-3" onclick="setXValue(3)">x = 3 (हल #2)</button>
+                <button type="button" class="btn btn-chip" id="preset-4" onclick="setXValue(4)">x = 4 (न्यूनतम)</button>
+                <button type="button" class="btn btn-chip is-active" id="preset-5" onclick="setXValue(5)">x = 5 (हल #1)</button>
+              </div>
+            </div>
+
+            <div class="status-banner is-match" id="geo-status" aria-live="polite">
+              <strong>समीकरण संतुष्ट:</strong> x = 5 पर केंद्र O(−2, 10) से बिंदु A(−9, 11) की दूरी ठीक 5√2 (7.071) इकाई है।
+            </div>
+
+            <div class="live-formula-box" id="live-distance-calc">
+              OA = √[(−2 − (−9))² + (10 − 11)²] = √[7² + (−1)²] = √50 = 5√2
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Ink-Ruled Readout Row -->
+      <div class="stat-row">
+        <div class="stat">
+          <p class="stat-label">वर्तमान केंद्र O(x − 7, 2x)</p>
+          <p class="stat-value" id="stat-center">(−2.0, 10.0)</p>
+          <p class="stat-note">रेखा y = 2x₀ + 14 पर स्थित</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">वर्तमान दूरी OA</p>
+          <p class="stat-value" id="stat-dist">7.071 इकाई</p>
+          <p class="stat-delta is-match" id="stat-dist-sq">OA² = 50.00 (लक्ष्य r² = 50)</p>
+          <div class="stat-bar"><span id="stat-dist-bar" class="is-match" style="width: 63%;"></span></div>
+        </div>
+        <div class="stat">
+          <p class="stat-label">त्रिज्या से अंतर |OA − 5√2|</p>
+          <p class="stat-value" id="stat-diff">0.000</p>
+          <p class="stat-delta is-match" id="stat-match-note">सटीक वृत्त मिलान</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Why Two Solutions? Distance Curve -->
+  <section class="narrative-section reveal" id="sec-curve">
+    <div class="prose-col">
+      <p class="section-tag">भाग 02 · परवलयिक विश्लेषण</p>
+      <h2>दो मान क्यों आते हैं: दूरी का वक्र लक्ष्य रेखा को दो बार काटता है</h2>
+      <p>
+        जब हम <span class="mono">x</span> को <span class="mono">0</span> से <span class="mono">8</span> तक बढ़ाते हैं, तो केंद्र पहले बिंदु <span class="mono">A</span> के करीब आता है और फिर दूर जाने लगता है। <span class="mono">x = 4</span> पर दूरी <span class="mono">OA</span> अपने न्यूनतम मान <span class="mono">√45 (≈ 6.708)</span> पर पहुँचती है, जो त्रिज्या <span class="mono">5√2 (≈ 7.071)</span> से कम है।
+      </p>
+      <p>
+        चूँकि <span class="hl-1">दूरी का वक्र OA(x)</span> मध्य बिंदु <span class="mono">x = 4</span> के दोनों ओर सममित है और न्यूनतम मान से ऊपर उठता है, इसलिए यह <span class="hl-2">लक्ष्य त्रिज्या रेखा r = 5√2</span> को दो अलग बिंदुओं — <span class="hl-3">x = 3 और x = 5</span> — पर काटता है।
+      </p>
+    </div>
+
+    <div class="figure-block">
+      <div class="chart-header">
+        <p class="chart-title">x के सापेक्ष दूरी OA का परिवर्तन और लक्ष्य त्रिज्या से दो कटान बिंदु</p>
+        <p class="chart-sub">ऊर्ध्वाधर अक्ष: दूरी OA (इकाई) · क्षैतिज अक्ष: x का मान (0 से 8) · वक्र पर क्लिक करके x चुनें</p>
+      </div>
+      <div class="svg-stage">
+        <svg id="curve-svg" viewBox="0 0 760 320" role="img" aria-label="x के सापेक्ष दूरी OA का ग्राफ़ जो x=3 और x=5 पर 5√2 रेखा को काटता है">
+          <g id="curve-grid"></g>
+          <g id="curve-axes"></g>
+          <g id="curve-series"></g>
+          <g id="curve-annotations"></g>
+          <g id="curve-cursor"></g>
+        </svg>
+        <p class="source">गणना: OA(x) = √(5x² − 40x + 125) · न्यूनतम दूरी x = 4 पर √45 ≈ 6.708 इकाई।</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Step-by-Step Algebraic Derivation -->
+  <section class="narrative-section reveal" id="sec-derivation">
+    <div class="prose-col">
+      <p class="section-tag">भाग 03 · चरणबद्ध बीजगणितीय हल</p>
+      <h2>दूरी सूत्र से द्विघात समीकरण तक की पूरी गणना</h2>
+      <p>
+        ज्यामिति से बने संबंध <span class="mono">OA = 5√2</span> को अब बीजगणित में बदलते हैं। आप नीचे दिए गए नियंत्रक की मदद से सभी चरण एक साथ पढ़ सकते हैं या एक-एक चरण पर ध्यान केंद्रित कर सकते हैं।
+      </p>
+    </div>
+
+    <div class="step-toolbar">
+      <div class="step-controls">
+        <button type="button" class="btn btn-chip is-active" id="mode-all-btn" onclick="setStepMode('all')">सभी चरण एक साथ</button>
+        <button type="button" class="btn btn-chip" id="mode-focus-btn" onclick="setStepMode('focus')">चरण-दर-चरण मोड</button>
+      </div>
+      <div class="step-controls" id="step-nav-controls" hidden>
+        <button type="button" class="btn" id="step-prev-btn" onclick="moveStep(-1)">पिछला चरण</button>
+        <span class="step-counter" id="step-counter-text">चरण 1 / 6</span>
+        <button type="button" class="btn btn-primary" id="step-next-btn" onclick="moveStep(1)">अगला चरण</button>
+      </div>
+    </div>
+
+    <div class="steps-list prose-col" id="steps-list">
+      <article class="step-item is-current" data-step="1">
+        <div class="step-num">01</div>
+        <div>
+          <h3 class="step-title">दिए गए बिंदुओं के निर्देशांक निर्धारित करना</h3>
+          <p>
+            मान लीजिए वृत्त का केंद्र <span class="mono">O</span> है और परिधि पर दिया गया बिंदु <span class="mono">A</span> है। दूरी सूत्र लगाने के लिए इन्हें <span class="mono">(x₁, y₁)</span> और <span class="mono">(x₂, y₂)</span> मान लेते हैं:
+          </p>
+          <div class="math-display">
+            $$O(x_1, y_1) = (x - 7,\; 2x), \qquad A(x_2, y_2) = (-9,\; 11), \qquad OA = r = 5\sqrt{2}$$
+          </div>
+        </div>
+      </article>
+
+      <article class="step-item" data-step="2">
+        <div class="step-num">02</div>
+        <div>
+          <h3 class="step-title">दूरी सूत्र (Distance Formula) का चुनाव</h3>
+          <p>
+            दो बिंदुओं के बीच की दूरी के सूत्र में <span class="mono">(x₁ − x₂)</span> लिखें या <span class="mono">(x₂ − x₁)</span>, वर्ग करने के कारण ऋणात्मक चिह्न स्वतः धनात्मक बन जाता है और परिणाम वही रहता है।
+          </p>
+          <div class="math-display">
+            $$OA = \sqrt{(x_1 - x_2)^2 + (y_1 - y_2)^2}$$
+          </div>
+        </div>
+      </article>
+
+      <article class="step-item" data-step="3">
+        <div class="step-num">03</div>
+        <div>
+          <h3 class="step-title">मान रखना और दोहरे ऋण चिह्न को सावधानी से हल करना</h3>
+          <p>
+            क्योंकि <span class="mono">x₂ = −9</span> ऋणात्मक है, इसलिए <span class="mono">(x − 7) − (−9)</span> में बड़े कोष्ठक का प्रयोग आवश्यक है। कोष्ठक खोलने पर <span class="mono">−(−9) = +9</span> बन जाता है, जिससे <span class="mono">−7 + 9 = +2</span> प्राप्त होता है।
+          </p>
+          <div class="math-display">
+            $$5\sqrt{2} = \sqrt{\big[(x - 7) - (-9)\big]^2 + (2x - 11)^2} = \sqrt{(x + 2)^2 + (2x - 11)^2}$$
+          </div>
+        </div>
+      </article>
+
+      <article class="step-item" data-step="4">
+        <div class="step-num">04</div>
+        <div>
+          <h3 class="step-title">दोनों पक्षों का वर्ग करना और (a ± b)² से प्रसार</h3>
+          <p>
+            वर्गमूल हटाने के लिए समीकरण के दोनों पक्षों का वर्ग करते हैं। बाएँ पक्ष में <span class="mono">(5√2)² = 25 × 2 = 50</span> आता है। दाएँ पक्ष में <span class="mono">(a + b)²</span> और <span class="mono">(a − b)²</span> की सर्वसमिका लगाते हैं:
+          </p>
+          <div class="math-display">
+            $$(5\sqrt{2})^2 = (x + 2)^2 + (2x - 11)^2$$
+            $$50 = (x^2 + 4x + 4) + (4x^2 - 44x + 121)$$
+          </div>
+        </div>
+      </article>
+
+      <article class="step-item" data-step="5">
+        <div class="step-num">05</div>
+        <div>
+          <h3 class="step-title">समान पदों को जोड़कर सरल द्विघात समीकरण बनाना</h3>
+          <p>
+            समान घात वाले पदों (<span class="mono">x² + 4x² = 5x²</span>, <span class="mono">4x − 44x = −40x</span>, <span class="mono">4 + 121 = 125</span>) को मिलाते हैं। दोनों ओर से <span class="mono">50</span> घटाने पर <span class="mono">5x² − 40x + 75 = 0</span> मिलता है। सभी पदों में <span class="mono">5</span> उभयनिष्ठ है, अतः <span class="mono">5</span> से भाग देने पर सरल रूप मिलता है:
+          </p>
+          <div class="math-display is-accent">
+            $$50 = 5x^2 - 40x + 125 \implies 5x^2 - 40x + 75 = 0 \xrightarrow{\div 5} x^2 - 8x + 15 = 0$$
+          </div>
+        </div>
+      </article>
+
+      <article class="step-item" data-step="6">
+        <div class="step-num">06</div>
+        <div>
+          <h3 class="step-title">द्विघात समीकरण को हल करके x के दोनों मान निकालना</h3>
+          <p>
+            समीकरण <span class="mono">x² − 8x + 15 = 0</span> को आप <strong>द्विघात सूत्र विधि</strong> या <strong>मध्य पद विभाजन (गुणनखंड) विधि</strong> — दोनों से हल कर सकते हैं। नीचे किसी भी विधि को चुनकर देखें:
+          </p>
+
+          <div class="method-tabs" role="tablist" aria-label="द्विघात समीकरण हल करने की विधियाँ">
+            <button type="button" class="btn btn-chip is-active" id="tab-formula" role="tab" aria-selected="true" onclick="selectSolveMethod('formula')">विधि 1: द्विघात सूत्र (श्रीधराचार्य)</button>
+            <button type="button" class="btn btn-chip" id="tab-factor" role="tab" aria-selected="false" onclick="selectSolveMethod('factor')">विधि 2: गुणनखंड (मध्य पद विभाजन)</button>
+          </div>
+
+          <div class="method-panel" id="panel-formula" role="tabpanel">
+            <p>
+              मानक रूप <span class="mono">ax² + bx + c = 0</span> से तुलना करने पर <span class="mono">a = 1, b = −8, c = 15</span> प्राप्त होता है:
+            </p>
+            <div class="math-display">
+              $$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} = \frac{-(-8) \pm \sqrt{(-8)^2 - 4(1)(15)}}{2(1)} = \frac{8 \pm \sqrt{64 - 60}}{2} = \frac{8 \pm 2}{2}$$
+            </div>
+            <p>
+              <strong>(+) चिह्न लेने पर:</strong> <span class="mono">x = (8 + 2) / 2 = 10 / 2 = 5</span><br>
+              <strong>(−) चिह्न लेने पर:</strong> <span class="mono">x = (8 − 2) / 2 = 6 / 2 = 3</span>
+            </p>
+          </div>
+
+          <div class="method-panel" id="panel-factor" role="tabpanel" hidden>
+            <p>
+              मध्य पद <span class="mono">−8x</span> को दो ऐसे भागों में तोड़ते हैं जिनका योग <span class="mono">−8</span> और गुणनफल <span class="mono">15</span> हो (<span class="mono">−5</span> और <span class="mono">−3</span>):
+            </p>
+            <div class="math-display">
+              $$x^2 - 5x - 3x + 15 = 0 \implies x(x - 5) - 3(x - 5) = 0 \implies (x - 5)(x - 3) = 0$$
+            </div>
+            <p>
+              अतः <span class="mono">x − 5 = 0</span> से <strong><span class="mono">x = 5</span></strong> और <span class="mono">x − 3 = 0</span> से <strong><span class="mono">x = 3</span></strong> प्राप्त होता है।
+            </p>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Pedagogical Pitfall Callout directly from source transcript -->
+    <aside class="pitfall-callout prose-col">
+      <h3 class="pitfall-title">सावधानी बिंदु: 11² को 121 की जगह 212 लिखने की आम भूल से बचें</h3>
+      <p>
+        प्रसार करते समय अंक पलटने जैसी छोटी मानवीय चूक पूरा समीकरण बिगाड़ सकती है — जैसा कि मूल व्याख्या में <span class="mono">11² = 121</span> को जल्दबाज़ी में <span class="mono">212</span> लिखने पर हुआ था, जिससे <span class="mono">5x² − 40x + 166 = 0</span> आ गया और <span class="mono">5</span> कॉमन नहीं निकल पा रहा था।
+      </p>
+      <p style="margin-bottom: 0;">
+        <strong>जांच की आदत:</strong> जब अचर पद में सभी गुणांकों का उभयनिष्ठ गुणनखंड (<span class="mono">5</span>) न मिले, तो तुरंत <span class="mono">(2x − 11)²</span> के अचर पद <span class="mono">11 × 11 = 121</span> की पुनः जांच करें। सही मान <span class="mono">121 + 4 − 50 = 75</span> सीधे <span class="mono">5</span> से विभाजित होता है।
+      </p>
+    </aside>
+  </section>
+
+  <!-- Section 4: Verification Table & Concept Check -->
+  <section class="narrative-section reveal" id="sec-verify">
+    <div class="prose-col">
+      <p class="section-tag">भाग 04 · उत्तरों का सत्यापन एवं अभ्यास</p>
+      <h2>प्राप्त दोनों मानों (x = 5 और x = 3) की सीधी जाँच</h2>
+      <p>
+        अंतिम उत्तरों को केंद्र के निर्देशांक <span class="mono">O(x − 7, 2x)</span> में रखकर यह सुनिश्चित किया जा सकता है कि दोनों स्थितियों में बिंदु <span class="mono">A(−9, 11)</span> से दूरी ठीक <span class="mono">5√2</span> इकाई ही आती है। तुलना के लिए मध्य बिंदु <span class="mono">x = 4</span> को भी तालिका में रखा गया है।
+      </p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>x का मान</th>
+            <th>केंद्र O(x − 7, 2x)</th>
+            <th class="num">x₁ − x₂</th>
+            <th class="num">y₁ − y₂</th>
+            <th class="num">OA² = (Δx)² + (Δy)²</th>
+            <th class="num">दूरी OA</th>
+            <th>निष्कर्ष</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="is-solution">
+            <td class="mono-cell">x = 3</td>
+            <td class="mono-cell">O₂(−4, 6)</td>
+            <td class="num">5</td>
+            <td class="num">−5</td>
+            <td class="num">25 + 25 = 50</td>
+            <td class="num">√50 = 5√2</td>
+            <td><span class="badge-inline is-pass">मान्य हल</span></td>
+          </tr>
+          <tr>
+            <td class="mono-cell">x = 4</td>
+            <td class="mono-cell">O(−3, 8)</td>
+            <td class="num">6</td>
+            <td class="num">−3</td>
+            <td class="num">36 + 9 = 45</td>
+            <td class="num">√45 ≈ 6.71</td>
+            <td><span class="badge-inline">त्रिज्या से कम</span></td>
+          </tr>
+          <tr class="is-solution">
+            <td class="mono-cell">x = 5</td>
+            <td class="mono-cell">O₁(−2, 10)</td>
+            <td class="num">7</td>
+            <td class="num">−1</td>
+            <td class="num">49 + 1 = 50</td>
+            <td class="num">√50 = 5√2</td>
+            <td><span class="badge-inline is-pass">मान्य हल</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="source">सत्यापन: x = 3 पर O₂(−4, 6) और x = 5 पर O₁(−2, 10) दोनों से बिंदु A(−9, 11) की दूरी √50 = 5√2 इकाई है।</p>
+
+    <!-- 3-Question Concept Check -->
+    <div class="prose-col" style="margin-top: var(--space-xl);">
+      <h3>स्वयं जांचें: इस हल के तीन महत्वपूर्ण मोड़</h3>
+      <p>
+        नीचे दिए गए तीन छोटे प्रश्नों का उत्तर देकर जाँचें कि चिह्नों और सूत्र के मुख्य बिंदु स्पष्ट हुए या नहीं।
+      </p>
+
+      <div class="quiz-list" id="quiz-list">
+        <!-- Q1 -->
+        <div class="quiz-card" data-q="0">
+          <p class="quiz-question">1. यदि x₁ = x − 7 और x₂ = −9 हो, तो (x₁ − x₂) का मान क्या होगा?</p>
+          <div class="quiz-options">
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(0, 0)">x − 16</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(0, 1)">x + 2</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(0, 2)">x − 2</button>
+          </div>
+          <div class="quiz-feedback" id="q-fb-0" hidden></div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="quiz-card" data-q="1">
+          <p class="quiz-question">2. दोनों पक्षों का वर्ग करने पर त्रिज्या (5√2)² का मान कितना होगा?</p>
+          <div class="quiz-options">
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(1, 0)">20</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(1, 1)">25</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(1, 2)">50</button>
+          </div>
+          <div class="quiz-feedback" id="q-fb-1" hidden></div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="quiz-card" data-q="2">
+          <p class="quiz-question">3. गुणनखंड विधि से x² − 8x + 15 = 0 हल करने पर −8x को किन दो पदों में तोड़ा जाएगा?</p>
+          <div class="quiz-options">
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(2, 0)">−5x और −3x</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(2, 1)">−6x और −2x</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(2, 2)">+5x और +3x</button>
+          </div>
+          <div class="quiz-feedback" id="q-fb-2" hidden></div>
+        </div>
+      </div>
+
+      <div class="quiz-summary">
+        <p class="mono" id="quiz-score-text" style="margin: 0; font-size: var(--label-size); color: var(--on-surface-variant);">
+          प्रगति: 0 / 3 प्रश्न जाँचे गए
+        </p>
+        <button type="button" class="btn" id="quiz-reset-btn" onclick="resetQuiz(this)">सभी उत्तर रीसेट करें</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Source Attribution Footer -->
+  <footer class="article-footer prose-col">
+    <p class="source">
+      <strong>स्रोत संदर्भ:</strong> यह संवादात्मक व्याख्या यूट्यूब चैनल <em>slevelcc</em> पर प्रकाशित वीडियो <em>"दूरी सूत्र से वृत्त के केंद्र में x का मान कैसे निकालें?"</em> के गणितीय प्रश्न, चरणबद्ध हल, द्विघात सूत्र व गुणनखंड विधि तथा गणना-जांच विवरण पर आधारित है।
+    </p>
+  </footer>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+<script>
+// Core mathematical constants from source
+const TARGET_R = Math.SQRT2 * 5; // 5 * sqrt(2) ≈ 7.0710678
+const TARGET_R_SQ = 50;
+const POINT_A = { x: -9, y: 11 };
+
+// State
+let currentX = 5;
+let stepMode = 'all';
+let currentStep = 1;
+const TOTAL_STEPS = 6;
+
+const quizData = [
+  {
+    correctIndex: 1,
+    correctMsg: `सही उत्तर! (x − 7) − (−9) = x − 7 + 9 = x + 2 होता है। दो ऋण चिह्न मिलकर धन बनाते हैं।`,
+    wrongMsg: `ध्यान दें: (x − 7) में से −9 घटाने पर दो ऋण चिह्न आते हैं — (x − 7) − (−9) = x − 7 + 9 = x + 2 होगा।`
+  },
+  {
+    correctIndex: 2,
+    correctMsg: `बिल्कुल सही! (5√2)² = 5² × (√2)² = 25 × 2 = 50 होता है।`,
+    wrongMsg: `पुनः गणना करें: 5 का वर्ग 25 और √2 का वर्ग 2 होता है, इसलिए 25 × 2 = 50 प्राप्त होगा।`
+  },
+  {
+    correctIndex: 0,
+    correctMsg: `सटीक! (−5) + (−3) = −8 और (−5) × (−3) = +15 होता है, जिससे x = 5 और x = 3 मिलते हैं।`,
+    wrongMsg: `ऐसे दो अंक चाहिए जिनका योग −8 और गुणनफल +15 हो — यह केवल −5 और −3 से संभव है।`
+  }
+];
+const quizAnswered = [null, null, null];
+
+// SVG helper
+function svgEl(tag, attrs, textContent) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  if (attrs) {
+    Object.keys(attrs).forEach(function (k) {
+      el.setAttribute(k, String(attrs[k]));
+    });
+  }
+  if (textContent !== undefined) {
+    el.textContent = textContent;
+  }
+  return el;
+}
+
+// Coordinate plane mapping: X in [-14, 10], Y in [-2, 20], 22 px per unit
+// viewBox 640 x 560 -> plot rect x:[64..592] (w=528), y:[32..516] (h=484)
+const GEO_X_MIN = -14;
+const GEO_X_MAX = 10;
+const GEO_Y_MIN = -2;
+const GEO_Y_MAX = 20;
+const GEO_LEFT = 64;
+const GEO_TOP = 32;
+const GEO_SCALE = 22;
+
+function toGeoX(mx) {
+  return GEO_LEFT + (mx - GEO_X_MIN) * GEO_SCALE;
+}
+function toGeoY(my) {
+  return GEO_TOP + (GEO_Y_MAX - my) * GEO_SCALE;
+}
+
+function initGeoPlaneStatic() {
+  const gridG = document.getElementById('geo-grid');
+  const axesG = document.getElementById('geo-axes');
+  if (!gridG || !axesG) return;
+
+  gridG.innerHTML = '';
+  axesG.innerHTML = '';
+
+  const rightPx = toGeoX(GEO_X_MAX);
+  const bottomPx = toGeoY(GEO_Y_MIN);
+
+  // Vertical gridlines every 2 units
+  for (let x = GEO_X_MIN; x <= GEO_X_MAX; x += 2) {
+    const px = toGeoX(x);
+    gridG.appendChild(svgEl('line', {
+      x1: px, y1: GEO_TOP, x2: px, y2: bottomPx,
+      class: x === 0 ? 'axis-line' : 'gridline'
+    }));
+    axesG.appendChild(svgEl('text', {
+      x: px, y: bottomPx + 18,
+      'text-anchor': 'middle',
+      class: 'axis-tick'
+    }, String(x)));
+  }
+
+  // Horizontal gridlines every 2 units
+  for (let y = GEO_Y_MIN; y <= GEO_Y_MAX; y += 2) {
+    const py = toGeoY(y);
+    gridG.appendChild(svgEl('line', {
+      x1: GEO_LEFT, y1: py, x2: rightPx, y2: py,
+      class: y === 0 ? 'axis-line' : 'gridline'
+    }));
+    axesG.appendChild(svgEl('text', {
+      x: GEO_LEFT - 10, y: py + 4,
+      'text-anchor': 'end',
+      class: 'axis-tick'
+    }, String(y)));
+  }
+
+  // Axis unit labels
+  axesG.appendChild(svgEl('text', {
+    x: rightPx, y: bottomPx + 36,
+    'text-anchor': 'end',
+    class: 'axis-tick'
+  }, `X-अक्ष (केंद्र x₀ = x − 7)`));
+
+  axesG.appendChild(svgEl('text', {
+    x: GEO_LEFT, y: GEO_TOP - 12,
+    'text-anchor': 'start',
+    class: 'axis-tick'
+  }, `Y-अक्ष (केंद्र y₀ = 2x)`));
+}
+
+function renderGeoPlane(xVal) {
+  const shapesG = document.getElementById('geo-shapes');
+  const labelsG = document.getElementById('geo-labels');
+  if (!shapesG || !labelsG) return;
+
+  shapesG.innerHTML = '';
+  labelsG.innerHTML = '';
+
+  const cx = xVal - 7;
+  const cy = 2 * xVal;
+  const dx = cx - POINT_A.x;
+  const dy = cy - POINT_A.y;
+  const distSq = dx * dx + dy * dy;
+  const dist = Math.sqrt(distSq);
+  const isMatch = Math.abs(dist - TARGET_R) < 0.08;
+
+  const axPx = toGeoX(POINT_A.x);
+  const ayPx = toGeoY(POINT_A.y);
+  const cxPx = toGeoX(cx);
+  const cyPx = toGeoY(cy);
+  const targetRadiusPx = TARGET_R * GEO_SCALE;
+
+  // 1. Locus line of centers O(t-7, 2t) for t in [-1, 9]
+  shapesG.appendChild(svgEl('line', {
+    x1: toGeoX(-1 - 7), y1: toGeoY(-2),
+    x2: toGeoX(9 - 7), y2: toGeoY(18),
+    class: 'series-context',
+    'stroke-dasharray': '5 4'
+  }));
+
+  // 2. Reference circle centered at A with radius 5*sqrt(2) showing where valid centers must lie
+  shapesG.appendChild(svgEl('circle', {
+    cx: axPx, cy: ayPx, r: targetRadiusPx,
+    fill: 'none',
+    stroke: 'var(--data-context)',
+    'stroke-width': '1.2',
+    'stroke-dasharray': '3 4'
+  }));
+
+  // 3. Static markers for the two exact solutions O2(-4, 6) at x=3 and O1(-2, 10) at x=5
+  const o2x = toGeoX(-4);
+  const o2y = toGeoY(6);
+  const o1x = toGeoX(-2);
+  const o1y = toGeoY(10);
+
+  shapesG.appendChild(svgEl('circle', {
+    cx: o2x, cy: o2y, r: 4.5,
+    fill: 'var(--background)',
+    stroke: 'var(--secondary)',
+    'stroke-width': '2'
+  }));
+  shapesG.appendChild(svgEl('circle', {
+    cx: o1x, cy: o1y, r: 4.5,
+    fill: 'var(--background)',
+    stroke: 'var(--secondary)',
+    'stroke-width': '2'
+  }));
+
+  // 4. Active Circle with center O(x-7, 2x) and target radius r = 5*sqrt(2)
+  shapesG.appendChild(svgEl('circle', {
+    cx: cxPx, cy: cyPx, r: targetRadiusPx,
+    fill: isMatch ? 'color-mix(in srgb, var(--positive) 6%, transparent)' : 'color-mix(in srgb, var(--data-2) 4%, transparent)',
+    stroke: isMatch ? 'var(--positive)' : 'var(--data-2)',
+    'stroke-width': isMatch ? '2.8' : '2'
+  }));
+
+  // 5. Distance segment OA in story orange (or positive green on match)
+  shapesG.appendChild(svgEl('line', {
+    x1: cxPx, y1: cyPx, x2: axPx, y2: ayPx,
+    stroke: isMatch ? 'var(--positive)' : 'var(--data-1)',
+    'stroke-width': '3',
+    'stroke-linecap': 'round'
+  }));
+
+  // 6. Fixed point A(-9, 11)
+  shapesG.appendChild(svgEl('circle', {
+    cx: axPx, cy: ayPx, r: 6,
+    fill: 'var(--on-surface)',
+    stroke: 'var(--background)',
+    'stroke-width': '2'
+  }));
+
+  // 7. Movable center O
+  shapesG.appendChild(svgEl('circle', {
+    cx: cxPx, cy: cyPx, r: 6.5,
+    fill: isMatch ? 'var(--positive)' : 'var(--data-1)',
+    stroke: 'var(--background)',
+    'stroke-width': '2'
+  }));
+
+  // Direct Labels (inside labelsG so never clipped strangely, positioned cleanly)
+  labelsG.appendChild(svgEl('text', {
+    x: axPx - 10, y: ayPx - 12,
+    'text-anchor': 'end',
+    class: 'label-ink'
+  }, `A(−9, 11)`));
+
+  // Label O1 and O2 subtly when current O isn't right on top of them
+  if (Math.abs(xVal - 3) > 0.35) {
+    labelsG.appendChild(svgEl('text', {
+      x: o2x + 10, y: o2y + 4,
+      'text-anchor': 'start',
+      class: 'label-compare'
+    }, `O₂(−4, 6) [x=3]`));
+  }
+  if (Math.abs(xVal - 5) > 0.35) {
+    labelsG.appendChild(svgEl('text', {
+      x: o1x + 10, y: o1y + 4,
+      'text-anchor': 'start',
+      class: 'label-compare'
+    }, `O₁(−2, 10) [x=5]`));
+  }
+
+  // Dynamic Center O label
+  const oLabelText = `O(${cx.toFixed(1)}, ${cy.toFixed(1)})`;
+  labelsG.appendChild(svgEl('text', {
+    x: cxPx + 12, y: cyPx - 10,
+    'text-anchor': 'start',
+    class: isMatch ? 'label-positive' : 'label-story'
+  }, oLabelText));
+
+  // Midpoint label for OA segment
+  const midX = (cxPx + axPx) / 2;
+  const midY = (cyPx + ayPx) / 2;
+  labelsG.appendChild(svgEl('text', {
+    x: midX, y: midY + 18,
+    'text-anchor': 'middle',
+    class: isMatch ? 'label-positive' : 'label-story'
+  }, isMatch ? `OA = 5√2 (≈ 7.07)` : `OA ≈ ${dist.toFixed(2)}`));
+
+  // Context line direct label
+  labelsG.appendChild(svgEl('text', {
+    x: toGeoX(-0.2), y: toGeoY(14.5),
+    'text-anchor': 'start',
+    class: 'axis-tick'
+  }, `केंद्र पथ: (x−7, 2x)`));
+}
+
+// Curve SVG mapping: x in [0, 8], y (OA) in [5.5, 12]
+const CURVE_LEFT = 64;
+const CURVE_RIGHT = 716;
+const CURVE_TOP = 28;
+const CURVE_BOTTOM = 264;
+const CURVE_X_MIN = 0;
+const CURVE_X_MAX = 8;
+const CURVE_Y_MIN = 5.5;
+const CURVE_Y_MAX = 12.0;
+
+function toCurveX(xv) {
+  return CURVE_LEFT + ((xv - CURVE_X_MIN) / (CURVE_X_MAX - CURVE_X_MIN)) * (CURVE_RIGHT - CURVE_LEFT);
+}
+function toCurveY(yv) {
+  return CURVE_BOTTOM - ((yv - CURVE_Y_MIN) / (CURVE_Y_MAX - CURVE_Y_MIN)) * (CURVE_BOTTOM - CURVE_TOP);
+}
+function calcDist(xv) {
+  return Math.sqrt(5 * xv * xv - 40 * xv + 125);
+}
+
+function initCurveStatic() {
+  const gridG = document.getElementById('curve-grid');
+  const axesG = document.getElementById('curve-axes');
+  const seriesG = document.getElementById('curve-series');
+  const annG = document.getElementById('curve-annotations');
+  if (!gridG || !axesG || !seriesG || !annG) return;
+
+  gridG.innerHTML = '';
+  axesG.innerHTML = '';
+  seriesG.innerHTML = '';
+  annG.innerHTML = '';
+
+  // Horizontal dashed gridlines
+  [6, 7, 8, 9, 10, 11].forEach(function (yv) {
+    const py = toCurveY(yv);
+    gridG.appendChild(svgEl('line', {
+      x1: CURVE_LEFT, y1: py, x2: CURVE_RIGHT, y2: py,
+      class: 'gridline'
+    }));
+    axesG.appendChild(svgEl('text', {
+      x: CURVE_LEFT - 10, y: py + 4,
+      'text-anchor': 'end',
+      class: 'axis-tick'
+    }, String(yv)));
+  });
+
+  // Solid baseline at bottom
+  axesG.appendChild(svgEl('line', {
+    x1: CURVE_LEFT, y1: CURVE_BOTTOM, x2: CURVE_RIGHT, y2: CURVE_BOTTOM,
+    class: 'baseline'
+  }));
+
+  // X ticks 0..8
+  for (let xv = 0; xv <= 8; xv += 1) {
+    const px = toCurveX(xv);
+    axesG.appendChild(svgEl('line', {
+      x1: px, y1: CURVE_BOTTOM, x2: px, y2: CURVE_BOTTOM + 5,
+      class: 'baseline'
+    }));
+    axesG.appendChild(svgEl('text', {
+      x: px, y: CURVE_BOTTOM + 20,
+      'text-anchor': 'middle',
+      class: 'axis-tick'
+    }, `x = ${xv}`));
+  }
+
+  // Target radius horizontal line r = 5*sqrt(2)
+  const targetY = toCurveY(TARGET_R);
+  seriesG.appendChild(svgEl('line', {
+    x1: CURVE_LEFT, y1: targetY, x2: CURVE_RIGHT, y2: targetY,
+    class: 'series-compare',
+    'stroke-dasharray': '6 4'
+  }));
+  annG.appendChild(svgEl('text', {
+    x: CURVE_RIGHT, y: targetY - 8,
+    'text-anchor': 'end',
+    class: 'label-compare'
+  }, `लक्ष्य त्रिज्या r = 5√2 (≈ 7.071)`));
+
+  // Parabolic OA(x) curve
+  let dPath = '';
+  const steps = 80;
+  for (let i = 0; i <= steps; i += 1) {
+    const xv = (i / steps) * 8;
+    const yv = calcDist(xv);
+    const px = toCurveX(xv).toFixed(2);
+    const py = toCurveY(yv).toFixed(2);
+    dPath += (i === 0 ? `M ${px} ${py}` : ` L ${px} ${py}`);
+  }
+  seriesG.appendChild(svgEl('path', {
+    d: dPath,
+    class: 'series-story'
+  }));
+
+  // Direct label at curve end (x = 8)
+  annG.appendChild(svgEl('text', {
+    x: toCurveX(8) - 4, y: toCurveY(calcDist(8)) - 10,
+    'text-anchor': 'end',
+    class: 'label-story'
+  }, `दूरी वक्र OA(x)`));
+
+  // Annotated key points: x = 3, x = 4 (min), x = 5
+  const x3Px = toCurveX(3);
+  const x5Px = toCurveX(5);
+  const x4Px = toCurveX(4);
+  const y4Px = toCurveY(Math.sqrt(45));
+
+  // x = 3 intersection dot & leader
+  seriesG.appendChild(svgEl('circle', {
+    cx: x3Px, cy: targetY, r: 5,
+    fill: 'var(--positive)', stroke: 'var(--background)', 'stroke-width': '2'
+  }));
+  annG.appendChild(svgEl('line', {
+    x1: x3Px, y1: targetY - 6, x2: x3Px - 28, y2: targetY - 34,
+    class: 'leader-line'
+  }));
+  annG.appendChild(svgEl('text', {
+    x: x3Px - 32, y: targetY - 38,
+    'text-anchor': 'end',
+    class: 'label-positive'
+  }, `हल #2: x = 3`));
+
+  // x = 5 intersection dot & leader
+  seriesG.appendChild(svgEl('circle', {
+    cx: x5Px, cy: targetY, r: 5,
+    fill: 'var(--positive)', stroke: 'var(--background)', 'stroke-width': '2'
+  }));
+  annG.appendChild(svgEl('line', {
+    x1: x5Px, y1: targetY - 6, x2: x5Px + 28, y2: targetY - 34,
+    class: 'leader-line'
+  }));
+  annG.appendChild(svgEl('text', {
+    x: x5Px + 32, y: targetY - 38,
+    'text-anchor': 'start',
+    class: 'label-positive'
+  }, `हल #1: x = 5`));
+
+  // x = 4 vertex minimum
+  seriesG.appendChild(svgEl('circle', {
+    cx: x4Px, cy: y4Px, r: 4,
+    fill: 'var(--on-surface)'
+  }));
+  annG.appendChild(svgEl('text', {
+    x: x4Px, y: y4Px + 20,
+    'text-anchor': 'middle',
+    class: 'label-ink'
+  }, `न्यूनतम (x = 4, OA = √45 ≈ 6.71)`));
+
+  // Clickable transparent overlay on curve SVG so user can click anywhere to set x
+  const curveSvg = document.getElementById('curve-svg');
+  if (curveSvg) {
+    curveSvg.style.cursor = 'pointer';
+    curveSvg.addEventListener('click', function (evt) {
+      const rect = curveSvg.getBoundingClientRect();
+      if (!rect.width) return;
+      const svgX = ((evt.clientX - rect.left) / rect.width) * 760;
+      const rawX = ((svgX - CURVE_LEFT) / (CURVE_RIGHT - CURVE_LEFT)) * 8;
+      const clamped = Math.max(0, Math.min(8, Math.round(rawX * 10) / 10));
+      setXValue(clamped);
+    });
+  }
+}
+
+function renderCurveCursor(xVal) {
+  const cursorG = document.getElementById('curve-cursor');
+  if (!cursorG) return;
+  cursorG.innerHTML = '';
+
+  const px = toCurveX(xVal);
+  const dist = calcDist(xVal);
+  const py = toCurveY(dist);
+  const isMatch = Math.abs(dist - TARGET_R) < 0.08;
+
+  cursorG.appendChild(svgEl('line', {
+    x1: px, y1: py, x2: px, y2: CURVE_BOTTOM,
+    stroke: isMatch ? 'var(--positive)' : 'var(--data-1)',
+    'stroke-width': '1.5',
+    'stroke-dasharray': '3 3'
+  }));
+  cursorG.appendChild(svgEl('circle', {
+    cx: px, cy: py, r: 6.5,
+    fill: isMatch ? 'var(--positive)' : 'var(--data-1)',
+    stroke: 'var(--background)',
+    'stroke-width': '2'
+  }));
+}
+
+function updateStatsAndStatus(xVal) {
+  const cx = xVal - 7;
+  const cy = 2 * xVal;
+  const dx = cx - POINT_A.x;
+  const dy = cy - POINT_A.y;
+  const distSq = dx * dx + dy * dy;
+  const dist = Math.sqrt(distSq);
+  const diff = Math.abs(dist - TARGET_R);
+  const isMatch = diff < 0.08;
+
+  const badge = document.getElementById('x-readout-badge');
+  if (badge) badge.textContent = `x = ${xVal.toFixed(1)}`;
+
+  const statCenter = document.getElementById('stat-center');
+  if (statCenter) statCenter.textContent = `(${cx.toFixed(1)}, ${cy.toFixed(1)})`;
+
+  const statDist = document.getElementById('stat-dist');
+  if (statDist) statDist.textContent = `${dist.toFixed(3)} इकाई`;
+
+  const statDistSq = document.getElementById('stat-dist-sq');
+  if (statDistSq) {
+    statDistSq.textContent = `OA² = ${distSq.toFixed(2)} (लक्ष्य r² = 50)`;
+    statDistSq.className = isMatch ? 'stat-delta is-match' : 'stat-delta';
+  }
+
+  const statBar = document.getElementById('stat-dist-bar');
+  if (statBar) {
+    const pct = Math.min(100, Math.max(8, (dist / 11.2) * 100));
+    statBar.style.width = `${pct.toFixed(1)}%`;
+    statBar.className = isMatch ? 'is-match' : '';
+  }
+
+  const statDiff = document.getElementById('stat-diff');
+  if (statDiff) statDiff.textContent = diff.toFixed(3);
+
+  const statMatchNote = document.getElementById('stat-match-note');
+  if (statMatchNote) {
+    statMatchNote.textContent = isMatch
+      ? `सटीक वृत्त मिलान`
+      : (dist < TARGET_R ? `लक्ष्य से छोटा (${(TARGET_R - dist).toFixed(2)} कम)` : `लक्ष्य से बड़ा (${(dist - TARGET_R).toFixed(2)} अधिक)`);
+    statMatchNote.className = isMatch ? 'stat-delta is-match' : 'stat-delta';
+  }
+
+  const statusBox = document.getElementById('geo-status');
+  if (statusBox) {
+    statusBox.className = isMatch ? 'status-banner is-match' : 'status-banner';
+    if (isMatch) {
+      statusBox.innerHTML = `<strong>समीकरण संतुष्ट:</strong> x = ${xVal.toFixed(1)} पर केंद्र O(${cx.toFixed(1)}, ${cy.toFixed(1)}) से बिंदु A(−9, 11) की दूरी ठीक 5√2 (7.071) इकाई है।`;
+    } else {
+      statusBox.innerHTML = `<strong>मिलान नहीं:</strong> x = ${xVal.toFixed(1)} पर दूरी OA ≈ ${dist.toFixed(3)} इकाई है, जो त्रिज्या 5√2 (7.071) के बराबर नहीं है।`;
+    }
+  }
+
+  const calcBox = document.getElementById('live-distance-calc');
+  if (calcBox) {
+    const dxStr = dx >= 0 ? `${dx.toFixed(1)}` : `(${dx.toFixed(1)})`;
+    const dyStr = dy >= 0 ? `${dy.toFixed(1)}` : `(${dy.toFixed(1)})`;
+    calcBox.textContent = `OA = √[${dxStr}² + ${dyStr}²] = √[${distSq.toFixed(2)}] ≈ ${dist.toFixed(3)}`;
+  }
+
+  // Update preset button active states
+  const p3 = document.getElementById('preset-3');
+  const p4 = document.getElementById('preset-4');
+  const p5 = document.getElementById('preset-5');
+  if (p3) p3.classList.toggle('is-active', Math.abs(xVal - 3) < 0.05);
+  if (p4) p4.classList.toggle('is-active', Math.abs(xVal - 4) < 0.05);
+  if (p5) p5.classList.toggle('is-active', Math.abs(xVal - 5) < 0.05);
+}
+
+// Dedicated dual-input handlers (prevent snap-back)
+function syncFromSlider(val) {
+  const num = parseFloat(val);
+  if (isNaN(num)) return;
+  currentX = Math.max(0, Math.min(8, num));
+  const numInput = document.getElementById('x-number');
+  if (numInput) numInput.value = currentX;
+  refreshExplorer();
+}
+
+function syncFromNumber(val) {
+  const num = parseFloat(val);
+  if (isNaN(num)) return;
+  currentX = Math.max(0, Math.min(8, num));
+  const slider = document.getElementById('x-slider');
+  if (slider) slider.value = currentX;
+  refreshExplorer();
+}
+
+function setXValue(val) {
+  currentX = Math.max(0, Math.min(8, val));
+  const slider = document.getElementById('x-slider');
+  const numInput = document.getElementById('x-number');
+  if (slider) slider.value = currentX;
+  if (numInput) numInput.value = currentX;
+  refreshExplorer();
+}
+
+function refreshExplorer() {
+  renderGeoPlane(currentX);
+  renderCurveCursor(currentX);
+  updateStatsAndStatus(currentX);
+}
+
+// Step-by-step derivation controls
+function setStepMode(mode) {
+  stepMode = mode;
+  const allBtn = document.getElementById('mode-all-btn');
+  const focusBtn = document.getElementById('mode-focus-btn');
+  const nav = document.getElementById('step-nav-controls');
+
+  if (allBtn) allBtn.classList.toggle('is-active', mode === 'all');
+  if (focusBtn) focusBtn.classList.toggle('is-active', mode === 'focus');
+  if (nav) nav.hidden = (mode === 'all');
+
+  updateStepsUI();
+}
+
+function moveStep(delta) {
+  currentStep = Math.max(1, Math.min(TOTAL_STEPS, currentStep + delta));
+  updateStepsUI();
+}
+
+function updateStepsUI() {
+  const items = document.querySelectorAll('#steps-list .step-item');
+  items.forEach(function (el) {
+    const s = parseInt(el.getAttribute('data-step'), 10);
+    if (stepMode === 'all') {
+      el.classList.remove('is-dimmed');
+      el.classList.toggle('is-current', s === 1);
+    } else {
+      el.classList.toggle('is-dimmed', s !== currentStep);
+      el.classList.toggle('is-current', s === currentStep);
+    }
+  });
+
+  const counter = document.getElementById('step-counter-text');
+  if (counter) counter.textContent = `चरण ${currentStep} / ${TOTAL_STEPS}`;
+
+  const prevBtn = document.getElementById('step-prev-btn');
+  const nextBtn = document.getElementById('step-next-btn');
+  if (prevBtn) prevBtn.disabled = currentStep <= 1;
+  if (nextBtn) nextBtn.disabled = currentStep >= TOTAL_STEPS;
+}
+
+// Method tabs inside Step 6
+function selectSolveMethod(method) {
+  const tabF = document.getElementById('tab-formula');
+  const tabFac = document.getElementById('tab-factor');
+  const panelF = document.getElementById('panel-formula');
+  const panelFac = document.getElementById('panel-factor');
+
+  const isFormula = method === 'formula';
+  if (tabF) {
+    tabF.classList.toggle('is-active', isFormula);
+    tabF.setAttribute('aria-selected', isFormula ? 'true' : 'false');
+  }
+  if (tabFac) {
+    tabFac.classList.toggle('is-active', !isFormula);
+    tabFac.setAttribute('aria-selected', !isFormula ? 'true' : 'false');
+  }
+  if (panelF) panelF.hidden = !isFormula;
+  if (panelFac) panelFac.hidden = isFormula;
+}
+
+// Concept Check Quiz
+function answerQuiz(qIdx, optIdx) {
+  const data = quizData[qIdx];
+  if (!data) return;
+  quizAnswered[qIdx] = optIdx;
+
+  const card = document.querySelector(`.quiz-card[data-q="${qIdx}"]`);
+  if (card) {
+    const btns = card.querySelectorAll('.quiz-opt');
+    btns.forEach(function (btn, idx) {
+      btn.classList.remove('is-correct', 'is-wrong');
+      if (idx === optIdx) {
+        btn.classList.add(idx === data.correctIndex ? 'is-correct' : 'is-wrong');
+      }
+    });
+  }
+
+  const fb = document.getElementById(`q-fb-${qIdx}`);
+  if (fb) {
+    const isCorrect = optIdx === data.correctIndex;
+    fb.hidden = false;
+    fb.className = isCorrect ? 'quiz-feedback is-correct' : 'quiz-feedback is-wrong';
+    fb.textContent = isCorrect ? data.correctMsg : data.wrongMsg;
+  }
+
+  updateQuizSummary();
+}
+
+function updateQuizSummary() {
+  let answeredCount = 0;
+  let correctCount = 0;
+  quizAnswered.forEach(function (ans, idx) {
+    if (ans !== null) {
+      answeredCount += 1;
+      if (ans === quizData[idx].correctIndex) correctCount += 1;
+    }
+  });
+  const scoreEl = document.getElementById('quiz-score-text');
+  if (scoreEl) {
+    scoreEl.textContent = `प्रगति: ${answeredCount} / 3 प्रश्न जाँचे गए (${correctCount} सही)`;
+  }
+}
+
+function resetQuiz(btn) {
+  if (btn && btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.textContent = `पुनः पुष्टि के लिए दोबारा क्लिक करें`;
+    return;
+  }
+  if (btn) {
+    btn.dataset.armed = 'false';
+    btn.textContent = `सभी उत्तर रीसेट करें`;
+  }
+  for (let i = 0; i < quizAnswered.length; i += 1) {
+    quizAnswered[i] = null;
+    const fb = document.getElementById(`q-fb-${i}`);
+    if (fb) {
+      fb.hidden = true;
+      fb.textContent = '';
+    }
+  }
+  document.querySelectorAll('.quiz-opt').forEach(function (opt) {
+    opt.classList.remove('is-correct', 'is-wrong');
+  });
+  updateQuizSummary();
+}
+
+// Scroll reveal observer
+function initRevealObserver() {
+  const els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('is-visible'); });
+    return;
+  }
+  const obs = new IntersectionObserver(function (entries, observer) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  els.forEach(function (el) { obs.observe(el); });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  initGeoPlaneStatic();
+  initCurveStatic();
+  refreshExplorer();
+  updateStepsUI();
+  initRevealObserver();
+
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false }
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</body>
+</html>

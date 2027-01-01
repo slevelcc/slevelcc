@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="figure">
+<title>द्विघात समीकरण और ट्रेन की चाल: x² − 10x − 2000 = 0 का संपूर्ण हल</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Roboto+Mono:wght@100..700&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Figure style tokens */
+  --background: #ffffff;
+  --surface-container-low: #f7f7f7;
+  --surface-container: #f2f2f2;
+  --surface-container-high: #ececec;
+
+  --on-surface: #121212;
+  --on-surface-variant: #5f5f5f;
+
+  --outline: #8a8a8a;
+  --outline-variant: #e3e3e3;
+
+  --primary: #121212;
+  --on-primary: #ffffff;
+  --primary-container: #e8e8e8;
+  --on-primary-container: #121212;
+  --secondary: #1f5fa8;
+  --tertiary: #b43c0b;
+  --error: #b42318;
+  --on-error: #ffffff;
+
+  --data-1: #e8590c;
+  --data-2: #2f6db5;
+  --data-3: #1b8a6b;
+  --data-4: #8e5bb5;
+  --data-context: #c4c4c4;
+
+  /* Non-Latin typography pairing: Devanagari listed first for Hindi clarity */
+  --font-headline: 'Noto Sans Devanagari', 'Schibsted Grotesk', sans-serif;
+  --font-body: 'Noto Serif Devanagari', 'Newsreader', serif;
+  --font-label: 'Roboto Mono', 'Noto Sans Devanagari', monospace;
+
+  --rounded: 0.25rem;
+  --rounded-lg: 0;
+  --rounded-full: 0.25rem;
+
+  --ink-rule: 1px solid var(--on-surface);
+  --hairline: 1px solid var(--outline-variant);
+  --grid-dash: 2 3;
+  --story-stroke: 3px;
+  --compare-stroke: 2px;
+  --context-stroke: 1.4px;
+  --bar-height: 6px;
+  --highlight-1: linear-gradient(transparent 58%, color-mix(in srgb, var(--data-1) 16%, var(--background)) 58%);
+  --highlight-2: linear-gradient(transparent 58%, color-mix(in srgb, var(--data-2) 16%, var(--background)) 58%);
+
+  /* 3. Shared foundation tokens */
+  --positive: #1b8a6b;
+  --warning: #b45309;
+  --focus: #121212;
+
+  /* Narrative type scale */
+  --display-size: clamp(2.15rem, 1.35rem + 3.2vw, 3.6rem);
+  --headline-size: clamp(1.55rem, 1.15rem + 1.5vw, 2.2rem);
+  --subhead-size: clamp(1.15rem, 1.02rem + 0.5vw, 1.375rem);
+  --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+  display: grid;
+  gap: var(--space-2xl);
+}
+.page-shell * { min-width: 0; }
+
+.prose-col {
+  max-width: 66ch;
+}
+
+/* Header & Masthead */
+.article-header {
+  border-top: 2px solid var(--on-surface);
+  padding-top: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+
+.kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--tertiary);
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.display-title {
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0;
+  margin: 0;
+  max-width: 24ch;
+}
+
+.deck {
+  font-family: var(--font-body);
+  font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+  color: var(--on-surface-variant);
+  line-height: 1.55;
+  margin: 0;
+  max-width: 58ch;
+}
+
+.equation-banner {
+  font-family: var(--font-label);
+  font-weight: 500;
+  color: var(--on-surface);
+  background: var(--surface-container-low);
+  border-left: 3px solid var(--data-1);
+  padding: var(--space-sm) var(--space-md);
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 1rem;
+  width: fit-content;
+  margin-top: var(--space-xs);
+}
+
+/* Ink-ruled Key Figures */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-sm);
+}
+
+.stat {
+  border-top: var(--ink-rule);
+  padding-top: var(--space-sm);
+  border-radius: var(--rounded-lg);
+}
+
+.stat-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-xs) 0;
+}
+
+.stat-value {
+  font-family: var(--font-label);
+  font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.85rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.stat-delta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--tertiary);
+  margin: var(--space-xs) 0 0 0;
+}
+.stat-delta--blue {
+  color: var(--secondary);
+}
+
+.stat-bar {
+  height: var(--bar-height);
+  background: var(--surface-container-high);
+  margin-top: var(--space-sm);
+}
+.stat-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--data-1);
+  transition: width var(--dur-long) var(--ease-out);
+}
+.stat-bar--blue > span {
+  background: var(--data-2);
+}
+
+/* Sections */
+.narrative-section {
+  display: grid;
+  gap: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: var(--hairline);
+}
+
+.section-header {
+  display: grid;
+  gap: var(--space-xs);
+  max-width: 66ch;
+}
+
+.section-kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  font-weight: 500;
+  margin: 0;
+}
+
+.section-title {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+}
+
+p {
+  margin: 0 0 var(--space-md) 0;
+}
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* Color-keyed highlights matching Figure rule #2 */
+.hl-1 {
+  background: var(--highlight-1);
+  color: var(--tertiary);
+  font-weight: 500;
+  padding: 0 2px;
+}
+.hl-2 {
+  background: var(--highlight-2);
+  color: var(--secondary);
+  font-weight: 500;
+  padding: 0 2px;
+}
+
+.mono-inline {
+  font-family: var(--font-label);
+  font-size: 0.92em;
+  font-variant-numeric: tabular-nums;
+  background: var(--surface-container);
+  padding: 1px 5px;
+  border-radius: var(--rounded);
+}
+
+/* Math formatting */
+.math-card {
+  border-top: var(--ink-rule);
+  border-bottom: var(--hairline);
+  padding: var(--space-md) 0;
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  font-family: var(--font-label);
+  font-size: 0.92em;
+  line-height: 1.15;
+}
+.frac > span:first-child {
+  border-bottom: 1.5px solid var(--on-surface);
+  padding: 0 4px 2px 4px;
+}
+.frac > span:last-child {
+  padding: 2px 4px 0 4px;
+}
+
+/* Interactive Panels */
+.figure-panel {
+  background: var(--background);
+  border-top: 2px solid var(--on-surface);
+  border-bottom: var(--hairline);
+  padding: var(--space-lg) 0;
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.controls-bar {
+  background: var(--surface-container-low);
+  padding: var(--space-md) var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  align-items: end;
+}
+
+.field-group {
+  display: grid;
+  gap: var(--space-xs);
+  min-width: 180px;
+  flex: 1 1 200px;
+}
+
+.field-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--on-surface);
+}
+
+.field-hint {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+.slider-pair {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+input[type="range"] {
+  flex: 1 1 auto;
+  accent-color: var(--data-1);
+  min-height: 44px;
+  cursor: pointer;
+}
+
+input[type="number"] {
+  width: 92px;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded);
+  background: var(--background);
+  font-family: var(--font-label);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+input[type="number"]:focus-visible {
+  border-color: var(--on-surface);
+}
+
+/* Buttons & Chips */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.btn {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  border: 1px solid var(--on-surface);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.btn-primary:hover {
+  background: var(--on-surface-variant);
+  border-color: var(--on-surface-variant);
+}
+
+.btn-secondary {
+  background: var(--background);
+  color: var(--on-surface);
+  border-color: var(--outline);
+}
+.btn-secondary:hover {
+  background: var(--surface-container-low);
+  border-color: var(--on-surface);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.chip {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  min-height: 38px;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded-full);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.chip:hover {
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+}
+.chip.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+/* Race Track SVG Container */
+.track-viz-wrap {
+  width: 100%;
+  min-height: 180px;
+}
+
+.live-readout-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.match-banner {
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container-low);
+  border-left: 3px solid var(--outline);
+  color: var(--on-surface);
+}
+.match-banner.is-exact {
+  border-left-color: var(--positive);
+  color: var(--positive);
+  font-weight: 500;
+}
+
+/* Chart Containers */
+.chart-block {
+  display: grid;
+  gap: var(--space-xs);
+}
+.chart-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  margin: 0;
+}
+.chart-sub, .source {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+.chart-svg-wrap {
+  width: 100%;
+  min-height: 300px;
+}
+.chart-svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* SVG Typography & Strokes */
+.gridline {
+  stroke: var(--outline-variant);
+  stroke-width: 1;
+  stroke-dasharray: var(--grid-dash);
+}
+.baseline {
+  stroke: var(--on-surface);
+  stroke-width: 1.25;
+}
+.axis-tick {
+  font-family: var(--font-label);
+  font-size: 11px;
+  fill: var(--on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+.series-context {
+  stroke: var(--data-context);
+  stroke-width: var(--context-stroke);
+  fill: none;
+}
+.series-compare {
+  stroke: var(--data-2);
+  stroke-width: var(--compare-stroke);
+  fill: none;
+  stroke-linejoin: round;
+}
+.series-story {
+  stroke: var(--data-1);
+  stroke-width: var(--story-stroke);
+  fill: none;
+  stroke-linejoin: round;
+}
+.series-story-end {
+  fill: var(--data-1);
+}
+.label-story {
+  fill: var(--tertiary);
+  font-family: var(--font-label);
+  font-size: 12px;
+  font-weight: 500;
+}
+.label-compare {
+  fill: var(--secondary);
+  font-family: var(--font-label);
+  font-size: 12px;
+  font-weight: 500;
+}
+.annotation-text {
+  fill: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.annotation-leader {
+  stroke: var(--on-surface);
+  stroke-width: 1;
+}
+
+/* Step-by-Step Derivation Explorer */
+.stepper-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.step-nav-list {
+  display: grid;
+  border-top: var(--ink-rule);
+}
+
+.step-nav-btn {
+  text-align: left;
+  background: var(--background);
+  border: none;
+  border-bottom: var(--hairline);
+  padding: var(--space-sm) var(--space-sm);
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: var(--space-sm);
+  align-items: baseline;
+  min-height: 44px;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.step-nav-btn:hover {
+  background: var(--surface-container-low);
+}
+.step-nav-btn.is-active {
+  background: var(--surface-container-low);
+  border-left: 3px solid var(--data-1);
+}
+.step-num {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+.step-nav-btn.is-active .step-num {
+  color: var(--tertiary);
+}
+.step-nav-title {
+  font-family: var(--font-headline);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.step-stage {
+  background: var(--surface-container-low);
+  border-top: 2px solid var(--on-surface);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+.step-equation-display {
+  font-family: var(--font-label);
+  font-size: clamp(1.1rem, 0.95rem + 0.6vw, 1.45rem);
+  font-weight: 500;
+  background: var(--background);
+  border: var(--hairline);
+  padding: var(--space-md);
+  line-height: 1.7;
+  overflow-x: auto;
+}
+.step-explanation {
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  color: var(--on-surface);
+}
+.step-why {
+  font-family: var(--font-label);
+  font-size: 0.85rem;
+  color: var(--on-surface-variant);
+  border-top: var(--hairline);
+  padding-top: var(--space-sm);
+}
+
+/* Prime Factorization Workbench */
+.factor-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.ladder-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-label);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+.ladder-table th {
+  text-align: left;
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  border-bottom: var(--ink-rule);
+  padding: var(--space-xs) var(--space-sm);
+  font-weight: 500;
+}
+.ladder-table td {
+  padding: var(--space-xs) var(--space-sm);
+  border-bottom: var(--hairline);
+}
+.ladder-table td.num {
+  text-align: right;
+  font-weight: 500;
+}
+.ladder-divisor {
+  color: var(--tertiary);
+  font-weight: 700;
+}
+
+.grouper-box {
+  background: var(--surface-container-low);
+  border-top: 2px solid var(--on-surface);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+
+.group-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.group-zone {
+  background: var(--background);
+  border: 1px solid var(--outline-variant);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-sm);
+  align-content: start;
+}
+.group-zone--a {
+  border-top: 3px solid var(--data-1);
+}
+.group-zone--b {
+  border-top: 3px solid var(--data-2);
+}
+
+.group-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+.group-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.group-prod {
+  font-family: var(--font-label);
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.token-tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  min-height: 44px;
+}
+
+.factor-token {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 1rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--space-sm);
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline);
+  background: var(--surface-container-low);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.factor-token:hover {
+  background: var(--surface-container-high);
+  transform: translateY(-1px);
+}
+.factor-token--a {
+  border-color: var(--tertiary);
+  color: var(--tertiary);
+}
+.factor-token--b {
+  border-color: var(--secondary);
+  color: var(--secondary);
+}
+
+/* Verification Table (Figure style: no vertical lines, ink rule under header, hairlines between rows) */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.data-table th {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  font-weight: 500;
+  text-align: left;
+  padding: var(--space-sm) var(--space-sm);
+  border-bottom: var(--ink-rule);
+}
+.data-table th.num,
+.data-table td.num {
+  text-align: right;
+  font-family: var(--font-label);
+  font-variant-numeric: tabular-nums;
+}
+.data-table td {
+  padding: var(--space-sm);
+  border-bottom: var(--hairline);
+}
+.data-table tr.is-solution td {
+  background: color-mix(in srgb, var(--data-1) 8%, var(--background));
+  font-weight: 500;
+}
+
+/* Factorization Final Steps Grid */
+.two-col-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.proof-list {
+  display: grid;
+  gap: var(--space-sm);
+  border-top: var(--ink-rule);
+  padding-top: var(--space-md);
+}
+.proof-row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--hairline);
+  align-items: baseline;
+}
+.proof-tag {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+.proof-math {
+  font-family: var(--font-label);
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.callout-note {
+  border-left: 3px solid var(--secondary);
+  background: var(--surface-container-low);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+}
+.callout-note--warn {
+  border-left-color: var(--error);
+}
+.callout-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* Quadratic Formula & Scenario Sandbox */
+.formula-box {
+  font-family: var(--font-label);
+  background: var(--surface-container-low);
+  border-top: var(--ink-rule);
+  padding: var(--space-md) var(--space-lg);
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.scenario-output-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+/* Footer / Sources */
+.article-footer {
+  border-top: var(--ink-rule);
+  padding-top: var(--space-lg);
+  display: grid;
+  gap: var(--space-sm);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 820px) {
+  .stats-grid,
+  .scenario-output-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stepper-shell,
+  .factor-grid,
+  .two-col-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    padding: var(--space-lg) var(--space-md) var(--space-2xl);
+    gap: var(--space-xl);
+  }
+  .stats-grid,
+  .live-readout-grid,
+  .group-columns,
+  .scenario-output-grid {
+    grid-template-columns: 1fr;
+  }
+  .proof-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-xs);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<main class="page-shell">
+
+  <!-- HEADER & HOOK -->
+  <header class="article-header">
+    <p class="kicker">द्विघात समीकरण · गुणनखंड विधि · रेल-यात्रा समस्या</p>
+    <h1 class="display-title">200 किमी की रेल-यात्रा से x² − 10x − 2000 = 0 और दोनों ट्रेनों की चाल तक</h1>
+    <p class="deck">एक तेज और एक धीमी ट्रेन की चाल में 10 किमी/घंटा तथा यात्रा के समय में 1 घंटे का अंतर है। जानिए कि यह शाब्दिक प्रश्न कैसे द्विघात समीकरण बनता है, 2000 के अभाज्य गुणनखंड सही युग्म कैसे देते हैं, और ऋणात्मक मूल क्यों अस्वीकार किया जाता है।</p>
+    <div class="equation-banner" aria-label="मुख्य समीकरण और हल">
+      <span>200 / (x − 10) = 200 / x + 1</span>
+      <span>→</span>
+      <span>x² − 10x − 2000 = 0</span>
+      <span>→</span>
+      <span>(x − 50)(x + 40) = 0</span>
+    </div>
+
+    <div class="stats-grid" aria-label="समस्या के प्रमुख आँकड़े">
+      <div class="stat">
+        <p class="stat-label">कुल यात्रा दूरी</p>
+        <p class="stat-value">200 किमी</p>
+        <p class="stat-delta">दोनों ट्रेनों के लिए समान</p>
+      </div>
+      <div class="stat">
+        <p class="stat-label">चाल में अंतर</p>
+        <p class="stat-value">10 किमी/घं</p>
+        <p class="stat-delta">धीमी चाल = x − 10</p>
+      </div>
+      <div class="stat">
+        <p class="stat-label">तेज ट्रेन की चाल (x)</p>
+        <p class="stat-value">50 किमी/घं</p>
+        <p class="stat-delta">यात्रा समय = 4 घंटे</p>
+        <div class="stat-bar"><span style="width: 100%;"></span></div>
+      </div>
+      <div class="stat">
+        <p class="stat-label">धीमी ट्रेन की चाल (x − 10)</p>
+        <p class="stat-value">40 किमी/घं</p>
+        <p class="stat-delta stat-delta--blue">यात्रा समय = 5 घंटे (+1 घं)</p>
+        <div class="stat-bar stat-bar--blue"><span style="width: 80%;"></span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: PROBLEM FRAMING & INTERACTIVE TRACK + TIME-SPEED CURVE -->
+  <section class="narrative-section" aria-labelledby="sec1-heading">
+    <div class="section-header">
+      <p class="section-kicker">भाग 01 · प्रश्न का गणितीय अनुवाद</p>
+      <h2 class="section-title" id="sec1-heading">धीमी ट्रेन को 1 घंटा अधिक क्यों लगता है: x का मान बदलकर स्वयं जाँचें</h2>
+    </div>
+
+    <div class="prose-col">
+      <p>मान लीजिए कि <span class="hl-1">तेज चलने वाली ट्रेन की चाल</span> <span class="mono-inline">x</span> किमी/घंटा है। प्रश्न के अनुसार धीमी ट्रेन की चाल तेज ट्रेन से <span class="mono-inline">10</span> किमी/घंटा कम है, इसलिए <span class="hl-2">धीमी ट्रेन की चाल</span> <span class="mono-inline">(x − 10)</span> किमी/घंटा होगी।</p>
+      <p>सूत्र <span class="mono-inline">समय = दूरी / चाल</span> लगाने पर, <span class="mono-inline">200 किमी</span> तय करने में <span class="hl-2">धीमी ट्रेन का समय</span> <span class="mono-inline">200 / (x − 10)</span> घंटे और <span class="hl-1">तेज ट्रेन का समय</span> <span class="mono-inline">200 / x</span> घंटे होगा। चूँकि तेज ट्रेन <span class="mono-inline">1 घंटा</span> पहले पहुँचती है, इसलिए दोनों समय को बराबर रखने के लिए तेज ट्रेन के समय में <span class="mono-inline">+ 1</span> जोड़ना पड़ता है:</p>
+    </div>
+
+    <div class="math-card prose-col" aria-label="समय समीकरण">
+      <div>
+        <strong>धीमी ट्रेन का समय = तेज ट्रेन का समय + 1 घंटा</strong>
+      </div>
+      <div>
+        <span class="frac"><span>200</span><span>x − 10</span></span>
+        <span>=</span>
+        <span class="frac"><span>200</span><span>x</span></span>
+        <span>+ 1</span>
+      </div>
+    </div>
+
+    <div class="figure-panel">
+      <div class="controls-bar">
+        <div class="controls-row">
+          <div class="field-group">
+            <label class="field-label" for="slider-speed">तेज ट्रेन की चाल x चुनें (किमी/घंटा)</label>
+            <div class="slider-pair">
+              <input type="range" id="slider-speed" min="15" max="100" step="1" value="50" oninput="syncSpeedFromSlider(this.value)">
+              <input type="number" id="input-speed" min="15" max="100" step="1" value="50" oninput="syncSpeedFromNumber(this.value)">
+            </div>
+            <span class="field-hint">धीमी ट्रेन स्वतः (x − 10) किमी/घंटा पर चलेगी</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-play-race" onclick="toggleRaceAnimation()">ट्रेन यात्रा चलाएँ</button>
+            <button type="button" class="btn btn-secondary" onclick="resetRaceAnimation()">रीसेट करें</button>
+          </div>
+        </div>
+        <div class="btn-row" role="group" aria-label="त्वरित चाल उदाहरण">
+          <button type="button" class="chip" data-speed-preset="25" onclick="setSpeedPreset(25)">x = 25 (बहुत अंतर)</button>
+          <button type="button" class="chip" data-speed-preset="40" onclick="setSpeedPreset(40)">x = 40 (1.67 घं अंतर)</button>
+          <button type="button" class="chip is-active" data-speed-preset="50" onclick="setSpeedPreset(50)">x = 50 (सही उत्तर: 1 घं)</button>
+          <button type="button" class="chip" data-speed-preset="80" onclick="setSpeedPreset(80)">x = 80 (कम अंतर)</button>
+        </div>
+      </div>
+
+      <!-- Animated 200 km SVG Track -->
+      <div class="track-viz-wrap">
+        <svg id="svg-track" viewBox="0 0 720 165" aria-label="200 किलोमीटर रेल मार्ग पर दोनों ट्रेनों की तुलना">
+          <!-- Distance markers -->
+          <line x1="60" y1="26" x2="660" y2="26" class="gridline"></line>
+          <line x1="60" y1="26" x2="60" y2="145" class="gridline"></line>
+          <line x1="360" y1="26" x2="360" y2="145" class="gridline"></line>
+          <line x1="660" y1="26" x2="660" y2="145" class="gridline"></line>
+          <text x="60" y="18" class="axis-tick" text-anchor="middle">0 किमी</text>
+          <text x="360" y="18" class="axis-tick" text-anchor="middle">100 किमी</text>
+          <text x="660" y="18" class="axis-tick" text-anchor="middle">200 किमी (गंतव्य)</text>
+
+          <!-- Fast Train Track -->
+          <text x="60" y="48" class="label-story">तेज ट्रेन (x = <tspan id="trk-fast-spd">50</tspan> किमी/घं)</text>
+          <line x1="60" y1="64" x2="660" y2="64" class="baseline"></line>
+          <rect id="bar-fast-progress" x="60" y="60" width="600" height="8" style="fill: var(--data-1);"></rect>
+          <g id="train-fast-marker" transform="translate(660, 64)">
+            <rect x="-20" y="-12" width="20" height="16" style="fill: var(--data-1);"></rect>
+            <circle cx="-15" cy="6" r="3" style="fill: var(--on-surface);"></circle>
+            <circle cx="-5" cy="6" r="3" style="fill: var(--on-surface);"></circle>
+          </g>
+          <text id="trk-fast-time" x="660" y="48" class="axis-tick" text-anchor="end">समय: 4.00 घंटे</text>
+
+          <!-- Slow Train Track -->
+          <text x="60" y="106" class="label-compare">धीमी ट्रेन (x − 10 = <tspan id="trk-slow-spd">40</tspan> किमी/घं)</text>
+          <line x1="60" y1="122" x2="660" y2="122" class="baseline"></line>
+          <rect id="bar-slow-progress" x="60" y="118" width="480" height="8" style="fill: var(--data-2);"></rect>
+          <g id="train-slow-marker" transform="translate(540, 122)">
+            <rect x="-20" y="-12" width="20" height="16" style="fill: var(--data-2);"></rect>
+            <circle cx="-15" cy="6" r="3" style="fill: var(--on-surface);"></circle>
+            <circle cx="-5" cy="6" r="3" style="fill: var(--on-surface);"></circle>
+          </g>
+          <text id="trk-slow-time" x="660" y="106" class="axis-tick" text-anchor="end">समय: 5.00 घंटे</text>
+          <text id="trk-race-clock" x="60" y="156" class="annotation-text">प्रगति स्थिति: 4.00 घंटे पर तेज ट्रेन 200 किमी पर पहुंची, धीमी ट्रेन 160 किमी पर</text>
+        </svg>
+      </div>
+
+      <div class="live-readout-grid">
+        <div class="stat">
+          <p class="stat-label">तेज ट्रेन का समय (200 / x)</p>
+          <p class="stat-value" id="readout-t-fast">4.00 घंटे</p>
+          <p class="stat-delta" id="readout-v-fast">चाल: 50 किमी/घंटा</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">धीमी ट्रेन का समय (200 / (x − 10))</p>
+          <p class="stat-value" id="readout-t-slow">5.00 घंटे</p>
+          <p class="stat-delta stat-delta--blue" id="readout-v-slow">चाल: 40 किमी/घंटा</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">दोनों के समय का अंतर (Δt)</p>
+          <p class="stat-value" id="readout-t-diff">1.00 घंटा</p>
+          <p class="stat-delta" id="readout-eq-check">200/40 − 200/50 = 1.00</p>
+        </div>
+      </div>
+
+      <div class="match-banner is-exact" id="race-verdict-banner">
+        शर्त पूर्ण: x = 50 किमी/घंटा पर धीमी ट्रेन (40 किमी/घंटा) से ठीक 1.00 घंटा कम समय लगता है।
+      </div>
+
+      <!-- Chart 1: Speed vs Time Hyperbola -->
+      <div class="chart-block">
+        <h3 class="chart-title">चाल (x) के साथ यात्रा समय का परिवर्तन</h3>
+        <p class="chart-sub">200 किमी की दूरी के लिए समय = दूरी / चाल (x: 15 से 100 किमी/घंटा, समय: घंटे में)</p>
+        <div class="chart-svg-wrap">
+          <svg id="chart-time-speed" viewBox="0 0 720 320" aria-label="चाल बनाम समय का वक्र ग्राफ"></svg>
+        </div>
+        <p class="source">गणितीय संबंध: t_धीमी − t_तेज = 200/(x − 10) − 200/x, जो केवल x = 50 किमी/घंटा पर 1 घंटा होता है।</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: STEP-BY-STEP ALGEBRAIC DERIVATION -->
+  <section class="narrative-section" aria-labelledby="sec2-heading">
+    <div class="section-header">
+      <p class="section-kicker">भाग 02 · समीकरण का रूपांतरण</p>
+      <h2 class="section-title" id="sec2-heading">तिर्यक गुणा और पक्षांतर से द्विघात समीकरण x² − 10x − 2000 = 0 ऐसे बनता है</h2>
+    </div>
+
+    <div class="prose-col">
+      <p>समीकरण <span class="mono-inline">200 / (x − 10) = 200 / x + 1</span> को हल करने के लिए पहले दाईं ओर का हर समान करते हैं, फिर तिर्यक गुणा (Cross-multiplication) करके दोनों पक्षों से <span class="mono-inline">200x</span> निरस्त कर देते हैं। नीचे प्रत्येक चरण को क्रम से देखें:</p>
+    </div>
+
+    <div class="stepper-shell">
+      <div class="step-nav-list" role="tablist" aria-label="बीजगणितीय रूपांतरण के चरण">
+        <button type="button" class="step-nav-btn is-active" data-step="0" onclick="selectDerivationStep(0)">
+          <span class="step-num">01</span>
+          <span class="step-nav-title">मूल समय समीकरण लिखना</span>
+        </button>
+        <button type="button" class="step-nav-btn" data-step="1" onclick="selectDerivationStep(1)">
+          <span class="step-num">02</span>
+          <span class="step-nav-title">हर समान करके 1 को जोड़ना</span>
+        </button>
+        <button type="button" class="step-nav-btn" data-step="2" onclick="selectDerivationStep(2)">
+          <span class="step-num">03</span>
+          <span class="step-nav-title">तिर्यक गुणा (Cross Multiply)</span>
+        </button>
+        <button type="button" class="step-nav-btn" data-step="3" onclick="selectDerivationStep(3)">
+          <span class="step-num">04</span>
+          <span class="step-nav-title">कोष्ठकों का विस्तार करना</span>
+        </button>
+        <button type="button" class="step-nav-btn" data-step="4" onclick="selectDerivationStep(4)">
+          <span class="step-num">05</span>
+          <span class="step-nav-title">200x घटाकर मानक रूप पाना</span>
+        </button>
+      </div>
+
+      <div class="step-stage" aria-live="polite">
+        <p class="kicker" id="step-stage-label">चरण 01 / 05</p>
+        <div class="step-equation-display" id="step-stage-math"></div>
+        <p class="step-explanation" id="step-stage-desc"></p>
+        <p class="step-why" id="step-stage-why"></p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="btn-step-prev" onclick="moveDerivationStep(-1)">पिछला चरण</button>
+          <button type="button" class="btn btn-primary" id="btn-step-next" onclick="moveDerivationStep(1)">अगला चरण</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: PRIME FACTORIZATION & SPLITTING THE MIDDLE TERM -->
+  <section class="narrative-section" aria-labelledby="sec3-heading">
+    <div class="section-header">
+      <p class="section-kicker">भाग 03 · 2000 का अभाज्य गुणनखंड</p>
+      <h2 class="section-title" id="sec3-heading">गुणनखंड के सात अभाज्य अंकों को दो समूहों में बाँटकर अंतर 10 कैसे खोजें</h2>
+    </div>
+
+    <div class="prose-col">
+      <p>मानक द्विघात समीकरण <span class="mono-inline">x² − 10x − 2000 = 0</span> में अचर पद <span class="mono-inline">−2000</span> और मध्य पद का गुणांक <span class="mono-inline">−10</span> है। मध्य पद को विभाजित करने के लिए हमें ऐसी दो संख्याएँ चाहिए जिनका गुणनफल <span class="mono-inline">2000</span> और अंतर <span class="mono-inline">10</span> हो।</p>
+      <p><span class="mono-inline">2000</span> को बार-बार <span class="mono-inline">2</span> और <span class="mono-inline">5</span> से भाग देने पर सात अभाज्य गुणनखंड मिलते हैं: <span class="mono-inline">2 × 2 × 2 × 2 × 5 × 5 × 5</span>। दाईं ओर किसी भी अंक पर क्लिक करके उसे समूह A और समूह B के बीच बदलें और देखें कि कब अंतर ठीक <span class="mono-inline">10</span> आता है:</p>
+    </div>
+
+    <div class="factor-grid">
+      <!-- Division Ladder -->
+      <div>
+        <table class="ladder-table" aria-label="2000 का अभाज्य गुणनखंड विभाजन तालिका">
+          <thead>
+            <tr>
+              <th>अभाज्य भाजक</th>
+              <th class="num">भाज्य संख्या</th>
+              <th class="num">भागफल</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="ladder-divisor">2</td><td class="num">2000</td><td class="num">1000</td></tr>
+            <tr><td class="ladder-divisor">2</td><td class="num">1000</td><td class="num">500</td></tr>
+            <tr><td class="ladder-divisor">2</td><td class="num">500</td><td class="num">250</td></tr>
+            <tr><td class="ladder-divisor">2</td><td class="num">250</td><td class="num">125</td></tr>
+            <tr><td class="ladder-divisor">5</td><td class="num">125</td><td class="num">25</td></tr>
+            <tr><td class="ladder-divisor">5</td><td class="num">25</td><td class="num">5</td></tr>
+            <tr><td class="ladder-divisor">5</td><td class="num">5</td><td class="num">1</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Factor Grouper -->
+      <div class="grouper-box">
+        <div class="btn-row" role="group" aria-label="गुणनखंड समूहीकरण परीक्षण">
+          <button type="button" class="chip" onclick="applyFactorPreset([0,1,4,5])">100 व 20 (अंतर 80)</button>
+          <button type="button" class="chip" onclick="applyFactorPreset([0,1,2,3,6])">80 व 25 (अंतर 55)</button>
+          <button type="button" class="chip is-active" onclick="applyFactorPreset([0,4,5])">50 व 40 (सही अंतर 10)</button>
+        </div>
+
+        <div class="group-columns">
+          <div class="group-zone group-zone--a">
+            <div class="group-head">
+              <span class="group-title">समूह A (बड़ी संख्या)</span>
+              <span class="group-prod" id="group-a-prod" style="color: var(--tertiary);">50</span>
+            </div>
+            <div class="token-tray" id="tray-a"></div>
+          </div>
+          <div class="group-zone group-zone--b">
+            <div class="group-head">
+              <span class="group-title">समूह B (छोटी संख्या)</span>
+              <span class="group-prod" id="group-b-prod" style="color: var(--secondary);">40</span>
+            </div>
+            <div class="token-tray" id="tray-b"></div>
+          </div>
+        </div>
+
+        <div class="match-banner is-exact" id="factor-verdict">
+          गुणनफल = 50 × 40 = 2000 · अंतर |50 − 40| = 10 → मध्य पद −10x को −50x + 40x लिखा जा सकता है!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: SOLVING THE QUADRATIC & PARABOLA ROOTS -->
+  <section class="narrative-section" aria-labelledby="sec4-heading">
+    <div class="section-header">
+      <p class="section-kicker">भाग 04 · गुणनखंड पूर्ण करना और मूलों की व्याख्या</p>
+      <h2 class="section-title" id="sec4-heading">दो हल x = 50 और x = −40 आते हैं, जिनमें से केवल 50 किमी/घंटा ही संभव है</h2>
+    </div>
+
+    <div class="two-col-split">
+      <div class="proof-list" aria-label="गुणनखंड विधि के अंतिम चरण">
+        <div class="proof-row">
+          <span class="proof-tag">विभाजन</span>
+          <span class="proof-math">x² − 50x + 40x − 2000 = 0</span>
+        </div>
+        <div class="proof-row">
+          <span class="proof-tag">उभयनिष्ठ</span>
+          <span class="proof-math">x(x − 50) + 40(x − 50) = 0</span>
+        </div>
+        <div class="proof-row">
+          <span class="proof-tag">गुणनखंड</span>
+          <span class="proof-math">(x − 50)(x + 40) = 0</span>
+        </div>
+        <div class="proof-row">
+          <span class="proof-tag">शून्य नियम</span>
+          <span class="proof-math">x − 50 = 0 &nbsp;या&nbsp; x + 40 = 0</span>
+        </div>
+        <div class="proof-row">
+          <span class="proof-tag">दो मूल</span>
+          <span class="proof-math">x = 50 &nbsp;या&nbsp; x = −40</span>
+        </div>
+      </div>
+
+      <div style="display: grid; gap: var(--space-md);">
+        <div class="callout-note callout-note--warn">
+          <h3 class="callout-title">x = −40 अमान्य क्यों है?</h3>
+          <p>दो कोष्ठक संख्याओं का गुणनफल शून्य तभी होता है जब दोनों में से कम से कम एक शून्य हो। इससे <span class="mono-inline">x = −40</span> मिलता है, पर किसी ट्रेन की चाल ऋणात्मक नहीं हो सकती। अतः <span class="mono-inline">x = −40</span> को छोड़ दिया जाता है।</p>
+        </div>
+
+        <div class="callout-note">
+          <h3 class="callout-title">अंतिम उत्तर: 50 किमी/घंटा और 40 किमी/घंटा</h3>
+          <p>अतः <span class="hl-1">तेज ट्रेन की चाल = x = 50 किमी/घंटा</span>। धीमी ट्रेन उससे <span class="mono-inline">10</span> किमी/घंटा कम चलती है, इसलिए <span class="hl-2">धीमी ट्रेन की चाल = 50 − 10 = 40 किमी/घंटा</span>। ध्यान दें कि <span class="mono-inline">40</span> धीमी ट्रेन की धनात्मक चाल के रूप में उपयोग होता है।</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chart 2: Parabola y = x^2 - 10x - 2000 -->
+    <div class="chart-block">
+      <h3 class="chart-title">द्विघात बहुपद y = x² − 10x − 2000 का आलेख और उसके दोनों शून्यक</h3>
+      <p class="chart-sub">y = 0 की आधार रेखा को वक्र दो बिंदुओं पर काटता है: x = −40 (अमान्य) और x = 50 (मान्य चाल)</p>
+      <div class="chart-svg-wrap">
+        <svg id="chart-parabola" viewBox="0 0 720 330" aria-label="द्विघात समीकरण का परवलय ग्राफ"></svg>
+      </div>
+      <p class="source">परवलय का शीर्ष बिंदु (5, −2025) पर है; दोनों मूल x = −40 और x = 50 इसी सममिति अक्ष से समान दूरी (±45) पर स्थित हैं।</p>
+    </div>
+  </section>
+
+  <!-- SECTION 5: QUADRATIC FORMULA & CUSTOM SCENARIO EXPLORER -->
+  <section class="narrative-section" aria-labelledby="sec5-heading">
+    <div class="section-header">
+      <p class="section-kicker">भाग 05 · सूत्र विधि और स्व-अभ्यास प्रयोगशाला</p>
+      <h2 class="section-title" id="sec5-heading">श्रीधराचार्य सूत्र विधि से जाँच और अपनी दूरी-समय शर्तों से नया समीकरण</h2>
+    </div>
+
+    <div class="prose-col">
+      <p>गुणनखंड विधि के अलावा किसी भी द्विघात समीकरण <span class="mono-inline">ax² + bx + c = 0</span> को सीधे <strong>द्विघाती सूत्र</strong> से भी हल किया जा सकता है, जहाँ <span class="mono-inline">D = b² − 4ac</span> को विविक्तकर (Discriminant) कहते हैं:</p>
+    </div>
+
+    <div class="formula-box prose-col">
+      <div>
+        <strong>सूत्र विधि:</strong> &nbsp;
+        <span>x =</span>
+        <span class="frac"><span>−b ± √(b² − 4ac)</span><span>2a</span></span>
+        <span>&nbsp;&nbsp;(यहाँ a = 1, b = −10, c = −2000 के लिए D = 100 + 8000 = 8100, √D = 90)</span>
+      </div>
+    </div>
+
+    <div class="figure-panel">
+      <div class="controls-bar">
+        <div class="controls-row">
+          <div class="field-group">
+            <label class="field-label" for="sc-dist">यात्रा दूरी d (किमी)</label>
+            <input type="number" id="sc-dist" min="20" max="2000" step="10" value="200" oninput="updateScenario()" style="width: 100%; text-align: left;">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sc-dv">चाल अंतर Δv (किमी/घं)</label>
+            <input type="number" id="sc-dv" min="1" max="60" step="1" value="10" oninput="updateScenario()" style="width: 100%; text-align: left;">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sc-dt">समय की बचत Δt (घंटे)</label>
+            <input type="number" id="sc-dt" min="0.5" max="12" step="0.5" value="1" oninput="updateScenario()" style="width: 100%; text-align: left;">
+          </div>
+        </div>
+        <div class="btn-row" role="group" aria-label="अभ्यास उदाहरण">
+          <button type="button" class="chip is-active" onclick="setScenarioPreset(200, 10, 1, this)">मूल प्रश्न (200 किमी · 10 · 1 घं)</button>
+          <button type="button" class="chip" onclick="setScenarioPreset(400, 10, 2, this)">वीडियो का उल्लेख: 400 किमी · 2 घं</button>
+          <button type="button" class="chip" onclick="setScenarioPreset(360, 5, 1, this)">NCERT अभ्यास (360 किमी · 5 · 1 घं)</button>
+          <button type="button" class="chip" onclick="setScenarioPreset(300, 15, 1, this)">300 किमी · 15 · 1 घं</button>
+        </div>
+      </div>
+
+      <div class="scenario-output-grid" aria-live="polite">
+        <div class="stat">
+          <p class="stat-label">बनने वाला समीकरण</p>
+          <p class="stat-value" id="sc-eq" style="font-size: 1.05rem;">x² − 10x − 2000 = 0</p>
+          <p class="stat-delta" id="sc-disc">विविक्तकर D = 8100</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">सूत्र से दोनों मूल</p>
+          <p class="stat-value" id="sc-roots" style="font-size: 1.15rem;">50 व −40</p>
+          <p class="stat-delta" id="sc-sqrt">√D = 90.00</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">तेज ट्रेन की चाल</p>
+          <p class="stat-value" id="sc-fast">50.0 किमी/घं</p>
+          <p class="stat-delta" id="sc-fast-time">समय: 4.00 घंटे</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">धीमी ट्रेन की चाल</p>
+          <p class="stat-value" id="sc-slow">40.0 किमी/घं</p>
+          <p class="stat-delta stat-delta--blue" id="sc-slow-time">समय: 5.00 घंटे</p>
+        </div>
+      </div>
+
+      <table class="data-table" aria-label="विभिन्न चालों पर समय और अंतर की तुलना तालिका">
+        <thead>
+          <tr>
+            <th>तेज चाल (x)</th>
+            <th>धीमी चाल (x − Δv)</th>
+            <th class="num">तेज समय</th>
+            <th class="num">धीमा समय</th>
+            <th class="num">समय अंतर</th>
+          </tr>
+        </thead>
+        <tbody id="scenario-compare-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SOURCES FOOTER -->
+  <footer class="article-footer">
+    <p class="source">स्रोत व श्रेय: यह संवादात्मक गणितीय व्याख्यान यूट्यूब चैनल "slevelcc" पर प्रकाशित वीडियो "गुणनखंड विधि से x² - 10x - 2000 = 0 और ट्रेन की चाल निकालना सीखें" की व्याख्या और चरणबद्ध विधि पर आधारित है।</p>
+  </footer>
+
+</main>
+
+<script>
+// State for Track Simulation & Speed Explorer
+var currentSpeed = 50;
+var raceAnimId = null;
+var isRacing = false;
+var raceStartTime = null;
+
+var DERIVATION_STEPS = [
+  {
+    label: `चरण 01 / 05`,
+    math: `200 / (x − 10) = 200 / x + 1`,
+    desc: `धीमी ट्रेन 200 किमी की दूरी (x − 10) की चाल से चलती है और तेज ट्रेन x की चाल से। तेज ट्रेन 1 घंटा कम समय लेती है, इसलिए उसके समय में + 1 घंटा जोड़ने पर दोनों पक्ष बराबर होते हैं।`,
+    why: `सिद्धांत: समय = दूरी / चाल। यहाँ समय का अंतर सीधे 1 घंटे के रूप में समीकरण को संतुलित करता है।`
+  },
+  {
+    label: `चरण 02 / 05`,
+    math: `200 / (x − 10) = (200 + x) / x`,
+    desc: `दाएँ पक्ष में 1 के हर को x बनाने के लिए x / x से गुणा करते हैं। अब दोनों भिन्नों का हर x समान है, इसलिए अंशों को जोड़कर (200 + x) / x लिखा जाता है।`,
+    why: `नियम: दो भिन्नों को जोड़ने के लिए उनका हर समान होना आवश्यक है (200/x + x/x = (200 + x)/x)।`
+  },
+  {
+    label: `चरण 03 / 05`,
+    math: `200 · x = (x − 10)(200 + x)`,
+    desc: `अब तिर्यक गुणा (Cross-multiplication) करते हैं: बाएँ अंश 200 का दाएँ हर x में गुणा, और दाएँ अंश (200 + x) का बाएँ हर (x − 10) में गुणा होता है।`,
+    why: `क्यों काम करता है? समीकरण के दोनों पक्षों में x(x − 10) से गुणा करने पर नीचे के दोनों हर कट जाते हैं।`
+  },
+  {
+    label: `चरण 04 / 05`,
+    math: `200x = 200x + x² − 2000 − 10x`,
+    desc: `दाईं ओर के दोनों कोष्ठकों का गुणा करते हैं: x का गुणा 200 और x में करने पर (200x + x²), तथा −10 का गुणा 200 और x में करने पर (−2000 − 10x) प्राप्त होता है।`,
+    why: `चिह्न सावधानी: −10 × 200 = −2000 और −10 × (+x) = −10x प्राप्त होता है।`
+  },
+  {
+    label: `चरण 05 / 05`,
+    math: `x² − 10x − 2000 = 0`,
+    desc: `दोनों पक्षों से 200x घटाने पर 200x निरस्त हो जाता है। पदों को घात के घटते क्रम में व्यवस्थित करने पर मानक द्विघात समीकरण प्राप्त होता है।`,
+    why: `मानक रूप ax² + bx + c = 0 से तुलना करने पर a = 1, b = −10 और c = −2000 प्राप्त होता है।`
+  }
+];
+var activeStepIndex = 0;
+
+// Prime factors of 2000: four 2s and three 5s
+var PRIME_FACTORS = [2, 2, 2, 2, 5, 5, 5];
+// Initial group assignment: 'A' or 'B'. Preset [0,4,5] -> 2 * 5 * 5 = 50 in A; 2*2*2*5 = 40 in B
+var factorAssignment = ['A', 'B', 'B', 'B', 'A', 'A', 'B'];
+
+// Dedicated Slider/Number Sync (Defensive JS pattern)
+function syncSpeedFromSlider(val) {
+  var numEl = document.getElementById('input-speed');
+  var v = clampInt(val, 15, 100);
+  if (numEl) numEl.value = v;
+  applySpeedValue(v);
+}
+
+function syncSpeedFromNumber(val) {
+  var sldEl = document.getElementById('slider-speed');
+  var v = clampInt(val, 15, 100);
+  if (sldEl) sldEl.value = v;
+  applySpeedValue(v);
+}
+
+function setSpeedPreset(v) {
+  var sldEl = document.getElementById('slider-speed');
+  var numEl = document.getElementById('input-speed');
+  if (sldEl) sldEl.value = v;
+  if (numEl) numEl.value = v;
+  applySpeedValue(v);
+}
+
+function clampInt(val, min, max) {
+  var n = parseInt(val, 10);
+  if (isNaN(n)) return min;
+  if (n < min) return min;
+  if (n > max) return max;
+  return n;
+}
+
+function applySpeedValue(v) {
+  currentSpeed = v;
+  stopRaceAnimOnly();
+
+  // Update active preset chips
+  var chips = document.querySelectorAll('[data-speed-preset]');
+  chips.forEach(function(ch) {
+    var p = parseInt(ch.getAttribute('data-speed-preset'), 10);
+    if (p === v) ch.classList.add('is-active');
+    else ch.classList.remove('is-active');
+  });
+
+  var slowSpeed = v - 10;
+  var tFast = 200 / v;
+  var tSlow = 200 / slowSpeed;
+  var diff = tSlow - tFast;
+
+  setText('trk-fast-spd', String(v));
+  setText('trk-slow-spd', String(slowSpeed));
+  setText('trk-fast-time', `समय: ` + tFast.toFixed(2) + ` घंटे`);
+  setText('trk-slow-time', `समय: ` + tSlow.toFixed(2) + ` घंटे`);
+
+  setText('readout-t-fast', tFast.toFixed(2) + ` घंटे`);
+  setText('readout-v-fast', `चाल: ` + v + ` किमी/घंटा`);
+  setText('readout-t-slow', tSlow.toFixed(2) + ` घंटे`);
+  setText('readout-v-slow', `चाल: ` + slowSpeed + ` किमी/घंटा`);
+  setText('readout-t-diff', diff.toFixed(2) + ` घंटे`);
+  setText('readout-eq-check', `200/` + slowSpeed + ` − 200/` + v + ` = ` + diff.toFixed(2));
+
+  var banner = document.getElementById('race-verdict-banner');
+  if (banner) {
+    if (v === 50) {
+      banner.className = `match-banner is-exact`;
+      banner.textContent = `शर्त पूर्ण: x = 50 किमी/घंटा पर धीमी ट्रेन (40 किमी/घंटा) से ठीक 1.00 घंटा कम समय लगता है।`;
+    } else if (diff > 1) {
+      banner.className = `match-banner`;
+      banner.textContent = `x = ` + v + ` पर समय का अंतर ` + diff.toFixed(2) + ` घंटे है (1 घंटे से अधिक) — चाल बढ़ाकर देखें।`;
+    } else {
+      banner.className = `match-banner`;
+      banner.textContent = `x = ` + v + ` पर समय का अंतर ` + diff.toFixed(2) + ` घंटे है (1 घंटे से कम) — चाल घटाकर देखें।`;
+    }
+  }
+
+  // Show snapshot at the moment fast train finishes 200 km
+  var slowDistAtFinish = Math.min(200, slowSpeed * tFast);
+  renderTrackPositions(200, slowDistAtFinish);
+  setText('trk-race-clock', `प्रगति स्थिति: ` + tFast.toFixed(2) + ` घंटे पर तेज ट्रेन 200 किमी पर पहुंची, धीमी ट्रेन ` + slowDistAtFinish.toFixed(1) + ` किमी पर`);
+
+  drawTimeSpeedChart();
+}
+
+function renderTrackPositions(distFast, distSlow) {
+  var wFast = (distFast / 200) * 600;
+  var wSlow = (distSlow / 200) * 600;
+  var barF = document.getElementById('bar-fast-progress');
+  var barS = document.getElementById('bar-slow-progress');
+  var mkrF = document.getElementById('train-fast-marker');
+  var mkrS = document.getElementById('train-slow-marker');
+
+  if (barF) barF.setAttribute('width', wFast.toFixed(1));
+  if (barS) barS.setAttribute('width', wSlow.toFixed(1));
+  if (mkrF) mkrF.setAttribute('transform', `translate(` + (60 + wFast).toFixed(1) + `, 64)`);
+  if (mkrS) mkrS.setAttribute('transform', `translate(` + (60 + wSlow).toFixed(1) + `, 122)`);
+}
+
+function stopRaceAnimOnly() {
+  if (raceAnimId !== null) {
+    cancelAnimationFrame(raceAnimId);
+    raceAnimId = null;
+  }
+  isRacing = false;
+  var btn = document.getElementById('btn-play-race');
+  if (btn) btn.textContent = `ट्रेन यात्रा चलाएँ`;
+}
+
+function toggleRaceAnimation() {
+  if (isRacing) {
+    stopRaceAnimOnly();
+    return;
+  }
+  isRacing = true;
+  raceStartTime = null;
+  var btn = document.getElementById('btn-play-race');
+  if (btn) btn.textContent = `यात्रा रोकें`;
+
+  var slowSpeed = currentSpeed - 10;
+  var tSlowMax = 200 / slowSpeed;
+  var durationMs = 2200; // visual animation completes in 2.2s
+
+  function stepAnim(ts) {
+    if (!isRacing) return;
+    if (raceStartTime === null) raceStartTime = ts;
+    var elapsed = ts - raceStartTime;
+    var frac = Math.min(1, elapsed / durationMs);
+    var simHour = frac * tSlowMax;
+    var distF = Math.min(200, currentSpeed * simHour);
+    var distS = Math.min(200, slowSpeed * simHour);
+
+    renderTrackPositions(distF, distS);
+    setText('trk-race-clock', `चल रही यात्रा: ` + simHour.toFixed(2) + ` घंटे · तेज ` + distF.toFixed(0) + ` किमी · धीमी ` + distS.toFixed(0) + ` किमी`);
+
+    if (frac < 1) {
+      raceAnimId = requestAnimationFrame(stepAnim);
+    } else {
+      isRacing = false;
+      raceAnimId = null;
+      if (btn) btn.textContent = `ट्रेन यात्रा चलाएँ`;
+      setText('trk-race-clock', `यात्रा पूर्ण: तेज ट्रेन ` + (200 / currentSpeed).toFixed(2) + ` घं में व धीमी ट्रेन ` + tSlowMax.toFixed(2) + ` घं में पहुँची`);
+    }
+  }
+  raceAnimId = requestAnimationFrame(stepAnim);
+}
+
+function resetRaceAnimation() {
+  applySpeedValue(currentSpeed);
+}
+
+// Draw SVG Chart 1: Speed vs Time
+function drawTimeSpeedChart() {
+  var svg = document.getElementById('chart-time-speed');
+  if (!svg) return;
+
+  var W = 720, H = 320;
+  var padL = 62, padR = 54, padT = 26, padB = 40;
+  var plotW = W - padL - padR;
+  var plotH = H - padT - padB;
+
+  var xMin = 15, xMax = 100;
+  var yMin = 0, yMax = 16;
+
+  function mx(x) { return padL + ((x - xMin) / (xMax - xMin)) * plotW; }
+  function my(y) { return padT + plotH - ((Math.min(y, yMax) - yMin) / (yMax - yMin)) * plotH; }
+
+  var out = [];
+
+  // Horizontal gridlines & y-ticks
+  var yTicks = [0, 4, 8, 12, 16];
+  yTicks.forEach(function(yt) {
+    var py = my(yt).toFixed(1);
+    if (yt === 0) {
+      out.push(`<line x1="${padL}" y1="${py}" x2="${W - padR}" y2="${py}" class="baseline"></line>`);
+    } else {
+      out.push(`<line x1="${padL}" y1="${py}" x2="${W - padR}" y2="${py}" class="gridline"></line>`);
+    }
+    out.push(`<text x="${padL - 10}" y="${(parseFloat(py) + 4).toFixed(1)}" class="axis-tick" text-anchor="end">${yt} घं</text>`);
+  });
+
+  // X-ticks
+  var xTicks = [20, 35, 50, 65, 80, 100];
+  xTicks.forEach(function(xt) {
+    var px = mx(xt).toFixed(1);
+    out.push(`<line x1="${px}" y1="${my(0).toFixed(1)}" x2="${px}" y2="${(my(0) + 5).toFixed(1)}" class="baseline"></line>`);
+    out.push(`<text x="${px}" y="${(my(0) + 20).toFixed(1)}" class="axis-tick" text-anchor="middle">${xt}</text>`);
+  });
+  out.push(`<text x="${mx(57.5).toFixed(1)}" y="${H - 4}" class="axis-tick" text-anchor="middle">तेज ट्रेन की चाल x (किमी/घंटा)</text>`);
+
+  // Fast train path t = 200 / x
+  var fastPts = [];
+  for (var x = 15; x <= 100; x += 1) {
+    fastPts.push(mx(x).toFixed(1) + `,` + my(200 / x).toFixed(1));
+  }
+  out.push(`<polyline points="${fastPts.join(' ')}" class="series-story"></polyline>`);
+
+  // Slow train path t = 200 / (x - 10) starting from x = 22.5 (where t = 16)
+  var slowPts = [];
+  for (var xs = 22.5; xs <= 100; xs += 0.5) {
+    slowPts.push(mx(xs).toFixed(1) + `,` + my(200 / (xs - 10)).toFixed(1));
+  }
+  out.push(`<polyline points="${slowPts.join(' ')}" class="series-compare"></polyline>`);
+
+  // Direct end labels
+  out.push(`<text x="${(mx(100) + 6).toFixed(1)}" y="${(my(200/100) + 4).toFixed(1)}" class="label-story">तेज</text>`);
+  out.push(`<text x="${(mx(100) + 6).toFixed(1)}" y="${(my(200/90) - 4).toFixed(1)}" class="label-compare">धीमी</text>`);
+
+  // Reference solution marker at x = 50
+  var sx50 = mx(50).toFixed(1);
+  var syFast50 = my(4).toFixed(1);
+  var sySlow50 = my(5).toFixed(1);
+  out.push(`<line x1="${sx50}" y1="${my(0).toFixed(1)}" x2="${sx50}" y2="${sySlow50}" class="gridline"></line>`);
+  out.push(`<line x1="${sx50}" y1="${sySlow50}" x2="${sx50}" y2="${syFast50}" class="annotation-leader" style="stroke-width: 2.5px;"></line>`);
+  out.push(`<line x1="${sx50}" y1="${sySlow50}" x2="${(mx(50) + 28).toFixed(1)}" y2="${(my(5) - 18).toFixed(1)}" class="annotation-leader"></line>`);
+  out.push(`<text x="${(mx(50) + 32).toFixed(1)}" y="${(my(5) - 15).toFixed(1)}" class="annotation-text">हल x = 50: अंतर 1 घं (5 − 4)</text>`);
+
+  // Active user speed indicator
+  var curX = mx(currentSpeed).toFixed(1);
+  var tF = 200 / currentSpeed;
+  var tS = 200 / (currentSpeed - 10);
+  var curYF = my(tF).toFixed(1);
+  var curYS = my(tS).toFixed(1);
+
+  out.push(`<line x1="${curX}" y1="${my(0).toFixed(1)}" x2="${curX}" y2="${curYS}" style="stroke: var(--on-surface); stroke-width: 1; opacity: 0.45;"></line>`);
+  out.push(`<circle cx="${curX}" cy="${curYF}" r="5" class="series-story-end"></circle>`);
+  if (tS <= 16) {
+    out.push(`<circle cx="${curX}" cy="${curYS}" r="5" style="fill: var(--data-2);"></circle>`);
+  }
+
+  svg.innerHTML = out.join('');
+}
+
+// Section 2: Derivation Stepper
+function selectDerivationStep(idx) {
+  activeStepIndex = idx;
+  var step = DERIVATION_STEPS[idx];
+  if (!step) return;
+
+  setText('step-stage-label', step.label);
+  setText('step-stage-math', step.math);
+  setText('step-stage-desc', step.desc);
+  setText('step-stage-why', step.why);
+
+  var btns = document.querySelectorAll('.step-nav-btn');
+  btns.forEach(function(b) {
+    var s = parseInt(b.getAttribute('data-step'), 10);
+    if (s === idx) b.classList.add('is-active');
+    else b.classList.remove('is-active');
+  });
+
+  var prev = document.getElementById('btn-step-prev');
+  var next = document.getElementById('btn-step-next');
+  if (prev) prev.disabled = (idx === 0);
+  if (next) next.disabled = (idx === DERIVATION_STEPS.length - 1);
+}
+
+function moveDerivationStep(delta) {
+  var nextIdx = activeStepIndex + delta;
+  if (nextIdx >= 0 && nextIdx < DERIVATION_STEPS.length) {
+    selectDerivationStep(nextIdx);
+  }
+}
+
+// Section 3: Prime Factor Grouper
+function toggleFactorToken(index) {
+  if (index < 0 || index >= factorAssignment.length) return;
+  factorAssignment[index] = (factorAssignment[index] === 'A') ? 'B' : 'A';
+  clearFactorPresets();
+  renderFactorGrouper();
+}
+
+function applyFactorPreset(aIndices) {
+  factorAssignment = PRIME_FACTORS.map(function(_, idx) {
+    return aIndices.indexOf(idx) !== -1 ? 'A' : 'B';
+  });
+  clearFactorPresets();
+  // Activate matching preset button if possible
+  var btns = document.querySelectorAll('.grouper-box .chip');
+  btns.forEach(function(b) {
+    if (b.getAttribute('onclick') && b.getAttribute('onclick').indexOf(JSON.stringify(aIndices)) !== -1) {
+      b.classList.add('is-active');
+    }
+  });
+  renderFactorGrouper();
+}
+
+function clearFactorPresets() {
+  var btns = document.querySelectorAll('.grouper-box .chip');
+  btns.forEach(function(b) { b.classList.remove('is-active'); });
+}
+
+function renderFactorGrouper() {
+  var trayA = document.getElementById('tray-a');
+  var trayB = document.getElementById('tray-b');
+  if (!trayA || !trayB) return;
+
+  var prodA = 1;
+  var prodB = 1;
+  var htmlA = [];
+  var htmlB = [];
+
+  PRIME_FACTORS.forEach(function(val, idx) {
+    if (factorAssignment[idx] === 'A') {
+      prodA *= val;
+      htmlA.push(`<button type="button" class="factor-token factor-token--a" onclick="toggleFactorToken(${idx})" title="समूह B में भेजें">${val}</button>`);
+    } else {
+      prodB *= val;
+      htmlB.push(`<button type="button" class="factor-token factor-token--b" onclick="toggleFactorToken(${idx})" title="समूह A में भेजें">${val}</button>`);
+    }
+  });
+
+  trayA.innerHTML = htmlA.length ? htmlA.join('') : `<span class="field-hint">खाली (मान = 1)</span>`;
+  trayB.innerHTML = htmlB.length ? htmlB.join('') : `<span class="field-hint">खाली (मान = 1)</span>`;
+
+  setText('group-a-prod', String(prodA));
+  setText('group-b-prod', String(prodB));
+
+  var diff = Math.abs(prodA - prodB);
+  var verdict = document.getElementById('factor-verdict');
+  if (verdict) {
+    if (diff === 10) {
+      var big = Math.max(prodA, prodB);
+      var small = Math.min(prodA, prodB);
+      verdict.className = `match-banner is-exact`;
+      verdict.textContent = `सही युग्म! गुणनफल = ` + big + ` × ` + small + ` = 2000 · अंतर = ` + diff + ` → मध्य पद −10x को −` + big + `x + ` + small + `x लिखें।`;
+    } else {
+      verdict.className = `match-banner`;
+      verdict.textContent = `गुणनफल = ` + prodA + ` × ` + prodB + ` = 2000 · अंतर |` + prodA + ` − ` + prodB + `| = ` + diff + ` (हमें अंतर 10 चाहिए — अंकों पर क्लिक करें)`;
+    }
+  }
+}
+
+// Section 4: Parabola Chart y = x^2 - 10x - 2000
+function drawParabolaChart() {
+  var svg = document.getElementById('chart-parabola');
+  if (!svg) return;
+
+  var W = 720, H = 330;
+  var padL = 68, padR = 44, padT = 26, padB = 40;
+  var plotW = W - padL - padR;
+  var plotH = H - padT - padB;
+
+  var xMin = -55, xMax = 65;
+  var yMin = -2400, yMax = 1800;
+
+  function mx(x) { return padL + ((x - xMin) / (xMax - xMin)) * plotW; }
+  function my(y) { return padT + plotH - ((y - yMin) / (yMax - yMin)) * plotH; }
+
+  var out = [];
+
+  // Horizontal gridlines
+  [-2000, -1000, 0, 1000].forEach(function(yt) {
+    var py = my(yt).toFixed(1);
+    if (yt === 0) {
+      out.push(`<line x1="${padL}" y1="${py}" x2="${W - padR}" y2="${py}" class="baseline"></line>`);
+    } else {
+      out.push(`<line x1="${padL}" y1="${py}" x2="${W - padR}" y2="${py}" class="gridline"></line>`);
+    }
+    out.push(`<text x="${padL - 10}" y="${(parseFloat(py) + 4).toFixed(1)}" class="axis-tick" text-anchor="end">${yt}</text>`);
+  });
+
+  // Vertical zero axis
+  out.push(`<line x1="${mx(0).toFixed(1)}" y1="${padT}" x2="${mx(0).toFixed(1)}" y2="${padT + plotH}" class="gridline"></line>`);
+
+  // X ticks
+  [-50, -40, -20, 0, 20, 40, 50, 60].forEach(function(xt) {
+    var px = mx(xt).toFixed(1);
+    out.push(`<text x="${px}" y="${(padT + plotH + 18).toFixed(1)}" class="axis-tick" text-anchor="middle">${xt}</text>`);
+  });
+  out.push(`<text x="${mx(5).toFixed(1)}" y="${H - 4}" class="axis-tick" text-anchor="middle">x (चाल के संभावित मान)</text>`);
+
+  // Parabola polyline
+  var pts = [];
+  for (var x = -55; x <= 65; x += 1) {
+    var y = x * x - 10 * x - 2000;
+    pts.push(mx(x).toFixed(1) + `,` + my(y).toFixed(1));
+  }
+  out.push(`<polyline points="${pts.join(' ')}" class="series-story"></polyline>`);
+
+  // Rejected root (-40, 0)
+  var rx = mx(-40).toFixed(1);
+  var ry = my(0).toFixed(1);
+  out.push(`<circle cx="${rx}" cy="${ry}" r="5.5" style="fill: var(--background); stroke: var(--error); stroke-width: 2.5;"></circle>`);
+  out.push(`<line x1="${rx}" y1="${ry}" x2="${(mx(-40) + 18).toFixed(1)}" y2="${(my(0) - 24).toFixed(1)}" class="annotation-leader"></line>`);
+  out.push(`<text x="${(mx(-40) + 22).toFixed(1)}" y="${(my(0) - 26).toFixed(1)}" class="annotation-text" style="fill: var(--error);">x = −40 (अमान्य ऋणात्मक)</text>`);
+
+  // Accepted root (50, 0)
+  var ax = mx(50).toFixed(1);
+  out.push(`<circle cx="${ax}" cy="${ry}" r="6" class="series-story-end"></circle>`);
+  out.push(`<line x1="${ax}" y1="${ry}" x2="${(mx(50) - 22).toFixed(1)}" y2="${(my(0) - 26).toFixed(1)}" class="annotation-leader"></line>`);
+  out.push(`<text x="${(mx(50) - 26).toFixed(1)}" y="${(my(0) - 28).toFixed(1)}" class="label-story" text-anchor="end">x = 50 (मान्य तेज चाल)</text>`);
+
+  // Vertex (5, -2025)
+  var vx = mx(5).toFixed(1);
+  var vy = my(-2025).toFixed(1);
+  out.push(`<circle cx="${vx}" cy="${vy}" r="4" style="fill: var(--on-surface);"></circle>`);
+  out.push(`<text x="${vx}" y="${(parseFloat(vy) + 18).toFixed(1)}" class="axis-tick" text-anchor="middle">शीर्ष (5, −2025)</text>`);
+
+  svg.innerHTML = out.join('');
+}
+
+// Section 5: Custom Scenario Explorer
+function setScenarioPreset(d, dv, dt, btnEl) {
+  var dEl = document.getElementById('sc-dist');
+  var dvEl = document.getElementById('sc-dv');
+  var dtEl = document.getElementById('sc-dt');
+  if (dEl) dEl.value = d;
+  if (dvEl) dvEl.value = dv;
+  if (dtEl) dtEl.value = dt;
+
+  var chips = document.querySelectorAll('.figure-panel .controls-bar .chip');
+  // Only toggle chips inside section 5's controls bar
+  if (btnEl && btnEl.parentNode) {
+    var siblings = btnEl.parentNode.querySelectorAll('.chip');
+    siblings.forEach(function(s) { s.classList.remove('is-active'); });
+    btnEl.classList.add('is-active');
+  }
+
+  updateScenario();
+}
+
+function updateScenario() {
+  var dEl = document.getElementById('sc-dist');
+  var dvEl = document.getElementById('sc-dv');
+  var dtEl = document.getElementById('sc-dt');
+  if (!dEl || !dvEl || !dtEl) return;
+
+  var d = Math.max(10, parseFloat(dEl.value) || 200);
+  var dv = Math.max(1, parseFloat(dvEl.value) || 10);
+  var dt = Math.max(0.25, parseFloat(dtEl.value) || 1);
+
+  // Normalize equation by dividing by dt so leading coefficient is 1: x^2 - dv*x - (d*dv/dt) = 0
+  var a = 1;
+  var b = -dv;
+  var c = -(d * dv) / dt;
+
+  var disc = b * b - 4 * a * c;
+  var sqrtD = Math.sqrt(disc);
+  var r1 = (-b + sqrtD) / (2 * a);
+  var r2 = (-b - sqrtD) / (2 * a);
+
+  var slow = r1 - dv;
+  var tFast = d / r1;
+  var tSlow = d / slow;
+
+  var cStr = Number.isInteger(c) ? Math.abs(c) : Math.abs(c).toFixed(1);
+  var bStr = Number.isInteger(dv) ? dv : dv.toFixed(1);
+  setText('sc-eq', `x² − ` + bStr + `x − ` + cStr + ` = 0`);
+  setText('sc-disc', `विविक्तकर D = ` + disc.toFixed(1));
+  setText('sc-roots', r1.toFixed(2).replace(/\.00$/, '') + ` व ` + r2.toFixed(2).replace(/\.00$/, ''));
+  setText('sc-sqrt', `√D = ` + sqrtD.toFixed(2));
+  setText('sc-fast', r1.toFixed(2).replace(/\.00$/, '') + ` किमी/घं`);
+  setText('sc-fast-time', `समय: ` + tFast.toFixed(2) + ` घंटे`);
+  setText('sc-slow', slow.toFixed(2).replace(/\.00$/, '') + ` किमी/घं`);
+  setText('sc-slow-time', `समय: ` + tSlow.toFixed(2) + ` घंटे`);
+
+  // Build comparison table around r1
+  var tbody = document.getElementById('scenario-compare-body');
+  if (!tbody) return;
+  var candidateOffsets = [-15, -10, 0, 10, 20];
+  var rows = [];
+  candidateOffsets.forEach(function(off) {
+    var spd = Math.round((r1 + off) * 10) / 10;
+    if (spd <= dv + 1) return;
+    var sSpd = Math.round((spd - dv) * 10) / 10;
+    var tf = d / spd;
+    var ts = d / sSpd;
+    var diff = ts - tf;
+    var isSol = (off === 0);
+    rows.push(
+      `<tr class="${isSol ? 'is-solution' : ''}">` +
+      `<td>${spd.toFixed(1).replace(/\.0$/, '')} किमी/घं${isSol ? ' (हल)' : ''}</td>` +
+      `<td>${sSpd.toFixed(1).replace(/\.0$/, '')} किमी/घं</td>` +
+      `<td class="num">${tf.toFixed(2)} घं</td>` +
+      `<td class="num">${ts.toFixed(2)} घं</td>` +
+      `<td class="num">${diff.toFixed(2)} घं</td>` +
+      `</tr>`
+    );
+  });
+  tbody.innerHTML = rows.join('');
+}
+
+function setText(id, text) {
+  var el = document.getElementById(id);
+  if (el) el.textContent = text;
+}
+
+// Initialize on load
+document.addEventListener('DOMContentLoaded', function() {
+  applySpeedValue(50);
+  selectDerivationStep(0);
+  renderFactorGrouper();
+  drawParabolaChart();
+  updateScenario();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>sin–cos के बिना (1 - tan²θ) / (1 - cot²θ) हल करने की आसान विधि</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Public+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Handbook style tokens */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      --font-headline: 'Noto Sans Devanagari', 'Public Sans', sans-serif;
+      --font-body: 'Noto Sans Devanagari', 'Public Sans', sans-serif;
+      --font-label: 'Noto Sans Devanagari', 'Public Sans', sans-serif;
+
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      --primary-ledge: #091526;
+      --secondary-ledge: #858686;
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-error-rule: 5px solid var(--error);
+      --inset-positive-rule: 5px solid var(--positive);
+      --button-ground: 0 2px 0 var(--primary-ledge);
+      --button-ground-secondary: 0 2px 0 var(--secondary-ledge);
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Shared foundation tokens */
+      --positive: #00703c;
+      --positive-bg: #eef7f2;
+      --error-bg: #fdf2f0;
+      --warning: #9a6700;
+      --focus: var(--focus-yellow);
+
+      /* Narrative type scale */
+      --display-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.12vw, 0.875rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 960px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Index Header (Handbook Treatment 1) */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.22;
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: var(--space-md);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: var(--space-sm);
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--on-surface);
+      max-width: 62ch;
+      margin-bottom: var(--space-lg);
+    }
+
+    .hint-text {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Step badges (Handbook Treatment 1) */
+    .step-badge {
+      display: inline-flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: var(--body-size);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-badge--sm {
+      width: 26px;
+      height: 26px;
+      font-size: var(--label-size);
+    }
+
+    /* Inset callouts (Handbook Treatment 2) */
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+      max-width: 68ch;
+    }
+
+    .inset--positive {
+      border-left: var(--inset-positive-rule);
+      background: var(--positive-bg);
+    }
+
+    .inset--error {
+      border-left: var(--inset-error-rule);
+      background: var(--error-bg);
+    }
+
+    /* Buttons (Handbook Treatment 3) */
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    .button {
+      font: 700 var(--body-size)/1.2 var(--font-label);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      box-shadow: var(--button-ground);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      text-align: left;
+    }
+
+    .button:hover:not(:disabled) {
+      background: var(--tertiary);
+    }
+
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .button--secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .button--active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 2px solid var(--tertiary);
+      box-shadow: none;
+    }
+
+    .button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Yellow focus (Handbook Treatment 4) */
+    .button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    summary:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Section dividers */
+    .section-block {
+      padding-top: var(--space-xl);
+      border-top: 2px solid var(--outline-variant);
+    }
+
+    .section-block--first {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    /* Key figure strip */
+    .key-figures {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+
+    .key-figure {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+
+    .key-figure__label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+
+    .key-figure__value {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .key-figure__note {
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+
+    /* Math fraction typography */
+    .math-display {
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+      font-weight: 700;
+      font-size: clamp(1.125rem, 1rem + 0.4vw, 1.35rem);
+      line-height: 1.9;
+      overflow-x: auto;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .math-inline {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35em;
+      vertical-align: middle;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      text-align: center;
+      margin: 0 0.15em;
+      line-height: 1.25;
+    }
+
+    .frac__num {
+      padding: 0 0.3em 0.15em 0.3em;
+      border-bottom: 2px solid var(--on-surface);
+      width: 100%;
+    }
+
+    .frac__den {
+      padding: 0.15em 0.3em 0 0.3em;
+      width: 100%;
+    }
+
+    .term-perp {
+      color: var(--data-1);
+      font-weight: 800;
+    }
+
+    .term-base {
+      color: var(--data-2);
+      font-weight: 800;
+    }
+
+    .term-neg {
+      color: var(--error);
+      font-weight: 800;
+    }
+
+    .term-pos {
+      color: var(--positive);
+      font-weight: 800;
+    }
+
+    .cancel-pair {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 0.25em;
+    }
+
+    /* Two-column asymmetric layout for Triangle Explorer */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin: var(--space-md) 0;
+    }
+
+    .diagram-panel {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+    }
+
+    .diagram-panel svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Inputs & sliders */
+    .control-group {
+      margin-bottom: var(--space-md);
+    }
+
+    .control-label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+
+    input[type="range"] {
+      flex: 1;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    input[type="number"] {
+      width: 84px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Step navigator & step cards */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+
+    .step-card {
+      border-left: 5px solid var(--outline-variant);
+      background: var(--background);
+      border-top: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) var(--space-lg);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    .step-card--active {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      border-top-color: var(--outline);
+      border-right-color: var(--outline);
+      border-bottom-color: var(--outline);
+    }
+
+    .step-card--hidden {
+      display: none;
+    }
+
+    .step-card__header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .step-card__title {
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+
+    .step-card__numeric {
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Cross-multiplication helper box */
+    .mini-calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+
+    .mini-calc-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+    }
+
+    /* Sign-flip / Udhari comparison */
+    .sign-compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+
+    /* Tables (Handbook spec: no vertical lines, no zebra fills, hairline rules) */
+    .table-wrap {
+      overflow-x: auto;
+      margin: var(--space-md) 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th, td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: middle;
+    }
+
+    th {
+      font-weight: 800;
+      border-bottom: 2px solid var(--on-surface);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+    }
+
+    td.num, th.num {
+      text-align: right;
+    }
+
+    /* Collapsible details */
+    details {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    summary:hover {
+      text-decoration-thickness: 3px;
+    }
+
+    /* Quiz options */
+    .quiz-card {
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-md);
+      background: var(--background);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-sm) 0;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-xl);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .split-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- Top Index Header & Hero -->
+    <section class="section-block section-block--first" aria-labelledby="page-title">
+      <div class="index-header">
+        <span>चरणबद्ध गणित मार्गदर्शिका • त्रिकोणमिति</span>
+        <span class="status-tag">sin–cos के बिना सरल हल</span>
+      </div>
+
+      <h1 id="page-title">
+        <span class="math-inline">
+          <span class="frac"><span class="frac__num">1 &minus; tan²<span class="var-angle">θ</span></span><span class="frac__den">1 &minus; cot²<span class="var-angle">θ</span></span></span>
+        </span>
+        को sin–cos के बिना कैसे हल करें?
+      </h1>
+
+      <p class="lede">
+        जब इस प्रश्न में <strong>sin</strong> और <strong>cos</strong> का उपयोग किए बिना हल निकालना हो, तो केवल समकोण त्रिभुज के दो अनुपातों—<span class="term-perp">लंब</span> और <span class="term-base">आधार</span>—को रखकर और बटे को भाग (<strong>&divide;</strong>) के रूप में लिखकर बिना किसी उलझन के सीधा उत्तर <strong class="term-neg">&minus;tan²<span class="var-angle">θ</span></strong> प्राप्त किया जा सकता है।
+      </p>
+
+      <div class="inset">
+        <p style="margin-bottom: var(--space-xs);"><strong>मुख्य सूत्र-संकेत:</strong> परीक्षा में प्रश्न कोण <strong>θ</strong> के स्थान पर कोण <strong>A</strong> (जैसे <span class="math-inline">(1 &minus; tan²A) / (1 &minus; cot²A)</span>) के रूप में भी पूछा जाता है। कोण बदलने पर तरीका और उत्तर का स्वरूप बिल्कुल समान रहता है।</p>
+        <div class="button-row" style="margin-bottom: 0;">
+          <button type="button" id="btn-angle-theta" class="button button--secondary button--active" onclick="setAngleSymbol('θ')">कोण θ के लिए देखें</button>
+          <button type="button" id="btn-angle-a" class="button button--secondary" onclick="setAngleSymbol('A')">कोण A के लिए देखें</button>
+        </div>
+      </div>
+
+      <div class="key-figures">
+        <div class="key-figure">
+          <div class="key-figure__label">प्रयुक्त मुख्य अनुपात</div>
+          <div class="key-figure__value"><span class="term-perp">लंब</span> / <span class="term-base">आधार</span></div>
+          <div class="key-figure__note">कर्ण या sin–cos की कोई आवश्यकता नहीं</div>
+        </div>
+        <div class="key-figure">
+          <div class="key-figure__label">डबल भिन्न से बचाव</div>
+          <div class="key-figure__value">बटे &rarr; भाग (&divide;)</div>
+          <div class="key-figure__note">दो कोष्ठकों में लिखने से गणना स्पष्ट रहती है</div>
+        </div>
+        <div class="key-figure">
+          <div class="key-figure__label">अंतिम मान</div>
+          <div class="key-figure__value term-neg">&minus;tan²<span class="var-angle">θ</span></div>
+          <div class="key-figure__note">विपरीत चिह्न वाले पद कटकर &minus;1 बनाते हैं</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Right Triangle Intuition -->
+    <section class="section-block" aria-labelledby="sec-triangle">
+      <h2 id="sec-triangle">
+        <span class="step-badge">1</span>
+        <span>क्यों tan और cot के लिए केवल लंब और आधार ही पर्याप्त हैं?</span>
+      </h2>
+
+      <p>
+        त्रिकोणमिति में अक्सर विद्यार्थी भ्रमित होकर <span class="term-perp">लंब</span> / कर्ण रख देते हैं, जबकि वह <strong>sin <span class="var-angle">θ</span></strong> का मान होता है। हमें केवल दो अनुपात चाहिए: <strong>tan <span class="var-angle">θ</span> = <span class="term-perp">लंब</span> / <span class="term-base">आधार</span></strong> और उसका ठीक उल्टा <strong>cot <span class="var-angle">θ</span> = <span class="term-base">आधार</span> / <span class="term-perp">लंब</span></strong>।
+      </p>
+      <p>
+        जैसे किसी वर्ग का क्षेत्रफल <em>भुजा &times; भुजा</em> होता है, वैसे ही <strong>tan²<span class="var-angle">θ</span></strong> का अर्थ है पूरी भिन्न का दो बार गुणा—अर्थात अंश का भी वर्ग और हर का भी वर्ग: (<span class="term-perp">लंब</span> / <span class="term-base">आधार</span>) &times; (<span class="term-perp">लंब</span> / <span class="term-base">आधार</span>) = <span class="term-perp">लंब²</span> / <span class="term-base">आधार²</span>।
+      </p>
+
+      <div class="split-layout">
+        <div class="diagram-panel">
+          <h3 style="margin-bottom: var(--space-xs);">संवादात्मक समकोण त्रिभुज</h3>
+          <p class="hint-text">लंब और आधार का मान बदलकर देखें कि tan² और cot² कैसे बदलते हैं (डिफ़ॉल्ट 3 और 4):</p>
+          <svg id="triangle-svg" viewBox="0 0 360 250" role="img" aria-label="समकोण त्रिभुज जिसमें लंब, आधार और कोण दर्शाए गए हैं">
+            <!-- Base -->
+            <line id="tri-base-line" x1="60" y1="205" x2="280" y2="205" stroke="var(--data-2)" stroke-width="4" />
+            <!-- Perpendicular -->
+            <line id="tri-perp-line" x1="280" y1="205" x2="280" y2="55" stroke="var(--data-1)" stroke-width="4" />
+            <!-- Hypotenuse (muted context) -->
+            <line id="tri-hyp-line" x1="60" y1="205" x2="280" y2="55" stroke="var(--on-surface-variant)" stroke-width="2" stroke-dasharray="5 4" />
+            <!-- Right angle square -->
+            <polyline id="tri-right-angle" points="264,205 264,189 280,189" fill="none" stroke="var(--on-surface)" stroke-width="2" />
+            <!-- Angle arc -->
+            <path id="tri-angle-arc" d="M 96 205 A 36 36 0 0 0 90 185" fill="none" stroke="var(--primary)" stroke-width="2.5" />
+            <text id="tri-angle-label" x="106" y="196" fill="var(--primary)" font-weight="800" font-size="16">θ</text>
+            <!-- Side labels -->
+            <text id="tri-base-label" x="170" y="228" text-anchor="middle" fill="var(--data-2)" font-weight="800" font-size="15">आधार = 4</text>
+            <text id="tri-perp-label" x="292" y="135" text-anchor="start" fill="var(--data-1)" font-weight="800" font-size="15">लंब = 3</text>
+            <text id="tri-hyp-label" x="152" y="116" text-anchor="middle" fill="var(--on-surface-variant)" font-weight="600" font-size="13">कर्ण (आवश्यक नहीं)</text>
+          </svg>
+        </div>
+
+        <div>
+          <div class="control-group">
+            <label class="control-label" for="slider-perp">लंब (Perpendicular) का मान</label>
+            <div class="slider-row">
+              <input type="range" id="slider-perp" min="1" max="12" step="1" value="3" oninput="syncPerpFromSlider(this.value)">
+              <input type="number" id="input-perp" min="1" max="20" step="1" value="3" oninput="syncPerpFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="slider-base">आधार (Base) का मान</label>
+            <div class="slider-row">
+              <input type="range" id="slider-base" min="1" max="12" step="1" value="4" oninput="syncBaseFromSlider(this.value)">
+              <input type="number" id="input-base" min="1" max="20" step="1" value="4" oninput="syncBaseFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button type="button" class="button button--secondary" onclick="setTrianglePreset(3, 4)">3 और 4 रखें</button>
+            <button type="button" class="button button--secondary" onclick="setTrianglePreset(5, 12)">5 और 12 रखें</button>
+            <button type="button" class="button button--secondary" onclick="setTrianglePreset(4, 4)">4 और 4 (अपवाद)</button>
+          </div>
+
+          <div id="triangle-readout" class="inset">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Step-by-Step Walkthrough (Avoiding Double Fractions) -->
+    <section class="section-block" aria-labelledby="sec-steps">
+      <h2 id="sec-steps">
+        <span class="step-badge">2</span>
+        <span>डबल भिन्न की उलझन से बचकर 6 चरणों में पूरा हल</span>
+      </h2>
+
+      <p>
+        यदि हम सीधे बड़े बटे के ऊपर और नीचे भिन्न रख दें, तो <em>एक बटे के अंदर दूसरा बटा</em> (डबल भिन्न) बन जाता है और चिह्न या पद पलटने में गलती हो सकती है। इसलिए सबसे आसान तरीका है कि मुख्य बटे को <strong>भाग (&divide;)</strong> के चिह्न में बदल दिया जाए।
+      </p>
+
+      <div class="button-row">
+        <button type="button" id="btn-prev-step" class="button button--secondary" onclick="prevStep()">पिछला चरण</button>
+        <button type="button" id="btn-next-step" class="button" onclick="nextStep()">अगला चरण देखें</button>
+        <button type="button" id="btn-toggle-all" class="button button--secondary" onclick="toggleShowAllSteps()">सभी 6 चरण एक साथ दिखाएँ</button>
+        <button type="button" id="btn-toggle-nums" class="button button--secondary button--active" onclick="toggleNumericOverlay()">संख्यात्मक जाँच साथ दिखाएँ</button>
+      </div>
+
+      <p class="hint-text" id="step-progress-label">अभी चरण 1 / 6 सक्रिय है — आप ऊपर चुने गए लंब और आधार के साथ हर चरण को लाइव सत्यापित देख सकते हैं।</p>
+
+      <div class="step-list" id="steps-container">
+        <!-- Step 1 -->
+        <article class="step-card step-card--active" data-step="1">
+          <div class="step-card__header">
+            <span class="step-badge step-badge--sm">1</span>
+            <h3 class="step-card__title">मुख्य बटे को दो कोष्ठकों के बीच भाग (&divide;) में बदलें</h3>
+          </div>
+          <p>पूरे अंश और पूरे हर को अलग-अलग कोष्ठक में लिखें ताकि दोनों हिस्से एक-एक स्पष्ट संख्या की तरह दिखें:</p>
+          <div class="math-display">
+            (1 &minus; tan²<span class="var-angle">θ</span>) &divide; (1 &minus; cot²<span class="var-angle">θ</span>)
+          </div>
+          <div class="step-card__numeric" id="step-num-1"></div>
+        </article>
+
+        <!-- Step 2 -->
+        <article class="step-card step-card--hidden" data-step="2">
+          <div class="step-card__header">
+            <span class="step-badge step-badge--sm">2</span>
+            <h3 class="step-card__title">tan और cot की जगह लंब व आधार का वर्ग रखें</h3>
+          </div>
+          <p><strong>tan <span class="var-angle">θ</span> = <span class="term-perp">लंब</span> / <span class="term-base">आधार</span></strong> और <strong>cot <span class="var-angle">θ</span> = <span class="term-base">आधार</span> / <span class="term-perp">लंब</span></strong> रखने पर दोनों का वर्ग अंश और हर दोनों पर लगेगा:</p>
+          <div class="math-display">
+            <span class="math-inline">
+              <span>[ 1 &minus;</span>
+              <span class="frac"><span class="frac__num term-perp">लंब²</span><span class="frac__den term-base">आधार²</span></span>
+              <span>] &divide; [ 1 &minus;</span>
+              <span class="frac"><span class="frac__num term-base">आधार²</span><span class="frac__den term-perp">लंब²</span></span>
+              <span>]</span>
+            </span>
+          </div>
+          <div class="step-card__numeric" id="step-num-2"></div>
+        </article>
+
+        <!-- Step 3 -->
+        <article class="step-card step-card--hidden" data-step="3">
+          <div class="step-card__header">
+            <span class="step-badge step-badge--sm">3</span>
+            <h3 class="step-card__title">दोनों कोष्ठकों के अंदर भिन्न का घटाव (तिर्यक गुणा) करें</h3>
+          </div>
+          <p>प्रत्येक कोष्ठक में <strong>1</strong> को <strong>1/1</strong> मानकर हर से गुणा करें और घटाएँ। पहले कोष्ठक में <span class="term-base">आधार²</span> से और दूसरे कोष्ठक में <span class="term-perp">लंब²</span> से 1 का गुणा होगा:</p>
+          <div class="math-display">
+            <span class="math-inline">
+              <span class="frac"><span class="frac__num"><span class="term-base">आधार²</span> &minus; <span class="term-perp">लंब²</span></span><span class="frac__den term-base">आधार²</span></span>
+              <span>&divide;</span>
+              <span class="frac"><span class="frac__num"><span class="term-perp">लंब²</span> &minus; <span class="term-base">आधार²</span></span><span class="frac__den term-perp">लंब²</span></span>
+            </span>
+          </div>
+          <div class="step-card__numeric" id="step-num-3"></div>
+
+          <details>
+            <summary>यहाँ तिर्यक गुणा कैसे हुआ? (1 &minus; 3/4 का उदाहरण देखें)</summary>
+            <p style="margin-top: var(--space-sm);">
+              जब भी <strong>1 &minus; 3/4</strong> जैसा घटाव हो, तो 1 को <strong>1/1</strong> समझिए। नीचे हरों का आपस में गुणा (<strong>4 &times; 1 = 4</strong>) लिखा जाता है, और ऊपर तिरछा गुणा: <strong>(4 &times; 1) &minus; (3 &times; 1) = (4 &minus; 3)/4 = 1/4</strong>।
+            </p>
+            <p style="margin-bottom: 0;">
+              ध्यान दें: यदि 1 की जगह <strong>2</strong> होता (जैसे <strong>2 &minus; 3/4</strong>), तो <strong>4 &times; 2 = 8</strong> आता और उत्तर <strong>(8 &minus; 3)/4 = 5/4</strong> बनता। यहाँ संख्या <strong>1</strong> है, इसलिए हर सीधे आगे आ जाता है।
+            </p>
+          </details>
+        </article>
+
+        <!-- Step 4 -->
+        <article class="step-card step-card--hidden" data-step="4">
+          <div class="step-card__header">
+            <span class="step-badge step-badge--sm">4</span>
+            <h3 class="step-card__title">भाग (&divide;) को गुणा (&times;) में बदलें और दूसरी भिन्न पलट दें</h3>
+          </div>
+          <p>भिन्न के नियम से जब <strong>&divide;</strong> को <strong>&times;</strong> बनाते हैं, तो दाहिनी ओर की भिन्न उलट जाती है (हर ऊपर और अंश नीचे चला जाता है):</p>
+          <div class="math-display">
+            <span class="math-inline">
+              <span class="frac"><span class="frac__num"><span class="term-base">आधार²</span> &minus; <span class="term-perp">लंब²</span></span><span class="frac__den term-base">आधार²</span></span>
+              <span>&times;</span>
+              <span class="frac"><span class="frac__num term-perp">लंब²</span><span class="frac__den"><span class="term-perp">लंब²</span> &minus; <span class="term-base">आधार²</span></span></span>
+            </span>
+          </div>
+          <div class="step-card__numeric" id="step-num-4"></div>
+        </article>
+
+        <!-- Step 5 -->
+        <article class="step-card step-card--hidden" data-step="5">
+          <div class="step-card__header">
+            <span class="step-badge step-badge--sm">5</span>
+            <h3 class="step-card__title">विपरीत क्रम वाले दोनों पदों को काटकर &minus;1 लिखें</h3>
+          </div>
+          <p>
+            बाएँ अंश में <span class="cancel-pair">(<span class="term-base">आधार²</span> &minus; <span class="term-perp">लंब²</span>)</span> है और दाएँ हर में <span class="cancel-pair">(<span class="term-perp">लंब²</span> &minus; <span class="term-base">आधार²</span>)</span> है। दोनों में संख्याएँ समान हैं, केवल घटाव का क्रम उल्टा है—इसलिए इनका अनुपात हमेशा <strong class="term-neg">&minus;1</strong> होता है:
+          </p>
+          <div class="math-display">
+            <span class="math-inline">
+              <span class="term-neg">&minus;1</span>
+              <span>&times;</span>
+              <span class="frac"><span class="frac__num term-perp">लंब²</span><span class="frac__den term-base">आधार²</span></span>
+            </span>
+          </div>
+          <div class="step-card__numeric" id="step-num-5"></div>
+        </article>
+
+        <!-- Step 6 -->
+        <article class="step-card step-card--hidden" data-step="6">
+          <div class="step-card__header">
+            <span class="step-badge step-badge--sm">6</span>
+            <h3 class="step-card__title">बचे हुए भाग को वापस tan में बदलें — अंतिम उत्तर तैयार</h3>
+          </div>
+          <p>
+            किसी भी राशि में <strong>&minus;1</strong> से गुणा करने पर मान नहीं बदलता, केवल आगे ऋण (&minus;) का चिह्न लग जाता है। और <strong>(<span class="term-perp">लंब</span> / <span class="term-base">आधार</span>)² = (<span class="term-perp">लंब</span>/<span class="term-base">आधार</span>) &times; (<span class="term-perp">लंब</span>/<span class="term-base">आधार</span>) = tan <span class="var-angle">θ</span> &times; tan <span class="var-angle">θ</span> = tan²<span class="var-angle">θ</span></strong> होता है:
+          </p>
+          <div class="math-display">
+            <span class="math-inline">
+              <span class="term-neg">&minus;1</span>
+              <span>&times; tan²<span class="var-angle">θ</span> =</span>
+              <span class="term-neg">&minus;tan²<span class="var-angle">θ</span></span>
+            </span>
+          </div>
+          <div class="step-card__numeric" id="step-num-6"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 3: Why (a - b) / (b - a) = -1 (2 - 3 vs 3 - 2 Udhari intuition) -->
+    <section class="section-block" aria-labelledby="sec-signflip">
+      <h2 id="sec-signflip">
+        <span class="step-badge">3</span>
+        <span>सबसे अहम मोड़: (आधार² &minus; लंब²) / (लंब² &minus; आधार²) = &minus;1 ही क्यों आता है?</span>
+      </h2>
+
+      <p>
+        इस प्रश्न का सबसे महत्वपूर्ण बिंदु चरण 5 है। जब दो संख्याओं के घटाव का क्रम उलट दिया जाए—अर्थात <strong>(a &minus; b) / (b &minus; a)</strong>—तो मान हमेशा <strong>&minus;1</strong> क्यों होता है? इसे <strong>2 और 3</strong> के सरल रुपये-उधारी उदाहरण से तुरंत समझा जा सकता है।
+      </p>
+
+      <div class="mini-calc-grid">
+        <div class="control-group">
+          <label class="control-label" for="slider-a">पहली संख्या (a = आधार²)</label>
+          <div class="slider-row">
+            <input type="range" id="slider-a" min="1" max="30" step="1" value="2" oninput="syncAFromSlider(this.value)">
+            <input type="number" id="input-a" min="1" max="400" step="1" value="2" oninput="syncAFromNumber(this.value)">
+          </div>
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="slider-b">दूसरी संख्या (b = लंब²)</label>
+          <div class="slider-row">
+            <input type="range" id="slider-b" min="1" max="30" step="1" value="3" oninput="syncBFromSlider(this.value)">
+            <input type="number" id="input-b" min="1" max="400" step="1" value="3" oninput="syncBFromNumber(this.value)">
+          </div>
+        </div>
+      </div>
+
+      <div class="button-row">
+        <button type="button" class="button button--secondary" onclick="setABPreset(2, 3)">2 और 3 वाला उदाहरण</button>
+        <button type="button" class="button button--secondary" onclick="useTriangleSquaresForAB()">त्रिभुज के आधार² व लंब² भरें</button>
+        <button type="button" class="button button--secondary" onclick="setABPreset(9, 9)">समान संख्या (9 और 9) देखें</button>
+      </div>
+
+      <div id="sign-flip-output" class="sign-compare">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Section 4: Verification Table, sin-cos Comparison & Self Check -->
+    <section class="section-block" aria-labelledby="sec-verify">
+      <h2 id="sec-verify">
+        <span class="step-badge">4</span>
+        <span>विभिन्न मानों पर सत्यापन, sin–cos से तुलना और अभ्यास</span>
+      </h2>
+
+      <p>
+        नीचे दी गई तालिका दिखाती है कि आप त्रिभुज की कोई भी असमान भुजाएँ (या कोई भी कोण, जहाँ <strong>tan <span class="var-angle">θ</span> &ne; &plusmn;1</strong> हो) लें, मूल व्यंजक का मान ठीक <strong class="term-neg">&minus;tan²<span class="var-angle">θ</span></strong> के बराबर आता है।
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>उदाहरण (लंब, आधार)</th>
+              <th class="num">tan²<span class="var-angle">θ</span></th>
+              <th class="num">1 &minus; tan²<span class="var-angle">θ</span></th>
+              <th class="num">1 &minus; cot²<span class="var-angle">θ</span></th>
+              <th class="num">अनुपात (अंश &divide; हर)</th>
+              <th class="num">&minus;tan²<span class="var-angle">θ</span></th>
+            </tr>
+          </thead>
+          <tbody id="verification-tbody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <details>
+        <summary>वैकल्पिक विधि: यदि sin और cos रखकर हल करें तो क्या यही उत्तर आएगा?</summary>
+        <p style="margin-top: var(--space-sm);">
+          हाँ, दोनों विधियों से परिणाम एक ही मिलता है। sin–cos विधि में <strong>tan <span class="var-angle">θ</span> = sin <span class="var-angle">θ</span> / cos <span class="var-angle">θ</span></strong> और <strong>cot <span class="var-angle">θ</span> = cos <span class="var-angle">θ</span> / sin <span class="var-angle">θ</span></strong> रखा जाता है:
+        </p>
+        <div class="math-display" style="margin-bottom: var(--space-sm);">
+          <span class="math-inline">
+            <span class="frac"><span class="frac__num">cos²<span class="var-angle">θ</span> &minus; sin²<span class="var-angle">θ</span></span><span class="frac__den">cos²<span class="var-angle">θ</span></span></span>
+            <span>&times;</span>
+            <span class="frac"><span class="frac__num">sin²<span class="var-angle">θ</span></span><span class="frac__den">sin²<span class="var-angle">θ</span> &minus; cos²<span class="var-angle">θ</span></span></span>
+            <span>= &minus;</span>
+            <span class="frac"><span class="frac__num">sin²<span class="var-angle">θ</span></span><span class="frac__den">cos²<span class="var-angle">θ</span></span></span>
+            <span>= &minus;tan²<span class="var-angle">θ</span></span>
+          </span>
+        </div>
+        <p style="margin-bottom: 0;">यहाँ भी वही सिद्धांत काम करता है: <strong>(cos² &minus; sin²) / (sin² &minus; cos²) = &minus;1</strong>।</p>
+      </details>
+
+      <h3 style="margin-top: var(--space-xl);">त्वरित समझ जाँच (अभ्यास प्रश्न)</h3>
+      <p class="hint-text">सही विकल्प चुनकर तुरंत जाँचें:</p>
+
+      <div class="quiz-card">
+        <p style="margin-bottom: var(--space-sm);"><strong>प्रश्न 1:</strong> यदि प्रश्न में कोण <strong>A</strong> दिया हो, अर्थात <strong>(1 &minus; tan²A) / (1 &minus; cot²A)</strong>, तो सही विकल्प कौन-सा होगा?</p>
+        <div class="quiz-options">
+          <button type="button" class="button button--secondary" onclick="checkQuiz(1, 'A', this)">(A) tan²A</button>
+          <button type="button" class="button button--secondary" onclick="checkQuiz(1, 'B', this)">(B) &minus;tan²A</button>
+          <button type="button" class="button button--secondary" onclick="checkQuiz(1, 'C', this)">(C) cot²A</button>
+          <button type="button" class="button button--secondary" onclick="checkQuiz(1, 'D', this)">(D) &minus;1</button>
+        </div>
+        <div id="quiz-feedback-1"></div>
+      </div>
+
+      <div class="quiz-card">
+        <p style="margin-bottom: var(--space-sm);"><strong>प्रश्न 2:</strong> यदि भिन्न का हर और अंश उलट दिया जाए—अर्थात <strong>(1 &minus; cot²<span class="var-angle">θ</span>) / (1 &minus; tan²<span class="var-angle">θ</span>)</strong> पूछा जाए—तो उत्तर क्या होगा?</p>
+        <div class="quiz-options">
+          <button type="button" class="button button--secondary" onclick="checkQuiz(2, 'A', this)">(A) &minus;tan²<span class="var-angle">θ</span></button>
+          <button type="button" class="button button--secondary" onclick="checkQuiz(2, 'B', this)">(B) &minus;cot²<span class="var-angle">θ</span></button>
+          <button type="button" class="button button--secondary" onclick="checkQuiz(2, 'C', this)">(C) +cot²<span class="var-angle">θ</span></button>
+          <button type="button" class="button button--secondary" onclick="checkQuiz(2, 'D', this)">(D) +1</button>
+        </div>
+        <div id="quiz-feedback-2"></div>
+      </div>
+    </section>
+
+    <footer>
+      <p style="margin: 0; max-width: none;">
+        स्रोत: YouTube वीडियो “[भोजपुरी में] sin-cos के बिना (1 - tan²θ) / (1 - cot²θ) हल करने का सबसे आसान तरीका” (चैनल: slevelcc) के शैक्षणिक व्याख्यान पर आधारित।
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    const appState = {
+      angle: 'θ',
+      perp: 3,
+      base: 4,
+      currentStep: 1,
+      showAllSteps: false,
+      showNumericOverlay: true,
+      a: 2,
+      b: 3
+    };
+
+    function gcd(x, y) {
+      let a = Math.abs(Math.round(x));
+      let b = Math.abs(Math.round(y));
+      while (b !== 0) {
+        const t = b;
+        b = a % b;
+        a = t;
+      }
+      return a || 1;
+    }
+
+    function formatFracText(num, den) {
+      if (den === 0) return `अपरिभाषित`;
+      const sign = (num < 0) !== (den < 0) ? `-` : ``;
+      const absN = Math.abs(num);
+      const absD = Math.abs(den);
+      const g = gcd(absN, absD);
+      const sn = absN / g;
+      const sd = absD / g;
+      if (sd === 1) return `${sign}${sn}`;
+      return `${sign}${sn}/${sd}`;
+    }
+
+    function setAngleSymbol(sym) {
+      appState.angle = sym;
+      const btnTheta = document.getElementById('btn-angle-theta');
+      const btnA = document.getElementById('btn-angle-a');
+      if (btnTheta) btnTheta.classList.toggle('button--active', sym === 'θ');
+      if (btnA) btnA.classList.toggle('button--active', sym === 'A');
+
+      const nodes = document.querySelectorAll('.var-angle');
+      nodes.forEach(function (el) {
+        el.textContent = sym;
+      });
+      const triLabel = document.getElementById('tri-angle-label');
+      if (triLabel) triLabel.textContent = sym;
+
+      renderTriangleReadout();
+      renderVerificationTable();
+    }
+
+    function syncPerpFromSlider(val) {
+      const n = Math.max(1, Math.min(20, Number(val) || 1));
+      appState.perp = n;
+      const numEl = document.getElementById('input-perp');
+      if (numEl) numEl.value = n;
+      updateTriangleAndSteps();
+    }
+
+    function syncPerpFromNumber(val) {
+      const n = Math.max(1, Math.min(20, Number(val) || 1));
+      appState.perp = n;
+      const sliderEl = document.getElementById('slider-perp');
+      if (sliderEl) sliderEl.value = Math.min(12, n);
+      updateTriangleAndSteps();
+    }
+
+    function syncBaseFromSlider(val) {
+      const n = Math.max(1, Math.min(20, Number(val) || 1));
+      appState.base = n;
+      const numEl = document.getElementById('input-base');
+      if (numEl) numEl.value = n;
+      updateTriangleAndSteps();
+    }
+
+    function syncBaseFromNumber(val) {
+      const n = Math.max(1, Math.min(20, Number(val) || 1));
+      appState.base = n;
+      const sliderEl = document.getElementById('slider-base');
+      if (sliderEl) sliderEl.value = Math.min(12, n);
+      updateTriangleAndSteps();
+    }
+
+    function setTrianglePreset(p, b) {
+      appState.perp = p;
+      appState.base = b;
+      const sp = document.getElementById('slider-perp');
+      const ip = document.getElementById('input-perp');
+      const sb = document.getElementById('slider-base');
+      const ib = document.getElementById('input-base');
+      if (sp) sp.value = Math.min(12, p);
+      if (ip) ip.value = p;
+      if (sb) sb.value = Math.min(12, b);
+      if (ib) ib.value = b;
+      updateTriangleAndSteps();
+    }
+
+    function updateTriangleAndSteps() {
+      renderTriangleSVG();
+      renderTriangleReadout();
+      renderStepNumerics();
+    }
+
+    function renderTriangleSVG() {
+      const p = appState.perp;
+      const b = appState.base;
+      const maxDim = Math.max(p, b, 1);
+      const scaleW = 210 * (b / maxDim);
+      const scaleH = 145 * (p / maxDim);
+      const width = Math.max(70, scaleW);
+      const height = Math.max(55, scaleH);
+
+      const xRight = 280;
+      const yBottom = 205;
+      const xLeft = xRight - width;
+      const yTop = yBottom - height;
+
+      const baseLine = document.getElementById('tri-base-line');
+      const perpLine = document.getElementById('tri-perp-line');
+      const hypLine = document.getElementById('tri-hyp-line');
+      const rightAngle = document.getElementById('tri-right-angle');
+      const arc = document.getElementById('tri-angle-arc');
+      const angleLabel = document.getElementById('tri-angle-label');
+      const baseLabel = document.getElementById('tri-base-label');
+      const perpLabel = document.getElementById('tri-perp-label');
+      const hypLabel = document.getElementById('tri-hyp-label');
+
+      if (baseLine) {
+        baseLine.setAttribute('x1', xLeft);
+        baseLine.setAttribute('y1', yBottom);
+        baseLine.setAttribute('x2', xRight);
+        baseLine.setAttribute('y2', yBottom);
+      }
+      if (perpLine) {
+        perpLine.setAttribute('x1', xRight);
+        perpLine.setAttribute('y1', yBottom);
+        perpLine.setAttribute('x2', xRight);
+        perpLine.setAttribute('y2', yTop);
+      }
+      if (hypLine) {
+        hypLine.setAttribute('x1', xLeft);
+        hypLine.setAttribute('y1', yBottom);
+        hypLine.setAttribute('x2', xRight);
+        hypLine.setAttribute('y2', yTop);
+      }
+      if (rightAngle) {
+        rightAngle.setAttribute('points', `${xRight - 14},${yBottom} ${xRight - 14},${yBottom - 14} ${xRight},${yBottom - 14}`);
+      }
+
+      const r = Math.min(34, width * 0.35);
+      const thetaRad = Math.atan2(height, width);
+      const arcEndX = xLeft + r * Math.cos(thetaRad);
+      const arcEndY = yBottom - r * Math.sin(thetaRad);
+      if (arc) {
+        arc.setAttribute('d', `M ${xLeft + r} ${yBottom} A ${r} ${r} 0 0 0 ${arcEndX.toFixed(1)} ${arcEndY.toFixed(1)}`);
+      }
+      if (angleLabel) {
+        angleLabel.setAttribute('x', (xLeft + r + 10).toFixed(1));
+        angleLabel.setAttribute('y', (yBottom - 8).toFixed(1));
+        angleLabel.textContent = appState.angle;
+      }
+      if (baseLabel) {
+        baseLabel.setAttribute('x', ((xLeft + xRight) / 2).toFixed(1));
+        baseLabel.setAttribute('y', yBottom + 24);
+        baseLabel.textContent = `आधार = ${b}`;
+      }
+      if (perpLabel) {
+        perpLabel.setAttribute('x', xRight + 10);
+        perpLabel.setAttribute('y', ((yBottom + yTop) / 2 + 5).toFixed(1));
+        perpLabel.textContent = `लंब = ${p}`;
+      }
+      if (hypLabel) {
+        hypLabel.setAttribute('x', ((xLeft + xRight) / 2 - 22).toFixed(1));
+        hypLabel.setAttribute('y', ((yBottom + yTop) / 2 - 10).toFixed(1));
+      }
+    }
+
+    function renderTriangleReadout() {
+      const box = document.getElementById('triangle-readout');
+      if (!box) return;
+      const p = appState.perp;
+      const b = appState.base;
+      const p2 = p * p;
+      const b2 = b * b;
+      const ang = appState.angle;
+
+      const tanVal = formatFracText(p, b);
+      const cotVal = formatFracText(b, p);
+      const tan2Val = formatFracText(p2, b2);
+      const cot2Val = formatFracText(b2, p2);
+
+      let warningHtml = ``;
+      box.className = 'inset';
+      if (p === b) {
+        box.className = 'inset inset--error';
+        warningHtml = `<p class="term-neg" style="margin-top: var(--space-xs); margin-bottom: 0;">अपवाद: लंब = आधार होने पर tan²${ang} = 1 और cot²${ang} = 1 हो जाता है, जिससे हर (1 &minus; cot²${ang}) = 0 बनकर 0/0 रूप दे देता है। इसलिए यह सर्वसमिका लंब &ne; आधार के लिए मान्य है।</p>`;
+      }
+
+      box.innerHTML = `
+        <p style="margin-bottom: var(--space-xs);"><strong>वर्तमान मान (${ang} के लिए):</strong></p>
+        <p style="margin-bottom: var(--space-xs);">
+          tan ${ang} = <span class="term-perp">${p}</span> / <span class="term-base">${b}</span> = <strong>${tanVal}</strong>
+          &nbsp;&rarr;&nbsp; tan²${ang} = <strong>${tan2Val}</strong>
+        </p>
+        <p style="margin-bottom: 0;">
+          cot ${ang} = <span class="term-base">${b}</span> / <span class="term-perp">${p}</span> = <strong>${cotVal}</strong>
+          &nbsp;&rarr;&nbsp; cot²${ang} = <strong>${cot2Val}</strong>
+        </p>
+        ${warningHtml}
+      `;
+    }
+
+    function renderStepNumerics() {
+      const p = appState.perp;
+      const b = appState.base;
+      const p2 = p * p;
+      const b2 = b * b;
+      const show = appState.showNumericOverlay;
+
+      for (let i = 1; i <= 6; i++) {
+        const el = document.getElementById(`step-num-${i}`);
+        if (!el) continue;
+        el.style.display = show ? 'block' : 'none';
+      }
+      if (!show) return;
+
+      const tan2Str = `${p2}/${b2}`;
+      const cot2Str = `${b2}/${p2}`;
+      const diff1 = b2 - p2;
+      const diff2 = p2 - b2;
+
+      const n1 = document.getElementById('step-num-1');
+      if (n1) {
+        n1.innerHTML = `संख्यात्मक रूप (लंब = ${p}, आधार = ${b}): (1 &minus; ${tan2Str}) &divide; (1 &minus; ${cot2Str})`;
+      }
+
+      const n2 = document.getElementById('step-num-2');
+      if (n2) {
+        n2.innerHTML = `वर्ग रखने पर: [ 1 &minus; (${p}² / ${b}²) ] &divide; [ 1 &minus; (${b}² / ${p}²) ] = [ 1 &minus; ${p2}/${b2} ] &divide; [ 1 &minus; ${b2}/${p2} ]`;
+      }
+
+      const n3 = document.getElementById('step-num-3');
+      if (n3) {
+        n3.innerHTML = `घटाव के बाद: [(${b2} &minus; ${p2}) / ${b2}] &divide; [(${p2} &minus; ${b2}) / ${p2}] = (${diff1}/${b2}) &divide; (${diff2}/${p2})`;
+      }
+
+      const n4 = document.getElementById('step-num-4');
+      if (n4) {
+        n4.innerHTML = `पलटकर गुणा: (${diff1} / ${b2}) &times; (${p2} / ${diff2})`;
+      }
+
+      const n5 = document.getElementById('step-num-5');
+      if (n5) {
+        if (p === b) {
+          n5.innerHTML = `<span class="term-neg">ध्यान दें: लंब = आधार (${p} = ${b}) होने से अंश व हर दोनों 0/0 हो गए हैं, इसलिए यह स्थिति अपरिभाषित है।</span>`;
+        } else {
+          n5.innerHTML = `काटने पर: (${diff1}) / (${diff2}) = <strong class="term-neg">&minus;1</strong>, अतः बचा हुआ भाग = <strong class="term-neg">&minus;1</strong> &times; (${p2}/${b2})`;
+        }
+      }
+
+      const n6 = document.getElementById('step-num-6');
+      if (n6) {
+        if (p === b) {
+          n6.innerHTML = `<span class="term-neg">कृपया लंब और आधार के अलग-अलग मान चुनें (जैसे 3 और 4)।</span>`;
+        } else {
+          const finalStr = formatFracText(-p2, b2);
+          n6.innerHTML = `अंतिम संख्यात्मक मान: <strong class="term-neg">${finalStr}</strong>, जो ठीक <strong>&minus;tan²${appState.angle}</strong> (&minus;${p2}/${b2}) के बराबर है।`;
+        }
+      }
+    }
+
+    function updateStepVisibility() {
+      const cards = document.querySelectorAll('.step-card');
+      cards.forEach(function (card) {
+        const stepNum = Number(card.getAttribute('data-step'));
+        if (appState.showAllSteps) {
+          card.classList.remove('step-card--hidden');
+          card.classList.toggle('step-card--active', stepNum === appState.currentStep);
+        } else {
+          card.classList.toggle('step-card--hidden', stepNum > appState.currentStep);
+          card.classList.toggle('step-card--active', stepNum === appState.currentStep);
+        }
+      });
+
+      const prevBtn = document.getElementById('btn-prev-step');
+      const nextBtn = document.getElementById('btn-next-step');
+      const toggleAllBtn = document.getElementById('btn-toggle-all');
+      const progressLabel = document.getElementById('step-progress-label');
+
+      if (prevBtn) prevBtn.disabled = appState.currentStep <= 1;
+      if (nextBtn) {
+        nextBtn.disabled = appState.currentStep >= 6;
+        nextBtn.textContent = appState.currentStep >= 6 ? `सभी चरण पूर्ण` : `अगला चरण (${appState.currentStep + 1}/6) देखें`;
+      }
+      if (toggleAllBtn) {
+        toggleAllBtn.textContent = appState.showAllSteps ? `केवल सक्रिय चरण तक दिखाएँ` : `सभी 6 चरण एक साथ दिखाएँ`;
+        toggleAllBtn.classList.toggle('button--active', appState.showAllSteps);
+      }
+      if (progressLabel) {
+        progressLabel.textContent = appState.showAllSteps
+          ? `सभी 6 चरण एक साथ प्रदर्शित हैं।`
+          : `अभी चरण ${appState.currentStep} / 6 सक्रिय है — आगे बढ़ने के लिए "अगला चरण" दबाएँ।`;
+      }
+    }
+
+    function nextStep() {
+      if (appState.currentStep < 6) {
+        appState.currentStep += 1;
+        updateStepVisibility();
+      }
+    }
+
+    function prevStep() {
+      if (appState.currentStep > 1) {
+        appState.currentStep -= 1;
+        updateStepVisibility();
+      }
+    }
+
+    function toggleShowAllSteps() {
+      appState.showAllSteps = !appState.showAllSteps;
+      updateStepVisibility();
+    }
+
+    function toggleNumericOverlay() {
+      appState.showNumericOverlay = !appState.showNumericOverlay;
+      const btn = document.getElementById('btn-toggle-nums');
+      if (btn) btn.classList.toggle('button--active', appState.showNumericOverlay);
+      renderStepNumerics();
+    }
+
+    /* Section 3: (a - b) / (b - a) explorer */
+    function syncAFromSlider(val) {
+      const n = Math.max(1, Math.min(400, Number(val) || 1));
+      appState.a = n;
+      const numEl = document.getElementById('input-a');
+      if (numEl) numEl.value = n;
+      renderSignFlipOutput();
+    }
+
+    function syncAFromNumber(val) {
+      const n = Math.max(1, Math.min(400, Number(val) || 1));
+      appState.a = n;
+      const sliderEl = document.getElementById('slider-a');
+      if (sliderEl) sliderEl.value = Math.min(30, n);
+      renderSignFlipOutput();
+    }
+
+    function syncBFromSlider(val) {
+      const n = Math.max(1, Math.min(400, Number(val) || 1));
+      appState.b = n;
+      const numEl = document.getElementById('input-b');
+      if (numEl) numEl.value = n;
+      renderSignFlipOutput();
+    }
+
+    function syncBFromNumber(val) {
+      const n = Math.max(1, Math.min(400, Number(val) || 1));
+      appState.b = n;
+      const sliderEl = document.getElementById('slider-b');
+      if (sliderEl) sliderEl.value = Math.min(30, n);
+      renderSignFlipOutput();
+    }
+
+    function setABPreset(aVal, bVal) {
+      appState.a = aVal;
+      appState.b = bVal;
+      const sa = document.getElementById('slider-a');
+      const ia = document.getElementById('input-a');
+      const sb = document.getElementById('slider-b');
+      const ib = document.getElementById('input-b');
+      if (sa) sa.value = Math.min(30, aVal);
+      if (ia) ia.value = aVal;
+      if (sb) sb.value = Math.min(30, bVal);
+      if (ib) ib.value = bVal;
+      renderSignFlipOutput();
+    }
+
+    function useTriangleSquaresForAB() {
+      const aVal = appState.base * appState.base;
+      const bVal = appState.perp * appState.perp;
+      setABPreset(aVal, bVal);
+    }
+
+    function renderSignFlipOutput() {
+      const container = document.getElementById('sign-flip-output');
+      if (!container) return;
+      const a = appState.a;
+      const b = appState.b;
+      const top = a - b;
+      const bot = b - a;
+
+      if (a === b) {
+        container.innerHTML = `
+          <div class="inset inset--error" style="grid-column: 1 / -1; margin: 0;">
+            <h3>दोनों संख्याएँ बराबर (${a} = ${b}) हैं</h3>
+            <p style="margin-bottom: 0;"><strong>(${a} &minus; ${b}) / (${b} &minus; ${a}) = 0 / 0</strong> बन जाता है, जो गणित में अपरिभाषित है। यह नियम तभी लागू होता है जब <strong>a &ne; b</strong> हो।</p>
+          </div>
+        `;
+        return;
+      }
+
+      const topText = top < 0
+        ? `आपके पास ₹${a} थे और ₹${b} खर्च किए — अभी ₹${Math.abs(top)} उधारी बाकी है (${top})।`
+        : `आपके पास ₹${a} थे और ₹${b} दिए — आपके पास ₹${top} बचे (+${top})।`;
+
+      const botText = bot < 0
+        ? `आपके पास ₹${b} थे और ₹${a} खर्च किए — अभी ₹${Math.abs(bot)} उधारी बाकी है (${bot})।`
+        : `आपके पास ₹${b} थे और ₹${a} दिए — आपके पास ₹${bot} बचे (+${bot})।`;
+
+      container.innerHTML = `
+        <div class="inset" style="margin: 0;">
+          <div class="key-figure__label">1. रुपये–उधारी समझ</div>
+          <p style="margin-bottom: var(--space-xs);"><strong>अंश (a &minus; b):</strong> ${a} &minus; ${b} = <strong class="${top < 0 ? 'term-neg' : 'term-pos'}">${top}</strong><br><span class="hint-text">${topText}</span></p>
+          <p style="margin-bottom: var(--space-xs);"><strong>हर (b &minus; a):</strong> ${b} &minus; ${a} = <strong class="${bot < 0 ? 'term-neg' : 'term-pos'}">${bot}</strong><br><span class="hint-text">${botText}</span></p>
+          <p style="margin-bottom: 0;"><strong>भागफल:</strong> (${top}) &divide; (${bot}) = <strong class="term-neg">&minus;1</strong></p>
+        </div>
+
+        <div class="inset" style="margin: 0;">
+          <div class="key-figure__label">2. बीजगणितीय नियम (&minus;1 उभयनिष्ठ लेना)</div>
+          <p style="margin-bottom: var(--space-xs);">अंश <strong>(${a} &minus; ${b})</strong> को ऐसे भी लिख सकते हैं:</p>
+          <p style="margin-bottom: var(--space-xs); font-weight: 700;">&minus;1 &times; (${b} &minus; ${a}) = &minus;${b} + ${a} = ${a} &minus; ${b}</p>
+          <p class="hint-text" style="margin-bottom: var(--space-xs);">क्योंकि (माइनस &times; प्लस = माइनस) और (माइनस &times; माइनस = प्लस) होता है।</p>
+          <p style="margin-bottom: 0;">अतः <strong>&minus;1 &times; (${b} &minus; ${a}) / (${b} &minus; ${a})</strong> में कोष्ठक कटकर केवल <strong class="term-neg">&minus;1</strong> बचता है।</p>
+        </div>
+      `;
+    }
+
+    /* Section 4: Verification table & Quiz */
+    function renderVerificationTable() {
+      const tbody = document.getElementById('verification-tbody');
+      if (!tbody) return;
+      const samples = [
+        { label: `लंब = 3, आधार = 4`, p: 3, b: 4 },
+        { label: `लंब = 5, आधार = 12`, p: 5, b: 12 },
+        { label: `कोण = 30° (लंब = 1, आधार = √3)`, p: 1, b: Math.sqrt(3), exact: `1/3`, t1: `2/3`, t2: `-2`, res: `-1/3` },
+        { label: `कोण = 60° (लंब = √3, आधार = 1)`, p: Math.sqrt(3), b: 1, exact: `3`, t1: `-2`, t2: `2/3`, res: `-3` }
+      ];
+
+      tbody.innerHTML = samples.map(function (s) {
+        if (s.exact) {
+          return `
+            <tr>
+              <td>${s.label}</td>
+              <td class="num">${s.exact}</td>
+              <td class="num">${s.t1}</td>
+              <td class="num">${s.t2}</td>
+              <td class="num term-neg"><strong>${s.res}</strong></td>
+              <td class="num term-neg"><strong>${s.res}</strong></td>
+            </tr>
+          `;
+        }
+        const p2 = s.p * s.p;
+        const b2 = s.b * s.b;
+        const tan2 = formatFracText(p2, b2);
+        const oneMinusTan2 = formatFracText(b2 - p2, b2);
+        const oneMinusCot2 = formatFracText(p2 - b2, p2);
+        const negTan2 = formatFracText(-p2, b2);
+
+        return `
+          <tr>
+            <td>${s.label}</td>
+            <td class="num">${tan2}</td>
+            <td class="num">${oneMinusTan2}</td>
+            <td class="num">${oneMinusCot2}</td>
+            <td class="num term-neg"><strong>${negTan2}</strong></td>
+            <td class="num term-neg"><strong>${negTan2}</strong></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function checkQuiz(qNum, choice, btnEl) {
+      const fb = document.getElementById(`quiz-feedback-${qNum}`);
+      if (!fb) return;
+
+      const card = btnEl.closest('.quiz-card');
+      if (card) {
+        const btns = card.querySelectorAll('button');
+        btns.forEach(function (b) {
+          b.classList.remove('button--active');
+        });
+      }
+      btnEl.classList.add('button--active');
+
+      if (qNum === 1) {
+        if (choice === 'B') {
+          fb.innerHTML = `<div class="inset inset--positive" style="margin-bottom: 0;"><strong class="term-pos">सही उत्तर!</strong> कोण A होने पर भी हल बिल्कुल वही रहता है और मान <strong>&minus;tan²A</strong> (विकल्प B) आता है।</div>`;
+        } else {
+          fb.innerHTML = `<div class="inset inset--error" style="margin-bottom: 0;"><strong class="term-neg">पुनः जाँचें:</strong> चरण 5 में विपरीत क्रम वाले पद कटने से <strong>&minus;1</strong> मिलता है, जिसका गुणा (लंब²/आधार²) अर्थात <strong>tan²A</strong> से होने पर उत्तर <strong>&minus;tan²A</strong> (विकल्प B) बनता है।</div>`;
+        }
+      } else if (qNum === 2) {
+        if (choice === 'B') {
+          fb.innerHTML = `<div class="inset inset--positive" style="margin-bottom: 0;"><strong class="term-pos">बिल्कुल सही!</strong> यदि अंश और हर पलट दिए जाएँ, तो अंत में <strong>&minus;1 &times; (आधार² / लंब²)</strong> बचेगा, जो <strong>&minus;cot²${appState.angle}</strong> के बराबर होता है।</div>`;
+        } else {
+          fb.innerHTML = `<div class="inset inset--error" style="margin-bottom: 0;"><strong class="term-neg">ध्यान दें:</strong> इस प्रश्न में अंश में <strong>1 &minus; cot²${appState.angle}</strong> ऊपर है, इसलिए अंत में <strong>आधार² / लंब²</strong> ऊपर बचेगा—अर्थात सही उत्तर <strong>&minus;cot²${appState.angle}</strong> (विकल्प B) होगा।</div>`;
+        }
+      }
+    }
+
+    function initPage() {
+      updateTriangleAndSteps();
+      updateStepVisibility();
+      renderSignFlipOutput();
+      renderVerificationTable();
+    }
+
+    initPage();
+  </script>
+</body>
+</html>

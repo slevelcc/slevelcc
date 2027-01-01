@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="figure">
+  <title>तार की प्रतिरोधकता (Resistivity) — चरण-दर-चरण भौतिकी मार्गदर्शिका</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Figure) */
+      --background: #ffffff;
+      --surface-container-low: #f7f7f7;
+      --surface-container: #f2f2f2;
+      --surface-container-high: #ececec;
+
+      /* Ink */
+      --on-surface: #121212;
+      --on-surface-variant: #5f5f5f;
+
+      /* Rules */
+      --outline: #8a8a8a;
+      --outline-variant: #e3e3e3;
+
+      /* Accents */
+      --primary: #121212;
+      --on-primary: #ffffff;
+      --primary-container: #e8e8e8;
+      --on-primary-container: #121212;
+      --secondary: #1f5fa8;
+      --tertiary: #b43c0b;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e8590c;
+      --data-2: #2f6db5;
+      --data-3: #1b8a6b;
+      --data-4: #8e5bb5;
+      --data-context: #c4c4c4;
+
+      /* Fonts (Devanagari listed first for non-Latin script support) */
+      --font-headline: 'Noto Sans Devanagari', 'Schibsted Grotesk', sans-serif;
+      --font-body: 'Noto Serif Devanagari', 'Newsreader', serif;
+      --font-label: 'Roboto Mono', 'Noto Sans Devanagari', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --ink-rule: 1px solid var(--on-surface);
+      --hairline: 1px solid var(--outline-variant);
+      --grid-dash: 2 3;
+      --story-stroke: 3px;
+      --compare-stroke: 2px;
+      --context-stroke: 1.4px;
+      --bar-height: 6px;
+      --highlight-1: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-1) 15%, var(--background)) 60%);
+      --highlight-2: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-2) 15%, var(--background)) 60%);
+
+      /* Shared semantic tokens */
+      --positive: #1b8a6b;
+      --positive-bg: #edf7f4;
+      --error-bg: #fdf2f1;
+      --warning: #b43c0b;
+      --focus: #1f5fa8;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.22vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    .prose-col {
+      max-width: 66ch;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-sm) 0;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: 0;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: 0;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .deck {
+      font-family: var(--font-body);
+      font-size: clamp(1.125rem, 1.04rem + 0.35vw, 1.3rem);
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 60ch;
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    /* Figure color-keyed prose highlights */
+    .hl-1 {
+      background: var(--highlight-1);
+      color: var(--tertiary);
+      font-weight: 600;
+      padding: 0 var(--space-xs);
+    }
+    .hl-2 {
+      background: var(--highlight-2);
+      color: var(--secondary);
+      font-weight: 600;
+      padding: 0 var(--space-xs);
+    }
+
+    .figure-value {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+
+    .mono-inline {
+      font-family: var(--font-label);
+      font-size: 0.92em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hero header & stat strip */
+    .article-header {
+      border-bottom: var(--ink-rule);
+      padding-bottom: var(--space-xl);
+    }
+
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .stat {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      border-radius: var(--rounded-lg);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .stat-num {
+      font-family: var(--font-label);
+      font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.85rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.25;
+    }
+
+    .stat-num--story {
+      color: var(--tertiary);
+    }
+
+    .stat-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    .stat-delta--story {
+      color: var(--tertiary);
+    }
+
+    .stat-delta--compare {
+      color: var(--secondary);
+    }
+
+    .stat-bar {
+      height: var(--bar-height);
+      background: var(--surface-container-high);
+      margin-top: var(--space-sm);
+      overflow: hidden;
+    }
+
+    .stat-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Section framing */
+    .narrative-section {
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+
+    /* Figure / Diagram blocks */
+    .figure-block {
+      background: var(--background);
+      padding: var(--space-md) 0;
+    }
+
+    .chart-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .chart-sub, .source-line {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .source-line {
+      margin-top: var(--space-xs);
+    }
+
+    /* Wire Schematic SVG */
+    .svg-frame {
+      width: 100%;
+      min-height: 240px;
+      margin-top: var(--space-sm);
+      display: block;
+    }
+
+    .svg-frame--chart {
+      min-height: 320px;
+    }
+
+    /* Formula callout strip */
+    .formula-box {
+      border-top: var(--ink-rule);
+      border-bottom: var(--hairline);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+
+    .formula-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .formula-display {
+      font-family: var(--font-label);
+      font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
+      color: var(--on-surface);
+      overflow-x: auto;
+      padding: var(--space-xs) 0;
+    }
+
+    /* Interactive Stepper for Derivation & Decimal Shift */
+    .stepper-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .step-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .step-btn:hover {
+      background: var(--surface-container-low);
+    }
+
+    .step-btn[aria-selected="true"] {
+      background: var(--surface-container-low);
+      box-shadow: inset 4px 0 0 var(--data-1);
+      border-color: var(--on-surface);
+    }
+
+    .step-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .step-btn[aria-selected="true"] .step-num {
+      color: var(--tertiary);
+    }
+
+    .step-title {
+      font-family: var(--font-headline);
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.4;
+      display: block;
+    }
+
+    .step-detail-panel {
+      background: var(--surface-container-low);
+      border-top: 2px solid var(--on-surface);
+      padding: var(--space-lg);
+      container-type: inline-size;
+    }
+
+    .step-nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    /* Decimal shift visual tape */
+    .decimal-tape {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      align-items: center;
+      margin: var(--space-md) 0;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      font-family: var(--font-label);
+      font-size: 1.05rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .digit-cell {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.45rem;
+      height: 1.85rem;
+      border-bottom: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+    }
+
+    .digit-cell--dot {
+      border-bottom: none;
+      min-width: 0.75rem;
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+
+    .digit-cell--shifted {
+      background: color-mix(in srgb, var(--data-1) 14%, var(--background));
+      color: var(--tertiary);
+      border-bottom-color: var(--data-1);
+      font-weight: 700;
+    }
+
+    .digit-cell--unit {
+      border-bottom: none;
+      margin-left: var(--space-xs);
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-headline);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--on-surface-variant);
+    }
+
+    .btn-secondary {
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+      box-shadow: inset 0 0 0 1px var(--on-surface);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-chip:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn-chip[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Interactive Lab */
+    .lab-container {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: var(--space-xl);
+      margin-top: var(--space-md);
+      align-items: start;
+    }
+
+    .lab-controls {
+      background: var(--surface-container-low);
+      border-top: var(--ink-rule);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-family: var(--font-headline);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .control-unit {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 400;
+    }
+
+    .control-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 104px;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--data-1);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    select {
+      padding-right: var(--space-lg);
+    }
+
+    input[type="number"]:focus, select:focus {
+      box-shadow: 0 0 0 1px var(--on-surface);
+    }
+
+    .validation-msg {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--error);
+      min-height: 1.2em;
+    }
+
+    .lab-outputs {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .lab-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .live-equation-panel {
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      border-top: var(--hairline);
+    }
+
+    /* Reference Table (Figure rules) */
+    .data-table-wrap {
+      overflow-x: auto;
+      margin: var(--space-md) 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--ink-rule);
+    }
+
+    td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+
+    th.num, td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    tr.row-highlight td {
+      background: color-mix(in srgb, var(--data-1) 8%, var(--background));
+      font-weight: 600;
+    }
+
+    /* Dimensional analysis & Quiz cards */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    .quiz-card {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .quiz-opt {
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt:hover {
+      background: var(--surface-container-low);
+    }
+
+    .quiz-opt[data-state="correct"] {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      box-shadow: inset 4px 0 0 var(--positive);
+    }
+
+    .quiz-opt[data-state="wrong"] {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-surface);
+      box-shadow: inset 4px 0 0 var(--error);
+    }
+
+    .quiz-feedback {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--outline);
+    }
+
+    .quiz-feedback--ok {
+      border-left-color: var(--positive);
+      color: var(--on-surface);
+    }
+
+    .quiz-feedback--err {
+      border-left-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .article-footer {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* SVG semantic classes */
+    .svg-wire-body { fill: var(--surface-container); stroke: var(--on-surface); stroke-width: 1.5; }
+    .svg-wire-face { fill: color-mix(in srgb, var(--data-1) 20%, var(--background)); stroke: var(--data-1); stroke-width: 2; }
+    .svg-wire-back { fill: none; stroke: var(--outline); stroke-width: 1.2; stroke-dasharray: 3 3; }
+    .svg-dim-line { stroke: var(--secondary); stroke-width: 1.5; }
+    .svg-radius-line { stroke: var(--data-1); stroke-width: 2.2; }
+    .svg-label-main { font-family: var(--font-label); font-size: 13px; fill: var(--on-surface); font-weight: 500; }
+    .svg-label-story { font-family: var(--font-label); font-size: 13px; fill: var(--tertiary); font-weight: 700; }
+    .svg-label-compare { font-family: var(--font-label); font-size: 13px; fill: var(--secondary); font-weight: 700; }
+    .svg-label-muted { font-family: var(--font-label); font-size: 12px; fill: var(--on-surface-variant); }
+
+    .series-context { stroke: var(--data-context); stroke-width: var(--context-stroke); fill: none; }
+    .series-compare { stroke: var(--data-2); stroke-width: var(--compare-stroke); fill: none; }
+    .series-story { stroke: var(--data-1); stroke-width: var(--story-stroke); fill: none; stroke-linejoin: round; stroke-linecap: round; }
+    .series-story-end { fill: var(--data-1); }
+    .series-compare-dot { fill: var(--data-2); }
+    .gridline { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: var(--grid-dash); }
+    .baseline { stroke: var(--on-surface); stroke-width: 1.2; }
+    .leader-line { stroke: var(--on-surface-variant); stroke-width: 1; stroke-dasharray: 2 2; }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    @container (max-width: 420px) {
+      .step-nav-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .section-grid,
+      .stepper-layout,
+      .lab-container {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .control-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Opening Header & Headline Result -->
+    <header class="article-header">
+      <p class="kicker">भौतिकी संख्यात्मक विश्लेषण · विद्युत धारा और प्रतिरोधकता</p>
+      <h1>0.01 cm त्रिज्या और 1 cm लंबे तार की प्रतिरोधकता 2.2 × 10⁻⁵ Ω·m कैसे आती है?</h1>
+      <p class="deck">
+        अक्सर विद्यार्थी सूत्र सही याद रखते हैं, लेकिन सेंटीमीटर से मीटर में बदलते समय दशमलव के आठ स्थानों और हर से अंश में जाने वाले घातांक चिह्नों में चूक जाते हैं। आइए ज्यामिति, एसआई रूपांतरण और घातांक के नियमों को एक-एक चरण में समझें।
+      </p>
+
+      <div class="stat-strip" aria-label="प्रश्न के प्रमुख मान और अंतिम उत्तर">
+        <div class="stat">
+          <div class="stat-label">तार की त्रिज्या (r)</div>
+          <div class="stat-num">0.01 cm</div>
+          <div class="stat-delta stat-delta--compare">SI मान: 1.0 × 10⁻⁴ m</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">तार की लंबाई (l)</div>
+          <div class="stat-num">1.0 cm</div>
+          <div class="stat-delta stat-delta--compare">SI मान: 1.0 × 10⁻² m</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">कुल प्रतिरोध (R)</div>
+          <div class="stat-num">7 Ω</div>
+          <div class="stat-delta">पाई = 22/7 से सटीक कटेगा</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">प्रतिरोधकता (ρ) — अंतिम उत्तर</div>
+          <div class="stat-num stat-num--story">2.2 × 10⁻⁵ Ω·m</div>
+          <div class="stat-delta stat-delta--story">मात्रक: ओम-मीटर (Ω·m)</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 1: Geometry & Formula Rearrangement -->
+    <section class="narrative-section reveal-section" aria-labelledby="sec1-heading">
+      <div class="prose-col">
+        <p class="kicker">चरण 1 · ज्यामिति और सूत्र का पक्षांतर</p>
+        <h2 id="sec1-heading">बेलनाकार तार का अनुप्रस्थ काट वृत्ताकार होता है, इसलिए क्षेत्रफल πr² से निकलता है</h2>
+      </div>
+
+      <div class="section-grid">
+        <div class="prose-col">
+          <p>
+            किसी चालक तार का प्रतिरोध <span class="mono-inline">R</span> उसकी लंबाई <span class="mono-inline">l</span> के अनुक्रमानुपाती और उसके <span class="hl-1">अनुप्रस्थ काट के क्षेत्रफल (A)</span> के व्युत्क्रमानुपाती होता है। इसे मूल सूत्र <span class="mono-inline">R = ρ · (l / A)</span> से व्यक्त करते हैं, जहाँ <span class="mono-inline">ρ</span> (रो) पदार्थ की प्रतिरोधकता है।
+          </p>
+          <p>
+            हमें <span class="mono-inline">ρ</span> ज्ञात करना है, इसलिए समीकरण के दोनों पक्षों में <span class="mono-inline">A / l</span> का गुणा करने पर दाईं ओर से <span class="mono-inline">l</span> और <span class="mono-inline">A</span> आपस में कट जाते हैं। पक्षांतर के बाद जो मान <span class="hl-2">लंबाई (l)</span> के रूप में गुणा में था वह भाग में चला जाता है, और क्षेत्रफल <span class="mono-inline">A</span> ऊपर गुणा में आ जाता है।
+          </p>
+
+          <div class="formula-box">
+            <div class="formula-label">प्रतिरोध से प्रतिरोधकता का सूत्र</div>
+            <div class="formula-display" data-tex="R = \rho \frac{l}{A} \;\Longrightarrow\; \rho = \frac{R \cdot A}{l} = \frac{R \cdot (\pi r^2)}{l}">
+              R = ρ · (l / A)  ⇒  ρ = (R · A) / l = (R · πr²) / l
+            </div>
+          </div>
+
+          <p>
+            चूँकि प्रश्न में सीधे क्षेत्रफल न देकर <span class="hl-1">त्रिज्या r = 0.01 cm</span> दी गई है, हम वृत्त के क्षेत्रफल <span class="mono-inline">A = πr²</span> का उपयोग करते हैं। यहाँ <span class="mono-inline">π</span> का लगभग मान <span class="mono-inline">22/7</span> लेना सबसे समझदारी भरा कदम है, क्योंकि प्रतिरोध <span class="mono-inline">R = 7 Ω</span> इस <span class="mono-inline">7</span> को तुरंत काट देता है।
+          </p>
+        </div>
+
+        <figure class="figure-block">
+          <figcaption class="chart-title">तार की अनुप्रस्थ काट (Cross-Section) और विमाएँ</figcaption>
+          <p class="chart-sub">दी गई लंबाई l = 1.0 cm, त्रिज्या r = 0.01 cm (अनुपात दर्शाने हेतु आवर्धित आरेख)</p>
+          <svg class="svg-frame" viewBox="0 0 460 260" role="img" aria-label="बेलनाकार तार का आरेख जिसमें त्रिज्या r = 0.01 cm, क्षेत्रफल A = πr² और लंबाई l = 1.0 cm दिखाई गई है">
+            <!-- Wire cylinder -->
+            <ellipse cx="350" cy="120" rx="34" ry="64" class="svg-wire-back"></ellipse>
+            <path d="M 110 56 L 350 56 A 34 64 0 0 1 350 184 L 110 184 Z" class="svg-wire-body"></path>
+            <ellipse cx="110" cy="120" rx="34" ry="64" class="svg-wire-face"></ellipse>
+
+            <!-- Radius line and center dot -->
+            <circle cx="110" cy="120" r="3.5" class="series-story-end"></circle>
+            <line x1="110" y1="120" x2="110" y2="56" class="svg-radius-line"></line>
+            <line x1="110" y1="90" x2="54" y2="42" class="leader-line"></line>
+            <text x="16" y="34" class="svg-label-story">r = 0.01 cm</text>
+            <text x="16" y="50" class="svg-label-muted">(10⁻⁴ m)</text>
+
+            <!-- Area callout -->
+            <line x1="136" y1="148" x2="178" y2="210" class="leader-line"></line>
+            <text x="128" y="226" class="svg-label-story">क्षेत्रफल A = πr²</text>
+            <text x="128" y="242" class="svg-label-muted">वृत्ताकार अनुप्रस्थ काट</text>
+
+            <!-- Length dimension -->
+            <line x1="110" y1="36" x2="350" y2="36" class="svg-dim-line"></line>
+            <line x1="110" y1="30" x2="110" y2="44" class="svg-dim-line"></line>
+            <line x1="350" y1="30" x2="350" y2="44" class="svg-dim-line"></line>
+            <text x="230" y="24" text-anchor="middle" class="svg-label-compare">लंबाई l = 1.0 cm (10⁻² m)</text>
+
+            <!-- Resistance label inside cylinder -->
+            <text x="242" y="116" text-anchor="middle" class="svg-label-main">कुल प्रतिरोध</text>
+            <text x="242" y="136" text-anchor="middle" class="svg-label-main">R = 7 Ω</text>
+          </svg>
+          <p class="source-line">नोट: वास्तविक तार अत्यंत पतला (0.01 cm) है; स्पष्टता के लिए त्रिज्या को बड़ा दिखाया गया है।</p>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Section 2: Step-by-Step SI Conversion & Powers-of-10 Walkthrough -->
+    <section class="narrative-section reveal-section" aria-labelledby="sec2-heading">
+      <div class="prose-col">
+        <p class="kicker">चरण 2 · एसआई रूपांतरण और दशमलव खिसकाव</p>
+        <h2 id="sec2-heading">100 से भाग करने पर दशमलव बाईं ओर क्यों खिसकता है और 10⁻² ऊपर जाकर +2 कैसे बनता है</h2>
+        <p>
+          भौतिकी में सभी राशियों को मानक अंतर्राष्ट्रीय (SI) मात्रक <strong>मीटर (m)</strong> में रखना आवश्यक है। यहाँ त्रिज्या <span class="mono-inline">0.01 cm</span> और लंबाई <span class="mono-inline">1.0 cm</span> दोनों सेंटीमीटर में हैं। नीचे दिए गए पाँच चरणों पर क्लिक करके देखें कि प्रत्येक कदम पर दशमलव और 10 की घात कैसे बदलती है।
+        </p>
+      </div>
+
+      <div class="stepper-layout">
+        <div class="step-list" role="tablist" aria-label="गणना के पाँच चरण">
+          <button type="button" class="step-btn" role="tab" id="step-tab-0" aria-selected="true" onclick="selectCalcStep(0)">
+            <span class="step-num">01</span>
+            <span class="step-title">त्रिज्या r को सेंटीमीटर से मीटर में बदलें</span>
+          </button>
+          <button type="button" class="step-btn" role="tab" id="step-tab-1" aria-selected="false" onclick="selectCalcStep(1)">
+            <span class="step-num">02</span>
+            <span class="step-title">r² के वर्ग में 8 अंकों तक दशमलव गिनें</span>
+          </button>
+          <button type="button" class="step-btn" role="tab" id="step-tab-2" aria-selected="false" onclick="selectCalcStep(2)">
+            <span class="step-num">03</span>
+            <span class="step-title">दशमलव संख्या को 10⁻⁸ घात रूप में लिखें</span>
+          </button>
+          <button type="button" class="step-btn" role="tab" id="step-tab-3" aria-selected="false" onclick="selectCalcStep(3)">
+            <span class="step-num">04</span>
+            <span class="step-title">लंबाई l = 10⁻² m को हर से अंश में ले जाएँ</span>
+          </button>
+          <button type="button" class="step-btn" role="tab" id="step-tab-4" aria-selected="false" onclick="selectCalcStep(4)">
+            <span class="step-num">05</span>
+            <span class="step-title">22 को 2.2 × 10¹ लिखकर अंतिम उत्तर पाएँ</span>
+          </button>
+        </div>
+
+        <div class="step-detail-panel" id="step-detail-panel" role="tabpanel" aria-live="polite">
+          <div class="kicker" id="step-kicker">चरण 01 / 05</div>
+          <h3 id="step-heading"></h3>
+          <p id="step-explanation"></p>
+
+          <div class="formula-box">
+            <div class="formula-label">गणितीय व्यंजक</div>
+            <div class="formula-display" id="step-formula"></div>
+          </div>
+
+          <div class="formula-label">दशमलव स्थान और अंकों का दृश्य</div>
+          <div class="decimal-tape" id="step-tape"></div>
+
+          <div class="step-nav-row">
+            <button type="button" class="btn btn-secondary" id="btn-prev-step" onclick="moveCalcStep(-1)">पिछला चरण</button>
+            <button type="button" class="btn btn-primary" id="btn-next-step" onclick="moveCalcStep(1)">अगला चरण</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Wire & Resistivity Lab -->
+    <section class="narrative-section reveal-section" aria-labelledby="sec3-heading">
+      <div class="prose-col">
+        <p class="kicker">चरण 3 · इंटरैक्टिव प्रतिरोधकता प्रयोगशाला</p>
+        <h2 id="sec3-heading">त्रिज्या, लंबाई और प्रतिरोध बदलकर देखें कि ρ कैसे रफ़्तार से बदलता है</h2>
+        <p>
+          चूँकि सूत्र <span class="mono-inline">ρ = (R · πr²) / l</span> में त्रिज्या का <span class="hl-1">वर्ग (r²)</span> आता है, इसलिए समान प्रतिरोध और लंबाई के लिए त्रिज्या को दोगुना करने पर प्रतिरोधकता सीधे <strong>चार गुना</strong> बढ़ जाती है। नीचे मान बदलकर देखें कि लाइव समीकरण और वक्र कैसे अपडेट होते हैं।
+        </p>
+      </div>
+
+      <div class="lab-container">
+        <div class="lab-controls">
+          <div>
+            <div class="formula-label">त्वरित उदाहरण चुनें (Presets)</div>
+            <div class="preset-row">
+              <button type="button" class="btn-chip" id="preset-orig" aria-pressed="true" onclick="applyPreset('orig')">मूल प्रश्न (0.01 cm)</button>
+              <button type="button" class="btn-chip" id="preset-double-r" aria-pressed="false" onclick="applyPreset('double-r')">दोगुनी त्रिज्या (0.02 cm)</button>
+              <button type="button" class="btn-chip" id="preset-double-l" aria-pressed="false" onclick="applyPreset('double-l')">दोगुनी लंबाई (2.0 cm)</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="input-radius">
+              <span>तार की त्रिज्या (r)</span>
+              <span class="control-unit">सेंटीमीटर (cm)</span>
+            </label>
+            <div class="control-row">
+              <input type="range" id="slider-radius" min="0.005" max="0.050" step="0.001" value="0.010" oninput="syncRadiusFromSlider(this.value)" aria-label="त्रिज्या स्लाइडर">
+              <input type="number" id="input-radius" min="0.001" max="1.0" step="0.001" value="0.01" oninput="syncRadiusFromNumber(this.value)">
+            </div>
+            <div class="validation-msg" id="err-radius" aria-live="polite"></div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="input-length">
+              <span>तार की लंबाई (l)</span>
+              <span class="control-unit">सेंटीमीटर (cm)</span>
+            </label>
+            <div class="control-row">
+              <input type="range" id="slider-length" min="0.5" max="10.0" step="0.5" value="1.0" oninput="syncLengthFromSlider(this.value)" aria-label="लंबाई स्लाइडर">
+              <input type="number" id="input-length" min="0.1" max="100.0" step="0.1" value="1.0" oninput="syncLengthFromNumber(this.value)">
+            </div>
+            <div class="validation-msg" id="err-length" aria-live="polite"></div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="input-resistance">
+              <span>तार का प्रतिरोध (R)</span>
+              <span class="control-unit">ओम (Ω)</span>
+            </label>
+            <div class="control-row">
+              <input type="range" id="slider-resistance" min="1" max="35" step="1" value="7" oninput="syncResistanceFromSlider(this.value)" aria-label="प्रतिरोध स्लाइडर">
+              <input type="number" id="input-resistance" min="0.1" max="1000" step="0.5" value="7" oninput="syncResistanceFromNumber(this.value)">
+            </div>
+            <div class="validation-msg" id="err-resistance" aria-live="polite"></div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="select-pi">
+              <span>पाई (π) का मान</span>
+              <span class="control-unit">गणना विधि</span>
+            </label>
+            <select id="select-pi" onchange="updateLab()">
+              <option value="approx" selected>22 / 7 (≈ 3.142857 — पाठ्यपुस्तक विधि)</option>
+              <option value="exact">π सटीक (≈ 3.141593)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="lab-outputs">
+          <div class="lab-stat-grid">
+            <div class="stat">
+              <div class="stat-label">प्रतिरोधकता (ρ)</div>
+              <div class="stat-num stat-num--story" id="out-rho">2.20 × 10⁻⁵ Ω·m</div>
+              <div class="stat-delta stat-delta--story" id="out-rho-compare">मूल मान का 1.00×</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">अनुप्रस्थ काट क्षेत्रफल (A)</div>
+              <div class="stat-num" id="out-area">3.14 × 10⁻⁸ m²</div>
+              <div class="stat-delta" id="out-radius-m">r = 1.00 × 10⁻⁴ m</div>
+            </div>
+          </div>
+
+          <div class="live-equation-panel">
+            <div class="formula-label">वर्तमान मानों के साथ लाइव प्रतिस्थापन</div>
+            <div class="formula-display" id="live-formula"></div>
+          </div>
+
+          <figure class="figure-block">
+            <figcaption class="chart-title">त्रिज्या (r) के साथ प्रतिरोधकता (ρ) का द्विघाती संबंध</figcaption>
+            <p class="chart-sub" id="chart-sub-label">R = 7 Ω और l = 1.0 cm स्थिर रखने पर (त्रिज्या 0.005 से 0.050 cm)</p>
+            <svg id="rho-chart" class="svg-frame svg-frame--chart" viewBox="0 0 540 300" role="img" aria-label="त्रिज्या और प्रतिरोधकता के बीच द्विघाती ग्राफ"></svg>
+            <p class="source-line">नारंगी वक्र: वर्तमान R व l पर ρ(r) · नीला बिंदु: मूल प्रश्न (r = 0.01 cm, ρ = 2.2 × 10⁻⁵ Ω·m)</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Dimensional Analysis & Common Pitfalls -->
+    <section class="narrative-section reveal-section" aria-labelledby="sec4-heading">
+      <div class="prose-col">
+        <p class="kicker">चरण 4 · मात्रक की जाँच और सामान्य त्रुटियाँ</p>
+        <h2 id="sec4-heading">प्रतिरोधकता का मात्रक Ω/m नहीं, बल्कि Ω·m (ओम-मीटर) क्यों होता है</h2>
+        <p>
+          अक्सर जल्दबाजी में छात्र <span class="mono-inline">R = ρ · l / A</span> को देखकर सोच लेते हैं कि बटा में कुछ होने से मात्रक "ओम प्रति मीटर" होगा। लेकिन जब हम <span class="mono-inline">ρ = (R · A) / l</span> में प्रत्येक भौतिक राशि के SI मात्रक रखते हैं, तो वर्ग मीटर (<span class="mono-inline">m²</span>) में से एक मीटर नीचे वाले मीटर (<span class="mono-inline">m</span>) से कट जाता है।
+        </p>
+      </div>
+
+      <div class="data-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>भौतिक राशि</th>
+              <th>संकेत</th>
+              <th>दिया गया मान</th>
+              <th>SI रूपांतरण</th>
+              <th class="num">मात्रक योगदान</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>प्रतिरोध</td>
+              <td class="mono-inline">R</td>
+              <td class="figure-value">7 Ω</td>
+              <td class="figure-value">7 Ω</td>
+              <td class="num">Ω</td>
+            </tr>
+            <tr>
+              <td>अनुप्रस्थ काट क्षेत्रफल</td>
+              <td class="mono-inline">A = πr²</td>
+              <td class="figure-value">π × (0.01 cm)²</td>
+              <td class="figure-value">(22/7) × 10⁻⁸ m²</td>
+              <td class="num">m² = m × m</td>
+            </tr>
+            <tr>
+              <td>तार की लंबाई</td>
+              <td class="mono-inline">l (हर में)</td>
+              <td class="figure-value">1.0 cm</td>
+              <td class="figure-value">1.0 × 10⁻² m</td>
+              <td class="num">÷ m</td>
+            </tr>
+            <tr class="row-highlight">
+              <td>प्रतिरोधकता (परिणाम)</td>
+              <td class="mono-inline">ρ = (R·A)/l</td>
+              <td class="figure-value">—</td>
+              <td class="figure-value">2.2 × 10⁻⁵</td>
+              <td class="num">Ω · (m × m) / m = Ω·m</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="prose-col" style="margin-top: var(--space-xl);">
+        <h3>त्वरित अभ्यास जाँच: तीन सामान्य गलतियों से बचें</h3>
+        <p>निम्नलिखित प्रश्नों में सही विकल्प चुनकर अपनी समझ की तुरंत जाँच करें।</p>
+      </div>
+
+      <div class="quiz-grid">
+        <div class="quiz-card" id="quiz-0">
+          <div class="stat-label">प्रश्न 01 · दशमलव स्थानांतरण</div>
+          <p><strong>0.01 cm को मीटर में बदलने पर 100 से भाग देने से क्या प्राप्त होता है?</strong></p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="checkQuiz(0, 0, this)">1.0 m</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(0, 1, this)">0.0001 m (1.0 × 10⁻⁴ m)</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(0, 2, this)">0.001 m (1.0 × 10⁻³ m)</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-0" hidden></div>
+        </div>
+
+        <div class="quiz-card" id="quiz-1">
+          <div class="stat-label">प्रश्न 02 · घातांक चिह्न नियम</div>
+          <p><strong>जब हर में स्थित 10⁻² को अंश में ले जाया जाता है, तो 10⁻⁸ × (1 / 10⁻²) का मान क्या होगा?</strong></p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="checkQuiz(1, 0, this)">10⁻¹⁰ (ऋणात्मक घातें जुड़ जाती हैं)</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(1, 1, this)">10⁻⁶ (नीचे की घात ऊपर आकर +2 हो जाती है)</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(1, 2, this)">10⁴ (दोनों भाग होकर कट जाते हैं)</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-1" hidden></div>
+        </div>
+
+        <div class="quiz-card" id="quiz-2">
+          <div class="stat-label">प्रश्न 03 · विमीय विश्लेषण</div>
+          <p><strong>प्रतिरोधकता (ρ) का सही SI मात्रक कौन-सा है?</strong></p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="checkQuiz(2, 0, this)">ओम प्रति मीटर (Ω/m)</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(2, 1, this)">ओम-मीटर (Ω·m)</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(2, 2, this)">ओम प्रति वर्ग मीटर (Ω/m²)</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-2" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="article-footer">
+      स्रोत: यूट्यूब चैनल "slevelcc" पर प्रकाशित वीडियो "तार की प्रतिरोधकता (Resistivity) कैसे निकालें? | 0.01 cm त्रिज्या और 7 ओम प्रतिरोध का हल" के व्याख्यान पर आधारित।
+    </footer>
+  </main>
+
+  <script>
+    const CALC_STEPS = [
+      {
+        kicker: `चरण 01 / 05 · सेंटीमीटर से मीटर`,
+        heading: `0.01 cm में 100 का भाग देने पर दशमलव दो अंक बाईं ओर खिसकता है`,
+        explanation: `चूँकि 1 cm = 1/100 m होता है, इसलिए 0.01 को 100 से भाग देना होगा। 10 से भाग करने पर दशमलव 1 अंक बाईं ओर जाता है; 100 से भाग करने पर यह 2 अंक बाईं ओर खिसककर 0.0001 m बन जाता है।`,
+        tex: `r = 0.01\\text{ cm} = \\frac{0.01}{100}\\text{ m} = 0.0001\\text{ m} = 10^{-4}\\text{ m}`,
+        fallback: `r = 0.01 cm = 0.01 / 100 m = 0.0001 m = 10⁻⁴ m`,
+        tape: [
+          { ch: `0`, shift: false },
+          { ch: `.`, dot: true },
+          { ch: `0`, shift: true },
+          { ch: `0`, shift: true },
+          { ch: `0`, shift: false },
+          { ch: `1`, shift: false },
+          { ch: `m`, unit: true }
+        ]
+      },
+      {
+        kicker: `चरण 02 / 05 · त्रिज्या का वर्ग (r²)`,
+        heading: `0.0001 × 0.0001 में कुल आठ अंकों के बाद दशमलव लगता है`,
+        explanation: `r² का अर्थ 0.0001 का दो बार गुणा करना है। पहले गुणनखंड में दशमलव के बाद 4 अंक हैं और दूसरे में भी 4 अंक हैं—इसलिए गुणनफल में 4 + 4 = 8 अंकों पर दशमलव लगेगा।`,
+        tex: `r^2 = (0.0001) \\times (0.0001) = 0.00000001\\text{ m}^2`,
+        fallback: `r² = 0.0001 × 0.0001 = 0.00000001 m²`,
+        tape: [
+          { ch: `0`, shift: false },
+          { ch: `.`, dot: true },
+          { ch: `0`, shift: true },
+          { ch: `0`, shift: true },
+          { ch: `0`, shift: true },
+          { ch: `0`, shift: true },
+          { ch: `0`, shift: true },
+          { ch: `0`, shift: true },
+          { ch: `0`, shift: true },
+          { ch: `1`, shift: true },
+          { ch: `m²`, unit: true }
+        ]
+      },
+      {
+        kicker: `चरण 03 / 05 · वैज्ञानिक संकेतन`,
+        heading: `आठ स्थानों का दशमलव नीचे 10⁸ बनकर ऊपर 10⁻⁸ हो जाता है`,
+        explanation: `दशमलव को 1 के ठीक बाद लाने के लिए 10⁸/10⁸ से गुणा करते हैं। ऊपर वाला 10⁸ दशमलव को 8 अंक दाईं ओर ले जाकर 1.0 बनाता है और हर का 10⁸ अंश में आकर 10⁻⁸ हो जाता है।`,
+        tex: `0.00000001 \\times \\frac{10^8}{10^8} = \\frac{1.0}{10^8} = 1.0 \\times 10^{-8}\\text{ m}^2`,
+        fallback: `0.00000001 × (10⁸ / 10⁸) = 1.0 / 10⁸ = 1.0 × 10⁻⁸ m²`,
+        tape: [
+          { ch: `1`, shift: true },
+          { ch: `.`, dot: true },
+          { ch: `0`, shift: false },
+          { ch: `×`, unit: true },
+          { ch: `10⁻⁸`, shift: true },
+          { ch: `m²`, unit: true }
+        ]
+      },
+      {
+        kicker: `चरण 04 / 05 · लंबाई से भाग और चिह्न परिवर्तन`,
+        heading: `7 से 7 कटता है और हर का 10⁻² ऊपर जाकर +2 बन जाता है`,
+        explanation: `R = 7 Ω और π = 22/7 के 7 आपस में कट जाते हैं, जिससे 22 बचता है। लंबाई l = 1.0 cm = 1/100 m = 10⁻² m है। जब हर से 10⁻² अंश में जाता है, तो चिह्न बदलकर 10⁺² बन जाता है: -8 + 2 = -6।`,
+        tex: `\\rho = \\frac{7 \\times \\frac{22}{7} \\times 10^{-8}}{10^{-2}} = 22 \\times 10^{-8} \\times 10^{+2} = 22 \\times 10^{-6}\\text{ }\\Omega\\cdot\\text{m}`,
+        fallback: `ρ = (7 × (22/7) × 10⁻⁸) / 10⁻² = 22 × 10⁻⁸ × 10⁺² = 22 × 10⁻⁶ Ω·m`,
+        tape: [
+          { ch: `2`, shift: false },
+          { ch: `2`, shift: false },
+          { ch: `×`, unit: true },
+          { ch: `10⁻⁸⁺²`, shift: true },
+          { ch: `=`, unit: true },
+          { ch: `22 × 10⁻⁶`, shift: true }
+        ]
+      },
+      {
+        kicker: `चरण 05 / 05 · मानक रूप`,
+        heading: `22 को 2.2 × 10¹ लिखने पर अंतिम उत्तर 2.2 × 10⁻⁵ Ω·m मिलता है`,
+        explanation: `मानक वैज्ञानिक रूप में दशमलव से पहले एक ही अशून्य अंक रखते हैं। 22 को (22 × 10/10) = 2.2 × 10¹ लिखने पर आधार 10 की घातें जुड़ती हैं: 1 + (-6) = -5।`,
+        tex: `\\rho = (2.2 \\times 10^{1}) \\times 10^{-6} = 2.2 \\times 10^{-5}\\text{ }\\Omega\\cdot\\text{m}`,
+        fallback: `ρ = (2.2 × 10¹) × 10⁻⁶ = 2.2 × 10⁻⁵ Ω·m`,
+        tape: [
+          { ch: `2`, shift: true },
+          { ch: `.`, dot: true },
+          { ch: `2`, shift: true },
+          { ch: `×`, unit: true },
+          { ch: `10⁻⁵`, shift: true },
+          { ch: `Ω·m`, unit: true }
+        ]
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        correct: 1,
+        okMsg: `सही! 100 से भाग करने पर दशमलव 2 अंक बाईं ओर खिसकता है, इसलिए 0.01 cm = 0.0001 m (10⁻⁴ m) होता है।`,
+        errMsg: `ध्यान दें: 0.01 में पहले से दशमलव के बाद 2 अंक हैं। 100 से भाग देने पर 2 और शून्य बाईं ओर बढ़ेंगे: 0.0001 m।`
+      },
+      {
+        correct: 1,
+        okMsg: `बिलकुल सही! हर से अंश में जाने पर घात का चिह्न उलट जाता है: 1 / 10⁻² = 10⁺²। अतः 10⁻⁸ × 10⁺² = 10⁻⁶।`,
+        errMsg: `सावधान: जब 10⁻² हर (denominator) से अंश (numerator) में जाता है, तो -2 नहीं रहता बल्कि +2 बन जाता है। इसलिए -8 + 2 = -6 होगा।`
+      },
+      {
+        correct: 1,
+        okMsg: `सही उत्तर! क्षेत्रफल m² और लंबाई m का अनुपात m²/m = m बचता है, इसलिए ρ का मात्रक Ω·m (ओम-मीटर) है।`,
+        errMsg: `याद रखें: सूत्र ρ = (R·A)/l में A का मात्रक m² ऊपर है और l का मात्रक m नीचे है, इसलिए कटने के बाद Ω·m बचता है, Ω/m नहीं।`
+      }
+    ];
+
+    let currentCalcStep = 0;
+
+    function renderLatex(el, tex, fallbackText) {
+      if (!el) return;
+      if (window.katex && typeof window.katex.render === 'function') {
+        try {
+          window.katex.render(tex, el, { throwOnError: false, displayMode: false });
+          return;
+        } catch (e) {
+          el.textContent = fallbackText;
+          return;
+        }
+      }
+      el.textContent = fallbackText;
+    }
+
+    function renderStaticFormulas() {
+      const formulaEls = document.querySelectorAll('[data-tex]');
+      formulaEls.forEach(function (el) {
+        const tex = el.getAttribute('data-tex');
+        const fallback = el.textContent;
+        if (tex) renderLatex(el, tex, fallback);
+      });
+    }
+
+    function selectCalcStep(idx) {
+      if (idx < 0 || idx >= CALC_STEPS.length) return;
+      currentCalcStep = idx;
+      const step = CALC_STEPS[idx];
+
+      for (let i = 0; i < CALC_STEPS.length; i++) {
+        const tab = document.getElementById(`step-tab-${i}`);
+        if (tab) tab.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+      }
+
+      const kickerEl = document.getElementById('step-kicker');
+      const headingEl = document.getElementById('step-heading');
+      const expEl = document.getElementById('step-explanation');
+      const formulaEl = document.getElementById('step-formula');
+      const tapeEl = document.getElementById('step-tape');
+      const prevBtn = document.getElementById('btn-prev-step');
+      const nextBtn = document.getElementById('btn-next-step');
+
+      if (kickerEl) kickerEl.textContent = step.kicker;
+      if (headingEl) headingEl.textContent = step.heading;
+      if (expEl) expEl.textContent = step.explanation;
+      if (formulaEl) renderLatex(formulaEl, step.tex, step.fallback);
+
+      if (tapeEl) {
+        tapeEl.innerHTML = '';
+        step.tape.forEach(function (item) {
+          const span = document.createElement('span');
+          let cls = 'digit-cell';
+          if (item.dot) cls += ' digit-cell--dot';
+          else if (item.unit) cls += ' digit-cell--unit';
+          else if (item.shift) cls += ' digit-cell--shifted';
+          span.className = cls;
+          span.textContent = item.ch;
+          tapeEl.appendChild(span);
+        });
+      }
+
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === CALC_STEPS.length - 1;
+    }
+
+    function moveCalcStep(delta) {
+      selectCalcStep(currentCalcStep + delta);
+    }
+
+    /* Interactive Lab Helpers */
+    function formatSciParts(val) {
+      if (!isFinite(val) || val === 0) return { mantissa: `0.00`, exp: 0, html: `0.00` };
+      const exp = Math.floor(Math.log10(Math.abs(val)));
+      const mantissa = val / Math.pow(10, exp);
+      const rounded = Number(mantissa.toFixed(2));
+      if (rounded >= 10) {
+        return {
+          mantissa: (rounded / 10).toFixed(2),
+          exp: exp + 1,
+          text: `${(rounded / 10).toFixed(2)} × 10^${exp + 1}`
+        };
+      }
+      return {
+        mantissa: rounded.toFixed(2),
+        exp: exp,
+        text: `${rounded.toFixed(2)} × 10^${exp}`
+      };
+    }
+
+    function supExp(exp) {
+      const map = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+      return String(exp).split('').map(function (c) { return map[c] || c; }).join('');
+    }
+
+    function formatSciDisplay(val, unit) {
+      const p = formatSciParts(val);
+      return `${p.mantissa} × 10${supExp(p.exp)} ${unit}`;
+    }
+
+    function setPresetActive(activeId) {
+      const ids = ['preset-orig', 'preset-double-r', 'preset-double-l'];
+      ids.forEach(function (id) {
+        const btn = document.getElementById(id);
+        if (btn) btn.setAttribute('aria-pressed', id === activeId ? 'true' : 'false');
+      });
+    }
+
+    function applyPreset(name) {
+      const sRad = document.getElementById('slider-radius');
+      const nRad = document.getElementById('input-radius');
+      const sLen = document.getElementById('slider-length');
+      const nLen = document.getElementById('input-length');
+      const sRes = document.getElementById('slider-resistance');
+      const nRes = document.getElementById('input-resistance');
+      const selPi = document.getElementById('select-pi');
+
+      if (!sRad || !nRad || !sLen || !nLen || !sRes || !nRes || !selPi) return;
+
+      if (name === 'orig') {
+        sRad.value = `0.010`; nRad.value = `0.01`;
+        sLen.value = `1.0`; nLen.value = `1.0`;
+        sRes.value = `7`; nRes.value = `7`;
+        selPi.value = `approx`;
+        setPresetActive('preset-orig');
+      } else if (name === 'double-r') {
+        sRad.value = `0.020`; nRad.value = `0.02`;
+        sLen.value = `1.0`; nLen.value = `1.0`;
+        sRes.value = `7`; nRes.value = `7`;
+        selPi.value = `approx`;
+        setPresetActive('preset-double-r');
+      } else if (name === 'double-l') {
+        sRad.value = `0.010`; nRad.value = `0.01`;
+        sLen.value = `2.0`; nLen.value = `2.0`;
+        sRes.value = `7`; nRes.value = `7`;
+        selPi.value = `approx`;
+        setPresetActive('preset-double-l');
+      }
+      updateLab();
+    }
+
+    function syncRadiusFromSlider(val) {
+      const numEl = document.getElementById('input-radius');
+      if (numEl) numEl.value = val;
+      setPresetActive('');
+      updateLab();
+    }
+
+    function syncRadiusFromNumber(val) {
+      const sliderEl = document.getElementById('slider-radius');
+      const parsed = parseFloat(val);
+      if (sliderEl && !isNaN(parsed)) {
+        const clamped = Math.min(0.05, Math.max(0.005, parsed));
+        sliderEl.value = clamped;
+      }
+      setPresetActive('');
+      updateLab();
+    }
+
+    function syncLengthFromSlider(val) {
+      const numEl = document.getElementById('input-length');
+      if (numEl) numEl.value = val;
+      setPresetActive('');
+      updateLab();
+    }
+
+    function syncLengthFromNumber(val) {
+      const sliderEl = document.getElementById('slider-length');
+      const parsed = parseFloat(val);
+      if (sliderEl && !isNaN(parsed)) {
+        const clamped = Math.min(10.0, Math.max(0.5, parsed));
+        sliderEl.value = clamped;
+      }
+      setPresetActive('');
+      updateLab();
+    }
+
+    function syncResistanceFromSlider(val) {
+      const numEl = document.getElementById('input-resistance');
+      if (numEl) numEl.value = val;
+      setPresetActive('');
+      updateLab();
+    }
+
+    function syncResistanceFromNumber(val) {
+      const sliderEl = document.getElementById('slider-resistance');
+      const parsed = parseFloat(val);
+      if (sliderEl && !isNaN(parsed)) {
+        const clamped = Math.min(35, Math.max(1, parsed));
+        sliderEl.value = clamped;
+      }
+      setPresetActive('');
+      updateLab();
+    }
+
+    function validatePositive(val, errId, label) {
+      const errEl = document.getElementById(errId);
+      if (!isFinite(val) || val <= 0) {
+        if (errEl) errEl.textContent = `${label} का मान शून्य से बड़ा होना चाहिए।`;
+        return false;
+      }
+      if (errEl) errEl.textContent = '';
+      return true;
+    }
+
+    function updateLab() {
+      const nRad = document.getElementById('input-radius');
+      const nLen = document.getElementById('input-length');
+      const nRes = document.getElementById('input-resistance');
+      const selPi = document.getElementById('select-pi');
+      if (!nRad || !nLen || !nRes || !selPi) return;
+
+      const rCm = parseFloat(nRad.value);
+      const lCm = parseFloat(nLen.value);
+      const R = parseFloat(nRes.value);
+
+      const okR = validatePositive(rCm, 'err-radius', 'त्रिज्या');
+      const okL = validatePositive(lCm, 'err-length', 'लंबाई');
+      const okRes = validatePositive(R, 'err-resistance', 'प्रतिरोध');
+      if (!okR || !okL || !okRes) return;
+
+      const piMode = selPi.value;
+      const piVal = piMode === 'approx' ? (22 / 7) : Math.PI;
+      const rM = rCm / 100;
+      const lM = lCm / 100;
+      const area = piVal * rM * rM;
+      const rho = (R * area) / lM;
+      const origRho = 2.2e-5;
+      const ratio = rho / origRho;
+
+      const outRho = document.getElementById('out-rho');
+      const outCompare = document.getElementById('out-rho-compare');
+      const outArea = document.getElementById('out-area');
+      const outRadM = document.getElementById('out-radius-m');
+      const liveFormula = document.getElementById('live-formula');
+      const chartSub = document.getElementById('chart-sub-label');
+
+      if (outRho) outRho.textContent = formatSciDisplay(rho, 'Ω·m');
+      if (outCompare) outCompare.textContent = `मूल मान (2.2 × 10⁻⁵) का ${ratio.toFixed(2)}×`;
+      if (outArea) outArea.textContent = formatSciDisplay(area, 'm²');
+      if (outRadM) outRadM.textContent = `r = ${formatSciDisplay(rM, 'm')}`;
+      if (chartSub) chartSub.textContent = `R = ${R} Ω और l = ${lCm} cm स्थिर रखने पर (त्रिज्या 0.005 से 0.050 cm)`;
+
+      if (liveFormula) {
+        const rParts = formatSciParts(rM);
+        const lParts = formatSciParts(lM);
+        const rhoParts = formatSciParts(rho);
+        const piTex = piMode === 'approx' ? `\\frac{22}{7}` : `\\pi`;
+        const tex = `\\rho = \\frac{${R} \\times ${piTex} \\times (${rParts.mantissa} \\times 10^{${rParts.exp}})^2}{${lParts.mantissa} \\times 10^{${lParts.exp}}} = ${rhoParts.mantissa} \\times 10^{${rhoParts.exp}}\\text{ }\\Omega\\cdot\\text{m}`;
+        const fallback = `ρ = (${R} × ${piMode === 'approx' ? '22/7' : 'π'} × (${rParts.mantissa}×10^${rParts.exp})²) / (${lParts.mantissa}×10^${lParts.exp}) = ${rhoParts.mantissa}×10^${rhoParts.exp} Ω·m`;
+        renderLatex(liveFormula, tex, fallback);
+      }
+
+      drawRhoChart(rCm, lM, R, piVal, rho);
+    }
+
+    function drawRhoChart(currentRCm, lM, R, piVal, currentRho) {
+      const svg = document.getElementById('rho-chart');
+      if (!svg) return;
+
+      const W = 540;
+      const H = 300;
+      const padL = 62;
+      const padR = 34;
+      const padT = 26;
+      const padB = 46;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const rMin = currentRCm < 0.005 ? Math.max(0.001, currentRCm * 0.5) : 0.005;
+      const rMax = currentRCm > 0.050 ? currentRCm * 1.15 : 0.050;
+      const pts = [];
+      const steps = 45;
+      let maxRho = 0;
+
+      for (let i = 0; i <= steps; i++) {
+        const r = rMin + (i / steps) * (rMax - rMin);
+        const rM = r / 100;
+        const val = (R * piVal * rM * rM) / lM;
+        pts.push({ r: r, rho: val });
+        if (val > maxRho) maxRho = val;
+      }
+
+      const origRho = 2.2e-5;
+      const yMax = Math.max(maxRho, currentRho, origRho) * 1.15;
+
+      function xOf(r) {
+        return padL + ((r - rMin) / (rMax - rMin)) * plotW;
+      }
+      function yOf(val) {
+        return padT + plotH - (val / yMax) * plotH;
+      }
+
+      let html = '';
+
+      /* Y gridlines */
+      const ticksY = 4;
+      for (let t = 0; t <= ticksY; t++) {
+        const yVal = (t / ticksY) * yMax;
+        const yPos = yOf(yVal);
+        if (t === 0) {
+          html += `<line x1="${padL}" y1="${yPos}" x2="${W - padR}" y2="${yPos}" class="baseline"></line>`;
+        } else {
+          html += `<line x1="${padL}" y1="${yPos}" x2="${W - padR}" y2="${yPos}" class="gridline"></line>`;
+        }
+        const labelText = yVal === 0 ? `0` : `${(yVal * 1e5).toFixed(1)}`;
+        html += `<text x="${padL - 8}" y="${yPos + 4}" text-anchor="end" class="svg-label-muted">${labelText}</text>`;
+      }
+
+      /* Y axis unit header */
+      html += `<text x="${padL - 8}" y="${padT - 10}" text-anchor="end" class="svg-label-muted">×10⁻⁵ Ω·m</text>`;
+
+      /* X ticks */
+      const xTickVals = rMax === 0.050 && rMin === 0.005
+        ? [0.005, 0.01, 0.02, 0.03, 0.04, 0.05]
+        : [0, 0.25, 0.5, 0.75, 1].map(function (f) { return Number((rMin + f * (rMax - rMin)).toFixed(3)); });
+      xTickVals.forEach(function (xv) {
+        const xp = xOf(xv);
+        html += `<line x1="${xp}" y1="${padT + plotH}" x2="${xp}" y2="${padT + plotH + 5}" class="baseline"></line>`;
+        html += `<text x="${xp}" y="${padT + plotH + 20}" text-anchor="middle" class="svg-label-muted">${xv}</text>`;
+      });
+      html += `<text x="${padL + plotW / 2}" y="${H - 6}" text-anchor="middle" class="svg-label-muted">त्रिज्या r (cm)</text>`;
+
+      /* Context reference curve for original R=7, l=1cm */
+      let origPath = '';
+      for (let i = 0; i <= steps; i++) {
+        const r = rMin + (i / steps) * (rMax - rMin);
+        const rM = r / 100;
+        const val = (7 * (22 / 7) * rM * rM) / 0.01;
+        if (val <= yMax * 1.05) {
+          const cmd = origPath === '' ? 'M' : 'L';
+          origPath += `${cmd} ${xOf(r).toFixed(1)} ${yOf(val).toFixed(1)} `;
+        }
+      }
+      if (origPath) {
+        html += `<path d="${origPath}" class="series-context"></path>`;
+      }
+
+      /* Active story curve */
+      let dPath = '';
+      pts.forEach(function (p, idx) {
+        const cmd = idx === 0 ? 'M' : 'L';
+        dPath += `${cmd} ${xOf(p.r).toFixed(1)} ${yOf(p.rho).toFixed(1)} `;
+      });
+      html += `<path d="${dPath}" class="series-story"></path>`;
+
+      /* Reference blue dot for original problem (0.01 cm, 2.2e-5) */
+      const origX = xOf(0.01);
+      const origY = yOf(origRho);
+      html += `<circle cx="${origX.toFixed(1)}" cy="${origY.toFixed(1)}" r="4.5" class="series-compare-dot"></circle>`;
+      html += `<text x="${(origX + 8).toFixed(1)}" y="${(origY + 14).toFixed(1)}" class="svg-label-compare">मूल: 2.2×10⁻⁵</text>`;
+
+      /* Current user point if within plot x-range */
+      const clampedR = Math.min(rMax, Math.max(rMin, currentRCm));
+      const curX = xOf(clampedR);
+      const curY = yOf(currentRho);
+      html += `<line x1="${curX.toFixed(1)}" y1="${padT + plotH}" x2="${curX.toFixed(1)}" y2="${curY.toFixed(1)}" class="leader-line"></line>`;
+      html += `<circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="6" class="series-story-end"></circle>`;
+
+      const labelAnchor = clampedR > (rMin + 0.65 * (rMax - rMin)) ? 'end' : 'start';
+      const labelDx = labelAnchor === 'end' ? -10 : 10;
+      const curParts = formatSciParts(currentRho);
+      html += `<text x="${(curX + labelDx).toFixed(1)}" y="${Math.max(padT + 14, curY - 10).toFixed(1)}" text-anchor="${labelAnchor}" class="svg-label-story">वर्तमान: ${curParts.mantissa}×10${supExp(curParts.exp)}</text>`;
+
+      svg.innerHTML = html;
+    }
+
+    function checkQuiz(qIdx, chosenIdx, btnEl) {
+      const card = document.getElementById(`quiz-${qIdx}`);
+      const fb = document.getElementById(`quiz-fb-${qIdx}`);
+      const qData = QUIZ_DATA[qIdx];
+      if (!card || !fb || !qData) return;
+
+      const btns = card.querySelectorAll('.quiz-opt');
+      btns.forEach(function (b) {
+        b.removeAttribute('data-state');
+      });
+
+      const isCorrect = chosenIdx === qData.correct;
+      if (btnEl) {
+        btnEl.setAttribute('data-state', isCorrect ? 'correct' : 'wrong');
+      }
+
+      fb.hidden = false;
+      fb.className = isCorrect ? 'quiz-feedback quiz-feedback--ok' : 'quiz-feedback quiz-feedback--err';
+      fb.textContent = isCorrect ? qData.okMsg : qData.errMsg;
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      renderStaticFormulas();
+      selectCalcStep(0);
+      updateLab();
+    });
+
+    window.addEventListener('load', function () {
+      renderStaticFormulas();
+      selectCalcStep(currentCalcStep);
+      updateLab();
+    });
+  </script>
+</body>
+</html>

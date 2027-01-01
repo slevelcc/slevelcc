@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="figure">
+  <title>अद्वितीय हल के लिए समीकरणों में p का मान — संवादात्मक मार्गदर्शिका</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@400;500;600&family=Roboto+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Figure style) */
+      --background: #ffffff;
+      --surface-container-low: #f7f7f7;
+      --surface-container: #f2f2f2;
+      --surface-container-high: #ececec;
+
+      /* Ink */
+      --on-surface: #121212;
+      --on-surface-variant: #5f5f5f;
+
+      /* Rules */
+      --outline: #8a8a8a;
+      --outline-variant: #e3e3e3;
+
+      /* Accents */
+      --primary: #121212;
+      --on-primary: #ffffff;
+      --primary-container: #e8e8e8;
+      --on-primary-container: #121212;
+      --secondary: #1f5fa8;
+      --tertiary: #b43c0b;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e8590c;
+      --data-2: #2f6db5;
+      --data-3: #1b8a6b;
+      --data-4: #8e5bb5;
+      --data-context: #c4c4c4;
+
+      /* Fonts (Non-Latin script listed first per design_foundation.md) */
+      --font-headline: 'Noto Sans Devanagari', 'Schibsted Grotesk', sans-serif;
+      --font-body: 'Noto Serif Devanagari', 'Newsreader', serif;
+      --font-label: 'Roboto Mono', 'Noto Sans Devanagari', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --ink-rule: 1px solid var(--on-surface);
+      --ink-rule-heavy: 2px solid var(--on-surface);
+      --hairline: 1px solid var(--outline-variant);
+      --outline-border: 1px solid var(--outline);
+      --grid-dash: 2 3;
+      --story-stroke: 3px;
+      --compare-stroke: 2px;
+      --context-stroke: 1.4px;
+      --bar-height: 6px;
+      --highlight-1: linear-gradient(transparent 58%, color-mix(in srgb, var(--data-1) 16%, var(--background)) 58%);
+      --highlight-2: linear-gradient(transparent 58%, color-mix(in srgb, var(--data-2) 16%, var(--background)) 58%);
+      --highlight-3: linear-gradient(transparent 58%, color-mix(in srgb, var(--data-3) 16%, var(--background)) 58%);
+      --tint-positive: color-mix(in srgb, var(--positive) 10%, var(--background));
+      --tint-error: color-mix(in srgb, var(--error) 8%, var(--background));
+      --tint-secondary: color-mix(in srgb, var(--data-2) 10%, var(--background));
+
+      /* Shared tokens */
+      --positive: #1b8a6b;
+      --warning: #b45309;
+      --focus: #121212;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.5rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.875rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Main layout column */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    .prose-col {
+      max-width: 66ch;
+    }
+
+    /* Header / Hero */
+    .article-header {
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--ink-rule);
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--tertiary);
+      margin-bottom: var(--space-sm);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .article-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: 0;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+      max-width: 24ch;
+    }
+
+    .article-deck {
+      font-family: var(--font-body);
+      font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xl) 0;
+      max-width: 62ch;
+    }
+
+    /* Problem Box */
+    .problem-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      border-top: var(--ink-rule-heavy);
+      border-bottom: var(--hairline);
+      margin-bottom: var(--space-xl);
+    }
+
+    .problem-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .problem-question {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+
+    .eq-pair {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      justify-content: center;
+    }
+
+    .eq-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border-left: 3px solid var(--data-1);
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-size: var(--subhead-size);
+      font-weight: 500;
+    }
+
+    .eq-line.eq-two {
+      border-left-color: var(--data-2);
+    }
+
+    .eq-tag {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Stat Blocks */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .stat {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      border-radius: var(--rounded-lg);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .figure-value {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem);
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+
+    .stat-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+    }
+
+    .stat-delta.blue {
+      color: var(--secondary);
+    }
+
+    .stat-delta.green {
+      color: var(--positive);
+    }
+
+    /* Section Headings & Narrative Prose */
+    .chapter {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+
+    .chapter-head {
+      max-width: 66ch;
+    }
+
+    .chapter-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .chapter-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.22;
+      letter-spacing: 0;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .prose-col p {
+      margin: 0 0 var(--space-md) 0;
+    }
+    .prose-col p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Color-keyed inline highlights (Defining Treatment 2) */
+    .hl-1 {
+      background: var(--highlight-1);
+      color: var(--tertiary);
+      font-weight: 500;
+      padding-inline: var(--space-xs);
+    }
+    .hl-2 {
+      background: var(--highlight-2);
+      color: var(--secondary);
+      font-weight: 500;
+      padding-inline: var(--space-xs);
+    }
+    .hl-3 {
+      background: var(--highlight-3);
+      color: var(--positive);
+      font-weight: 500;
+      padding-inline: var(--space-xs);
+    }
+
+    /* Math inline / fraction formatting */
+    .math-mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      margin-inline: var(--space-xs);
+      font-size: 0.92em;
+    }
+    .frac-num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 var(--space-xs) 2px;
+    }
+    .frac-den {
+      padding: 2px var(--space-xs) 0;
+    }
+
+    /* Figure & Chart Furniture (Defining Treatment 5) */
+    .figure-block {
+      border-top: var(--ink-rule);
+      border-bottom: var(--hairline);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-lg);
+    }
+
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    .chart-sub, .source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Interactive Graph Workspace */
+    .graph-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .svg-frame {
+      width: 100%;
+      min-height: 360px;
+      background: var(--background);
+    }
+
+    .svg-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .gridline {
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      stroke-dasharray: var(--grid-dash);
+    }
+
+    .baseline {
+      stroke: var(--on-surface);
+      stroke-width: 1.25;
+    }
+
+    .axis-tick {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .series-context {
+      stroke: var(--data-context);
+      stroke-width: var(--context-stroke);
+      stroke-dasharray: 5 4;
+      fill: none;
+    }
+
+    .series-compare {
+      stroke: var(--data-2);
+      stroke-width: var(--compare-stroke);
+      fill: none;
+      stroke-linecap: round;
+    }
+
+    .series-story {
+      stroke: var(--data-1);
+      stroke-width: var(--story-stroke);
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: d var(--dur-micro) var(--ease-out);
+    }
+
+    .series-story-end {
+      fill: var(--data-1);
+    }
+
+    .pivot-dot {
+      fill: var(--background);
+      stroke: var(--on-surface);
+      stroke-width: 2;
+    }
+
+    .intersect-dot {
+      fill: var(--data-1);
+      stroke: var(--background);
+      stroke-width: 2.5;
+    }
+
+    .label-story {
+      fill: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .label-compare {
+      fill: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .label-context {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 11px;
+    }
+
+    .annotation-text {
+      fill: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+
+    .annotation-leader {
+      stroke: var(--on-surface);
+      stroke-width: 1;
+    }
+
+    /* Controls Sidebar */
+    .controls-panel {
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      border-top: var(--ink-rule);
+    }
+
+    .control-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--data-1);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: var(--outline-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    input[type="number"]:focus-visible {
+      border-color: var(--on-surface);
+    }
+
+    .preset-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--outline-border);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover {
+      border-color: var(--on-surface);
+      background: var(--surface-container);
+    }
+
+    .btn:active {
+      background: var(--primary-container);
+    }
+
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn.btn-alert {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+    .btn.btn-alert.is-active {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    /* Live Status Banner inside tool */
+    .status-box {
+      padding: var(--space-md);
+      border-left: 4px solid var(--positive);
+      background: var(--tint-positive);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .status-box.is-parallel {
+      border-left-color: var(--error);
+      background: var(--tint-error);
+    }
+
+    .status-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+
+    .status-detail {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Ratio Comparison Strip */
+    .ratio-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+    }
+
+    /* Chapter 2: Coefficient Intuition Lab */
+    .coeff-lab {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .mode-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .mode-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--outline-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .mode-btn:hover {
+      border-color: var(--on-surface);
+      background: var(--surface-container-low);
+    }
+
+    .mode-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .mode-btn-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--label-size);
+    }
+
+    .mode-btn-eq {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      opacity: 0.85;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lab-caption {
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-top: var(--ink-rule);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+    }
+
+    /* Chapter 3: Comparative Table & Small Multiples */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .data-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--ink-rule-heavy);
+    }
+
+    .data-table td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: var(--ink-rule);
+    }
+
+    .small-multiples {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .mini-figure {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .mini-figure svg {
+      width: 100%;
+      height: auto;
+      background: var(--surface-container-low);
+    }
+
+    /* Chapter 4: Step-by-Step Derivation */
+    .steps-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .step-card {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .step-card.is-highlight {
+      border-top: 3px solid var(--data-1);
+    }
+
+    .step-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 500;
+    }
+
+    .step-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+
+    .step-math {
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      margin-top: var(--space-xs);
+      font-variant-numeric: tabular-nums;
+      border-left: 2px solid var(--on-surface);
+    }
+
+    .callout-note {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md) var(--space-lg);
+      max-width: 66ch;
+    }
+
+    /* Chapter 5: Quick Check Quiz */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .quiz-card {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-q {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--body-size);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--outline-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt:hover {
+      background: var(--surface-container-low);
+      border-color: var(--on-surface);
+    }
+
+    .quiz-opt.is-correct {
+      background: var(--tint-positive);
+      border-color: var(--positive);
+      font-weight: 600;
+    }
+
+    .quiz-opt.is-wrong {
+      background: var(--tint-error);
+      border-color: var(--error);
+    }
+
+    .quiz-feedback {
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--on-surface);
+      display: none;
+    }
+
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+
+    /* Footer */
+    .article-footer {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .problem-strip,
+      .graph-workspace,
+      .coeff-lab {
+        grid-template-columns: 1fr;
+      }
+      .svg-frame {
+        min-height: 280px;
+      }
+      .control-row {
+        grid-template-columns: minmax(0, 1fr) 80px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Hero / Opening Thesis -->
+    <header class="article-header">
+      <span class="kicker">रैखिक समीकरण युग्म · अद्वितीय हल की शर्त</span>
+      <h1 class="article-title">p = 4 को छोड़कर हर मान पर मिलता है अद्वितीय हल</h1>
+      <p class="article-deck">
+        दो रैखिक समीकरणों के युग्म में <span class="math-mono">p</span> केवल पहली रेखा की दिशा बदलता है। जैसे ही <span class="math-mono">p</span> का मान <span class="math-mono">4</span> होता है, दोनों रेखाएँ बिल्कुल समानांतर हो जाती हैं और उनका कोई हल नहीं बचता।
+      </p>
+
+      <div class="problem-strip">
+        <div>
+          <div class="problem-label">मुख्य प्रश्न</div>
+          <p class="problem-question">
+            <span class="math-mono">p</span> के किन मानों के लिए नीचे दिए गए समीकरणों के युग्म का अद्वितीय हल (केवल एक ही हल) होगा?
+          </p>
+        </div>
+        <div class="eq-pair">
+          <div class="eq-line">
+            <span>4x + py + 8 = 0</span>
+            <span class="eq-tag">समीकरण 1</span>
+          </div>
+          <div class="eq-line eq-two">
+            <span>2x + 2y + 2 = 0</span>
+            <span class="eq-tag">समीकरण 2</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat">
+          <div class="stat-label">अद्वितीय हल की शर्त</div>
+          <div class="figure-value">a₁/a₂ ≠ b₁/b₂</div>
+          <div class="stat-delta">दोनों रेखाओं की दिशा अलग होनी चाहिए</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">p का आवश्यक प्रतिबंध</div>
+          <div class="figure-value">p ≠ 4</div>
+          <div class="stat-delta blue">4 के अलावा सभी वास्तविक मान मान्य हैं</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">यदि p = 4 रख दें तो</div>
+          <div class="figure-value">कोई हल नहीं</div>
+          <div class="stat-delta">अनुपात 2 = 2 ≠ 4 (समानांतर रेखाएँ)</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Chapter 1: Interactive Graph Anchor -->
+    <section class="chapter reveal">
+      <div class="chapter-head prose-col">
+        <span class="chapter-index">अध्याय 01 · संवादात्मक ग्राफ</span>
+        <h2 class="chapter-title">p को खिसकाकर देखें: पहली रेखा घूमती है, और p = 4 पर दोनों समानांतर हो जाती हैं</h2>
+        <p>
+          <span class="hl-1">पहली रेखा (4x + py + 8 = 0)</span> हमेशा बिंदु <span class="math-mono">(-2, 0)</span> से होकर गुजरती है। जैसे ही आप <span class="math-mono">p</span> का मान बदलते हैं, यह रेखा अपने स्थिर बिंदु के चारों ओर घूमती है। वहीं <span class="hl-2">दूसरी रेखा (2x + 2y + 2 = 0)</span> अपनी जगह स्थिर रहती है।
+        </p>
+        <p>
+          जब तक <span class="math-mono">p ≠ 4</span> है, दोनों की दिशाएँ अलग रहती हैं और वे ठीक एक बिंदु पर एक-दूसरे को काटती हैं — यही <strong>अद्वितीय हल</strong> है। पर ठीक <span class="math-mono">p = 4</span> पर पहली रेखा ठीक समानांतर दिशा में आ जाती है।
+        </p>
+      </div>
+
+      <div class="figure-block">
+        <div class="chart-header">
+          <h3 class="chart-title">समीकरण युग्म का ग्राफिकल व्यवहार (<span id="title-p-readout" class="math-mono">p = 2</span>)</h3>
+          <p class="chart-sub">निर्देशांक तल: x तथा y अक्ष (−7 से +7)</p>
+        </div>
+
+        <div class="graph-workspace">
+          <div class="svg-frame">
+            <svg id="main-graph" viewBox="0 0 520 420" role="img" aria-label="4x + py + 8 = 0 और 2x + 2y + 2 = 0 का संवादात्मक ग्राफ">
+              <g id="grid-layer"></g>
+              <g id="axes-layer"></g>
+              <g id="lines-layer"></g>
+              <g id="annotations-layer"></g>
+            </svg>
+          </div>
+
+          <aside class="controls-panel" aria-label="p का मान नियंत्रित करें">
+            <div class="control-row">
+              <div class="field-group">
+                <label class="field-label" for="p-slider">p का मान चुनें (−6 से 10)</label>
+                <input id="p-slider" type="range" min="-6" max="10" step="0.5" value="2" oninput="syncPFromSlider(this.value)">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="p-number">मान (p)</label>
+                <input id="p-number" type="number" min="-12" max="16" step="0.5" value="2" oninput="syncPFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div>
+              <div class="field-label" style="margin-bottom: var(--space-xs);">त्वरित परीक्षण मान</div>
+              <div class="preset-grid">
+                <button type="button" class="btn is-active" data-p="2" onclick="setPValue(2)">p = 2</button>
+                <button type="button" class="btn" data-p="0" onclick="setPValue(0)">p = 0</button>
+                <button type="button" class="btn btn-alert" data-p="4" onclick="setPValue(4)">p = 4 (सीमा)</button>
+                <button type="button" class="btn" data-p="6" onclick="setPValue(6)">p = 6</button>
+              </div>
+            </div>
+
+            <div id="graph-status-box" class="status-box" aria-live="polite">
+              <div id="status-title" class="status-title">अद्वितीय हल प्राप्त हो रहा है</div>
+              <div id="status-detail" class="status-detail">प्रतिच्छेद बिंदु: x = -3.00, y = 2.00</div>
+            </div>
+
+            <p class="chart-sub" id="status-explanation">
+              यहाँ a₁/a₂ = 2 और b₁/b₂ = 1 हैं। चूँकि 2 ≠ 1, दोनों रेखाएँ एक बिंदु पर काटती हैं।
+            </p>
+          </aside>
+        </div>
+
+        <div class="ratio-strip">
+          <div class="stat">
+            <div class="stat-label">अनुपात a₁ / a₂</div>
+            <div class="figure-value" id="ratio-a">4 / 2 = 2.00</div>
+            <div class="stat-delta">x के गुणांकों का अनुपात (स्थिर)</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">अनुपात b₁ / b₂</div>
+            <div class="figure-value" id="ratio-b">2 / 2 = 1.00</div>
+            <div class="stat-delta" id="ratio-b-note">a₁/a₂ के बराबर नहीं (≠ 2.00)</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">अनुपात c₁ / c₂</div>
+            <div class="figure-value" id="ratio-c">8 / 2 = 4.00</div>
+            <div class="stat-delta blue" id="ratio-c-note">अद्वितीय हल में c₁/c₂ से फर्क नहीं पड़ता</div>
+          </div>
+        </div>
+
+        <p class="source">स्रोत अवधारणा: प्रतिच्छेदी और समानांतर रेखाओं के लिए गुणांक अनुपात नियम (a₁/a₂ बनाम b₁/b₂)</p>
+      </div>
+    </section>
+
+    <!-- Chapter 2: Why a and b determine direction -->
+    <section class="chapter reveal">
+      <div class="chapter-head prose-col">
+        <span class="chapter-index">अध्याय 02 · मूल सिद्धांत</span>
+        <h2 class="chapter-title">आखिर a₁/a₂ ≠ b₁/b₂ ही क्यों? गुणांक a और b तय करते हैं रेखा की दिशा</h2>
+        <p>
+          किसी भी रैखिक समीकरण का मानक रूप <span class="math-mono">ax + by + c = 0</span> होता है। इसमें <span class="math-mono">a</span> (<span class="math-mono">x</span> का गुणांक) और <span class="math-mono">b</span> (<span class="math-mono">y</span> का गुणांक) यह तय करते हैं कि अक्षों पर मान कितनी तेजी से बढ़ेंगे — उदाहरण के लिए <span class="math-mono">x</span> के आगे <span class="math-mono">2</span> की जगह <span class="math-mono">3</span> कर दें, तो <span class="math-mono">x</span> का प्रभाव तीन गुना बढ़ जाएगा। इसी कारण <span class="math-mono">a</span> और <span class="math-mono">b</span> रेखा की <strong>दिशा (ढलान / प्रवणता)</strong> तय करते हैं।
+        </p>
+        <p>
+          इसके विपरीत <span class="math-mono">c</span> एक अचर पद है जो दिशा नहीं बदलता, बल्कि रेखा को अपनी जगह से थोड़ा ऊपर या नीचे खिसकाता है। नीचे दिए गए प्रयोग में <span class="hl-2">समीकरण 2x + 3y + 8 = 0</span> के साथ बदलाव करके देखें:
+        </p>
+      </div>
+
+      <div class="figure-block">
+        <div class="chart-header">
+          <h3 class="chart-title">स्रोत उदाहरण प्रयोग: 2x + 3y + 8 = 0 पर गुणांक और अचर पद का प्रभाव</h3>
+          <p class="chart-sub">संदर्भ रेखा 2x + 3y + 8 = 0 (नीली) बनाम परिवर्तित रेखा (नारंगी)</p>
+        </div>
+
+        <div class="coeff-lab">
+          <div class="mode-stack">
+            <div class="field-label">तुलनात्मक स्थिति चुनें</div>
+            <button type="button" class="mode-btn is-active" data-mode="coincident" onclick="setCoeffMode('coincident')">
+              <span class="mode-btn-title">1. दोनों तरफ 2 से गुणा (अनगिनत हल)</span>
+              <span class="mode-btn-eq">4x + 6y + 16 = 0 · अनुपात 1/2 = 1/2 = 1/2</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="parallel" onclick="setCoeffMode('parallel')">
+              <span class="mode-btn-title">2. केवल अचर पद बदला 8 → 9 (कोई हल नहीं)</span>
+              <span class="mode-btn-eq">2x + 3y + 9 = 0 · दिशा समान, रेखा खिसक गई</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="unique" onclick="setCoeffMode('unique')">
+              <span class="mode-btn-title">3. गुणांक a बदला 2 → 3 (अद्वितीय हल)</span>
+              <span class="mode-btn-eq">3x + 3y + 8 = 0 · दिशा बदली, रेखा काटती है</span>
+            </button>
+
+            <div class="lab-caption" id="coeff-lab-caption">
+              जब पूरे समीकरण <span class="math-mono">2x + 3y + 8 = 0</span> में दोनों ओर <span class="math-mono">2</span> से गुणा किया जाता है, तो <span class="math-mono">4x + 6y + 16 = 0</span> बनता है। कॉमन लेकर भाग देने पर यह वही पुराना समीकरण है — इसलिए दोनों रेखाएँ एक-दूसरे के ठीक ऊपर हैं।
+            </div>
+          </div>
+
+          <div class="svg-frame" style="min-height: 320px;">
+            <svg id="coeff-graph" viewBox="0 0 460 340" role="img" aria-label="2x + 3y + 8 = 0 के गुणांक बदलने का प्रभाव">
+              <g id="coeff-grid"></g>
+              <g id="coeff-axes"></g>
+              <g id="coeff-lines"></g>
+              <g id="coeff-labels"></g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 3: Comparison of All 3 Cases -->
+    <section class="chapter reveal">
+      <div class="chapter-head prose-col">
+        <span class="chapter-index">अध्याय 03 · तीनों स्थितियों की तुलना</span>
+        <h2 class="chapter-title">अनुपात तय करते हैं कि रेखाएँ कटेंगी, समानांतर रहेंगी या एक के ऊपर एक होंगी</h2>
+        <p>
+          किसी भी प्रश्न को हल करने से पहले इन तीनों नियमों को एक साथ देखना आवश्यक है। ध्यान दें कि अद्वितीय हल केवल तब मिलता है जब पहले दो अनुपात ही आपस में बराबर न हों — इस स्थिति में <span class="math-mono">c₁/c₂</span> की जाँच करने की आवश्यकता ही नहीं पड़ती।
+        </p>
+      </div>
+
+      <div class="figure-block">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>हलों की संख्या</th>
+                <th>अनुपातों की शर्त</th>
+                <th>रेखाओं की ज्यामितीय स्थिति</th>
+                <th>मुख्य कारण</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>अद्वितीय हल</strong><br><span class="chart-sub">(केवल 1 हल)</span></td>
+                <td><span class="math-mono" style="color: var(--tertiary);">a₁/a₂ ≠ b₁/b₂</span></td>
+                <td><strong>प्रतिच्छेदी रेखाएँ</strong> — दोनों एक निश्चित बिंदु पर एक-दूसरे को काटती हैं।</td>
+                <td>दोनों रेखाओं की दिशाएँ अलग-अलग हैं। <span class="math-mono">c₁/c₂</span> से कोई फर्क नहीं पड़ता।</td>
+              </tr>
+              <tr>
+                <td><strong>अनगिनत / असंख्य हल</strong><br><span class="chart-sub">(अनेक हल)</span></td>
+                <td><span class="math-mono" style="color: var(--positive);">a₁/a₂ = b₁/b₂ = c₁/c₂</span></td>
+                <td><strong>संपाती रेखाएँ</strong> — एक रेखा दूसरी के ठीक ऊपर स्थित होती है।</td>
+                <td>दोनों एक ही समीकरण के गुणज रूप हैं; दिशा और स्थान दोनों समान हैं।</td>
+              </tr>
+              <tr>
+                <td><strong>कोई हल नहीं</strong><br><span class="chart-sub">(0 हल)</span></td>
+                <td><span class="math-mono" style="color: var(--error);">a₁/a₂ = b₁/b₂ ≠ c₁/c₂</span></td>
+                <td><strong>समानांतर रेखाएँ</strong> — बीच की दूरी हर जगह बराबर रहती है।</td>
+                <td>दिशाएँ समान हैं पर अचर पद भिन्न होने से रेखाएँ कभी नहीं टकरातीं (जैसे <span class="math-mono">p = 4</span> पर)।</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="small-multiples" style="padding-top: var(--space-md);">
+          <div class="mini-figure">
+            <div class="stat-label">स्थिति 1 · अद्वितीय हल (p ≠ 4)</div>
+            <svg viewBox="0 0 240 130" aria-hidden="true">
+              <line x1="20" y1="105" x2="220" y2="25" stroke="var(--data-2)" stroke-width="2" />
+              <line x1="25" y1="25" x2="215" y2="105" stroke="var(--data-1)" stroke-width="3" />
+              <circle cx="120" cy="65" r="5" fill="var(--data-1)" stroke="var(--background)" stroke-width="2" />
+            </svg>
+            <span class="chart-sub">दिशा भिन्न → ठीक एक कटान बिंदु</span>
+          </div>
+
+          <div class="mini-figure">
+            <div class="stat-label">स्थिति 2 · अनगिनत हल</div>
+            <svg viewBox="0 0 240 130" aria-hidden="true">
+              <line x1="25" y1="100" x2="215" y2="30" stroke="var(--data-2)" stroke-width="5" />
+              <line x1="25" y1="100" x2="215" y2="30" stroke="var(--data-3)" stroke-width="2" stroke-dasharray="6 4" />
+            </svg>
+            <span class="chart-sub">हर बिंदु उभयनिष्ठ → असंख्य हल</span>
+          </div>
+
+          <div class="mini-figure">
+            <div class="stat-label">स्थिति 3 · कोई हल नहीं (p = 4)</div>
+            <svg viewBox="0 0 240 130" aria-hidden="true">
+              <line x1="20" y1="90" x2="210" y2="20" stroke="var(--data-2)" stroke-width="2" />
+              <line x1="30" y1="112" x2="220" y2="42" stroke="var(--data-1)" stroke-width="3" />
+            </svg>
+            <span class="chart-sub">दिशा समान, दूरी बराबर → कोई टकराव नहीं</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 4: Step-by-Step Derivation -->
+    <section class="chapter reveal">
+      <div class="chapter-head prose-col">
+        <span class="chapter-index">अध्याय 04 · चरणबद्ध हल</span>
+        <h2 class="chapter-title">दिए गए समीकरणों से p ≠ 4 निकालने के 4 सटीक चरण</h2>
+        <p>
+          अब इस नियम को सीधे अपने मुख्य प्रश्न <span class="math-mono">4x + py + 8 = 0</span> तथा <span class="math-mono">2x + 2y + 2 = 0</span> पर लागू करते हैं।
+        </p>
+      </div>
+
+      <div class="callout-note">
+        <strong>सावधानी:</strong> पहले समीकरण के सभी गुणांक <span class="math-mono">a₁, b₁, c₁</span> होते हैं और दूसरे समीकरण के <span class="math-mono">a₂, b₂, c₂</span>। अक्सर विद्यार्थी <span class="math-mono">a₁, a₂</span> को एक ही समीकरण में मान लेने की भूल करते हैं — पहले समीकरण से ही <span class="math-mono">a₁, b₁</span> और दूसरे से <span class="math-mono">a₂, b₂</span> लें।
+      </div>
+
+      <div class="steps-layout">
+        <article class="step-card">
+          <span class="step-num">चरण 01</span>
+          <h3 class="step-heading">गुणांकों की पहचान</h3>
+          <p class="prose-col" style="margin: 0;">मानक रूप <span class="math-mono">ax + by + c = 0</span> से दोनों समीकरणों की तुलना करने पर:</p>
+          <div class="step-math">
+            a₁ = 4, b₁ = p, c₁ = 8<br>
+            a₂ = 2, b₂ = 2, c₂ = 2
+          </div>
+        </article>
+
+        <article class="step-card">
+          <span class="step-num">चरण 02</span>
+          <h3 class="step-heading">अद्वितीय हल की शर्त रखना</h3>
+          <p class="prose-col" style="margin: 0;">केवल एक हल के लिए दोनों अनुपात बराबर नहीं होने चाहिए:</p>
+          <div class="step-math">
+            <span class="frac"><span class="frac-num">a₁</span><span class="frac-den">a₂</span></span> ≠ <span class="frac"><span class="frac-num">b₁</span><span class="frac-den">b₂</span></span>
+            &nbsp;⇒&nbsp;
+            <span class="frac"><span class="frac-num">4</span><span class="frac-den">2</span></span> ≠ <span class="frac"><span class="frac-num">p</span><span class="frac-den">2</span></span>
+          </div>
+        </article>
+
+        <article class="step-card is-highlight">
+          <span class="step-num">चरण 03</span>
+          <h3 class="step-heading">सरल करके p का मान निकालना</h3>
+          <p class="prose-col" style="margin: 0;">यदि दो राशियाँ बराबर नहीं हैं, तो दोनों ओर <span class="math-mono">2</span> से गुणा करने पर भी वे बराबर नहीं रहेंगी:</p>
+          <div class="step-math">
+            2 ≠ <span class="frac"><span class="frac-num">p</span><span class="frac-den">2</span></span> &nbsp;⇒&nbsp; 4 ≠ p &nbsp;यानी&nbsp; <strong>p ≠ 4</strong>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <span class="step-num">चरण 04</span>
+          <h3 class="step-heading">p = 4 रखकर सत्यापन</h3>
+          <p class="prose-col" style="margin: 0;">यदि <span class="math-mono">p = 4</span> रख दें, तो तीनों अनुपात इस प्रकार हो जाते हैं:</p>
+          <div class="step-math">
+            <span class="frac"><span class="frac-num">4</span><span class="frac-den">2</span></span> = <span class="frac"><span class="frac-num">4</span><span class="frac-den">2</span></span> ≠ <span class="frac"><span class="frac-num">8</span><span class="frac-den">2</span></span>
+            &nbsp;⇒&nbsp; 2 = 2 ≠ 4
+          </div>
+        </article>
+      </div>
+
+      <p class="prose-col" style="margin: 0;">
+        <strong>अंतिम उत्तर:</strong> <span class="hl-1">4 के अतिरिक्त p के सभी वास्तविक मानों</span> के लिए दिए गए समीकरण युग्म का अद्वितीय हल होगा।
+      </p>
+    </section>
+
+    <!-- Chapter 5: Quick Self Check -->
+    <section class="chapter reveal">
+      <div class="chapter-head prose-col">
+        <span class="chapter-index">अध्याय 05 · अभ्यास जाँच</span>
+        <h2 class="chapter-title">अपनी समझ परखें: अनुपात देखकर हल का प्रकार पहचानें</h2>
+        <p>नीचे दिए गए तीन छोटे प्रश्नों में सही विकल्प चुनकर तुरंत जाँच करें कि नियम पूरी तरह स्पष्ट हुए या नहीं।</p>
+      </div>
+
+      <div class="quiz-grid">
+        <article class="quiz-card">
+          <p class="quiz-q">1. समीकरण <span class="math-mono">4x + py + 8 = 0</span> और <span class="math-mono">2x + 2y + 2 = 0</span> में यदि <span class="math-mono">p = 4</span> रख दिया जाए, तो कितने हल होंगे?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="checkQuiz(1, false, this)">केवल एक (अद्वितीय) हल</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(1, true, this)">कोई हल नहीं (समानांतर रेखाएँ)</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(1, false, this)">अनगिनत हल</button>
+          </div>
+          <div id="quiz-fb-1" class="quiz-feedback" aria-live="polite"></div>
+        </article>
+
+        <article class="quiz-card">
+          <p class="quiz-q">2. यदि इसी समीकरण युग्म में <span class="math-mono">p = -4</span> रखा जाए, तो क्या अद्वितीय हल मिलेगा?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="checkQuiz(2, true, this)">हाँ, क्योंकि a₁/a₂ = 2 और b₁/b₂ = -2 (2 ≠ -2)</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(2, false, this)">नहीं, क्योंकि यह 4 का ऋणात्मक मान है</button>
+          </div>
+          <div id="quiz-fb-2" class="quiz-feedback" aria-live="polite"></div>
+        </article>
+
+        <article class="quiz-card">
+          <p class="quiz-q">3. समीकरण <span class="math-mono">2x + 3y + 8 = 0</span> तथा <span class="math-mono">2x + 3y + 9 = 0</span> का ग्राफ कैसा होगा?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="checkQuiz(3, false, this)">एक-दूसरे को काटती हुई रेखाएँ</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(3, true, this)">समानांतर रेखाएँ (कोई हल नहीं)</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(3, false, this)">एक ही रेखा के ऊपर दूसरी रेखा</button>
+          </div>
+          <div id="quiz-fb-3" class="quiz-feedback" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="article-footer">
+      <p class="source">स्रोत: यूट्यूब चैनल "slevelcc" के वीडियो "अद्वितीय हल (a₁/a₂ ≠ b₁/b₂) के लिए समीकरणों में p का मान कैसे निकालें?" के व्याख्यान पर आधारित।</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const NS = `http://www.w3.org/2000/svg`;
+
+      // Coordinate mapping for main graph (viewBox 520 x 420)
+      const mainCfg = {
+        w: 520,
+        h: 420,
+        padL: 44,
+        padR: 28,
+        padT: 26,
+        padB: 36,
+        xMin: -7,
+        xMax: 7,
+        yMin: -6,
+        yMax: 6
+      };
+
+      function mapX(cfg, x) {
+        const innerW = cfg.w - cfg.padL - cfg.padR;
+        return cfg.padL + ((x - cfg.xMin) / (cfg.xMax - cfg.xMin)) * innerW;
+      }
+
+      function mapY(cfg, y) {
+        const innerH = cfg.h - cfg.padT - cfg.padB;
+        return cfg.padT + ((cfg.yMax - y) / (cfg.yMax - cfg.yMin)) * innerH;
+      }
+
+      function createSvgEl(tag, attrs) {
+        const el = document.createElementNS(NS, tag);
+        for (const key in attrs) {
+          if (Object.prototype.hasOwnProperty.call(attrs, key)) {
+            el.setAttribute(key, String(attrs[key]));
+          }
+        }
+        return el;
+      }
+
+      // Clip a line ax + by + c = 0 to the box [xMin, xMax] x [yMin, yMax]
+      function clipLine(a, b, c, xMin, xMax, yMin, yMax) {
+        const pts = [];
+        const eps = 1e-9;
+
+        if (Math.abs(b) > eps) {
+          const yAtXMin = (-c - a * xMin) / b;
+          if (yAtXMin >= yMin - eps && yAtXMin <= yMax + eps) {
+            pts.push({ x: xMin, y: yAtXMin });
+          }
+          const yAtXMax = (-c - a * xMax) / b;
+          if (yAtXMax >= yMin - eps && yAtXMax <= yMax + eps) {
+            pts.push({ x: xMax, y: yAtXMax });
+          }
+        }
+
+        if (Math.abs(a) > eps) {
+          const xAtYMin = (-c - b * yMin) / a;
+          if (xAtYMin >= xMin - eps && xAtYMin <= xMax + eps) {
+            pts.push({ x: xAtYMin, y: yMin });
+          }
+          const xAtYMax = (-c - b * yMax) / a;
+          if (xAtYMax >= xMin - eps && xAtYMax <= xMax + eps) {
+            pts.push({ x: xAtYMax, y: yMax });
+          }
+        }
+
+        // Deduplicate close points
+        const unique = [];
+        for (let i = 0; i < pts.length; i++) {
+          let dup = false;
+          for (let j = 0; j < unique.length; j++) {
+            if (Math.hypot(pts[i].x - unique[j].x, pts[i].y - unique[j].y) < 1e-4) {
+              dup = true;
+              break;
+            }
+          }
+          if (!dup) unique.push(pts[i]);
+        }
+
+        if (unique.length < 2) return null;
+        return [unique[0], unique[1]];
+      }
+
+      function buildGridAndAxes(cfg, gridId, axesId) {
+        const gridLayer = document.getElementById(gridId);
+        const axesLayer = document.getElementById(axesId);
+        if (!gridLayer || !axesLayer) return;
+
+        gridLayer.innerHTML = ``;
+        axesLayer.innerHTML = ``;
+
+        for (let x = Math.ceil(cfg.xMin); x <= Math.floor(cfg.xMax); x++) {
+          const px = mapX(cfg, x);
+          if (x === 0) {
+            axesLayer.appendChild(createSvgEl(`line`, {
+              x1: px, y1: cfg.padT, x2: px, y2: cfg.h - cfg.padB,
+              class: `baseline`
+            }));
+          } else {
+            gridLayer.appendChild(createSvgEl(`line`, {
+              x1: px, y1: cfg.padT, x2: px, y2: cfg.h - cfg.padB,
+              class: `gridline`
+            }));
+          }
+          if (x % 2 === 0 && x !== 0) {
+            const label = createSvgEl(`text`, {
+              x: px,
+              y: cfg.h - cfg.padB + 16,
+              'text-anchor': `middle`,
+              class: `axis-tick`
+            });
+            label.textContent = String(x);
+            axesLayer.appendChild(label);
+          }
+        }
+
+        for (let y = Math.ceil(cfg.yMin); y <= Math.floor(cfg.yMax); y++) {
+          const py = mapY(cfg, y);
+          if (y === 0) {
+            axesLayer.appendChild(createSvgEl(`line`, {
+              x1: cfg.padL, y1: py, x2: cfg.w - cfg.padR, y2: py,
+              class: `baseline`
+            }));
+          } else {
+            gridLayer.appendChild(createSvgEl(`line`, {
+              x1: cfg.padL, y1: py, x2: cfg.w - cfg.padR, y2: py,
+              class: `gridline`
+            }));
+          }
+          if (y % 2 === 0 && y !== 0) {
+            const label = createSvgEl(`text`, {
+              x: cfg.padL - 8,
+              y: py + 4,
+              'text-anchor': `end`,
+              class: `axis-tick`
+            });
+            label.textContent = String(y);
+            axesLayer.appendChild(label);
+          }
+        }
+
+        // Origin tick
+        const originLabel = createSvgEl(`text`, {
+          x: mapX(cfg, 0) - 6,
+          y: mapY(cfg, 0) + 14,
+          'text-anchor': `end`,
+          class: `axis-tick`
+        });
+        originLabel.textContent = `0`;
+        axesLayer.appendChild(originLabel);
+      }
+
+      let currentP = 2;
+
+      function renderMainGraph(p) {
+        const linesLayer = document.getElementById(`lines-layer`);
+        const annLayer = document.getElementById(`annotations-layer`);
+        if (!linesLayer || !annLayer) return;
+
+        linesLayer.innerHTML = ``;
+        annLayer.innerHTML = ``;
+
+        // 1. Context line: p = 4 boundary (4x + 4y + 8 = 0 => x + y + 2 = 0)
+        if (Math.abs(p - 4) > 1e-6) {
+          const ctxSeg = clipLine(4, 4, 8, mainCfg.xMin, mainCfg.xMax, mainCfg.yMin, mainCfg.yMax);
+          if (ctxSeg) {
+            linesLayer.appendChild(createSvgEl(`line`, {
+              x1: mapX(mainCfg, ctxSeg[0].x),
+              y1: mapY(mainCfg, ctxSeg[0].y),
+              x2: mapX(mainCfg, ctxSeg[1].x),
+              y2: mapY(mainCfg, ctxSeg[1].y),
+              class: `series-context`
+            }));
+            const ctxLbl = createSvgEl(`text`, {
+              x: mapX(mainCfg, -5.8),
+              y: mapY(mainCfg, 3.8) - 8,
+              class: `label-context`
+            });
+            ctxLbl.textContent = `p = 4 सीमा`;
+            annLayer.appendChild(ctxLbl);
+          }
+        }
+
+        // 2. Fixed comparison line: 2x + 2y + 2 = 0
+        const eq2Seg = clipLine(2, 2, 2, mainCfg.xMin, mainCfg.xMax, mainCfg.yMin, mainCfg.yMax);
+        if (eq2Seg) {
+          linesLayer.appendChild(createSvgEl(`line`, {
+            x1: mapX(mainCfg, eq2Seg[0].x),
+            y1: mapY(mainCfg, eq2Seg[0].y),
+            x2: mapX(mainCfg, eq2Seg[1].x),
+            y2: mapY(mainCfg, eq2Seg[1].y),
+            class: `series-compare`
+          }));
+
+          const eq2Lbl = createSvgEl(`text`, {
+            x: mapX(mainCfg, 3.2),
+            y: mapY(mainCfg, -4.2) - 8,
+            class: `label-compare`
+          });
+          eq2Lbl.textContent = `2x + 2y + 2 = 0`;
+          annLayer.appendChild(eq2Lbl);
+        }
+
+        // 3. Story line: 4x + py + 8 = 0
+        const eq1Seg = clipLine(4, p, 8, mainCfg.xMin, mainCfg.xMax, mainCfg.yMin, mainCfg.yMax);
+        if (eq1Seg) {
+          linesLayer.appendChild(createSvgEl(`line`, {
+            x1: mapX(mainCfg, eq1Seg[0].x),
+            y1: mapY(mainCfg, eq1Seg[0].y),
+            x2: mapX(mainCfg, eq1Seg[1].x),
+            y2: mapY(mainCfg, eq1Seg[1].y),
+            class: `series-story`
+          }));
+
+          // Endpoint dot at upper/rightmost point
+          const endPt = eq1Seg[1].y >= eq1Seg[0].y ? eq1Seg[1] : eq1Seg[0];
+          linesLayer.appendChild(createSvgEl(`circle`, {
+            cx: mapX(mainCfg, endPt.x),
+            cy: mapY(mainCfg, endPt.y),
+            r: 4,
+            class: `series-story-end`
+          }));
+
+          const lblX = Math.min(Math.max(mapX(mainCfg, endPt.x) + 6, mainCfg.padL + 10), mainCfg.w - 135);
+          const lblY = Math.min(Math.max(mapY(mainCfg, endPt.y) + 14, mainCfg.padT + 14), mainCfg.h - mainCfg.padB - 8);
+          const eq1Lbl = createSvgEl(`text`, {
+            x: lblX,
+            y: lblY,
+            class: `label-story`
+          });
+          const pDisp = Number.isInteger(p) ? String(p) : p.toFixed(1);
+          eq1Lbl.textContent = `4x + (${pDisp})y + 8 = 0`;
+          annLayer.appendChild(eq1Lbl);
+        }
+
+        // 4. Pivot point (-2, 0) on line 1
+        const pivPx = mapX(mainCfg, -2);
+        const pivPy = mapY(mainCfg, 0);
+        annLayer.appendChild(createSvgEl(`circle`, {
+          cx: pivPx,
+          cy: pivPy,
+          r: 4.5,
+          class: `pivot-dot`
+        }));
+        const pivLbl = createSvgEl(`text`, {
+          x: pivPx - 8,
+          y: pivPy + 18,
+          'text-anchor': `end`,
+          class: `axis-tick`
+        });
+        pivLbl.textContent = `स्थिर (-2, 0)`;
+        annLayer.appendChild(pivLbl);
+
+        // 5. Intersection point if p != 4
+        if (Math.abs(p - 4) > 1e-6) {
+          const iy = 4 / (4 - p);
+          const ix = (p - 8) / (4 - p);
+          const inFrame = ix >= mainCfg.xMin && ix <= mainCfg.xMax && iy >= mainCfg.yMin && iy <= mainCfg.yMax;
+          if (inFrame) {
+            const ipx = mapX(mainCfg, ix);
+            const ipy = mapY(mainCfg, iy);
+            annLayer.appendChild(createSvgEl(`circle`, {
+              cx: ipx,
+              cy: ipy,
+              r: 6,
+              class: `intersect-dot`
+            }));
+
+            const dx = ipx > mainCfg.w * 0.65 ? -14 : 14;
+            const dy = ipy < mainCfg.h * 0.25 ? 20 : -16;
+            annLayer.appendChild(createSvgEl(`line`, {
+              x1: ipx,
+              y1: ipy,
+              x2: ipx + dx,
+              y2: ipy + dy,
+              class: `annotation-leader`
+            }));
+            const iLbl = createSvgEl(`text`, {
+              x: ipx + dx + (dx > 0 ? 4 : -4),
+              y: ipy + dy + (dy > 0 ? 10 : -4),
+              'text-anchor': dx > 0 ? `start` : `end`,
+              class: `annotation-text`
+            });
+            iLbl.textContent = `हल (${ix.toFixed(2)}, ${iy.toFixed(2)})`;
+            annLayer.appendChild(iLbl);
+          }
+        }
+      }
+
+      function updateReadouts(p) {
+        const pStr = Number.isInteger(p) ? String(p) : p.toFixed(1);
+        const titleReadout = document.getElementById(`title-p-readout`);
+        if (titleReadout) titleReadout.textContent = `p = ${pStr}`;
+
+        const ratioB = p / 2;
+        const ratioBEl = document.getElementById(`ratio-b`);
+        const ratioBNote = document.getElementById(`ratio-b-note`);
+        const ratioCNote = document.getElementById(`ratio-c-note`);
+        const statusBox = document.getElementById(`graph-status-box`);
+        const statusTitle = document.getElementById(`status-title`);
+        const statusDetail = document.getElementById(`status-detail`);
+        const statusExpl = document.getElementById(`status-explanation`);
+
+        if (ratioBEl) {
+          ratioBEl.textContent = `${pStr} / 2 = ${ratioB.toFixed(2)}`;
+        }
+
+        const isParallel = Math.abs(p - 4) < 1e-6;
+
+        if (isParallel) {
+          if (statusBox) statusBox.classList.add(`is-parallel`);
+          if (statusTitle) statusTitle.textContent = `कोई हल नहीं — समानांतर रेखाएँ`;
+          if (statusDetail) statusDetail.textContent = `a₁/a₂ = b₁/b₂ = 2.00 ≠ c₁/c₂ (4.00)`;
+          if (statusExpl) {
+            statusExpl.textContent = `p = 4 रखने पर दोनों रेखाओं की दिशा समान हो जाती है, पर c₁/c₂ = 4 बराबर नहीं है। अतः रेखाएँ कभी नहीं मिलतीं।`;
+          }
+          if (ratioBNote) ratioBNote.textContent = `a₁/a₂ के बराबर (= 2.00) — दिशा समान!`;
+          if (ratioCNote) ratioCNote.textContent = `4.00 ≠ 2.00 होने के कारण कोई हल नहीं`;
+        } else {
+          const iy = 4 / (4 - p);
+          const ix = (p - 8) / (4 - p);
+          if (statusBox) statusBox.classList.remove(`is-parallel`);
+          if (statusTitle) statusTitle.textContent = `अद्वितीय हल प्राप्त हो रहा है`;
+          if (statusDetail) statusDetail.textContent = `प्रतिच्छेद बिंदु: x = ${ix.toFixed(2)}, y = ${iy.toFixed(2)}`;
+          if (statusExpl) {
+            statusExpl.textContent = `यहाँ a₁/a₂ = 2.00 और b₁/b₂ = ${ratioB.toFixed(2)} हैं। चूँकि 2.00 ≠ ${ratioB.toFixed(2)}, दोनों रेखाएँ ठीक एक बिंदु पर काटती हैं।`;
+          }
+          if (ratioBNote) ratioBNote.textContent = `a₁/a₂ के बराबर नहीं (≠ 2.00)`;
+          if (ratioCNote) ratioCNote.textContent = `अद्वितीय हल में c₁/c₂ से फर्क नहीं पड़ता`;
+        }
+
+        // Update active preset button highlight
+        const presetBtns = document.querySelectorAll(`.preset-grid .btn`);
+        for (let i = 0; i < presetBtns.length; i++) {
+          const btnP = parseFloat(presetBtns[i].getAttribute(`data-p`));
+          if (Math.abs(btnP - p) < 1e-6) {
+            presetBtns[i].classList.add(`is-active`);
+          } else {
+            presetBtns[i].classList.remove(`is-active`);
+          }
+        }
+      }
+
+      function applyP(rawVal) {
+        const parsed = parseFloat(rawVal);
+        if (Number.isNaN(parsed)) return;
+        currentP = Math.max(-12, Math.min(16, parsed));
+        renderMainGraph(currentP);
+        updateReadouts(currentP);
+      }
+
+      window.syncPFromSlider = function (val) {
+        const numInput = document.getElementById(`p-number`);
+        if (numInput) numInput.value = val;
+        applyP(val);
+      };
+
+      window.syncPFromNumber = function (val) {
+        const sliderInput = document.getElementById(`p-slider`);
+        const parsed = parseFloat(val);
+        if (sliderInput && !Number.isNaN(parsed)) {
+          sliderInput.value = Math.max(-6, Math.min(10, parsed));
+        }
+        applyP(val);
+      };
+
+      window.setPValue = function (val) {
+        const sliderInput = document.getElementById(`p-slider`);
+        const numInput = document.getElementById(`p-number`);
+        if (sliderInput) sliderInput.value = val;
+        if (numInput) numInput.value = val;
+        applyP(val);
+      };
+
+      // Chapter 2: Coefficient Intuition Lab
+      const coeffCfg = {
+        w: 460,
+        h: 340,
+        padL: 40,
+        padR: 24,
+        padT: 22,
+        padB: 32,
+        xMin: -5,
+        xMax: 3,
+        yMin: -5,
+        yMax: 3
+      };
+
+      const coeffModes = {
+        coincident: {
+          a: 4, b: 6, c: 16,
+          eqText: `4x + 6y + 16 = 0`,
+          caption: `जब पूरे समीकरण <span class="math-mono">2x + 3y + 8 = 0</span> में दोनों ओर <span class="math-mono">2</span> से गुणा किया जाता है, तो <span class="math-mono">4x + 6y + 16 = 0</span> बनता है। कॉमन लेकर भाग देने पर यह वही पुराना समीकरण है — इसलिए दोनों रेखाएँ एक-दूसरे के ठीक ऊपर (संपाती) हैं और इसके अनगिनत हल हैं।`,
+          isCoincident: true
+        },
+        parallel: {
+          a: 2, b: 3, c: 9,
+          eqText: `2x + 3y + 9 = 0`,
+          caption: `यहाँ गुणांक <span class="math-mono">2</span> और <span class="math-mono">3</span> वही हैं, पर अचर पद <span class="math-mono">8</span> की जगह <span class="math-mono">9</span> कर दिया गया है। दिशा वही रहती है, बस रेखा थोड़ी खिसक जाती है — इसलिए समानांतर रेखाएँ बनती हैं और कोई हल नहीं मिलता।`,
+          isCoincident: false
+        },
+        unique: {
+          a: 3, b: 3, c: 8,
+          eqText: `3x + 3y + 8 = 0`,
+          caption: `यहाँ <span class="math-mono">x</span> का गुणांक <span class="math-mono">2</span> से बढ़ाकर <span class="math-mono">3</span> किया गया है। गुणांक बदलते ही नई रेखा की दिशा (ढलान) बदल जाती है और वह <span class="math-mono">2x + 3y + 8 = 0</span> को एक निश्चित बिंदु पर काटती है — यही अद्वितीय हल है।`,
+          isCoincident: false
+        }
+      };
+
+      window.setCoeffMode = function (modeKey) {
+        const mode = coeffModes[modeKey];
+        if (!mode) return;
+
+        const btns = document.querySelectorAll(`.mode-btn`);
+        for (let i = 0; i < btns.length; i++) {
+          if (btns[i].getAttribute(`data-mode`) === modeKey) {
+            btns[i].classList.add(`is-active`);
+          } else {
+            btns[i].classList.remove(`is-active`);
+          }
+        }
+
+        const capEl = document.getElementById(`coeff-lab-caption`);
+        if (capEl) capEl.innerHTML = mode.caption;
+
+        const linesLayer = document.getElementById(`coeff-lines`);
+        const lblLayer = document.getElementById(`coeff-labels`);
+        if (!linesLayer || !lblLayer) return;
+
+        linesLayer.innerHTML = ``;
+        lblLayer.innerHTML = ``;
+
+        // Reference line: 2x + 3y + 8 = 0
+        const refSeg = clipLine(2, 3, 8, coeffCfg.xMin, coeffCfg.xMax, coeffCfg.yMin, coeffCfg.yMax);
+        if (refSeg) {
+          linesLayer.appendChild(createSvgEl(`line`, {
+            x1: mapX(coeffCfg, refSeg[0].x),
+            y1: mapY(coeffCfg, refSeg[0].y),
+            x2: mapX(coeffCfg, refSeg[1].x),
+            y2: mapY(coeffCfg, refSeg[1].y),
+            class: `series-compare`,
+            style: mode.isCoincident ? `stroke-width: 6px; opacity: 0.45;` : ``
+          }));
+          const refLbl = createSvgEl(`text`, {
+            x: mapX(coeffCfg, -4.6),
+            y: mapY(coeffCfg, 0.4) - 12,
+            class: `label-compare`
+          });
+          refLbl.textContent = `2x + 3y + 8 = 0`;
+          lblLayer.appendChild(refLbl);
+        }
+
+        // Modified line
+        const modSeg = clipLine(mode.a, mode.b, mode.c, coeffCfg.xMin, coeffCfg.xMax, coeffCfg.yMin, coeffCfg.yMax);
+        if (modSeg) {
+          linesLayer.appendChild(createSvgEl(`line`, {
+            x1: mapX(coeffCfg, modSeg[0].x),
+            y1: mapY(coeffCfg, modSeg[0].y),
+            x2: mapX(coeffCfg, modSeg[1].x),
+            y2: mapY(coeffCfg, modSeg[1].y),
+            class: `series-story`,
+            style: mode.isCoincident ? `stroke-dasharray: 7 5;` : ``
+          }));
+
+          const modLbl = createSvgEl(`text`, {
+            x: mapX(coeffCfg, 0.4),
+            y: mapY(coeffCfg, -4.2) + 14,
+            class: `label-story`
+          });
+          modLbl.textContent = mode.eqText;
+          lblLayer.appendChild(modLbl);
+        }
+
+        // Intersection for unique mode: 3x+3y+8=0 and 2x+3y+8=0 => x=0, y=-8/3 (-2.67)
+        if (modeKey === `unique`) {
+          const ix = 0;
+          const iy = -8 / 3;
+          lblLayer.appendChild(createSvgEl(`circle`, {
+            cx: mapX(coeffCfg, ix),
+            cy: mapY(coeffCfg, iy),
+            r: 5.5,
+            class: `intersect-dot`
+          }));
+          const intLbl = createSvgEl(`text`, {
+            x: mapX(coeffCfg, ix) + 10,
+            y: mapY(coeffCfg, iy) + 4,
+            class: `annotation-text`
+          });
+          intLbl.textContent = `कटान बिंदु (0, -2.67)`;
+          lblLayer.appendChild(intLbl);
+        }
+      };
+
+      // Chapter 5: Quiz Handler
+      const quizAnswers = {
+        1: {
+          correct: `सही उत्तर! p = 4 पर अनुपात 4/2 = 4/2 ≠ 8/2 (अर्थात् 2 = 2 ≠ 4) बनता है, जिससे रेखाएँ समानांतर हो जाती हैं और कोई हल नहीं मिलता।`,
+          wrong: `फिर से जाँचें: p = 4 रखने पर a₁/a₂ = 2 और b₁/b₂ = 2 बराबर हो जाते हैं, जबकि c₁/c₂ = 4 बराबर नहीं है। यह समानांतर रेखाओं (कोई हल नहीं) की स्थिति है।`
+        },
+        2: {
+          correct: `बिल्कुल सही! शर्त केवल p ≠ 4 है। चूँकि -4, 4 के बराबर नहीं है (2 ≠ -2), इसलिए अद्वितीय हल अवश्य मिलेगा।`,
+          wrong: `ध्यान दें: प्रतिबंध केवल p = 4 पर है, -4 पर नहीं। p = -4 पर b₁/b₂ = -4/2 = -2 होगा जो a₁/a₂ = 2 के बराबर नहीं है।`
+        },
+        3: {
+          correct: `सटीक! यहाँ a₁/a₂ = 2/2 = 1 और b₁/b₂ = 3/3 = 1 बराबर हैं, लेकिन c₁/c₂ = 8/9 बराबर नहीं है — अतः रेखाएँ समानांतर होंगी।`,
+          wrong: `अनुपात देखें: 2/2 = 3/3 ≠ 8/9। दिशा समान है पर अचर पद अलग होने से ग्राफ थोड़ा खिसक जाता है, इसलिए रेखाएँ समानांतर होंगी।`
+        }
+      };
+
+      window.checkQuiz = function (qNum, isCorrect, btnEl) {
+        if (!btnEl || !btnEl.parentElement) return;
+        const siblings = btnEl.parentElement.querySelectorAll(`.quiz-opt`);
+        for (let i = 0; i < siblings.length; i++) {
+          siblings[i].classList.remove(`is-correct`, `is-wrong`);
+        }
+        btnEl.classList.add(isCorrect ? `is-correct` : `is-wrong`);
+
+        const fb = document.getElementById(`quiz-fb-${qNum}`);
+        if (fb && quizAnswers[qNum]) {
+          fb.textContent = isCorrect ? quizAnswers[qNum].correct : quizAnswers[qNum].wrong;
+          fb.classList.add(`is-visible`);
+        }
+      };
+
+      // Initialize SVGs and scroll reveal
+      function init() {
+        buildGridAndAxes(mainCfg, `grid-layer`, `axes-layer`);
+        applyP(2);
+
+        buildGridAndAxes(coeffCfg, `coeff-grid`, `coeff-axes`);
+        setCoeffMode(`coincident`);
+
+        const reveals = document.querySelectorAll(`.reveal`);
+        if (`IntersectionObserver` in window) {
+          const observer = new IntersectionObserver(function (entries) {
+            for (let i = 0; i < entries.length; i++) {
+              if (entries[i].isIntersecting) {
+                entries[i].target.classList.add(`is-visible`);
+                observer.unobserve(entries[i].target);
+              }
+            }
+          }, { threshold: 0.1 });
+
+          for (let i = 0; i < reveals.length; i++) {
+            observer.observe(reveals[i]);
+          }
+        } else {
+          for (let i = 0; i < reveals.length; i++) {
+            reveals[i].classList.add(`is-visible`);
+          }
+        }
+      }
+
+      if (document.readyState === `loading`) {
+        document.addEventListener(`DOMContentLoaded`, init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>

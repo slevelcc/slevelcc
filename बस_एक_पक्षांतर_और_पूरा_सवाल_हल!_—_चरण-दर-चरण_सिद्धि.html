@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>बस एक पक्षांतर और पूरा सवाल हल! — चरण-दर-चरण सिद्धि</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Public+Sans:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts (Devanagari first + Public Sans) */
+      --font-headline: 'Noto Sans Devanagari', 'Public Sans', sans-serif;
+      --font-body: 'Noto Sans Devanagari', 'Public Sans', sans-serif;
+      --font-label: 'Noto Sans Devanagari', 'Public Sans', sans-serif;
+
+      /* Shape (Handbook: square corners) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --error-inset-rule: 5px solid var(--error);
+      --positive-inset-rule: 5px solid var(--positive);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Shared semantic tokens */
+      --positive: #00703c;
+      --positive-container: #e6f4ec;
+      --error-container: #fceae8;
+      --warning: #c75a0a;
+      --focus: var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.1rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.12vw, 0.9rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Index Bar */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      font-weight: 700;
+      font-size: var(--label-size);
+      border-radius: var(--rounded-full);
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    h1 {
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      margin-bottom: var(--space-md);
+    }
+    h2 {
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+    }
+    h3 {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+    .lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      max-width: 64ch;
+      line-height: 1.55;
+      margin-bottom: var(--space-lg);
+    }
+    .caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Hero Problem Summary Grid */
+    .problem-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .inset--plain {
+      background: var(--background);
+      border-top: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .inset-label {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .math-display {
+      font-size: 1.15rem;
+      overflow-x: auto;
+      padding: var(--space-xs) 0;
+    }
+
+    /* Step Section Heading */
+    .section-block {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-xl);
+    }
+    .step-heading {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 1rem;
+      margin-top: 2px;
+    }
+
+    /* Grounded Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.3;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .button:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+    .button--secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .button--active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 2px solid var(--primary);
+      box-shadow: none;
+    }
+    .button:focus-visible, input:focus-visible, button:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Section 1: Transposition Workbench */
+    .transpose-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .eq-card {
+      border: 2px solid var(--outline);
+      background: var(--background);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .eq-stage {
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--outline-variant);
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .eq-stage.is-active {
+      border-left-color: var(--tertiary);
+      background: var(--primary-container);
+    }
+    .eq-stage.is-result {
+      border-left-color: var(--positive);
+      background: var(--positive-container);
+    }
+    .eq-stage-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .eq-note {
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+    .strike-note {
+      color: var(--error);
+      font-weight: 700;
+    }
+
+    /* Section 2: Proof Stepper & Board Copy Layout */
+    .proof-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+    .step-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .step-tab {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .step-tab[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .proof-stage-box {
+      border: 2px solid var(--outline);
+      padding: var(--space-lg);
+      background: var(--background);
+    }
+    .proof-line {
+      padding: var(--space-md);
+      border-left: 4px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      margin-bottom: var(--space-sm);
+      opacity: 0.48;
+      transition: opacity var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .proof-line.is-unlocked {
+      opacity: 1;
+    }
+    .proof-line.is-current {
+      opacity: 1;
+      border-left: 5px solid var(--tertiary);
+      background: var(--primary-container);
+    }
+    .proof-line-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .proof-line.is-current .proof-line-head {
+      color: var(--on-primary-container);
+    }
+
+    /* Board Exam Copy Sheet (Divided by a straight vertical rule per transcript) */
+    .exam-sheet {
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .exam-sheet-title {
+      font-weight: 800;
+      font-size: 1rem;
+      border-bottom: 2px solid var(--on-surface);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .notebook-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: 0;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+    }
+    .notebook-col {
+      padding: var(--space-md);
+    }
+    .notebook-col--divided {
+      border-left: 2px solid var(--on-surface);
+    }
+    .notebook-col-head {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+    .notebook-math-item {
+      margin-bottom: var(--space-sm);
+      font-size: 0.98rem;
+      overflow-x: auto;
+    }
+
+    /* Section 3: Interactive Coordinate Visualizer & Live Calculator */
+    .explorer-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+    .svg-panel {
+      border: 2px solid var(--outline);
+      background: var(--background);
+      padding: var(--space-md);
+    }
+    .svg-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .svg-container {
+      width: 100%;
+      min-height: 360px;
+      display: block;
+    }
+    .legend-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      font-size: var(--label-size);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 700;
+    }
+    .legend-swatch {
+      width: 14px;
+      height: 4px;
+      display: inline-block;
+    }
+    .swatch-blue { background: var(--data-1); }
+    .swatch-orange { background: var(--data-2); }
+    .swatch-teal { background: var(--data-3); }
+
+    .controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .control-group {
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-left: 4px solid var(--primary);
+    }
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    label.field-label {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      display: block;
+    }
+    .control-inputs {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 82px;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    input[type="number"] {
+      width: 100%;
+      height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 1rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .preset-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+    .preset-btn:hover {
+      background: var(--primary-container);
+    }
+
+    /* Live Verification Table */
+    .verify-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--space-md);
+      font-variant-numeric: tabular-nums;
+    }
+    .verify-table th, .verify-table td {
+      padding: var(--space-sm) var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    .verify-table th {
+      font-weight: 700;
+      border-bottom: 2px solid var(--on-surface);
+    }
+    .verify-table td.num {
+      text-align: right;
+      font-weight: 700;
+    }
+    .verify-result-box {
+      border-left: var(--positive-inset-rule);
+      background: var(--positive-container);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .verify-result-value {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--positive);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    /* Section 4: Practice Check */
+    .quiz-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .quiz-card {
+      border: 2px solid var(--outline);
+      padding: var(--space-lg);
+      background: var(--background);
+    }
+    .quiz-card.is-correct {
+      border-left: var(--positive-inset-rule);
+    }
+    .quiz-card.is-wrong {
+      border-left: var(--error-inset-rule);
+    }
+    .quiz-question {
+      font-weight: 700;
+      font-size: 1.08rem;
+      margin-bottom: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      font-weight: 600;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-opt.selected-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-opt.selected-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: none;
+    }
+    .quiz-feedback.show {
+      display: block;
+    }
+    .quiz-feedback.ok {
+      background: var(--positive-container);
+      border-left: 4px solid var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-feedback.err {
+      background: var(--error-container);
+      border-left: 4px solid var(--error);
+      color: var(--error);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-xl);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .proof-layout,
+      .explorer-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .notebook-columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .notebook-col--divided {
+        border-left: 0;
+        border-top: 2px solid var(--on-surface);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- Top Index Header & Hero -->
+    <header>
+      <div class="index-header">
+        <span>गणित अध्ययन पुस्तिका • त्रिकोणमिति व निर्देशांक ज्यामिति</span>
+        <span class="status-tag">बोर्ड परीक्षा महत्वपूर्ण प्रश्न</span>
+      </div>
+
+      <div style="padding-top: var(--space-lg);">
+        <h1>बस एक पक्षांतर और पूरा सवाल हल!</h1>
+        <p class="lede">
+          बोर्ड परीक्षाओं में अक्सर पूछा जाने वाला यह प्रश्न देखने में जटिल लग सकता है, लेकिन केवल
+          <strong>पक्षांतर (Transposition)</strong> और एक मूल त्रिकोणमितीय सर्वसमिका की मदद से इसे कुछ ही चरणों में आसानी से सिद्ध किया जा सकता है।
+        </p>
+
+        <div class="problem-summary">
+          <div class="inset">
+            <div class="inset-label">दिया गया है (Given)</div>
+            <div class="math-display" id="math-given"></div>
+            <p class="caption" style="margin: 0;">दो प्राचल समीकरण जिनमें θ एक कोण है और h, k, a, b अचर हैं।</p>
+          </div>
+          <div class="inset inset--plain">
+            <div class="inset-label">सिद्ध करना है (To Prove: LHS = RHS)</div>
+            <div class="math-display" id="math-prove"></div>
+            <p class="caption" style="margin: 0;">बाएँ पक्ष (LHS) को हल करके दायाँ पक्ष (RHS = 1) दिखाना है।</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 1: Transposition Workbench -->
+    <section class="section-block" aria-labelledby="sec-1-title">
+      <div class="step-heading">
+        <span class="step-badge" aria-hidden="true">1</span>
+        <div>
+          <h2 id="sec-1-title">मुख्य युक्ति: दोनों पक्षों से h और k का पक्षांतर करें</h2>
+          <p class="caption">प्रत्यक्ष वर्ग करने के बजाय पहले (x − h) और (y − k) का सीधा मान निकालें।</p>
+        </div>
+      </div>
+
+      <p>
+        पक्षांतर के नियम के अनुसार, यदि किसी समीकरण के दोनों पक्षों से एक ही राशि घटाई जाए (या किसी पद को बराबर के दूसरी तरफ ले जाया जाए), तो उसका चिह्न बदल जाता है। यहाँ दाईं ओर से <strong>h</strong> और <strong>k</strong> को बाईं ओर लाने पर हमें ठीक वही पद मिल जाते हैं जो सिद्ध करने वाले व्यंजक में चाहिए।
+      </p>
+
+      <div class="btn-row">
+        <button type="button" class="button" id="btn-do-transpose" onclick="applyTranspose()">
+          दोनों पक्षों से h और k घटाएँ (पक्षांतर करें)
+        </button>
+        <button type="button" class="button button--secondary" id="btn-reset-transpose" onclick="resetTranspose()">
+          प्रारंभिक समीकरण देखें
+        </button>
+      </div>
+
+      <div class="transpose-grid">
+        <div class="eq-card">
+          <div class="eq-stage is-active" id="tx-x-step1">
+            <div class="eq-stage-label">दिया गया समीकरण (1)</div>
+            <div class="math-display" id="math-tx-x1"></div>
+          </div>
+          <div class="eq-stage" id="tx-x-step2" hidden>
+            <div class="eq-stage-label">दोनों पक्षों से h घटाने पर</div>
+            <div class="math-display" id="math-tx-x2"></div>
+            <div class="eq-note"><span class="strike-note">निरस्त:</span> दाईं ओर +h और −h आपस में कट जाते हैं।</div>
+          </div>
+          <div class="eq-stage is-result" id="tx-x-step3" hidden>
+            <div class="eq-stage-label">प्राप्त मान (समीकरण 1 से)</div>
+            <div class="math-display" id="math-tx-x3"></div>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <div class="eq-stage is-active" id="tx-y-step1">
+            <div class="eq-stage-label">दिया गया समीकरण (2)</div>
+            <div class="math-display" id="math-tx-y1"></div>
+          </div>
+          <div class="eq-stage" id="tx-y-step2" hidden>
+            <div class="eq-stage-label">दोनों पक्षों से k घटाने पर</div>
+            <div class="math-display" id="math-tx-y2"></div>
+            <div class="eq-note"><span class="strike-note">निरस्त:</span> दाईं ओर +k और −k आपस में कट जाते हैं।</div>
+          </div>
+          <div class="eq-stage is-result" id="tx-y-step3" hidden>
+            <div class="eq-stage-label">प्राप्त मान (समीकरण 2 से)</div>
+            <div class="math-display" id="math-tx-y3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Step-by-Step Proof & Board Exam Sheet -->
+    <section class="section-block" aria-labelledby="sec-2-title">
+      <div class="step-heading">
+        <span class="step-badge" aria-hidden="true">2</span>
+        <div>
+          <h2 id="sec-2-title">LHS से RHS तक की सिद्धि और परीक्षा कॉपी का प्रारूप</h2>
+          <p class="caption">प्रत्येक चरण पर क्लिक करके देखें कि मान रखने और काटने से उत्तर 1 कैसे आता है।</p>
+        </div>
+      </div>
+
+      <p>
+        एक बार <strong>x − h = a cos θ</strong> और <strong>y − k = b sin θ</strong> मिल जाने के बाद, हम बाएँ पक्ष (LHS) में इन दोनों मानों को रख देते हैं। अंश और हर में <em>a</em> से <em>a</em> तथा <em>b</em> से <em>b</em> कट जाते हैं, और अंत में <strong>sin²θ + cos²θ = 1</strong> का सूत्र लग जाता है।
+      </p>
+
+      <div class="proof-layout">
+        <!-- Left: Interactive Stepper -->
+        <div>
+          <div class="step-tabs" role="tablist" aria-label="सिद्धि के चरण">
+            <button type="button" class="step-tab" id="ptab-1" role="tab" aria-selected="true" onclick="setProofStep(1)">चरण 1: LHS लें</button>
+            <button type="button" class="step-tab" id="ptab-2" role="tab" aria-selected="false" onclick="setProofStep(2)">चरण 2: मान रखें</button>
+            <button type="button" class="step-tab" id="ptab-3" role="tab" aria-selected="false" onclick="setProofStep(3)">चरण 3: कैंसिल करें</button>
+            <button type="button" class="step-tab" id="ptab-4" role="tab" aria-selected="false" onclick="setProofStep(4)">चरण 4: सर्वसमिका</button>
+          </div>
+
+          <div class="proof-stage-box">
+            <div class="proof-line is-current" id="pline-1">
+              <div class="proof-line-head">
+                <span>चरण 1 • बायाँ पक्ष (LHS) लिखना</span>
+                <span>समीकरण प्रारंभ</span>
+              </div>
+              <div class="math-display" id="math-p1"></div>
+              <p class="caption" style="margin: 0;">यहाँ (x − h) और (y − k) के स्थान पर पक्षांतर से प्राप्त मान रखे जाएँगे।</p>
+            </div>
+
+            <div class="proof-line" id="pline-2">
+              <div class="proof-line-head">
+                <span>चरण 2 • x − h व y − k का मान प्रतिस्थापित करना</span>
+                <span>प्रतिस्थापन</span>
+              </div>
+              <div class="math-display" id="math-p2"></div>
+              <p class="caption" style="margin: 0;">x − h की जगह a cos θ तथा y − k की जगह b sin θ रखा गया है।</p>
+            </div>
+
+            <div class="proof-line" id="pline-3">
+              <div class="proof-line-head">
+                <span>चरण 3 • समान पदों (a और b) को कैंसिल करना</span>
+                <span>सरलीकरण</span>
+              </div>
+              <div class="math-display" id="math-p3"></div>
+              <p class="caption" style="margin: 0;">पहले कोष्ठक में a से a और दूसरे कोष्ठक में b से b निरस्त हो जाता है।</p>
+            </div>
+
+            <div class="proof-line" id="pline-4">
+              <div class="proof-line-head">
+                <span>चरण 4 • त्रिकोणमितीय सूत्र का उपयोग</span>
+                <span>इति सिद्धम् (RHS)</span>
+              </div>
+              <div class="math-display" id="math-p4"></div>
+              <p class="caption" style="margin: 0;">चूँकि sin²θ + cos²θ = 1 होता है, इसलिए LHS = RHS = 1 सिद्ध हुआ।</p>
+            </div>
+
+            <div class="btn-row" style="margin-bottom: 0;">
+              <button type="button" class="button button--secondary" id="btn-prev-step" onclick="stepProof(-1)" disabled>पिछला चरण</button>
+              <button type="button" class="button" id="btn-next-step" onclick="stepProof(1)">अगला चरण देखें</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Board Exam Notebook Format with Dividing Line -->
+        <aside class="exam-sheet" aria-label="बोर्ड परीक्षा कॉपी प्रारूप">
+          <div class="exam-sheet-title">
+            <span>परीक्षा कॉपी में प्रस्तुति</span>
+            <button type="button" class="preset-btn" id="btn-toggle-cancel" onclick="toggleCancelMarks()">कैंसिल चिह्न: चालू</button>
+          </div>
+          <p class="caption">
+            पक्षांतर वाला भाग और सिद्धि वाला भाग एक सीधी लकीर खींचकर अलग-अलग दिखाने से उत्तर साफ और समझने योग्य दिखता है।
+          </p>
+
+          <div class="notebook-columns">
+            <div class="notebook-col">
+              <div class="notebook-col-head">भाग (अ): पक्षांतर से मान</div>
+              <div class="notebook-math-item" id="nb-left-1"></div>
+              <div class="notebook-math-item" id="nb-left-2"></div>
+              <div class="notebook-math-item" id="nb-left-3"></div>
+              <div class="notebook-math-item" id="nb-left-4"></div>
+            </div>
+            <div class="notebook-col notebook-col--divided">
+              <div class="notebook-col-head">भाग (ब): LHS से RHS सिद्धि</div>
+              <div class="notebook-math-item" id="nb-right-1"></div>
+              <div class="notebook-math-item" id="nb-right-2"></div>
+              <div class="notebook-math-item" id="nb-right-3"></div>
+              <div class="notebook-math-item" id="nb-right-4"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Geometric & Numerical Verifier -->
+    <section class="section-block" aria-labelledby="sec-3-title">
+      <div class="step-heading">
+        <span class="step-badge" aria-hidden="true">3</span>
+        <div>
+          <h2 id="sec-3-title">संख्यात्मक और ज्यामितीय जाँच: मान बदलकर सत्यापन करें</h2>
+          <p class="caption">कोण θ तथा अचर h, k, a, b का कोई भी मान चुनने पर भी योगफल सदैव 1 ही रहता है।</p>
+        </div>
+      </div>
+
+      <p>
+        समीकरण x = h + a cos θ और y = k + b sin θ निर्देशांक ज्यामिति में केंद्र <strong>(h, k)</strong> तथा अर्ध-अक्ष <strong>a, b</strong> वाले एक दीर्घवृत्त (Ellipse) को दर्शाते हैं। नीचे दिए गए स्लाइडर चलाकर देखें कि θ, h, k, a या b बदलने पर x और y के मान तो बदलते हैं, पर <strong>((x − h)/a)² + ((y − k)/b)²</strong> हमेशा <strong>1</strong> बना रहता है।
+      </p>
+
+      <div class="explorer-layout">
+        <!-- Left: SVG Coordinate Visualization -->
+        <div class="svg-panel">
+          <div class="svg-header">
+            <h3>निर्देशांक तल पर बिंदु P(x, y) की स्थिति</h3>
+            <span class="caption" id="svg-coord-readout" style="margin: 0; font-weight: 700;"></span>
+          </div>
+
+          <svg id="ellipse-svg" class="svg-container" viewBox="0 0 520 380" role="img" aria-label="दीर्घवृत्त और प्राचल बिंदु का ज्यामितीय चित्र">
+            <!-- Gridlines and axes drawn cleanly via JS using CSS tokens -->
+            <g id="svg-grid"></g>
+            <g id="svg-axes"></g>
+            <g id="svg-geometry"></g>
+          </svg>
+
+          <div class="legend-inline">
+            <span class="legend-item"><span class="legend-swatch swatch-blue"></span> बिंदुपथ ((x−h)/a)² + ((y−k)/b)² = 1</span>
+            <span class="legend-item"><span class="legend-swatch swatch-orange"></span> बिंदु P(x, y) तथा θ की स्थिति</span>
+            <span class="legend-item"><span class="legend-swatch swatch-teal"></span> विस्थापन (x−h) व (y−k)</span>
+          </div>
+
+          <!-- Live Verification Table directly under chart -->
+          <table class="verify-table" aria-label="तात्कालिक गणना तालिका">
+            <thead>
+              <tr>
+                <th>व्यंजक</th>
+                <th>सूत्र रूप</th>
+                <th style="text-align: right;">मान</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>x का मान</td>
+                <td>h + a cos θ</td>
+                <td class="num" id="val-x">0.000</td>
+              </tr>
+              <tr>
+                <td>y का मान</td>
+                <td>k + b sin θ</td>
+                <td class="num" id="val-y">0.000</td>
+              </tr>
+              <tr>
+                <td>(x − h) / a</td>
+                <td>cos θ</td>
+                <td class="num" id="val-cos">0.000</td>
+              </tr>
+              <tr>
+                <td>(y − k) / b</td>
+                <td>sin θ</td>
+                <td class="num" id="val-sin">0.000</td>
+              </tr>
+              <tr>
+                <td>((x − h) / a)²</td>
+                <td>cos²θ</td>
+                <td class="num" id="val-cos2">0.000</td>
+              </tr>
+              <tr>
+                <td>((y − k) / b)²</td>
+                <td>sin²θ</td>
+                <td class="num" id="val-sin2">0.000</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="verify-result-box">
+            <div class="inset-label" style="color: var(--positive);">अंतिम योगफल: ((x − h)/a)² + ((y − k)/b)²</div>
+            <div class="verify-result-value" id="val-total">1.000</div>
+            <p class="caption" style="margin: var(--space-xs) 0 0 0;" id="val-formula-text"></p>
+          </div>
+        </div>
+
+        <!-- Right: Controls Panel -->
+        <div class="controls-panel">
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="field-label" for="num-theta">कोण θ (डिग्री में)</label>
+              <span class="caption" style="margin: 0;">0° से 360°</span>
+            </div>
+            <div class="control-inputs">
+              <input type="range" id="slider-theta" min="0" max="360" step="1" value="45" oninput="syncThetaFromSlider(this.value)">
+              <input type="number" id="num-theta" min="0" max="360" step="1" value="45" oninput="syncThetaFromNumber(this.value)">
+            </div>
+            <div class="preset-row" aria-label="प्रमुख कोण">
+              <button type="button" class="preset-btn" onclick="setThetaPreset(0)">0°</button>
+              <button type="button" class="preset-btn" onclick="setThetaPreset(30)">30°</button>
+              <button type="button" class="preset-btn" onclick="setThetaPreset(45)">45°</button>
+              <button type="button" class="preset-btn" onclick="setThetaPreset(60)">60°</button>
+              <button type="button" class="preset-btn" onclick="setThetaPreset(90)">90°</button>
+              <button type="button" class="preset-btn" onclick="setThetaPreset(135)">135°</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="field-label" for="num-h">केंद्र का x-निर्देशांक (h)</label>
+              <span class="caption" style="margin: 0;">−3 से 3</span>
+            </div>
+            <div class="control-inputs">
+              <input type="range" id="slider-h" min="-3" max="3" step="0.5" value="1" oninput="syncHFromSlider(this.value)">
+              <input type="number" id="num-h" min="-3" max="3" step="0.5" value="1" oninput="syncHFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="field-label" for="num-k">केंद्र का y-निर्देशांक (k)</label>
+              <span class="caption" style="margin: 0;">−3 से 3</span>
+            </div>
+            <div class="control-inputs">
+              <input type="range" id="slider-k" min="-3" max="3" step="0.5" value="0.5" oninput="syncKFromSlider(this.value)">
+              <input type="number" id="num-k" min="-3" max="3" step="0.5" value="0.5" oninput="syncKFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="field-label" for="num-a">क्षैतिज अर्ध-अक्ष / हर (a)</label>
+              <span class="caption" style="margin: 0;">1 से 5 (a ≠ 0)</span>
+            </div>
+            <div class="control-inputs">
+              <input type="range" id="slider-a" min="1" max="5" step="0.5" value="4" oninput="syncAFromSlider(this.value)">
+              <input type="number" id="num-a" min="1" max="5" step="0.5" value="4" oninput="syncAFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="field-label" for="num-b">ऊर्ध्वाधर अर्ध-अक्ष / हर (b)</label>
+              <span class="caption" style="margin: 0;">1 से 5 (b ≠ 0)</span>
+            </div>
+            <div class="control-inputs">
+              <input type="range" id="slider-b" min="1" max="5" step="0.5" value="2.5" oninput="syncBFromSlider(this.value)">
+              <input type="number" id="num-b" min="1" max="5" step="0.5" value="2.5" oninput="syncBFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-top: 0;">
+            <button type="button" class="button button--secondary" onclick="resetParameters()">मान रीसेट करें</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Practice Check -->
+    <section class="section-block" aria-labelledby="sec-4-title">
+      <div class="step-heading">
+        <span class="step-badge" aria-hidden="true">4</span>
+        <div>
+          <h2 id="sec-4-title">अभ्यास प्रश्न: अपनी समझ की जाँच करें</h2>
+          <p class="caption">नीचे दिए गए तीन प्रश्नों का सही विकल्प चुनकर तुरंत उत्तर जाँचें।</p>
+        </div>
+      </div>
+
+      <div class="quiz-list">
+        <div class="quiz-card" id="quiz-1">
+          <div class="quiz-question">प्रश्न 1: यदि x = 3 + 5 cos θ दिया गया हो, तो पक्षांतर करने पर (x − 3) का मान क्या होगा?</div>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="checkQuiz(1, 0, this)">5 cos θ</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(1, 1, this)">3 + 5 cos θ</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(1, 2, this)">cos θ / 5</button>
+          </div>
+          <div class="quiz-feedback" id="qfb-1"></div>
+        </div>
+
+        <div class="quiz-card" id="quiz-2">
+          <div class="quiz-question">प्रश्न 2: व्यंजक (a cos θ / a)² + (b sin θ / b)² में a और b को कैंसिल करने पर क्या प्राप्त होता है?</div>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="checkQuiz(2, 0, this)">a² cos²θ + b² sin²θ</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(2, 1, this)">cos²θ + sin²θ</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(2, 2, this)">cos θ + sin θ</button>
+          </div>
+          <div class="quiz-feedback" id="qfb-2"></div>
+        </div>
+
+        <div class="quiz-card" id="quiz-3">
+          <div class="quiz-question">प्रश्न 3: यदि x = 2 + 4 cos 60° तथा y = 1 + 3 sin 60° हो, तो ((x − 2)/4)² + ((y − 1)/3)² का मान कितना होगा?</div>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="checkQuiz(3, 0, this)">0</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(3, 1, this)">7 / 4</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(3, 2, this)">1</button>
+          </div>
+          <div class="quiz-feedback" id="qfb-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer / Source Attribution -->
+    <footer class="source-footer">
+      <strong>स्रोत सामग्री:</strong> यूट्यूब वीडियो व्याख्यान — "बस एक पक्षांतर और पूरा सवाल हल! ((x - h)/a)² + ((y - k)/b)² = 1" (चैनल: slevelcc)। यह संवादात्मक अध्ययन पृष्ठ बोर्ड परीक्षा के विद्यार्थियों के लिए चरण-दर-चरण समझ और अभ्यास हेतु तैयार किया गया है।
+    </footer>
+
+  </div>
+
+  <script>
+    /* Global state */
+    let proofStep = 1;
+    let showCancelMarks = true;
+    let paramState = {
+      thetaDeg: 45,
+      h: 1,
+      k: 0.5,
+      a: 4,
+      b: 2.5
+    };
+
+    const quizAnswers = {
+      1: {
+        correct: 0,
+        okMsg: `बिल्कुल सही! दोनों पक्षों से 3 घटाने (पक्षांतर करने) पर x − 3 = 5 cos θ प्राप्त होता है।`,
+        errMsg: `यह सही नहीं है। समीकरण x = 3 + 5 cos θ में से 3 को बाईं ओर पक्षांतर करने पर केवल 5 cos θ शेष बचता है।`
+      },
+      2: {
+        correct: 1,
+        okMsg: `सही उत्तर! अंश और हर में a से a तथा b से b कट जाते हैं, जिससे cos²θ + sin²θ बचता है (जिसका मान 1 होता है)।`,
+        errMsg: `फिर से प्रयास करें। कोष्ठक के अंदर ही a से a और b से b कैंसिल हो जाते हैं, जिससे केवल cos²θ + sin²θ बचता है।`
+      },
+      3: {
+        correct: 2,
+        okMsg: `सटीक उत्तर! किसी भी कोण θ (यहाँ 60°) तथा किसी भी h, k, a, b के लिए cos²60° + sin²60° = (1/4) + (3/4) = 1 ही रहता है।`,
+        errMsg: `सही नहीं है। पक्षांतर करने पर (x − 2)/4 = cos 60° और (y − 1)/3 = sin 60° बनता है, और cos²θ + sin²θ सदैव 1 होता है।`
+      }
+    };
+
+    /* Safe KaTeX rendering helper */
+    function renderMath(elId, tex, fallbackText, displayMode) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (typeof katex !== 'undefined') {
+        try {
+          katex.render(tex, el, {
+            displayMode: Boolean(displayMode),
+            throwOnError: false
+          });
+          return;
+        } catch (e) {
+          el.textContent = fallbackText;
+          return;
+        }
+      }
+      el.textContent = fallbackText;
+    }
+
+    /* Render static & toggleable math expressions */
+    function initAllMath() {
+      renderMath(`math-given`, `x = h + a\\cos\\theta \\quad,\\quad y = k + b\\sin\\theta`, `x = h + a cos θ , y = k + b sin θ`, false);
+      renderMath(`math-prove`, `\\left(\\frac{x - h}{a}\\right)^2 + \\left(\\frac{y - k}{b}\\right)^2 = 1`, `((x - h)/a)² + ((y - k)/b)² = 1`, false);
+
+      /* Section 1 transposition steps */
+      renderMath(`math-tx-x1`, `x = h + a\\cos\\theta`, `x = h + a cos θ`, false);
+      renderMath(`math-tx-x2`, `x - h = \\cancel{h} - \\cancel{h} + a\\cos\\theta`, `x - h = h - h + a cos θ`, false);
+      renderMath(`math-tx-x3`, `x - h = a\\cos\\theta`, `x - h = a cos θ`, false);
+
+      renderMath(`math-tx-y1`, `y = k + b\\sin\\theta`, `y = k + b sin θ`, false);
+      renderMath(`math-tx-y2`, `y - k = \\cancel{k} - \\cancel{k} + b\\sin\\theta`, `y - k = k - k + b sin θ`, false);
+      renderMath(`math-tx-y3`, `y - k = b\\sin\\theta`, `y - k = b sin θ`, false);
+
+      /* Section 2 proof steps */
+      renderMath(`math-p1`, `\\text{LHS} = \\left(\\frac{x - h}{a}\\right)^2 + \\left(\\frac{y - k}{b}\\right)^2`, `LHS = ((x - h)/a)² + ((y - k)/b)²`, false);
+      renderMath(`math-p2`, `= \\left(\\frac{a\\cos\\theta}{a}\\right)^2 + \\left(\\frac{b\\sin\\theta}{b}\\right)^2`, `= (a cos θ / a)² + (b sin θ / b)²`, false);
+      renderMath(`math-p3`, `= \\left(\\frac{\\cancel{a}\\cos\\theta}{\\cancel{a}}\\right)^2 + \\left(\\frac{\\cancel{b}\\sin\\theta}{\\cancel{b}}\\right)^2 = \\cos^2\\theta + \\sin^2\\theta`, `= cos²θ + sin²θ`, false);
+      renderMath(`math-p4`, `\\sin^2\\theta + \\cos^2\\theta = 1 = \\text{RHS}`, `sin²θ + cos²θ = 1 = RHS`, false);
+
+      renderNotebookMath();
+    }
+
+    function renderNotebookMath() {
+      if (showCancelMarks) {
+        renderMath(`nb-left-1`, `x = h + a\\cos\\theta`, `x = h + a cos θ`, false);
+        renderMath(`nb-left-2`, `\\Rightarrow x - h = a\\cos\\theta`, `=> x - h = a cos θ`, false);
+        renderMath(`nb-left-3`, `y = k + b\\sin\\theta`, `y = k + b sin θ`, false);
+        renderMath(`nb-left-4`, `\\Rightarrow y - k = b\\sin\\theta`, `=> y - k = b sin θ`, false);
+
+        renderMath(`nb-right-1`, `\\text{LHS} = \\left(\\frac{x-h}{a}\\right)^2 + \\left(\\frac{y-k}{b}\\right)^2`, `LHS = ((x-h)/a)² + ((y-k)/b)²`, false);
+        renderMath(`nb-right-2`, `= \\left(\\frac{\\cancel{a}\\cos\\theta}{\\cancel{a}}\\right)^2 + \\left(\\frac{\\cancel{b}\\sin\\theta}{\\cancel{b}}\\right)^2`, `= (a cos θ / a)² + (b sin θ / b)²`, false);
+        renderMath(`nb-right-3`, `= \\cos^2\\theta + \\sin^2\\theta`, `= cos²θ + sin²θ`, false);
+        renderMath(`nb-right-4`, `= 1 = \\text{RHS}`, `= 1 = RHS`, false);
+      } else {
+        renderMath(`nb-left-1`, `x = h + a\\cos\\theta`, `x = h + a cos θ`, false);
+        renderMath(`nb-left-2`, `\\Rightarrow x - h = a\\cos\\theta`, `=> x - h = a cos θ`, false);
+        renderMath(`nb-left-3`, `y = k + b\\sin\\theta`, `y = k + b sin θ`, false);
+        renderMath(`nb-left-4`, `\\Rightarrow y - k = b\\sin\\theta`, `=> y - k = b sin θ`, false);
+
+        renderMath(`nb-right-1`, `\\text{LHS} = \\left(\\frac{x-h}{a}\\right)^2 + \\left(\\frac{y-k}{b}\\right)^2`, `LHS = ((x-h)/a)² + ((y-k)/b)²`, false);
+        renderMath(`nb-right-2`, `= \\left(\\frac{a\\cos\\theta}{a}\\right)^2 + \\left(\\frac{b\\sin\\theta}{b}\\right)^2`, `= (a cos θ / a)² + (b sin θ / b)²`, false);
+        renderMath(`nb-right-3`, `= \\cos^2\\theta + \\sin^2\\theta`, `= cos²θ + sin²θ`, false);
+        renderMath(`nb-right-4`, `= 1 = \\text{RHS}`, `= 1 = RHS`, false);
+      }
+    }
+
+    /* Section 1 handlers */
+    function applyTranspose() {
+      const ids = [`tx-x-step2`, `tx-x-step3`, `tx-y-step2`, `tx-y-step3`];
+      ids.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.hidden = false;
+      });
+      const x1 = document.getElementById(`tx-x-step1`);
+      const y1 = document.getElementById(`tx-y-step1`);
+      if (x1) x1.classList.remove(`is-active`);
+      if (y1) y1.classList.remove(`is-active`);
+
+      const btn = document.getElementById(`btn-do-transpose`);
+      if (btn) btn.classList.add(`button--active`);
+    }
+
+    function resetTranspose() {
+      const ids = [`tx-x-step2`, `tx-x-step3`, `tx-y-step2`, `tx-y-step3`];
+      ids.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.hidden = true;
+      });
+      const x1 = document.getElementById(`tx-x-step1`);
+      const y1 = document.getElementById(`tx-y-step1`);
+      if (x1) x1.classList.add(`is-active`);
+      if (y1) y1.classList.add(`is-active`);
+
+      const btn = document.getElementById(`btn-do-transpose`);
+      if (btn) btn.classList.remove(`button--active`);
+    }
+
+    /* Section 2 handlers */
+    function setProofStep(stepNum) {
+      proofStep = Math.max(1, Math.min(4, stepNum));
+
+      for (let i = 1; i <= 4; i++) {
+        const tab = document.getElementById(`ptab-` + i);
+        const line = document.getElementById(`pline-` + i);
+        if (tab) {
+          tab.setAttribute(`aria-selected`, i === proofStep ? `true` : `false`);
+        }
+        if (line) {
+          line.classList.remove(`is-current`, `is-unlocked`);
+          if (i < proofStep) {
+            line.classList.add(`is-unlocked`);
+          } else if (i === proofStep) {
+            line.classList.add(`is-current`);
+          }
+        }
+      }
+
+      const prevBtn = document.getElementById(`btn-prev-step`);
+      const nextBtn = document.getElementById(`btn-next-step`);
+      if (prevBtn) prevBtn.disabled = proofStep <= 1;
+      if (nextBtn) nextBtn.disabled = proofStep >= 4;
+    }
+
+    function stepProof(delta) {
+      setProofStep(proofStep + delta);
+    }
+
+    function toggleCancelMarks() {
+      showCancelMarks = !showCancelMarks;
+      const btn = document.getElementById(`btn-toggle-cancel`);
+      if (btn) {
+        btn.textContent = showCancelMarks ? `कैंसिल चिह्न: चालू` : `कैंसिल चिह्न: बंद`;
+      }
+      renderNotebookMath();
+    }
+
+    /* Section 3: Dedicated slider/number sync handlers */
+    function clampVal(val, min, max) {
+      const n = parseFloat(val);
+      if (Number.isNaN(n)) return min;
+      return Math.max(min, Math.min(max, n));
+    }
+
+    function syncThetaFromSlider(val) {
+      const v = clampVal(val, 0, 360);
+      paramState.thetaDeg = v;
+      const numEl = document.getElementById(`num-theta`);
+      if (numEl) numEl.value = v;
+      updateExplorer();
+    }
+    function syncThetaFromNumber(val) {
+      const v = clampVal(val, 0, 360);
+      paramState.thetaDeg = v;
+      const slEl = document.getElementById(`slider-theta`);
+      if (slEl) slEl.value = v;
+      updateExplorer();
+    }
+    function setThetaPreset(deg) {
+      paramState.thetaDeg = deg;
+      const slEl = document.getElementById(`slider-theta`);
+      const numEl = document.getElementById(`num-theta`);
+      if (slEl) slEl.value = deg;
+      if (numEl) numEl.value = deg;
+      updateExplorer();
+    }
+
+    function syncHFromSlider(val) {
+      const v = clampVal(val, -3, 3);
+      paramState.h = v;
+      const numEl = document.getElementById(`num-h`);
+      if (numEl) numEl.value = v;
+      updateExplorer();
+    }
+    function syncHFromNumber(val) {
+      const v = clampVal(val, -3, 3);
+      paramState.h = v;
+      const slEl = document.getElementById(`slider-h`);
+      if (slEl) slEl.value = v;
+      updateExplorer();
+    }
+
+    function syncKFromSlider(val) {
+      const v = clampVal(val, -3, 3);
+      paramState.k = v;
+      const numEl = document.getElementById(`num-k`);
+      if (numEl) numEl.value = v;
+      updateExplorer();
+    }
+    function syncKFromNumber(val) {
+      const v = clampVal(val, -3, 3);
+      paramState.k = v;
+      const slEl = document.getElementById(`slider-k`);
+      if (slEl) slEl.value = v;
+      updateExplorer();
+    }
+
+    function syncAFromSlider(val) {
+      const v = clampVal(val, 1, 5);
+      paramState.a = v;
+      const numEl = document.getElementById(`num-a`);
+      if (numEl) numEl.value = v;
+      updateExplorer();
+    }
+    function syncAFromNumber(val) {
+      const v = clampVal(val, 1, 5);
+      paramState.a = v;
+      const slEl = document.getElementById(`slider-a`);
+      if (slEl) slEl.value = v;
+      updateExplorer();
+    }
+
+    function syncBFromSlider(val) {
+      const v = clampVal(val, 1, 5);
+      paramState.b = v;
+      const numEl = document.getElementById(`num-b`);
+      if (numEl) numEl.value = v;
+      updateExplorer();
+    }
+    function syncBFromNumber(val) {
+      const v = clampVal(val, 1, 5);
+      paramState.b = v;
+      const slEl = document.getElementById(`slider-b`);
+      if (slEl) slEl.value = v;
+      updateExplorer();
+    }
+
+    function resetParameters() {
+      paramState = { thetaDeg: 45, h: 1, k: 0.5, a: 4, b: 2.5 };
+      const map = [
+        [`slider-theta`, `num-theta`, 45],
+        [`slider-h`, `num-h`, 1],
+        [`slider-k`, `num-k`, 0.5],
+        [`slider-a`, `num-a`, 4],
+        [`slider-b`, `num-b`, 2.5]
+      ];
+      map.forEach(function (item) {
+        const s = document.getElementById(item[0]);
+        const n = document.getElementById(item[1]);
+        if (s) s.value = item[2];
+        if (n) n.value = item[2];
+      });
+      updateExplorer();
+    }
+
+    function createSvgEl(tag, attrs) {
+      const el = document.createElementNS(`http://www.w3.org/2000/svg`, tag);
+      Object.keys(attrs).forEach(function (key) {
+        el.setAttribute(key, String(attrs[key]));
+      });
+      return el;
+    }
+
+    function updateExplorer() {
+      const rad = (paramState.thetaDeg * Math.PI) / 180;
+      const cosT = Math.cos(rad);
+      const sinT = Math.sin(rad);
+
+      const dx = paramState.a * cosT;
+      const dy = paramState.b * sinT;
+      const x = paramState.h + dx;
+      const y = paramState.k + dy;
+
+      const term1 = dx / paramState.a;
+      const term2 = dy / paramState.b;
+      const sq1 = term1 * term1;
+      const sq2 = term2 * term2;
+      const total = sq1 + sq2;
+
+      const setText = function (id, txt) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+
+      setText(`val-x`, x.toFixed(3));
+      setText(`val-y`, y.toFixed(3));
+      setText(`val-cos`, term1.toFixed(3));
+      setText(`val-sin`, term2.toFixed(3));
+      setText(`val-cos2`, sq1.toFixed(3));
+      setText(`val-sin2`, sq2.toFixed(3));
+      setText(`val-total`, total.toFixed(3));
+      setText(`svg-coord-readout`, `P(${x.toFixed(2)}, ${y.toFixed(2)}) • θ = ${paramState.thetaDeg}°`);
+      setText(
+        `val-formula-text`,
+        `${sq1.toFixed(3)} + ${sq2.toFixed(3)} = ${total.toFixed(3)} (h=${paramState.h}, k=${paramState.k}, a=${paramState.a}, b=${paramState.b})`
+      );
+
+      /* Draw SVG Coordinate System (-9 to +9 on X, -7 to +7 on Y) */
+      const W = 520;
+      const H = 380;
+      const cx0 = W / 2;
+      const cy0 = H / 2;
+      const scale = 25; /* px per unit */
+
+      const toPxX = function (ux) { return cx0 + ux * scale; };
+      const toPxY = function (uy) { return cy0 - uy * scale; };
+
+      const gridG = document.getElementById(`svg-grid`);
+      const axesG = document.getElementById(`svg-axes`);
+      const geomG = document.getElementById(`svg-geometry`);
+      if (!gridG || !axesG || !geomG) return;
+
+      gridG.innerHTML = ``;
+      axesG.innerHTML = ``;
+      geomG.innerHTML = ``;
+
+      /* Gridlines */
+      for (let gx = -9; gx <= 9; gx++) {
+        if (gx === 0) continue;
+        gridG.appendChild(createSvgEl(`line`, {
+          x1: toPxX(gx), y1: 10, x2: toPxX(gx), y2: H - 10,
+          stroke: `var(--outline-variant)`,
+          'stroke-width': gx % 2 === 0 ? `1` : `0.6`,
+          'stroke-dasharray': `3 3`
+        }));
+      }
+      for (let gy = -7; gy <= 7; gy++) {
+        if (gy === 0) continue;
+        gridG.appendChild(createSvgEl(`line`, {
+          x1: 15, y1: toPxY(gy), x2: W - 15, y2: toPxY(gy),
+          stroke: `var(--outline-variant)`,
+          'stroke-width': gy % 2 === 0 ? `1` : `0.6`,
+          'stroke-dasharray': `3 3`
+        }));
+      }
+
+      /* Axes */
+      axesG.appendChild(createSvgEl(`line`, {
+        x1: 15, y1: cy0, x2: W - 15, y2: cy0,
+        stroke: `var(--on-surface)`, 'stroke-width': `1.5`
+      }));
+      axesG.appendChild(createSvgEl(`line`, {
+        x1: cx0, y1: 10, x2: cx0, y2: H - 10,
+        stroke: `var(--on-surface)`, 'stroke-width': `1.5`
+      }));
+
+      /* Axis ticks */
+      for (let tx = -8; tx <= 8; tx += 2) {
+        if (tx === 0) continue;
+        const tLabel = createSvgEl(`text`, {
+          x: toPxX(tx), y: cy0 + 14,
+          'text-anchor': `middle`,
+          'font-size': `11`,
+          fill: `var(--on-surface-variant)`
+        });
+        tLabel.textContent = String(tx);
+        axesG.appendChild(tLabel);
+      }
+      for (let ty = -6; ty <= 6; ty += 2) {
+        if (ty === 0) continue;
+        const tLabel = createSvgEl(`text`, {
+          x: cx0 - 8, y: toPxY(ty) + 4,
+          'text-anchor': `end`,
+          'font-size': `11`,
+          fill: `var(--on-surface-variant)`
+        });
+        tLabel.textContent = String(ty);
+        axesG.appendChild(tLabel);
+      }
+
+      const pxH = toPxX(paramState.h);
+      const pyK = toPxY(paramState.k);
+      const pxX = toPxX(x);
+      const pyY = toPxY(y);
+      const rx = paramState.a * scale;
+      const ry = paramState.b * scale;
+
+      /* Ellipse curve */
+      geomG.appendChild(createSvgEl(`ellipse`, {
+        cx: pxH, cy: pyK, rx: rx, ry: ry,
+        fill: `none`,
+        stroke: `var(--data-1)`,
+        'stroke-width': `2.5`
+      }));
+
+      /* Center crosshair lines */
+      geomG.appendChild(createSvgEl(`line`, {
+        x1: pxH - rx, y1: pyK, x2: pxH + rx, y2: pyK,
+        stroke: `var(--data-context)`, 'stroke-width': `1`, 'stroke-dasharray': `4 4`
+      }));
+      geomG.appendChild(createSvgEl(`line`, {
+        x1: pxH, y1: pyK - ry, x2: pxH, y2: pyK + ry,
+        stroke: `var(--data-context)`, 'stroke-width': `1`, 'stroke-dasharray': `4 4`
+      }));
+
+      /* Displacement legs: (x - h) horizontal and (y - k) vertical */
+      geomG.appendChild(createSvgEl(`line`, {
+        x1: pxH, y1: pyK, x2: pxX, y2: pyK,
+        stroke: `var(--data-3)`, 'stroke-width': `2.5`
+      }));
+      geomG.appendChild(createSvgEl(`line`, {
+        x1: pxX, y1: pyK, x2: pxX, y2: pyY,
+        stroke: `var(--data-3)`, 'stroke-width': `2.5`
+      }));
+
+      /* Line from center (h, k) to P(x, y) */
+      geomG.appendChild(createSvgEl(`line`, {
+        x1: pxH, y1: pyK, x2: pxX, y2: pyY,
+        stroke: `var(--data-2)`, 'stroke-width': `2`
+      }));
+
+      /* Center point (h, k) */
+      geomG.appendChild(createSvgEl(`circle`, {
+        cx: pxH, cy: pyK, r: `4.5`,
+        fill: `var(--on-surface)`
+      }));
+      const cLabel = createSvgEl(`text`, {
+        x: pxH - 6, y: pyK + 15,
+        'text-anchor': `end`,
+        'font-size': `12`,
+        'font-weight': `700`,
+        fill: `var(--on-surface)`
+      });
+      cLabel.textContent = `C(${paramState.h}, ${paramState.k})`;
+      geomG.appendChild(cLabel);
+
+      /* Moving point P(x, y) */
+      geomG.appendChild(createSvgEl(`circle`, {
+        cx: pxX, cy: pyY, r: `6`,
+        fill: `var(--data-2)`,
+        stroke: `var(--background)`,
+        'stroke-width': `2`
+      }));
+      const pLabel = createSvgEl(`text`, {
+        x: pxX + (dx >= 0 ? 10 : -10),
+        y: pyY + (dy >= 0 ? -10 : 18),
+        'text-anchor': dx >= 0 ? `start` : `end`,
+        'font-size': `12`,
+        'font-weight': `700`,
+        fill: `var(--data-2)`
+      });
+      pLabel.textContent = `P(${x.toFixed(1)}, ${y.toFixed(1)})`;
+      geomG.appendChild(pLabel);
+
+      /* Labels for x-h and y-k when space permits */
+      if (Math.abs(pxX - pxH) > 38) {
+        const dxLabel = createSvgEl(`text`, {
+          x: (pxH + pxX) / 2,
+          y: pyK + (dy >= 0 ? 15 : -7),
+          'text-anchor': `middle`,
+          'font-size': `11`,
+          'font-weight': `700`,
+          fill: `var(--data-3)`
+        });
+        dxLabel.textContent = `x−h = ${dx.toFixed(1)}`;
+        geomG.appendChild(dxLabel);
+      }
+      if (Math.abs(pyY - pyK) > 32) {
+        const dyLabel = createSvgEl(`text`, {
+          x: pxX + (dx >= 0 ? 8 : -8),
+          y: (pyK + pyY) / 2 + 4,
+          'text-anchor': dx >= 0 ? `start` : `end`,
+          'font-size': `11`,
+          'font-weight': `700`,
+          fill: `var(--data-3)`
+        });
+        dyLabel.textContent = `y−k = ${dy.toFixed(1)}`;
+        geomG.appendChild(dyLabel);
+      }
+    }
+
+    /* Section 4: Practice quiz handler */
+    function checkQuiz(qNum, optIdx, btnEl) {
+      const card = document.getElementById(`quiz-` + qNum);
+      const fb = document.getElementById(`qfb-` + qNum);
+      const data = quizAnswers[qNum];
+      if (!card || !fb || !data) return;
+
+      const allBtns = card.querySelectorAll(`.quiz-opt`);
+      allBtns.forEach(function (b) {
+        b.classList.remove(`selected-correct`, `selected-wrong`);
+      });
+      card.classList.remove(`is-correct`, `is-wrong`);
+      fb.classList.remove(`ok`, `err`, `show`);
+
+      const isRight = optIdx === data.correct;
+      if (isRight) {
+        if (btnEl) btnEl.classList.add(`selected-correct`);
+        card.classList.add(`is-correct`);
+        fb.classList.add(`ok`, `show`);
+        fb.textContent = data.okMsg;
+      } else {
+        if (btnEl) btnEl.classList.add(`selected-wrong`);
+        card.classList.add(`is-wrong`);
+        fb.classList.add(`err`, `show`);
+        fb.textContent = data.errMsg;
+      }
+    }
+
+    /* Initialize on load */
+    document.addEventListener(`DOMContentLoaded`, function () {
+      initAllMath();
+      setProofStep(1);
+      updateExplorer();
+    });
+  </script>
+</body>
+</html>

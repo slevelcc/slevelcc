@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>क्या sec A = 12/5 संभव है? — समकोण त्रिभुज और त्रिकोणमिति का नियम</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+      --surface-paper: #faf7f2;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --on-tertiary: #ffffff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans Devanagari', 'Space Grotesk', sans-serif;
+      --font-body: 'Noto Sans Devanagari', 'Inter', sans-serif;
+      --font-label: 'Noto Sans Devanagari', 'Space Grotesk', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Shared semantic tokens */
+      --positive: #137333;
+      --on-positive: #ffffff;
+      --warning: #9a7300;
+      --focus: var(--tertiary);
+
+      /* Type scale */
+      --display-size: clamp(2.35rem, 1.5rem + 3.4vw, 4.1rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.4rem);
+      --subhead-size: clamp(1.18rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.12vw, 0.875rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 22ch;
+    }
+    .title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 var(--space-sm);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      display: inline-block;
+      border: var(--border-medium);
+    }
+
+    .deck {
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin: var(--space-md) 0 0 0;
+      font-weight: 500;
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0 var(--space-md) 0;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .num {
+      font-family: 'Space Grotesk', var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+
+    /* Bauhaus blocks & cards */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .block-paper {
+      background: var(--surface-paper);
+    }
+    .block-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .block-blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .block-blue h3,
+    .block-blue p,
+    .block-blue .caption {
+      color: var(--on-tertiary);
+    }
+
+    /* Asymmetric layouts */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-heavy);
+    }
+
+    .split-2-1 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .split-1-1 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Section openings (Bauhaus Treatment 3) */
+    .section-open {
+      --section-accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--section-accent);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .section-open--blue { --section-accent: var(--tertiary); }
+    .section-open--yellow { --section-accent: var(--primary-container); }
+    .section-open--red { --section-accent: var(--secondary); }
+    .section-open--ink { --section-accent: var(--primary); }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+    }
+    .kicker--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .kicker--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    /* Tags & badges */
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tag--true {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+    .tag--false {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .tag--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    /* Typographic Fractions */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.1;
+      margin: 0 var(--space-xs);
+      font-weight: 700;
+    }
+    .frac-num {
+      padding: 0 var(--space-xs) 2px var(--space-xs);
+      border-bottom: 2px solid currentColor;
+    }
+    .frac-den {
+      padding: 2px var(--space-xs) 0 var(--space-xs);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 700;
+      font-size: var(--label-size);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn--primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn--active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    /* Inputs & Sliders */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .num-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-sm);
+      border: none;
+      border-bottom: var(--border-thick);
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      border-radius: 0;
+    }
+    .num-input:focus {
+      outline: none;
+      border-bottom-color: var(--tertiary);
+      background: var(--primary-container);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-high);
+      border: var(--border-medium);
+      border-radius: 0;
+      cursor: pointer;
+      margin: var(--space-sm) 0;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      background: var(--primary-container);
+      border: var(--border-thick);
+      border-radius: 0;
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      background: var(--primary-container);
+      border: var(--border-thick);
+      border-radius: 0;
+      cursor: pointer;
+    }
+
+    /* Key figure rows */
+    .figure-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+      border-top: var(--border-thick);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .stat-tile {
+      border: var(--border-medium);
+      background: var(--surface-paper);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .stat-tile--highlight {
+      background: var(--primary-container);
+    }
+    .stat-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .stat-tile--highlight .stat-label {
+      color: var(--on-primary-container);
+    }
+    .stat-value {
+      font-family: 'Space Grotesk', var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem);
+      font-weight: 700;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .stat-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.35;
+    }
+    .stat-tile--highlight .stat-caption {
+      color: var(--on-primary-container);
+    }
+
+    /* Ratio selector grid */
+    .ratio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .ratio-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 64px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .ratio-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .ratio-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translate(-2px, -2px);
+      box-shadow: var(--offset-shadow);
+    }
+    .ratio-name {
+      font-family: 'Space Grotesk', var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+    }
+    .ratio-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .ratio-btn.is-active .ratio-sub {
+      color: var(--on-primary-container);
+    }
+
+    /* Bar comparison chart */
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .bar-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .bar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+    .bar-track {
+      height: 22px;
+      background: var(--surface-container-high);
+      border: var(--border-medium);
+      position: relative;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bar-fill--karn { background: var(--data-1); }
+    .bar-fill--adhar { background: var(--data-2); }
+    .bar-fill--lamb { background: var(--data-3); }
+
+    /* SVG stage */
+    .svg-stage {
+      border: var(--border-thick);
+      background: var(--surface-paper);
+      padding: var(--space-md);
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      max-height: 330px;
+      display: block;
+    }
+
+    /* Tables */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--space-md);
+      background: var(--surface-paper);
+      border: var(--border-thick);
+    }
+    .compare-table th {
+      background: var(--surface-container-high);
+      border-bottom: var(--border-thick);
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .compare-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .compare-table tr:last-child td { border-bottom: none; }
+
+    /* Quiz cards */
+    .quiz-card {
+      border: var(--border-thick);
+      background: var(--surface-paper);
+      box-shadow: var(--offset-shadow-sm);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-feedback {
+      border-top: var(--border-medium);
+      padding-top: var(--space-sm);
+      font-size: var(--label-size);
+      line-height: 1.5;
+      display: none;
+    }
+    .quiz-feedback.is-visible { display: block; }
+
+    /* Divider */
+    .divider {
+      border-top: var(--rule-heavy);
+      margin-block: var(--space-md);
+    }
+
+    /* Source footer */
+    .source-footer {
+      border-top: var(--border-thick);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-lg);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Container query for card wrappers */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 440px) {
+      .split-inner-adaptive {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    /* Scroll reveal */
+    .reveal-block {
+      opacity: 0;
+      transform: translateX(-12px);
+      transition: opacity var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+    .reveal-block.is-shown {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero-grid,
+      .split-2-1,
+      .split-1-1 {
+        grid-template-columns: 1fr;
+      }
+      .block {
+        padding: var(--space-md);
+        box-shadow: var(--offset-shadow-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-block {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO SECTION -->
+    <header class="hero-grid">
+      <div>
+        <span class="kicker kicker--yellow">त्रिकोणमिति नियम · प्रश्न और पुष्टि</span>
+        <h1 class="title" style="margin-top: var(--space-md);">
+          क्या <mark>sec A = 12/5</mark> संभव है?
+        </h1>
+        <p class="deck">
+          प्रश्न: कोण A के किसी मान के लिए sec A = 12/5 है। यह कथन सत्य है या असत्य? समकोण त्रिभुज की भुजाओं और कोण के झुकाव से कारण सहित पुष्टि कीजिए।
+        </p>
+      </div>
+
+      <aside class="block block-yellow" aria-label="त्वरित निष्कर्ष">
+        <span class="tag tag--true">कथन सत्य है</span>
+        <h2 style="font-size: var(--subhead-size); margin-top: var(--space-sm); margin-bottom: var(--space-xs);">
+          सीधा उत्तर और कारण
+        </h2>
+        <p style="font-size: var(--label-size); margin-bottom: var(--space-md);">
+          समकोण त्रिभुज में <strong>sec A = कर्ण / आधार</strong> होता है। चूँकि <strong>कर्ण</strong> हमेशा सबसे बड़ी भुजा होती है, इसलिए अंश (12) हर (5) से बड़ा होना चाहिए। यहाँ <strong>12 &gt; 5</strong> है — इसलिए यह मान पूरी तरह संभव है।
+        </p>
+        <div class="figure-row" style="margin-top: var(--space-sm); padding-top: var(--space-sm);">
+          <div class="stat-tile">
+            <span class="stat-label">दिया गया अनुपात</span>
+            <span class="stat-value">12 / 5 = 2.4</span>
+            <span class="stat-caption">कर्ण, आधार से 2.4 गुना बड़ा है</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">न्यूनतम सीमा</span>
+            <span class="stat-value">sec A ≥ 1</span>
+            <span class="stat-caption">कर्ण कभी आधार से छोटा नहीं होता</span>
+          </div>
+        </div>
+      </aside>
+    </header>
+
+    <!-- SECTION 1: 6 RATIOS -->
+    <section class="section-open section-open--blue reveal-block" aria-labelledby="sec1-heading">
+      <span class="kicker kicker--blue">भाग 01 · समकोण त्रिभुज की तीन भुजाएँ</span>
+      <h2 id="sec1-heading">तीन भुजाओं के आपसी भाग से ही 6 त्रिकोणमितीय अनुपात बनते हैं</h2>
+
+      <div class="split-2-1">
+        <div>
+          <p>
+            किसी भी समकोण त्रिभुज में एक कोण <strong>90°</strong> (समकोण) होता ही है। 90° के ठीक सामने वाली भुजा को <strong>कर्ण</strong> कहते हैं। कोण A के सापेक्ष बाकी दो भुजाएँ <strong>लंब</strong> और <strong>आधार</strong> होती हैं।
+          </p>
+          <p>
+            जब हम इन तीनों भुजाओं को आपस में भाग करते हैं, तो कुल <strong>छह प्रकार से भाग</strong> कर सकते हैं। क्यों? क्योंकि हर एक भुजा में बाकी दोनों भुजाओं से अलग-अलग भाग दिया जा सकता है (3 × 2 = 6)। भाग करने से यह पता चलता है कि <strong>कौन भुजा किससे कितनी गुनी बड़ी या छोटी है</strong> — इसी तुलना को त्रिकोणमितीय अनुपात कहते हैं।
+          </p>
+
+          <!-- Interactive 6-ratio explorer -->
+          <div class="block block-paper" style="margin-top: var(--space-lg);">
+            <h3>अनुपात चुनकर देखें — कौन किससे कितना गुना है</h3>
+            <p style="font-size: var(--label-size); color: var(--on-surface-variant);">
+              किसी भी अनुपात पर क्लिक करें। त्रिभुज में ऊपर वाली भुजा (अंश) और नीचे वाली भुजा (हर) की तुलना दिखाई देगी।
+            </p>
+            <div class="ratio-grid" role="tablist" aria-label="छह त्रिकोणमितीय अनुपात">
+              <button type="button" class="ratio-btn" id="btn-ratio-sin" onclick="selectRatio('sin')">
+                <span class="ratio-name">sin A</span>
+                <span class="ratio-sub">लंब / कर्ण</span>
+              </button>
+              <button type="button" class="ratio-btn" id="btn-ratio-cos" onclick="selectRatio('cos')">
+                <span class="ratio-name">cos A</span>
+                <span class="ratio-sub">आधार / कर्ण</span>
+              </button>
+              <button type="button" class="ratio-btn" id="btn-ratio-tan" onclick="selectRatio('tan')">
+                <span class="ratio-name">tan A</span>
+                <span class="ratio-sub">लंब / आधार</span>
+              </button>
+              <button type="button" class="ratio-btn" id="btn-ratio-cosec" onclick="selectRatio('cosec')">
+                <span class="ratio-name">cosec A</span>
+                <span class="ratio-sub">कर्ण / लंब</span>
+              </button>
+              <button type="button" class="ratio-btn is-active" id="btn-ratio-sec" onclick="selectRatio('sec')">
+                <span class="ratio-name">sec A</span>
+                <span class="ratio-sub">कर्ण / आधार</span>
+              </button>
+              <button type="button" class="ratio-btn" id="btn-ratio-cot" onclick="selectRatio('cot')">
+                <span class="ratio-name">cot A</span>
+                <span class="ratio-sub">आधार / लंब</span>
+              </button>
+            </div>
+
+            <div id="ratio-detail-box" class="block" style="background: var(--surface-container); box-shadow: none;">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); justify-content: space-between;">
+                <div>
+                  <span class="tag tag--yellow" id="ratio-badge">हमारा मुख्य अनुपात</span>
+                  <div style="font-size: var(--subhead-size); font-weight: 800; margin-top: var(--space-xs);" id="ratio-formula-text">
+                    sec A = कर्ण ÷ आधार
+                  </div>
+                </div>
+                <div style="font-size: var(--label-size); font-weight: 700;" id="ratio-rule-chip">
+                  मान हमेशा ≥ 1
+                </div>
+              </div>
+              <p id="ratio-explanation" style="margin-top: var(--space-sm); font-size: var(--label-size);">
+                sec A बताता है कि कर्ण, आधार से कितना गुना बड़ा है (जैसे 1.2 गुना, 1.3 गुना, या 2.4 गुना)।
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SVG Triangle Diagram for Ratio Explorer -->
+        <div class="svg-stage card-wrapper" aria-live="polite">
+          <svg id="ratio-svg" viewBox="0 0 360 280" role="img" aria-label="समकोण त्रिभुज की भुजाओं का चित्र">
+            <!-- Right angle square at C (268, 220) -->
+            <rect x="246" y="198" width="22" height="22" fill="none" stroke="var(--outline)" stroke-width="2"></rect>
+            <!-- Angle A arc at (42, 220) -->
+            <path d="M 88 220 A 46 46 0 0 0 77 191" fill="none" stroke="var(--outline)" stroke-width="2.5"></path>
+            <text x="94" y="206" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="16" fill="var(--on-surface)">A</text>
+            <text x="224" y="213" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="var(--on-surface-variant)">90°</text>
+
+            <!-- Sides -->
+            <line id="svg-side-adhar" x1="42" y1="220" x2="268" y2="220" stroke="var(--data-2)" stroke-width="7" stroke-linecap="square"></line>
+            <line id="svg-side-lamb" x1="268" y1="220" x2="268" y2="55" stroke="var(--data-context)" stroke-width="4" stroke-linecap="square"></line>
+            <line id="svg-side-karn" x1="42" y1="220" x2="268" y2="55" stroke="var(--data-1)" stroke-width="7" stroke-linecap="square"></line>
+
+            <!-- Vertex dots -->
+            <circle cx="42" cy="220" r="5" fill="var(--on-surface)"></circle>
+            <circle cx="268" cy="220" r="5" fill="var(--on-surface)"></circle>
+            <circle cx="268" cy="55" r="5" fill="var(--on-surface)"></circle>
+
+            <!-- Labels -->
+            <g transform="translate(128, 114)">
+              <rect x="-70" y="-16" width="140" height="26" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"></rect>
+              <text x="0" y="2" text-anchor="middle" font-weight="700" font-size="13" fill="var(--on-primary-container)">कर्ण (90° के सामने)</text>
+            </g>
+            <g transform="translate(155, 250)">
+              <rect x="-38" y="-16" width="76" height="26" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"></rect>
+              <text x="0" y="2" text-anchor="middle" font-weight="700" font-size="13" fill="var(--on-tertiary)">आधार</text>
+            </g>
+            <g transform="translate(310, 140)">
+              <rect x="-28" y="-15" width="56" height="26" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"></rect>
+              <text x="0" y="3" text-anchor="middle" font-weight="700" font-size="13" fill="var(--on-surface)">लंब</text>
+            </g>
+          </svg>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md); width: 100%; justify-content: center;">
+            <span class="tag" id="legend-num">अंश (ऊपर): कर्ण</span>
+            <span class="tag tag--blue" id="legend-den">हर (नीचे): आधार</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: WHY HYPOTENUSE IS LONGEST -->
+    <section class="section-open section-open--yellow reveal-block" aria-labelledby="sec2-heading">
+      <span class="kicker kicker--yellow">भाग 02 · कोण (झुकाव) का सिद्धांत</span>
+      <h2 id="sec2-heading">बड़े कोण के सामने की भुजा हमेशा बड़ी होती है — इसलिए कर्ण सबसे बड़ा है</h2>
+
+      <p>
+        आखिर <strong>कोण (Angle)</strong> होता क्या है? दो रेखाओं या वस्तुओं के बीच जो <strong>झुकाव या फैलाव</strong> होता है, उसे ही कोण से मापा जाता है। त्रिभुज का एक बुनियादी नियम है: <strong>जिस कोण का झुकाव या फैलाव जितना बड़ा होगा, उसके सामने की भुजा उतनी ही लंबी होगी।</strong>
+      </p>
+      <p>
+        समकोण त्रिभुज में एक कोण <strong>90°</strong> होता है, इसलिए बाकी दोनों कोण मिलकर भी 90° होते हैं (अर्थात दोनों कोण 90° से छोटे होते हैं)। चूँकि 90° सबसे बड़ा कोण है, इसलिए इसके सामने की भुजा — <strong>कर्ण</strong> — हमेशा सबसे बड़ी भुजा होती है। आधार, कर्ण से छोटा होगा या सीमा स्थिति में बराबर हो सकता है, लेकिन कभी बड़ा नहीं हो सकता।
+      </p>
+
+      <!-- Interactive Angle Lab -->
+      <div class="block block-paper card-wrapper" style="margin-top: var(--space-lg);">
+        <div class="split-1-1 split-inner-adaptive">
+          <div>
+            <h3>कोण A का झुकाव बदलकर आज़माएँ</h3>
+            <div class="control-group" style="margin-top: var(--space-md);">
+              <label class="control-label" for="angle-slider">
+                <span>कोण A का मान (झुकाव)</span>
+                <span class="num" id="angle-display" style="font-size: var(--subhead-size);">65.38°</span>
+              </label>
+              <input type="range" id="angle-slider" min="5" max="82" step="0.1" value="65.38" oninput="updateAngleLab(this.value)">
+            </div>
+
+            <div class="btn-row" style="margin-top: var(--space-sm);">
+              <button type="button" class="btn" onclick="setAnglePreset(30)">30°</button>
+              <button type="button" class="btn" onclick="setAnglePreset(45)">45°</button>
+              <button type="button" class="btn" onclick="setAnglePreset(60)">60°</button>
+              <button type="button" class="btn btn--primary" onclick="setAnglePreset(65.38)">65.38° (sec A = 12/5)</button>
+            </div>
+
+            <!-- Live comparison bars -->
+            <div class="bar-chart" aria-label="भुजाओं की लंबाई की तुलना">
+              <div class="bar-item">
+                <div class="bar-header">
+                  <span>कर्ण (90° के सामने)</span>
+                  <span class="num" id="bar-karn-val">12.00 इकाई</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill bar-fill--karn" id="bar-karn-fill" style="width: 100%;"></div>
+                </div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-header">
+                  <span>आधार (कोण A के साथ)</span>
+                  <span class="num" id="bar-adhar-val">5.00 इकाई</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill bar-fill--adhar" id="bar-adhar-fill" style="width: 41.6%;"></div>
+                </div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-header">
+                  <span>लंब (कोण A के सामने)</span>
+                  <span class="num" id="bar-lamb-val">10.91 इकाई</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill bar-fill--lamb" id="bar-lamb-fill" style="width: 90.9%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="figure-row">
+              <div class="stat-tile stat-tile--highlight">
+                <span class="stat-label">वर्तमान sec A = कर्ण / आधार</span>
+                <span class="stat-value" id="angle-sec-val">2.40</span>
+                <span class="stat-caption" id="angle-sec-caption">कर्ण, आधार से 2.40 गुना बड़ा है</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-label">क्या कर्ण &gt; आधार है?</span>
+                <span class="stat-value" id="angle-check-val">हाँ</span>
+                <span class="stat-caption">हर कोण पर कर्ण सबसे लंबा रहता है</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="angle-lab-svg" viewBox="0 0 360 300" role="img" aria-label="कोण बदलने पर समकोण त्रिभुज का बदलता आकार">
+              <!-- Grid background lines -->
+              <line x1="40" y1="250" x2="320" y2="250" stroke="var(--outline-variant)" stroke-width="1"></line>
+              <line x1="40" y1="150" x2="320" y2="150" stroke="var(--outline-variant)" stroke-width="1"></line>
+              <line x1="40" y1="50" x2="320" y2="50" stroke="var(--outline-variant)" stroke-width="1"></line>
+
+              <!-- Dynamic triangle polygon -->
+              <polygon id="lab-poly" points="50,250 150,250 150,40" fill="var(--surface-container)" stroke="none"></polygon>
+              <path id="lab-arc" d="M 85 250 A 35 35 0 0 0 65 218" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"></path>
+              <rect id="lab-right-mark" x="132" y="232" width="18" height="18" fill="none" stroke="var(--outline)" stroke-width="2"></rect>
+
+              <line id="lab-adhar" x1="50" y1="250" x2="150" y2="250" stroke="var(--data-2)" stroke-width="6"></line>
+              <line id="lab-lamb" x1="150" y1="250" x2="150" y2="40" stroke="var(--data-3)" stroke-width="4"></line>
+              <line id="lab-karn" x1="50" y1="250" x2="150" y2="40" stroke="var(--data-1)" stroke-width="6"></line>
+
+              <text id="lab-angle-label" x="92" y="238" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">A = 65.4°</text>
+              <text id="lab-90-label" x="115" y="226" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="var(--on-surface-variant)">90°</text>
+            </svg>
+            <p style="font-size: var(--label-size); color: var(--on-surface-variant); margin-top: var(--space-sm); text-align: center;">
+              जब कोण A लगभग 65.38° होता है, तब <strong>कर्ण = 12</strong> और <strong>आधार = 5</strong> का ठीक यही अनुपात (sec A = 12/5) बनता है।
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 12/5 VS 5/12 & INTERACTIVE FRACTION TESTER -->
+    <section class="section-open section-open--red reveal-block" aria-labelledby="sec3-heading">
+      <span class="kicker">भाग 03 · सत्य और असत्य की कसौटी</span>
+      <h2 id="sec3-heading">12/5 क्यों सत्य है और 5/12 क्यों असत्य होता?</h2>
+
+      <p>
+        प्रश्न को उलटकर देखने पर नियम बिल्कुल साफ हो जाता है। चूँकि <strong>sec A = कर्ण / आधार</strong> होता है, इसलिए ऊपर लिखी संख्या <strong>कर्ण</strong> को और नीचे लिखी संख्या <strong>आधार</strong> को दर्शाती है।
+      </p>
+
+      <table class="compare-table" aria-label="12/5 और 5/12 की तुलना">
+        <thead>
+          <tr>
+            <th>स्थिति</th>
+            <th>कर्ण (अंश) बनाम आधार (हर)</th>
+            <th>दशमलव मान</th>
+            <th>निष्कर्ष</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>sec A = 12 / 5</strong></td>
+            <td>कर्ण = <strong>12</strong>, आधार = <strong>5</strong> (कर्ण &gt; आधार)</td>
+            <td class="num">2.40 (≥ 1)</td>
+            <td><span class="tag tag--true">सत्य / संभव</span></td>
+          </tr>
+          <tr>
+            <td><strong>sec A = 5 / 12</strong></td>
+            <td>कर्ण = <strong>5</strong>, आधार = <strong>12</strong> (कर्ण &lt; आधार)</td>
+            <td class="num">0.42 (&lt; 1)</td>
+            <td><span class="tag tag--false">असत्य / असंभव</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Interactive sec A Tester -->
+      <div class="block block-paper" style="margin-top: var(--space-lg);">
+        <h3>sec A जाँच प्रयोगशाला: खुद संख्या बदलकर देखें</h3>
+        <p style="font-size: var(--label-size); color: var(--on-surface-variant);">
+          अंश (कर्ण) और हर (आधार) के मान बदलें। यदि कर्ण छोटा पड़ जाए, तो देखिए कि समकोण त्रिभुज बन ही नहीं पाता!
+        </p>
+
+        <div class="btn-row" style="margin-bottom: var(--space-md);">
+          <button type="button" class="btn btn--primary" onclick="loadFractionPreset(12, 5)">प्रश्न: 12 / 5</button>
+          <button type="button" class="btn" onclick="loadFractionPreset(5, 12)">उल्टा: 5 / 12</button>
+          <button type="button" class="btn" onclick="loadFractionPreset(13, 5)">13 / 5</button>
+          <button type="button" class="btn" onclick="loadFractionPreset(5, 5)">सीमा: 5 / 5 (= 1)</button>
+          <button type="button" class="btn" onclick="loadFractionPreset(4, 7)">4 / 7</button>
+        </div>
+
+        <div class="split-1-1">
+          <div>
+            <div class="split-1-1" style="gap: var(--space-md);">
+              <div class="control-group">
+                <label class="control-label" for="num-karn-input">
+                  <span>कर्ण (अंश / ऊपर)</span>
+                </label>
+                <input type="number" id="num-karn-input" class="num-input" min="1" max="25" step="1" value="12" oninput="syncKarnFromNumber(this.value)">
+                <input type="range" id="slider-karn" min="1" max="25" step="1" value="12" oninput="syncKarnFromSlider(this.value)" aria-label="कर्ण स्लाइडर">
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="num-adhar-input">
+                  <span>आधार (हर / नीचे)</span>
+                </label>
+                <input type="number" id="num-adhar-input" class="num-input" min="1" max="25" step="1" value="5" oninput="syncAdharFromNumber(this.value)">
+                <input type="range" id="slider-adhar" min="1" max="25" step="1" value="5" oninput="syncAdharFromSlider(this.value)" aria-label="आधार स्लाइडर">
+              </div>
+            </div>
+
+            <!-- Verdict Box -->
+            <div id="tester-verdict-box" class="block" style="margin-top: var(--space-md); box-shadow: none; background: var(--surface-container);">
+              <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-sm);">
+                <span class="tag tag--true" id="tester-verdict-tag">सत्य — संभव है</span>
+                <span class="num" id="tester-ratio-readout" style="font-size: var(--subhead-size);">sec A = 12 / 5 = 2.40</span>
+              </div>
+              <p id="tester-verdict-reason" style="margin-top: var(--space-sm); font-size: var(--label-size);">
+                यहाँ कर्ण (12) आधार (5) से बड़ा है। पाइथागोरस प्रमेय से लंब = √(12² − 5²) = √119 ≈ 10.91 मिलता है, जिससे एक वास्तविक समकोण त्रिभुज बनता है।
+              </p>
+            </div>
+
+            <!-- Number Line SVG -->
+            <div style="margin-top: var(--space-md); border: var(--border-medium); background: var(--surface-paper); padding: var(--space-sm) var(--space-md);">
+              <div style="font-size: var(--label-size); font-weight: 700; margin-bottom: var(--space-xs);">
+                संख्या रेखा पर sec A का स्थान (1 से कम क्षेत्र असंभव है)
+              </div>
+              <svg id="numberline-svg" viewBox="0 0 420 88" style="width: 100%; height: auto; display: block;" role="img" aria-label="संख्या रेखा पर sec A का स्थान">
+                <!-- Impossible zone < 1 -->
+                <rect x="20" y="26" width="95" height="22" fill="var(--surface-container-high)"></rect>
+                <!-- Possible zone >= 1 -->
+                <rect x="115" y="26" width="285" height="22" fill="var(--primary-container)"></rect>
+                <!-- Boundary line at 1 -->
+                <line x1="115" y1="14" x2="115" y2="62" stroke="var(--outline)" stroke-width="3"></line>
+                <!-- Main baseline -->
+                <line x1="20" y1="48" x2="400" y2="48" stroke="var(--outline)" stroke-width="2"></line>
+
+                <!-- Ticks: 0, 1, 2, 3, 4 -->
+                <text x="20" y="66" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="var(--on-surface-variant)">0</text>
+                <text x="115" y="76" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="var(--on-surface)">1 (सीमा)</text>
+                <text x="210" y="66" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="var(--on-surface-variant)">2</text>
+                <text x="305" y="66" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="var(--on-surface-variant)">3</text>
+                <text x="400" y="66" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="var(--on-surface-variant)">4+</text>
+
+                <text x="67" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="var(--error)">असंभव</text>
+                <text x="255" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary-container)">संभव क्षेत्र (sec A ≥ 1)</text>
+
+                <!-- Dynamic marker -->
+                <g id="nl-marker" transform="translate(248, 26)">
+                  <polygon points="0,0 -7,-12 7,-12" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="1.5"></polygon>
+                  <line x1="0" y1="0" x2="0" y2="22" stroke="var(--tertiary)" stroke-width="3"></line>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Geometric Proof Stage -->
+          <div class="svg-stage" aria-live="polite">
+            <svg id="tester-svg" viewBox="0 0 360 280" role="img" aria-label="दिए गए कर्ण और आधार से त्रिभुज निर्माण की जाँच">
+              <line x1="30" y1="225" x2="330" y2="225" stroke="var(--outline-variant)" stroke-width="1"></line>
+              <!-- Vertical guide line at right end of Adhar -->
+              <line id="tester-guide" x1="150" y1="30" x2="150" y2="225" stroke="var(--outline-variant)" stroke-width="2" stroke-dasharray="5 5"></line>
+
+              <!-- Reach arc when impossible -->
+              <path id="tester-fail-arc" d="" fill="none" stroke="var(--error)" stroke-width="2" stroke-dasharray="4 4"></path>
+
+              <!-- Base (Adhar) -->
+              <line id="tester-adhar" x1="55" y1="225" x2="150" y2="225" stroke="var(--data-2)" stroke-width="7"></line>
+              <!-- Perpendicular (Lamb) -->
+              <line id="tester-lamb" x1="150" y1="225" x2="150" y2="50" stroke="var(--data-3)" stroke-width="4"></line>
+              <!-- Hypotenuse (Karn) -->
+              <line id="tester-karn" x1="55" y1="225" x2="150" y2="50" stroke="var(--data-1)" stroke-width="7"></line>
+
+              <circle cx="55" cy="225" r="5" fill="var(--on-surface)"></circle>
+              <circle id="tester-end-dot" cx="150" cy="225" r="5" fill="var(--on-surface)"></circle>
+
+              <text id="tester-svg-caption" x="180" y="264" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">
+                कर्ण (12) आधार (5) से बड़ा है — त्रिभुज बंद हो रहा है
+              </text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PRACTICE QUIZ -->
+    <section class="section-open section-open--ink reveal-block" aria-labelledby="sec4-heading">
+      <span class="kicker">भाग 04 · अभ्यास और पुष्टि</span>
+      <h2 id="sec4-heading">अब स्वयं जाँचें: ये कथन सत्य हैं या असत्य?</h2>
+      <p>
+        हर प्रश्न में केवल यह देखें कि <strong>sec A = कर्ण / आधार</strong> में ऊपर वाला मान (कर्ण), नीचे वाले मान (आधार) से बड़ा या बराबर है या नहीं।
+      </p>
+
+      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-md); margin-bottom: var(--space-md);">
+        <div class="tag tag--yellow" id="quiz-score-badge">स्कोर: 0 / 4 हल किए गए</div>
+        <button type="button" class="btn" id="quiz-reset-btn" onclick="resetQuiz(this)">प्रयास रीसेट करें</button>
+      </div>
+
+      <div class="card-grid" id="quiz-grid">
+        <article class="quiz-card" id="q-card-0">
+          <div>
+            <span class="tag">प्रश्न 1</span>
+            <h3 style="margin-top: var(--space-sm);">क्या किसी कोण A के लिए sec A = 12 / 5 संभव है?</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="answerQuiz(0, true)">सत्य</button>
+            <button type="button" class="btn" onclick="answerQuiz(0, false)">असत्य</button>
+          </div>
+          <div class="quiz-feedback" id="q-fb-0"></div>
+        </article>
+
+        <article class="quiz-card" id="q-card-1">
+          <div>
+            <span class="tag">प्रश्न 2</span>
+            <h3 style="margin-top: var(--space-sm);">क्या किसी कोण A के लिए sec A = 5 / 12 हो सकता है?</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="answerQuiz(1, true)">सत्य</button>
+            <button type="button" class="btn" onclick="answerQuiz(1, false)">असत्य</button>
+          </div>
+          <div class="quiz-feedback" id="q-fb-1"></div>
+        </article>
+
+        <article class="quiz-card" id="q-card-2">
+          <div>
+            <span class="tag">प्रश्न 3</span>
+            <h3 style="margin-top: var(--space-sm);">क्या sec A का मान 1 के बराबर (sec A = 1) हो सकता है?</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="answerQuiz(2, true)">सत्य</button>
+            <button type="button" class="btn" onclick="answerQuiz(2, false)">असत्य</button>
+          </div>
+          <div class="quiz-feedback" id="q-fb-2"></div>
+        </article>
+
+        <article class="quiz-card" id="q-card-3">
+          <div>
+            <span class="tag">प्रश्न 4</span>
+            <h3 style="margin-top: var(--space-sm);">क्या किसी समकोण त्रिभुज में sec A = 0.75 संभव है?</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="answerQuiz(3, true)">सत्य</button>
+            <button type="button" class="btn" onclick="answerQuiz(3, false)">असत्य</button>
+          </div>
+          <div class="quiz-feedback" id="q-fb-3"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SOURCE FOOTER -->
+    <footer class="source-footer">
+      <div>
+        <strong>मुख्य नियम:</strong> समकोण त्रिभुज में कर्ण हमेशा सबसे बड़ी भुजा होती है, इसलिए sec A = कर्ण / आधार ≥ 1।
+      </div>
+      <div>
+        स्रोत संदर्भ: "क्या sec A = 12/5 संभव है? त्रिकोणमिति का यह नियम जरूर जानें" — slevelcc (YouTube ट्रांसक्रिप्ट)
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    // --- 1. Six Ratios Explorer ---
+    const RATIO_DATA = {
+      sin: {
+        badge: `6 अनुपातों में से 1`,
+        formula: `sin A = लंब ÷ कर्ण`,
+        rule: `मान ≤ 1 (हमेशा 1 से छोटा या बराबर)`,
+        explanation: `यह बताता है कि लंब, कर्ण का कितना हिस्सा है। चूँकि कर्ण सबसे बड़ा है, इसलिए अंश (लंब) छोटा या बराबर रहेगा।`,
+        numLabel: `अंश (ऊपर): लंब`,
+        denLabel: `हर (नीचे): कर्ण`,
+        numSide: `lamb`,
+        denSide: `karn`
+      },
+      cos: {
+        badge: `6 अनुपातों में से 2`,
+        formula: `cos A = आधार ÷ कर्ण`,
+        rule: `मान ≤ 1 (हमेशा 1 से छोटा या बराबर)`,
+        explanation: `यह बताता है कि आधार, कर्ण से कितना गुना छोटा है। यह sec A का ठीक उल्टा (व्युत्क्रम) होता है।`,
+        numLabel: `अंश (ऊपर): आधार`,
+        denLabel: `हर (नीचे): कर्ण`,
+        numSide: `adhar`,
+        denSide: `karn`
+      },
+      tan: {
+        badge: `6 अनुपातों में से 3`,
+        formula: `tan A = लंब ÷ आधार`,
+        rule: `मान कोई भी धनात्मक संख्या हो सकता है`,
+        explanation: `लंब और आधार में कोई भी भुजा बड़ी या छोटी हो सकती है, इसलिए tan A का मान 1 से छोटा, बराबर या बड़ा कुछ भी हो सकता है।`,
+        numLabel: `अंश (ऊपर): लंब`,
+        denLabel: `हर (नीचे): आधार`,
+        numSide: `lamb`,
+        denSide: `adhar`
+      },
+      cosec: {
+        badge: `6 अनुपातों में से 4`,
+        formula: `cosec A = कर्ण ÷ लंब`,
+        rule: `मान हमेशा ≥ 1`,
+        explanation: `चूँकि कर्ण, लंब से हमेशा बड़ा या बराबर होता है, इसलिए cosec A का मान भी कभी 1 से कम नहीं होता।`,
+        numLabel: `अंश (ऊपर): कर्ण`,
+        denLabel: `हर (नीचे): लंब`,
+        numSide: `karn`,
+        denSide: `lamb`
+      },
+      sec: {
+        badge: `हमारा मुख्य अनुपात`,
+        formula: `sec A = कर्ण ÷ आधार`,
+        rule: `मान हमेशा ≥ 1`,
+        explanation: `sec A बताता है कि कर्ण, आधार से कितना गुना बड़ा है (जैसे 1.2 गुना, 1.3 गुना, या 12/5 = 2.4 गुना)।`,
+        numLabel: `अंश (ऊपर): कर्ण`,
+        denLabel: `हर (नीचे): आधार`,
+        numSide: `karn`,
+        denSide: `adhar`
+      },
+      cot: {
+        badge: `6 अनुपातों में से 6`,
+        formula: `cot A = आधार ÷ लंब`,
+        rule: `मान कोई भी धनात्मक संख्या हो सकता है`,
+        explanation: `यह आधार और लंब का अनुपात है। चूँकि आधार, लंब से बड़ा या छोटा दोनों हो सकता है, इसलिए इस पर 1 की सीमा नहीं होती।`,
+        numLabel: `अंश (ऊपर): आधार`,
+        denLabel: `हर (नीचे): लंब`,
+        numSide: `adhar`,
+        denSide: `lamb`
+      }
+    };
+
+    function selectRatio(key) {
+      const data = RATIO_DATA[key];
+      if (!data) return;
+
+      const keys = [`sin`, `cos`, `tan`, `cosec`, `sec`, `cot`];
+      keys.forEach(function (k) {
+        const btn = document.getElementById(`btn-ratio-` + k);
+        if (btn) {
+          if (k === key) btn.classList.add(`is-active`);
+          else btn.classList.remove(`is-active`);
+        }
+      });
+
+      const badgeEl = document.getElementById(`ratio-badge`);
+      const formulaEl = document.getElementById(`ratio-formula-text`);
+      const ruleEl = document.getElementById(`ratio-rule-chip`);
+      const expEl = document.getElementById(`ratio-explanation`);
+      const legNum = document.getElementById(`legend-num`);
+      const legDen = document.getElementById(`legend-den`);
+
+      if (badgeEl) badgeEl.textContent = data.badge;
+      if (formulaEl) formulaEl.textContent = data.formula;
+      if (ruleEl) ruleEl.textContent = data.rule;
+      if (expEl) expEl.textContent = data.explanation;
+      if (legNum) legNum.textContent = data.numLabel;
+      if (legDen) legDen.textContent = data.denLabel;
+
+      const sides = [`karn`, `adhar`, `lamb`];
+      sides.forEach(function (s) {
+        const line = document.getElementById(`svg-side-` + s);
+        if (!line) return;
+        if (s === data.numSide) {
+          line.setAttribute(`stroke`, `var(--data-1)`);
+          line.setAttribute(`stroke-width`, `7`);
+        } else if (s === data.denSide) {
+          line.setAttribute(`stroke`, `var(--data-2)`);
+          line.setAttribute(`stroke-width`, `7`);
+        } else {
+          line.setAttribute(`stroke`, `var(--data-context)`);
+          line.setAttribute(`stroke-width`, `4`);
+        }
+      });
+    }
+
+    // --- 2. Angle & Opening Lab ---
+    function setAnglePreset(deg) {
+      const slider = document.getElementById(`angle-slider`);
+      if (slider) slider.value = deg;
+      updateAngleLab(deg);
+    }
+
+    function updateAngleLab(val) {
+      const deg = parseFloat(val);
+      if (isNaN(deg)) return;
+      const rad = (deg * Math.PI) / 180;
+
+      // Keep Karn fixed at 12 units for direct intuition with sec A = 12/5
+      const karn = 12;
+      const adhar = karn * Math.cos(rad);
+      const lamb = karn * Math.sin(rad);
+      const secVal = karn / adhar;
+
+      const angleDisplay = document.getElementById(`angle-display`);
+      const karnVal = document.getElementById(`bar-karn-val`);
+      const adharVal = document.getElementById(`bar-adhar-val`);
+      const lambVal = document.getElementById(`bar-lamb-val`);
+      const adharFill = document.getElementById(`bar-adhar-fill`);
+      const lambFill = document.getElementById(`bar-lamb-fill`);
+      const secEl = document.getElementById(`angle-sec-val`);
+      const secCap = document.getElementById(`angle-sec-caption`);
+
+      if (angleDisplay) angleDisplay.textContent = deg.toFixed(2) + `°`;
+      if (karnVal) karnVal.textContent = karn.toFixed(2) + ` इकाई`;
+      if (adharVal) adharVal.textContent = adhar.toFixed(2) + ` इकाई`;
+      if (lambVal) lambVal.textContent = lamb.toFixed(2) + ` इकाई`;
+
+      if (adharFill) adharFill.style.width = ((adhar / karn) * 100).toFixed(1) + `%`;
+      if (lambFill) lambFill.style.width = ((lamb / karn) * 100).toFixed(1) + `%`;
+
+      if (secEl) secEl.textContent = secVal.toFixed(2);
+      if (secCap) secCap.textContent = `कर्ण, आधार से ` + secVal.toFixed(2) + ` गुना बड़ा है`;
+
+      // Update SVG triangle inside viewBox 360x300
+      const ax = 50;
+      const ay = 250;
+      const scale = 19; // 12 * 19 = 228px hypotenuse
+      const cx = ax + adhar * scale;
+      const cy = ay;
+      const bx = cx;
+      const by = ay - lamb * scale;
+
+      const poly = document.getElementById(`lab-poly`);
+      const lAdhar = document.getElementById(`lab-adhar`);
+      const lLamb = document.getElementById(`lab-lamb`);
+      const lKarn = document.getElementById(`lab-karn`);
+      const rMark = document.getElementById(`lab-right-mark`);
+      const arc = document.getElementById(`lab-arc`);
+      const angleLbl = document.getElementById(`lab-angle-label`);
+      const lbl90 = document.getElementById(`lab-90-label`);
+
+      if (poly) poly.setAttribute(`points`, `${ax},${ay} ${cx.toFixed(1)},${cy} ${bx.toFixed(1)},${by.toFixed(1)}`);
+      if (lAdhar) {
+        lAdhar.setAttribute(`x1`, ax);
+        lAdhar.setAttribute(`y1`, ay);
+        lAdhar.setAttribute(`x2`, cx.toFixed(1));
+        lAdhar.setAttribute(`y2`, cy);
+      }
+      if (lLamb) {
+        lLamb.setAttribute(`x1`, cx.toFixed(1));
+        lLamb.setAttribute(`y1`, cy);
+        lLamb.setAttribute(`x2`, bx.toFixed(1));
+        lLamb.setAttribute(`y2`, by.toFixed(1));
+      }
+      if (lKarn) {
+        lKarn.setAttribute(`x1`, ax);
+        lKarn.setAttribute(`y1`, ay);
+        lKarn.setAttribute(`x2`, bx.toFixed(1));
+        lKarn.setAttribute(`y2`, by.toFixed(1));
+      }
+      if (rMark) {
+        const markSize = Math.min(18, Math.max(8, adhar * scale * 0.3));
+        rMark.setAttribute(`x`, (cx - markSize).toFixed(1));
+        rMark.setAttribute(`y`, (cy - markSize).toFixed(1));
+        rMark.setAttribute(`width`, markSize.toFixed(1));
+        rMark.setAttribute(`height`, markSize.toFixed(1));
+      }
+      if (arc) {
+        const rArc = Math.min(36, Math.max(14, adhar * scale * 0.45));
+        const arcEndX = ax + rArc * Math.cos(rad);
+        const arcEndY = ay - rArc * Math.sin(rad);
+        arc.setAttribute(`d`, `M ${ax} ${ay} L ${(ax + rArc).toFixed(1)} ${ay} A ${rArc.toFixed(1)} ${rArc.toFixed(1)} 0 0 0 ${arcEndX.toFixed(1)} ${arcEndY.toFixed(1)} Z`);
+      }
+      if (angleLbl) {
+        angleLbl.textContent = `A = ` + deg.toFixed(1) + `°`;
+        angleLbl.setAttribute(`x`, (ax + 40).toFixed(1));
+        angleLbl.setAttribute(`y`, (ay - 14).toFixed(1));
+      }
+      if (lbl90) {
+        lbl90.setAttribute(`x`, (cx - 32).toFixed(1));
+        lbl90.setAttribute(`y`, (cy - 24).toFixed(1));
+      }
+    }
+
+    // --- 3. Fraction & Geometry Tester (Dual Input Sync + Proof SVG) ---
+    function clampInt(val, min, max) {
+      const n = parseInt(val, 10);
+      if (isNaN(n)) return min;
+      return Math.max(min, Math.min(max, n));
+    }
+
+    function syncKarnFromSlider(val) {
+      const numEl = document.getElementById(`num-karn-input`);
+      if (numEl) numEl.value = val;
+      updateFractionTester();
+    }
+    function syncKarnFromNumber(val) {
+      const clamped = clampInt(val, 1, 25);
+      const slEl = document.getElementById(`slider-karn`);
+      if (slEl) slEl.value = clamped;
+      updateFractionTester();
+    }
+    function syncAdharFromSlider(val) {
+      const numEl = document.getElementById(`num-adhar-input`);
+      if (numEl) numEl.value = val;
+      updateFractionTester();
+    }
+    function syncAdharFromNumber(val) {
+      const clamped = clampInt(val, 1, 25);
+      const slEl = document.getElementById(`slider-adhar`);
+      if (slEl) slEl.value = clamped;
+      updateFractionTester();
+    }
+
+    function loadFractionPreset(karn, adhar) {
+      const nk = document.getElementById(`num-karn-input`);
+      const sk = document.getElementById(`slider-karn`);
+      const na = document.getElementById(`num-adhar-input`);
+      const sa = document.getElementById(`slider-adhar`);
+      if (nk) nk.value = karn;
+      if (sk) sk.value = karn;
+      if (na) na.value = adhar;
+      if (sa) sa.value = adhar;
+      updateFractionTester();
+    }
+
+    function updateFractionTester() {
+      const nk = document.getElementById(`num-karn-input`);
+      const na = document.getElementById(`num-adhar-input`);
+      const karn = clampInt(nk ? nk.value : 12, 1, 25);
+      const adhar = clampInt(na ? na.value : 5, 1, 25);
+      const secVal = karn / adhar;
+      const isPossible = karn >= adhar;
+
+      const tagEl = document.getElementById(`tester-verdict-tag`);
+      const readEl = document.getElementById(`tester-ratio-readout`);
+      const reasonEl = document.getElementById(`tester-verdict-reason`);
+
+      if (readEl) {
+        readEl.textContent = `sec A = ${karn} / ${adhar} = ${secVal.toFixed(2)}`;
+      }
+
+      if (tagEl && reasonEl) {
+        if (isPossible) {
+          tagEl.className = `tag tag--true`;
+          tagEl.textContent = `सत्य — संभव है`;
+          if (karn === adhar) {
+            reasonEl.textContent = `यहाँ कर्ण (${karn}) और आधार (${adhar}) बराबर हैं (sec A = 1)। यह 0° की सीमा स्थिति है और संभव है।`;
+          } else {
+            const lamb = Math.sqrt(karn * karn - adhar * adhar);
+            reasonEl.textContent = `यहाँ कर्ण (${karn}) आधार (${adhar}) से बड़ा है। पाइथागोरस प्रमेय से लंब = ${lamb.toFixed(2)} मिलता है, जिससे समकोण त्रिभुज आसानी से बन जाता है।`;
+          }
+        } else {
+          tagEl.className = `tag tag--false`;
+          tagEl.textContent = `असत्य — असंभव है`;
+          reasonEl.textContent = `यहाँ कर्ण (${karn}) को आधार (${adhar}) से छोटा बना दिया गया है। किसी भी समकोण त्रिभुज में आधार कभी भी कर्ण से बड़ा नहीं हो सकता — देखिए चित्र में कर्ण लंब रेखा तक पहुँच ही नहीं पा रहा!`;
+        }
+      }
+
+      // Update Number Line Marker (0..4 mapped to x=20..400)
+      const nlMarker = document.getElementById(`nl-marker`);
+      if (nlMarker) {
+        const clampedXVal = Math.min(4, Math.max(0, secVal));
+        const px = 20 + clampedXVal * 95;
+        nlMarker.setAttribute(`transform`, `translate(${px.toFixed(1)}, 26)`);
+      }
+
+      // Update Geometric Proof SVG
+      const maxDim = Math.max(karn, adhar, 10);
+      const scale = Math.min(18, 195 / maxDim);
+      const ax = 55;
+      const ay = 225;
+      const adharPx = adhar * scale;
+      const karnPx = karn * scale;
+      const cx = ax + adharPx;
+
+      const tAdhar = document.getElementById(`tester-adhar`);
+      const tLamb = document.getElementById(`tester-lamb`);
+      const tKarn = document.getElementById(`tester-karn`);
+      const tGuide = document.getElementById(`tester-guide`);
+      const tFailArc = document.getElementById(`tester-fail-arc`);
+      const tEndDot = document.getElementById(`tester-end-dot`);
+      const tCap = document.getElementById(`tester-svg-caption`);
+
+      if (tAdhar) {
+        tAdhar.setAttribute(`x1`, ax);
+        tAdhar.setAttribute(`y1`, ay);
+        tAdhar.setAttribute(`x2`, cx.toFixed(1));
+        tAdhar.setAttribute(`y2`, ay);
+      }
+      if (tEndDot) {
+        tEndDot.setAttribute(`cx`, cx.toFixed(1));
+        tEndDot.setAttribute(`cy`, ay);
+      }
+      if (tGuide) {
+        tGuide.setAttribute(`x1`, cx.toFixed(1));
+        tGuide.setAttribute(`x2`, cx.toFixed(1));
+      }
+
+      if (isPossible) {
+        const lamb = Math.sqrt(karn * karn - adhar * adhar);
+        const lambPx = Math.max(0, lamb * scale);
+        const by = Math.max(25, ay - lambPx);
+        if (tLamb) {
+          tLamb.setAttribute(`x1`, cx.toFixed(1));
+          tLamb.setAttribute(`y1`, ay);
+          tLamb.setAttribute(`x2`, cx.toFixed(1));
+          tLamb.setAttribute(`y2`, by.toFixed(1));
+          tLamb.setAttribute(`stroke-opacity`, `1`);
+        }
+        if (tKarn) {
+          tKarn.setAttribute(`x1`, ax);
+          tKarn.setAttribute(`y1`, ay);
+          tKarn.setAttribute(`x2`, cx.toFixed(1));
+          tKarn.setAttribute(`y2`, by.toFixed(1));
+        }
+        if (tFailArc) tFailArc.setAttribute(`d`, ``);
+        if (tCap) tCap.textContent = `कर्ण (${karn}) ≥ आधार (${adhar}) — समकोण त्रिभुज बन गया`;
+      } else {
+        // Show Karn leaning at 40 degrees falling short of the vertical guide at cx
+        const rad = (38 * Math.PI) / 180;
+        const kx = ax + karnPx * Math.cos(rad);
+        const ky = ay - karnPx * Math.sin(rad);
+        if (tLamb) {
+          tLamb.setAttribute(`stroke-opacity`, `0`);
+        }
+        if (tKarn) {
+          tKarn.setAttribute(`x1`, ax);
+          tKarn.setAttribute(`y1`, ay);
+          tKarn.setAttribute(`x2`, kx.toFixed(1));
+          tKarn.setAttribute(`y2`, ky.toFixed(1));
+        }
+        if (tFailArc) {
+          const arcEndX = ax + karnPx;
+          const arcEndY = ay;
+          const arcStartX = ax + karnPx * Math.cos((65 * Math.PI) / 180);
+          const arcStartY = ay - karnPx * Math.sin((65 * Math.PI) / 180);
+          tFailArc.setAttribute(`d`, `M ${arcStartX.toFixed(1)} ${arcStartY.toFixed(1)} A ${karnPx.toFixed(1)} ${karnPx.toFixed(1)} 0 0 1 ${arcEndX.toFixed(1)} ${arcEndY}`);
+        }
+        if (tCap) tCap.textContent = `असफल: कर्ण (${karn}) छोटा पड़ गया, आधार (${adhar}) के सिरे तक नहीं पहुँचा!`;
+      }
+    }
+
+    // --- 4. Self-Check Quiz ---
+    const QUIZ_ANSWERS = [
+      {
+        correct: true,
+        reason: `सत्य! sec A = कर्ण / आधार = 12/5 में कर्ण (12) आधार (5) से बड़ा है और 12/5 = 2.4 ≥ 1 है।`
+      },
+      {
+        correct: false,
+        reason: `असत्य! 5/12 में कर्ण (5) को आधार (12) से छोटा दिखा दिया गया है, जो समकोण त्रिभुज में असंभव है।`
+      },
+      {
+        correct: true,
+        reason: `सत्य! sec A का न्यूनतम मान 1 हो सकता है (जब कर्ण और आधार बराबर हों, अर्थात कोण A = 0° हो)।`
+      },
+      {
+        correct: false,
+        reason: `असत्य! 0.75 (= 3/4) का मान 1 से कम है। चूँकि कर्ण ≥ आधार होता है, sec A कभी 1 से छोटा नहीं हो सकता।`
+      }
+    ];
+
+    const quizState = [null, null, null, null];
+
+    function answerQuiz(idx, choice) {
+      const q = QUIZ_ANSWERS[idx];
+      if (!q) return;
+      quizState[idx] = choice === q.correct;
+
+      const fb = document.getElementById(`q-fb-` + idx);
+      if (fb) {
+        fb.classList.add(`is-visible`);
+        const isRight = choice === q.correct;
+        fb.innerHTML = `<span class="tag ${isRight ? `tag--true` : `tag--false`}">${isRight ? `सही उत्तर` : `पुनः जाँचें`}</span> ` + q.reason;
+      }
+
+      const card = document.getElementById(`q-card-` + idx);
+      if (card) {
+        const btns = card.querySelectorAll(`button`);
+        btns.forEach(function (b, bIdx) {
+          const btnChoice = bIdx === 0;
+          if (btnChoice === choice) b.classList.add(`btn--active`);
+          else b.classList.remove(`btn--active`);
+        });
+      }
+
+      updateQuizScore();
+    }
+
+    function updateQuizScore() {
+      let solved = 0;
+      let right = 0;
+      quizState.forEach(function (s) {
+        if (s !== null) {
+          solved += 1;
+          if (s === true) right += 1;
+        }
+      });
+      const badge = document.getElementById(`quiz-score-badge`);
+      if (badge) {
+        badge.textContent = `स्कोर: ` + right + ` / ` + QUIZ_ANSWERS.length + ` सही (` + solved + ` हल किए गए)`;
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `पुष्टि के लिए फिर क्लिक करें`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `प्रयास रीसेट करें`;
+
+      for (let i = 0; i < QUIZ_ANSWERS.length; i++) {
+        quizState[i] = null;
+        const fb = document.getElementById(`q-fb-` + i);
+        if (fb) {
+          fb.classList.remove(`is-visible`);
+          fb.textContent = ``;
+        }
+        const card = document.getElementById(`q-card-` + i);
+        if (card) {
+          card.querySelectorAll(`button`).forEach(function (b) {
+            b.classList.remove(`btn--active`);
+          });
+        }
+      }
+      updateQuizScore();
+    }
+
+    // --- Scroll Reveal ---
+    function initReveals() {
+      const els = document.querySelectorAll(`.reveal-block`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach(function (el) { el.classList.add(`is-shown`); });
+        return;
+      }
+      const io = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-shown`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      els.forEach(function (el) { io.observe(el); });
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      selectRatio(`sec`);
+      updateAngleLab(65.38);
+      updateFractionTester();
+      initReveals();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>7 अंकों की संख्या 6875328 का वर्गमूल — भाग विधि की संवादात्मक कार्यशाला</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Bauhaus) */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --on-tertiary: #ffffff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #136f3a;
+      --on-positive: #ffffff;
+      --warning: #9a7300;
+      --focus: #0055ff;
+
+      /* Data series */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      /* Fonts (Devanagari listed first per non-Latin rules) */
+      --font-headline: 'Noto Sans Devanagari', 'Space Grotesk', sans-serif;
+      --font-body: 'Noto Sans Devanagari', 'Inter', sans-serif;
+      --font-label: 'Noto Sans Devanagari', 'Space Grotesk', sans-serif;
+      --font-mono: 'IBM Plex Mono', 'Noto Sans Devanagari', monospace;
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.5rem + 3.4vw, 4.25rem);
+      --headline-size: clamp(1.625rem, 1.25rem + 1.6vw, 2.375rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.875rem);
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --border-light: 1px solid var(--outline-variant);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      letter-spacing: 0;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .muted {
+      color: var(--on-surface-variant);
+    }
+
+    /* Masthead / Opening */
+    .masthead {
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .kicker--yellow {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+    .kicker--blue {
+      background-color: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 18ch;
+    }
+    .title mark {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-sm);
+      border: var(--border-medium);
+      box-decoration-break: clone;
+    }
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--on-surface);
+      max-width: 60ch;
+      margin: 0;
+    }
+
+    /* Key figures row */
+    .figure-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+      width: 100%;
+      margin-top: var(--space-md);
+    }
+    .stat-block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .stat-block--highlight {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .stat-block--blue {
+      background-color: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .stat-block--highlight .stat-label {
+      color: var(--on-primary-container);
+    }
+    .stat-block--blue .stat-label {
+      color: var(--on-tertiary);
+    }
+    .stat-value {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .stat-block--highlight .stat-caption {
+      color: var(--on-primary-container);
+    }
+    .stat-block--blue .stat-caption {
+      color: var(--on-tertiary);
+    }
+
+    /* Section architecture (Bauhaus single-accent openings) */
+    .section-block {
+      --section-accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--section-accent);
+      padding-top: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-lg);
+    }
+    .section-block--red { --section-accent: var(--secondary); }
+    .section-block--blue { --section-accent: var(--tertiary); }
+    .section-block--yellow { --section-accent: var(--primary-container); }
+    .section-block--ink { --section-accent: var(--primary); }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      max-width: 32ch;
+    }
+
+    /* Bauhaus container blocks */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+      width: 100%;
+    }
+    .block--paper {
+      background-color: var(--background);
+    }
+    .block--yellow {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .block--blue {
+      background-color: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    /* Asymmetric 2-column grids */
+    .asym-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      width: 100%;
+      align-items: start;
+    }
+    .asym-grid--reverse {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    }
+    .equal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      width: 100%;
+    }
+
+    /* Buttons (Bauhaus grounded offset buttons) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background-color: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .btn--primary {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn--blue {
+      background-color: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .btn--active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Inputs & labels */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: flex-end;
+    }
+    .bauhaus-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: none;
+      border-bottom: var(--border-thick);
+      border-top: 1px solid var(--outline-variant);
+      border-left: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      width: 100%;
+    }
+    .bauhaus-input:focus {
+      border-bottom-color: var(--tertiary);
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .bauhaus-range {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--tertiary);
+      cursor: pointer;
+    }
+
+    /* Geometry Explorer (Section 1) */
+    .geo-stage {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: center;
+      margin-top: var(--space-md);
+    }
+    .geo-canvas-box {
+      border: var(--border-medium);
+      background-color: var(--background);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 240px;
+    }
+    .geo-svg {
+      width: 100%;
+      height: 180px;
+      display: block;
+    }
+    .sign-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .sign-card {
+      border: var(--border-medium);
+      padding: var(--space-md);
+      background-color: var(--background);
+    }
+    .sign-card--accent {
+      background-color: var(--primary-container);
+    }
+
+    /* Number-Line Explorer (Section 2) */
+    .numline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+      gap: var(--space-sm);
+      width: 100%;
+    }
+    .num-cell {
+      min-height: 52px;
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: var(--body-size);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: var(--space-xs);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .num-cell:hover {
+      background-color: var(--surface-container-high);
+    }
+    .num-cell--perfect {
+      border-width: 3px;
+      background-color: var(--surface-container-high);
+    }
+    .num-cell--selected {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-shadow-sm);
+      transform: translate(-2px, -2px);
+    }
+    .num-cell-tag {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .num-cell--selected .num-cell-tag {
+      color: var(--on-primary-container);
+    }
+
+    /* Long Division Tableau */
+    .division-wrap {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background-color: var(--background);
+      padding: var(--space-lg);
+      overflow-x: auto;
+      width: 100%;
+    }
+    .division-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--border-thick);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .pair-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .pair-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      background-color: var(--surface-container-low);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: var(--body-size);
+    }
+    .pair-pill--active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .pair-pill--done {
+      background-color: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    /* Classic division layout */
+    .div-grid {
+      display: grid;
+      grid-template-columns: minmax(115px, auto) minmax(240px, 1fr);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+      line-height: 1.5;
+      width: 100%;
+      max-width: 600px;
+    }
+    .div-quotient-row {
+      grid-column: 2;
+      border-bottom: var(--border-thick);
+      padding: var(--space-xs) var(--space-sm);
+      font-weight: 700;
+      display: flex;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .q-digit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 32px;
+      border: 2px solid transparent;
+    }
+    .q-digit--active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .q-digit--done {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline-variant);
+    }
+    .div-left-col {
+      border-right: var(--border-thick);
+      padding: var(--space-xs) var(--space-md) var(--space-xs) var(--space-xs);
+      text-align: right;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .div-right-col {
+      padding: var(--space-xs) var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .div-row-active {
+      background-color: var(--surface-container);
+    }
+    .div-sub-line {
+      border-bottom: var(--border-medium);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+    .div-add-line {
+      border-bottom: 1px dashed var(--outline);
+      color: var(--on-surface-variant);
+      font-size: 0.9em;
+      padding-bottom: var(--space-xs);
+    }
+    .digit-badge {
+      display: inline-block;
+      padding: 0 var(--space-xs);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--outline);
+    }
+    .rem-badge {
+      display: inline-block;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--tertiary);
+      color: var(--on-tertiary);
+      font-weight: 700;
+    }
+
+    /* Step navigator & digit tester */
+    .step-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .step-tab {
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+    .step-tab--active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    .tester-box {
+      border-top: var(--border-thick);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .feedback-panel {
+      border: var(--border-medium);
+      padding: var(--space-md);
+      background-color: var(--background);
+    }
+    .feedback-panel--error {
+      border-left: 6px solid var(--error);
+    }
+    .feedback-panel--ok {
+      border-left: 6px solid var(--positive);
+      background-color: var(--primary-container);
+    }
+    .error-text {
+      color: var(--error);
+      font-weight: 700;
+    }
+    .ok-text {
+      color: var(--positive);
+      font-weight: 700;
+    }
+
+    /* Tables (Bauhaus) */
+    .bauhaus-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--body-size);
+    }
+    .bauhaus-table th {
+      background-color: var(--surface-container-high);
+      border-bottom: var(--border-thick);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+    .bauhaus-table td {
+      border-bottom: var(--border-light);
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: top;
+    }
+    .bauhaus-table td.num, .bauhaus-table th.num {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Quiz cards */
+    .quiz-item {
+      border: var(--border-thick);
+      background-color: var(--background);
+      padding: var(--space-lg);
+      box-shadow: var(--offset-shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-medium);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+    .quiz-opt:hover {
+      background-color: var(--surface-container-high);
+    }
+    .quiz-opt--correct {
+      background-color: var(--primary-container);
+      border-width: 3px;
+    }
+    .quiz-opt--wrong {
+      background-color: var(--surface-container-high);
+      border-left: 6px solid var(--error);
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 780px) {
+      .asym-grid, .asym-grid--reverse {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .block, .division-wrap {
+        padding: var(--space-md);
+      }
+      .div-grid {
+        grid-template-columns: minmax(84px, auto) minmax(190px, 1fr);
+        font-size: 0.95rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <span class="kicker">गणित कार्यशाला · भाग विधि द्वारा वर्गमूल</span>
+      <h1 class="title">7 अंकों की संख्या <span class="mono">6875328</span> का <mark>वर्गमूल</mark> कैसे निकालें?</h1>
+      <p class="lede">
+        जब संख्या बड़ी हो और पूर्ण वर्ग न हो, तब भी भाग विधि हर अंक को सटीकता से खोज लेती है।
+        <span class="mono">6875328</span> के दाईं ओर से जोड़े बनाकर चार चरणों में भागफल <span class="mono">2622</span> और शेषफल <span class="mono">444</span> प्राप्त होता है — जिसका अर्थ है कि <span class="mono">6875328</span> में से <span class="mono">444</span> घटाने पर यह ठीक <span class="mono">2622² = 6874884</span> बन जाती है।
+      </p>
+
+      <div class="figure-grid">
+        <div class="stat-block">
+          <span class="stat-label">लक्ष्य संख्या (7 अंक)</span>
+          <span class="stat-value">68,75,328</span>
+          <span class="stat-caption">इकाई से जोड़े: <span class="mono">6 | 87 | 53 | 28</span></span>
+        </div>
+        <div class="stat-block stat-block--highlight">
+          <span class="stat-label">पूर्णांक भागफल (वर्गमूल आधार)</span>
+          <span class="stat-value">2,622</span>
+          <span class="stat-caption">क्योंकि <span class="mono">2622 × 2622 = 68,74,884</span></span>
+        </div>
+        <div class="stat-block stat-block--blue">
+          <span class="stat-label">अंतिम शेषफल</span>
+          <span class="stat-value">444</span>
+          <span class="stat-caption"><span class="mono">6874884 + 444 = 6875328</span> (अपूर्ण वर्ग)</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: GEOMETRY & SIGNS -->
+    <section class="section-block section-block--blue" aria-labelledby="sec1-heading">
+      <div class="section-header">
+        <span class="kicker kicker--blue">भाग 1 · आधारभूत समझ</span>
+        <h2 id="sec1-heading" class="section-heading">वर्गमूल का अर्थ: भुजा की लंबाई, घन से अंतर और ± चिह्न</h2>
+      </div>
+
+      <div class="asym-grid">
+        <div>
+          <p class="prose">
+            किसी संख्या का <strong>वर्गमूल</strong> (जिसे करणी चिह्न <span class="mono">√</span> से लिखा जाता है) वह संख्या होती है जिसका स्वयं से दो बार गुणा करने पर मूल संख्या बनी हो। इसे ज्यामिति से समझना सबसे आसान है: <strong>वर्ग</strong> वह आकृति है जिसकी चारों भुजाएँ बराबर हों और प्रत्येक अंतः कोण <span class="mono">90°</span> हो।
+          </p>
+          <p class="prose">
+            यदि किसी वर्ग की भुजा <span class="mono">a</span> है, तो उसका क्षेत्रफल (या साइज) <span class="mono">भुजा × भुजा = a²</span> होता है — इसी कारण घात <span class="mono">2</span> को “वर्ग” कहते हैं। इसके विपरीत, <strong>घन</strong> (लूडो के पासे जैसा त्रि-आयामी आकार, जिसकी लंबाई, चौड़ाई और ऊँचाई बराबर हों) का साइज उसके आयतन <span class="mono">a³</span> से पता चलता है।
+          </p>
+          <p class="prose">
+            क्योंकि वर्ग (दो बार गुणा) और वर्गमूल (दो बार गुणा हुई संख्या को एक बार बाहर लेना) विपरीत क्रियाएँ हैं, इसलिए वर्ग से वर्गमूल कट जाता है: <span class="mono">√(a²) = √(a × a) = a</span>। ध्यान देने की बात यह है कि ऋणात्मक संख्या का दो बार गुणा भी धनात्मक होता है — जैसे <span class="mono">(-2) × (-2) = 4</span> और <span class="mono">2 × 2 = 4</span> — इसलिए गणित में <span class="mono">√4 = ±2</span> और <span class="mono">√9 = ±3</span> दोनों मान आते हैं, भले ही साधारण कैलकुलेटर केवल धनात्मक मान दिखाए।
+          </p>
+        </div>
+
+        <!-- Interactive Geometry & Sign Explorer -->
+        <div class="block">
+          <div class="field-group">
+            <label for="side-slider" class="field-label">भुजा की लंबाई (<span class="mono">a</span>) बदलकर वर्ग, घन और ± चिह्न देखें:</label>
+            <div class="input-row">
+              <div style="flex: 2; min-width: 150px;">
+                <input type="range" id="side-slider" class="bauhaus-range" min="1" max="10" step="1" value="4" oninput="syncSideFromSlider(this.value)">
+              </div>
+              <div style="flex: 1; min-width: 84px;">
+                <label for="side-number" class="field-label">मान (<span class="mono">1–10</span>)</label>
+                <input type="number" id="side-number" class="bauhaus-input" min="1" max="10" step="1" value="4" oninput="syncSideFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div class="geo-stage">
+            <div class="geo-canvas-box">
+              <span class="stat-label">द्वि-आयामी वर्ग (<span class="mono" id="sq-formula">4 × 4 = 16</span>)</span>
+              <svg id="square-svg" class="geo-svg" viewBox="0 0 200 180" aria-hidden="true"></svg>
+              <span class="stat-caption">चारों भुजाएँ बराबर, हर कोण <span class="mono">90°</span> · क्षेत्रफल = <strong class="mono" id="sq-area-text">16</strong></span>
+            </div>
+            <div class="geo-canvas-box">
+              <span class="stat-label">त्रि-आयामी घन (<span class="mono" id="cube-formula">4³ = 64</span>)</span>
+              <svg id="cube-svg" class="geo-svg" viewBox="0 0 200 180" aria-hidden="true"></svg>
+              <span class="stat-caption">लूडो के पासे जैसा आकार · आयतन = <strong class="mono" id="cube-vol-text">64</strong></span>
+            </div>
+          </div>
+
+          <div class="sign-cards">
+            <div class="sign-card sign-card--accent">
+              <div class="stat-label">पूर्ण वर्गमूल (<span class="mono" id="root-expr">√16</span>)</div>
+              <div class="mono" style="font-size: 1.35rem; font-weight: 700;" id="root-pm">±4 (+4 और -4)</div>
+              <div class="stat-caption" id="root-explain"><span class="mono">(+4)² = 16</span> और <span class="mono">(-4)² = 16</span></div>
+            </div>
+            <div class="sign-card">
+              <div class="stat-label">कैलकुलेटर बनाम नियम</div>
+              <div class="mono" style="font-size: 1.15rem; font-weight: 700;" id="calc-val">कैलकुलेटर मान: +4</div>
+              <div class="stat-caption">कैलकुलेटर प्रायः केवल धनात्मक (मुख्य) मूल दिखाता है।</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PERFECT VS IMPERFECT SQUARES -->
+    <section class="section-block section-block--red" aria-labelledby="sec2-heading">
+      <div class="section-header">
+        <span class="kicker">भाग 2 · पूर्ण बनाम अपूर्ण वर्ग</span>
+        <h2 id="sec2-heading" class="section-heading">4 और 9 के बीच की संख्याएँ: दशमलव वर्गमूल क्यों आता है?</h2>
+      </div>
+
+      <p class="prose">
+        <span class="mono">4</span> (<span class="mono">2²</span>), <span class="mono">9</span> (<span class="mono">3²</span>) और <span class="mono">16</span> (<span class="mono">4²</span>) जैसी संख्याएँ <strong>पूर्ण वर्ग संख्याएँ</strong> कहलाती हैं, क्योंकि इन क्षेत्रफल वाले वर्गों की भुजा एक पूरी-पूरी (पूर्ण) संख्या होती है। लेकिन <span class="mono">4</span> और <span class="mono">9</span> के बीच की संख्याओं — <span class="mono">5, 6, 7, 8</span> — का वर्गमूल <span class="mono">2</span> और <span class="mono">3</span> के बीच दशमलव में आता है। इन्हें <strong>अपूर्ण वर्ग</strong> कहा जाता है। ठीक यही स्थिति <span class="mono">6875328</span> के साथ भी है।
+      </p>
+
+      <div class="block block--paper">
+        <div class="field-group" style="margin-bottom: var(--space-md);">
+          <span class="field-label">1 से 20 में से किसी भी संख्या को चुनकर देखें कि वह पूर्ण वर्ग है या अपूर्ण वर्ग:</span>
+        </div>
+        <div id="numline-grid" class="numline-grid" role="group" aria-label="1 से 20 तक की संख्याएँ"></div>
+
+        <div id="numline-detail" class="asym-grid" style="margin-top: var(--space-lg); border-top: var(--border-thick); padding-top: var(--space-md);">
+          <div>
+            <span id="nl-badge" class="kicker">अपूर्ण वर्ग</span>
+            <h3 id="nl-title" class="mono" style="margin: var(--space-sm) 0; font-size: var(--headline-size);">√5 ≈ 2.2361</h3>
+            <p id="nl-desc" class="prose">
+              संख्या <span class="mono">5</span>, पूर्ण वर्ग <span class="mono">4 (2²)</span> और <span class="mono">9 (3²)</span> के बीच स्थित है। इसलिए <span class="mono">√5</span> का मान <span class="mono">2</span> और <span class="mono">3</span> के बीच दशमलव में होगा — कोई पूर्ण संख्या इसकी भुजा नहीं बन सकती।
+            </p>
+          </div>
+          <div class="stat-block stat-block--highlight">
+            <span class="stat-label">पूर्णांक सीमा (जिस पर भाग विधि काम करती है)</span>
+            <span id="nl-bounds" class="stat-value">2² &lt; 5 &lt; 3²</span>
+            <span id="nl-rem" class="stat-caption">निकटतम छोटा पूर्ण वर्ग: 4 · शेषफल = 1</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: STEP-BY-STEP LONG DIVISION OF 6875328 -->
+    <section class="section-block section-block--yellow" aria-labelledby="sec3-heading">
+      <div class="section-header">
+        <span class="kicker kicker--yellow">भाग 3 · मुख्य विधि</span>
+        <h2 id="sec3-heading" class="section-heading">6875328 का वर्गमूल: भाग विधि के 4 चरण, एक-एक अंक के साथ</h2>
+      </div>
+
+      <p class="prose">
+        भाग विधि में सामान्य पहाड़े की तरह नहीं, बल्कि वर्ग के नियम चलते हैं। हमेशा तीन बातें याद रखें: पहला, इकाई के अंक (दाईं ओर) से दो-दो के जोड़े बनाएँ; दूसरा, भाजक के स्थान पर जो नया अंक लिखेंगे वही भागफल में भी जाएगा और उसी अंक से पूरे नए भाजक में गुणा होगा; तीसरा, हर घटाने के बाद ऊपर से पूरा नया जोड़ा नीचे उतरेगा और पिछले रखे गए अंक को भाजक में जोड़कर अगला आधार तैयार किया जाएगा।
+      </p>
+
+      <div class="asym-grid asym-grid--reverse">
+        <!-- Left: Step controls & Interactive Digit Tester -->
+        <div class="block">
+          <div class="field-group">
+            <span class="field-label">चरण चुनें (<span class="mono" id="step-counter-label">चरण 0 / 5</span>):</span>
+            <div id="step-tabs" class="step-tabs"></div>
+          </div>
+
+          <div style="margin-top: var(--space-md);">
+            <h3 id="step-title" style="margin: 0 0 var(--space-sm) 0; font-size: var(--subhead-size);"></h3>
+            <p id="step-explain" class="prose"></p>
+          </div>
+
+          <div id="digit-tester" class="tester-box">
+            <span class="field-label" id="tester-prompt">इस चरण में कौन-सा अंक रखें? जाँच करके देखें:</span>
+            <div id="tester-buttons" class="btn-row"></div>
+            <div id="tester-feedback" class="feedback-panel"></div>
+          </div>
+
+          <div class="btn-row" style="margin-top: var(--space-lg); border-top: var(--border-light); padding-top: var(--space-md);">
+            <button type="button" id="btn-prev-step" class="btn" onclick="changeStep(-1)">← पिछला चरण</button>
+            <button type="button" id="btn-next-step" class="btn btn--primary" onclick="changeStep(1)">अगला चरण →</button>
+          </div>
+        </div>
+
+        <!-- Right: Live Long Division Tableau -->
+        <div class="division-wrap">
+          <div class="division-header-bar">
+            <span class="field-label">जोड़े (दाईं ओर से बाईं ओर):</span>
+            <div id="main-pair-strip" class="pair-strip"></div>
+          </div>
+
+          <div id="main-div-tableau" aria-live="polite"></div>
+
+          <div style="margin-top: var(--space-md); border-top: var(--border-medium); padding-top: var(--space-sm); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm);">
+            <span class="stat-label">अब तक का भागफल: <strong class="mono" id="main-q-so-far">—</strong></span>
+            <span class="stat-label">वर्तमान स्थिति: <strong class="mono" id="main-status-text">जोड़े तैयार</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: VERIFICATION & MEANING OF 444 -->
+    <section class="section-block section-block--blue" aria-labelledby="sec4-heading">
+      <div class="section-header">
+        <span class="kicker kicker--blue">भाग 4 · सत्यापन और निष्कर्ष</span>
+        <h2 id="sec4-heading" class="section-heading">शेषफल 444 का क्या अर्थ है? कैलकुलेटर से पक्की जाँच</h2>
+      </div>
+
+      <p class="prose">
+        चारों चरण पूरे होने पर हमारे पास भागफल <span class="mono">2622</span> और शेषफल <span class="mono">444</span> बचता है। इसका सीधा अर्थ है कि <span class="mono">2622</span> का दो बार गुणा (<span class="mono">2622²</span>) करने पर <span class="mono">6875328</span> से ठीक <span class="mono">444</span> कम संख्या मिलती है।
+      </p>
+
+      <div class="equal-grid">
+        <div class="block block--paper">
+          <span class="kicker">जाँच 1 · दो बार गुणा</span>
+          <h3 class="mono" style="margin: var(--space-sm) 0; font-size: var(--headline-size);">2622 × 2622 = 68,74,884</h3>
+          <p class="prose">
+            जब इस <span class="mono">6874884</span> में शेषफल <span class="mono">444</span> जोड़ा जाता है, तो ठीक हमारी मूल संख्या वापस आ जाती है:
+          </p>
+          <p class="mono" style="font-weight: 700; font-size: var(--subhead-size); margin: var(--space-sm) 0 0 0;">
+            68,74,884 + 444 = 68,75,328
+          </p>
+        </div>
+
+        <div class="block block--yellow">
+          <span class="kicker">जाँच 2 · यदि 444 न होता</span>
+          <h3 class="mono" style="margin: var(--space-sm) 0; font-size: var(--headline-size);">√68,74,884 = 2,622</h3>
+          <p class="prose">
+            यदि दी गई संख्या <span class="mono">6875328</span> में से <span class="mono">444</span> घटा दिया जाए (<span class="mono">6875328 − 444 = 6874884</span>), तो अंतिम घटाने पर शेषफल शून्य (<span class="mono">0</span>) आता और <span class="mono">6874884</span> का सटीक वर्गमूल <span class="mono">2622</span> होता।
+          </p>
+        </div>
+      </div>
+
+      <div class="block block--paper">
+        <h3 style="margin: 0 0 var(--space-md) 0; font-size: var(--subhead-size);">6875328 के चारों चरणों का सारांश</h3>
+        <div style="overflow-x: auto;">
+          <table class="bauhaus-table">
+            <thead>
+              <tr>
+                <th>चरण</th>
+                <th>उतारा गया जोड़ा</th>
+                <th class="num">भाज्य</th>
+                <th class="num">बना भाजक × अंक</th>
+                <th class="num">घटाया गया मान</th>
+                <th class="num">नया शेष</th>
+                <th class="num">अगला जोड़कर भाजक आधार</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>चरण 1</strong></td>
+                <td class="mono">6</td>
+                <td class="num">6</td>
+                <td class="num">2 × 2</td>
+                <td class="num">4</td>
+                <td class="num">2</td>
+                <td class="num">2 + 2 = 4</td>
+              </tr>
+              <tr>
+                <td><strong>चरण 2</strong></td>
+                <td class="mono">87</td>
+                <td class="num">287</td>
+                <td class="num">46 × 6</td>
+                <td class="num">276</td>
+                <td class="num">11</td>
+                <td class="num">46 + 6 = 52</td>
+              </tr>
+              <tr>
+                <td><strong>चरण 3</strong></td>
+                <td class="mono">53</td>
+                <td class="num">1153</td>
+                <td class="num">522 × 2</td>
+                <td class="num">1044</td>
+                <td class="num">109</td>
+                <td class="num">522 + 2 = 524</td>
+              </tr>
+              <tr>
+                <td><strong>चरण 4</strong></td>
+                <td class="mono">28</td>
+                <td class="num">10928</td>
+                <td class="num">5242 × 2</td>
+                <td class="num">10484</td>
+                <td class="num"><strong>444</strong></td>
+                <td class="num">अंतिम जोड़ा (समाप्त)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: INTERACTIVE SOLVER & QUIZ -->
+    <section class="section-block section-block--red" aria-labelledby="sec5-heading">
+      <div class="section-header">
+        <span class="kicker">भाग 5 · अभ्यास प्रयोगशाला</span>
+        <h2 id="sec5-heading" class="section-heading">किसी भी संख्या की भाग विधि स्वयं निकालें और अपनी समझ परखें</h2>
+      </div>
+
+      <div class="asym-grid">
+        <!-- Custom Long Division Solver -->
+        <div class="block">
+          <div class="field-group">
+            <label for="custom-num-input" class="field-label">कोई भी धनात्मक पूर्णांक लिखें (1 से 10 अंक):</label>
+            <div class="input-row">
+              <div style="flex: 2; min-width: 180px;">
+                <input type="text" inputmode="numeric" id="custom-num-input" class="bauhaus-input" value="6875328" maxlength="10" oninput="solveCustomFromInput(this.value)">
+              </div>
+              <button type="button" class="btn btn--primary" onclick="solveCustomNumber()">भाग विधि दिखाएँ</button>
+            </div>
+            <div id="custom-error" class="error-text" style="min-height: 1.25rem;" aria-live="polite"></div>
+          </div>
+
+          <div class="field-group" style="margin-top: var(--space-sm);">
+            <span class="field-label">त्वरित उदाहरण चुनें:</span>
+            <div class="btn-row">
+              <button type="button" class="btn" onclick="loadPreset('6875328')">6875328</button>
+              <button type="button" class="btn" onclick="loadPreset('6874884')">6874884</button>
+              <button type="button" class="btn" onclick="loadPreset('1024')">1024</button>
+              <button type="button" class="btn" onclick="loadPreset('54756')">54756</button>
+              <button type="button" class="btn" onclick="loadPreset('500')">500</button>
+            </div>
+          </div>
+
+          <div id="custom-summary" class="sign-cards" style="margin-top: var(--space-md);"></div>
+        </div>
+
+        <!-- Custom Tableau Output -->
+        <div class="division-wrap">
+          <div class="division-header-bar">
+            <span class="field-label">गणना के जोड़े:</span>
+            <div id="custom-pair-strip" class="pair-strip"></div>
+          </div>
+          <div id="custom-div-tableau"></div>
+        </div>
+      </div>
+
+      <!-- 3-Question Check -->
+      <div style="width: 100%; margin-top: var(--space-md);">
+        <h3 style="margin: 0 0 var(--space-md) 0; font-size: var(--subhead-size);">त्वरित जाँच: क्या आपने विधि के मुख्य नियम पकड़ लिए?</h3>
+        <div id="quiz-container" class="equal-grid"></div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      स्रोत: यूट्यूब चैनल “slevelcc” के वीडियो “7 अंकों की संख्या 6875328 का वर्गमूल! भाग विधि का सबसे आसान तरीका” के प्रतिलेख (Transcript) पर आधारित शैक्षिक सामग्री।
+    </footer>
+  </main>
+
+  <script>
+    /* ==========================================================
+       SECTION 1: GEOMETRY & SIGN EXPLORER
+       ========================================================== */
+    function syncSideFromSlider(val) {
+      const numEl = document.getElementById('side-number');
+      if (numEl) numEl.value = val;
+      renderGeometry(Number(val));
+    }
+
+    function syncSideFromNumber(val) {
+      let n = parseInt(val, 10);
+      if (isNaN(n)) return;
+      if (n < 1) n = 1;
+      if (n > 10) n = 10;
+      const sliderEl = document.getElementById('side-slider');
+      if (sliderEl) sliderEl.value = String(n);
+      renderGeometry(n);
+    }
+
+    function renderGeometry(a) {
+      const area = a * a;
+      const vol = a * a * a;
+
+      const sqFormula = document.getElementById('sq-formula');
+      const sqAreaText = document.getElementById('sq-area-text');
+      const cubeFormula = document.getElementById('cube-formula');
+      const cubeVolText = document.getElementById('cube-vol-text');
+      const rootExpr = document.getElementById('root-expr');
+      const rootPm = document.getElementById('root-pm');
+      const rootExplain = document.getElementById('root-explain');
+      const calcVal = document.getElementById('calc-val');
+
+      if (sqFormula) sqFormula.textContent = `${a} × ${a} = ${area}`;
+      if (sqAreaText) sqAreaText.textContent = `${area}`;
+      if (cubeFormula) cubeFormula.textContent = `${a}³ = ${vol}`;
+      if (cubeVolText) cubeVolText.textContent = `${vol}`;
+      if (rootExpr) rootExpr.textContent = `√${area}`;
+      if (rootPm) rootPm.textContent = `±${a} (+${a} और -${a})`;
+      if (rootExplain) rootExplain.innerHTML = `<span class="mono">(+${a})² = ${area}</span> और <span class="mono">(-${a})² = ${area}</span>`;
+      if (calcVal) calcVal.textContent = `कैलकुलेटर मान: +${a}`;
+
+      // Draw Square SVG
+      const sqSvg = document.getElementById('square-svg');
+      if (sqSvg) {
+        const size = 124;
+        const startX = 38;
+        const startY = 20;
+        const cell = size / a;
+        let gridLines = ``;
+        for (let i = 0; i <= a; i++) {
+          const offset = i * cell;
+          gridLines += `<line x1="${startX + offset}" y1="${startY}" x2="${startX + offset}" y2="${startY + size}" stroke="var(--outline)" stroke-width="${i === 0 || i === a ? 3 : 1}" />`;
+          gridLines += `<line x1="${startX}" y1="${startY + offset}" x2="${startX + size}" y2="${startY + offset}" stroke="var(--outline)" stroke-width="${i === 0 || i === a ? 3 : 1}" />`;
+        }
+        // Right angle corner mark
+        const cornerSize = Math.min(14, cell * 0.7);
+        sqSvg.innerHTML = `
+          <rect x="${startX}" y="${startY}" width="${size}" height="${size}" fill="var(--primary-container)" />
+          ${gridLines}
+          <polyline points="${startX + cornerSize},${startY + size} ${startX + cornerSize},${startY + size - cornerSize} ${startX},${startY + size - cornerSize}" fill="none" stroke="var(--secondary)" stroke-width="2.5" />
+          <text x="${startX + size / 2}" y="${startY + size + 22}" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--on-surface)">भुजा = ${a}</text>
+          <text x="${startX - 10}" y="${startY + size / 2}" text-anchor="end" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--on-surface)">${a}</text>
+        `;
+      }
+
+      // Draw Isometric Cube SVG
+      const cubeSvg = document.getElementById('cube-svg');
+      if (cubeSvg) {
+        const s = 54 + a * 3.5; // gentle scale from 1..10
+        const cx = 94;
+        const cy = 96;
+        const dx = s * 0.75;
+        const dy = s * 0.42;
+        const h = s * 0.78;
+        const topPts = `${cx},${cy - h} ${cx + dx},${cy - h + dy} ${cx},${cy - h + 2 * dy} ${cx - dx},${cy - h + dy}`;
+        const leftPts = `${cx - dx},${cy - h + dy} ${cx},${cy - h + 2 * dy} ${cx},${cy + 2 * dy} ${cx - dx},${cy + dy}`;
+        const rightPts = `${cx},${cy - h + 2 * dy} ${cx + dx},${cy - h + dy} ${cx + dx},${cy + dy} ${cx},${cy + 2 * dy}`;
+        cubeSvg.innerHTML = `
+          <polygon points="${topPts}" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5" stroke-linejoin="round" />
+          <polygon points="${leftPts}" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2.5" stroke-linejoin="round" />
+          <polygon points="${rightPts}" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2.5" stroke-linejoin="round" />
+          <text x="${cx}" y="${cy + 2 * dy + 18}" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--on-surface)">${a} × ${a} × ${a} = ${vol}</text>
+        `;
+      }
+    }
+
+    /* ==========================================================
+       SECTION 2: PERFECT VS IMPERFECT NUMBER LINE (1..20)
+       ========================================================== */
+    let selectedNL = 5;
+
+    function selectNumberLine(n) {
+      selectedNL = n;
+      renderNumberLine();
+    }
+
+    function renderNumberLine() {
+      const grid = document.getElementById('numline-grid');
+      if (!grid) return;
+      let html = ``;
+      for (let i = 1; i <= 20; i++) {
+        const root = Math.sqrt(i);
+        const isPerfect = Number.isInteger(root);
+        const classes = [
+          `num-cell`,
+          isPerfect ? `num-cell--perfect` : ``,
+          i === selectedNL ? `num-cell--selected` : ``
+        ].filter(Boolean).join(` `);
+        html += `
+          <button type="button" class="${classes}" onclick="selectNumberLine(${i})">
+            <span>${i}</span>
+            <span class="num-cell-tag">${isPerfect ? `${root}²` : `अपूर्ण`}</span>
+          </button>
+        `;
+      }
+      grid.innerHTML = html;
+
+      const rootVal = Math.sqrt(selectedNL);
+      const isPerf = Number.isInteger(rootVal);
+      const floorRoot = Math.floor(rootVal);
+      const ceilRoot = isPerf ? floorRoot : floorRoot + 1;
+      const rem = selectedNL - floorRoot * floorRoot;
+
+      const nlBadge = document.getElementById('nl-badge');
+      const nlTitle = document.getElementById('nl-title');
+      const nlDesc = document.getElementById('nl-desc');
+      const nlBounds = document.getElementById('nl-bounds');
+      const nlRem = document.getElementById('nl-rem');
+
+      if (nlBadge) {
+        nlBadge.textContent = isPerf ? `पूर्ण वर्ग संख्या` : `अपूर्ण वर्ग संख्या`;
+        nlBadge.className = isPerf ? `kicker kicker--yellow` : `kicker`;
+      }
+      if (nlTitle) {
+        nlTitle.textContent = isPerf ? `√${selectedNL} = ±${floorRoot}` : `√${selectedNL} ≈ ${rootVal.toFixed(4)}`;
+      }
+      if (nlDesc) {
+        if (isPerf) {
+          nlDesc.innerHTML = `<span class="mono">${selectedNL}</span> एक <strong>पूर्ण वर्ग</strong> है। यदि आप <span class="mono">${selectedNL}</span> क्षेत्रफल का वर्ग बनाएँ, तो उसकी भुजा ठीक <span class="mono">${floorRoot}</span> (पूरी संख्या, बिना दशमलव के) होगी।`;
+        } else {
+          nlDesc.innerHTML = `<span class="mono">${selectedNL}</span> पूर्ण वर्ग <span class="mono">${floorRoot * floorRoot} (${floorRoot}²)</span> और <span class="mono">${ceilRoot * ceilRoot} (${ceilRoot}²)</span> के बीच है। इसलिए <span class="mono">√${selectedNL}</span> का मान <span class="mono">${floorRoot}</span> और <span class="mono">${ceilRoot}</span> के बीच दशमलव में आएगा।`;
+        }
+      }
+      if (nlBounds) {
+        nlBounds.textContent = isPerf
+          ? `${floorRoot}² = ${selectedNL}`
+          : `${floorRoot}² < ${selectedNL} < ${ceilRoot}²`;
+      }
+      if (nlRem) {
+        nlRem.textContent = isPerf
+          ? `सटीक पूर्ण वर्ग · शेषफल = 0`
+          : `निकटतम छोटा वर्ग: ${floorRoot * floorRoot} · शेषफल = ${rem}`;
+      }
+    }
+
+    /* ==========================================================
+       SECTION 3: STEP-BY-STEP WALKTHROUGH FOR 6875328
+       ========================================================== */
+    const walkthroughSteps = [
+      {
+        label: `चरण 0`,
+        title: `इकाई के अंक से दो-दो के जोड़े बनाना`,
+        explain: `सबसे पहले संख्या 6875328 को लिखकर दाईं ओर (इकाई के अंक) से दो-दो के जोड़े बनाते हैं: 28, 53, और 87। बाईं ओर अंतिम अंक 6 अकेला बचा रहता है, तो उसका एक ही अंक का जोड़ा मानते हैं। हर बार ऊपर से एक-एक जोड़ा नीचे उतरेगा।`,
+        activePairIndex: -1,
+        completedPairs: 0,
+        testDigits: [],
+        correctDigit: null,
+        feedbackMap: {}
+      },
+      {
+        label: `चरण 1`,
+        title: `पहले जोड़े ‘6’ के लिए भाजक चुनना`,
+        explain: `बाएँ से पहला भाग 6 है। हमें ऐसा अंक ढूँढना है जिसका उसी से गुणा करने पर 6 से बड़ा मान न आए। 1×1 = 1 छोटा है, 2×2 = 4 उपयुक्त है, पर 3×3 = 9 बड़ा हो जाता है। इसलिए 2 रखकर 6 में से 4 घटाते हैं (शेष 2), और 2 में 2 जोड़कर अगला आधार 4 बनाते हैं। फिर अगला जोड़ा 87 उतारते हैं।`,
+        activePairIndex: 0,
+        completedPairs: 1,
+        testDigits: [1, 2, 3],
+        correctDigit: 2,
+        feedbackMap: {
+          1: { ok: false, msg: `1 × 1 = 1 आता है। यह 6 से बहुत छोटा है, जबकि हम सबसे बड़ा उपयुक्त अंक चाहते हैं।` },
+          2: { ok: true, msg: `सही! 2 × 2 = 4 ≤ 6। घटाने पर 6 − 4 = 2 बचा और 2 + 2 = 4 जोड़कर तैयार हो गया।` },
+          3: { ok: false, msg: `3 × 3 = 9 आता है, जो 6 से बड़ा है! इसलिए 3 नहीं रख सकते।` }
+        }
+      },
+      {
+        label: `चरण 2`,
+        title: `नए भाज्य ‘287’ के लिए 4 के बगल में अंक चुनना`,
+        explain: `नया भाज्य 287 है और भाजक का आधार 4 है। 4 के बगल में एक ऐसा अंक रखना है कि बनी दो-अंकीय संख्या में उसी अंक से गुणा करने पर 287 से बड़ा न हो। ध्यान दें: 4×7 = 28 देखकर 7 रखने पर हासिल जुड़कर 329 हो जाता है! इसलिए एक कम करके 6 रखते हैं।`,
+        activePairIndex: 1,
+        completedPairs: 2,
+        testDigits: [3, 6, 7],
+        correctDigit: 6,
+        feedbackMap: {
+          3: { ok: false, msg: `43 × 3 = 129 आता है, जो 287 से काफी छोटा है। अभी और बड़ा अंक रखा जा सकता है।` },
+          6: { ok: true, msg: `बिल्कुल सही! 46 × 6 = 276 (6×6=36 की हासिल 3, और 6×4+3=27)। 287 − 276 = 11 बचा, और 46 + 6 = 52 बना।` },
+          7: { ok: false, msg: `47 × 7 = 329 (7×7=49 की हासिल 4 जुड़कर 28+4=32 बनती है)। 329 > 287, इसलिए 7 बड़ा हो गया!` }
+        }
+      },
+      {
+        label: `चरण 3`,
+        title: `नए भाज्य ‘1153’ के लिए 52 के बगल में अंक चुनना`,
+        explain: `जोड़ा 53 उतारने पर नया भाज्य 1153 बना, और बाईं ओर 46 + 6 = 52 तैयार है। अब 52 के आगे कौन-सा अंक रखें? 521×1 = 521 छोटा है, जबकि 3 रखने पर 5×3 = 15 (1569) हो जाएगा जो 1153 से बड़ा है। इसलिए 2 रखते हैं।`,
+        activePairIndex: 2,
+        completedPairs: 3,
+        testDigits: [1, 2, 3],
+        correctDigit: 2,
+        feedbackMap: {
+          1: { ok: false, msg: `521 × 1 = 521 होता है, जो 1153 से बहुत छोटा है।` },
+          2: { ok: true, msg: `सही! 522 × 2 = 1044 ≤ 1153। घटाने पर 1153 − 1044 = 109 बचा, और 522 + 2 = 524 तैयार हो गया।` },
+          3: { ok: false, msg: `523 × 3 = 1569 आता है, जो 1153 से बड़ा है। इसलिए 3 नहीं चल सकता।` }
+        }
+      },
+      {
+        label: `चरण 4`,
+        title: `अंतिम जोड़े ‘28’ के साथ ‘10928’ का समाधान`,
+        explain: `अंतिम जोड़ा 28 उतारने पर 10928 बना और भाजक आधार 524 है। यहाँ फिर से 2 रखने पर 5242 × 2 = 10484 मिलता है, क्योंकि 3 रखने पर 15729 हो जाएगा। घटाने पर 10928 − 10484 = 444 शेष बचता है।`,
+        activePairIndex: 3,
+        completedPairs: 4,
+        testDigits: [1, 2, 3],
+        correctDigit: 2,
+        feedbackMap: {
+          1: { ok: false, msg: `5241 × 1 = 5241, जो 10928 से बहुत छोटा है।` },
+          2: { ok: true, msg: `सही! 5242 × 2 = 10484। घटाने पर अंतिम शेषफल 444 और भागफल 2622 प्राप्त हुआ।` },
+          3: { ok: false, msg: `5243 × 3 = 15729, जो 10928 से बहुत बड़ा है।` }
+        }
+      },
+      {
+        label: `निष्कर्ष`,
+        title: `पूर्ण प्रक्रिया तैयार: भागफल 2622 और शेषफल 444`,
+        explain: `अब और कोई जोड़ा शेष नहीं है (यहाँ आगे जोड़ने की आवश्यकता नहीं)। हमारे पास भागफल 2622 और शेषफल 444 है। इसका अर्थ है कि 6875328 में से 444 कम करने पर वह ठीक 2622² = 6874884 बन जाती है।`,
+        activePairIndex: -1,
+        completedPairs: 4,
+        testDigits: [],
+        correctDigit: null,
+        feedbackMap: {}
+      }
+    ];
+
+    let currentStepIdx = 0;
+    let selectedTestDigit = null;
+
+    function computeLongDivisionSteps(numStr) {
+      const pairs = [];
+      let i = numStr.length;
+      while (i > 0) {
+        const start = Math.max(0, i - 2);
+        pairs.unshift(numStr.slice(start, i));
+        i = start;
+      }
+      const steps = [];
+      let prefix = 0;
+      let remainder = 0;
+      let quotient = ``;
+      for (let idx = 0; idx < pairs.length; idx++) {
+        const pairVal = Number(pairs[idx]);
+        const dividend = remainder * 100 + pairVal;
+        let chosen = 0;
+        for (let d = 9; d >= 0; d--) {
+          if ((prefix * 10 + d) * d <= dividend) {
+            chosen = d;
+            break;
+          }
+        }
+        const fullDivisor = prefix * 10 + chosen;
+        const product = fullDivisor * chosen;
+        const newRem = dividend - product;
+        const nextPrefix = fullDivisor + chosen;
+        quotient += String(chosen);
+        steps.push({
+          idx,
+          pair: pairs[idx],
+          dividend,
+          prefix,
+          digit: chosen,
+          fullDivisor,
+          product,
+          remainderAfter: newRem,
+          nextPrefix,
+          quotientSoFar: quotient
+        });
+        remainder = newRem;
+        prefix = nextPrefix;
+      }
+      return { pairs, steps, quotient, remainder };
+    }
+
+    const mainDivisionData = computeLongDivisionSteps(`6875328`);
+
+    function renderTableauHTML(data, visibleStepsCount, highlightStepIdx) {
+      const qDigits = data.pairs.map((_, idx) => {
+        if (idx >= visibleStepsCount) return `<span class="q-digit">_</span>`;
+        const d = data.steps[idx].digit;
+        const cls = idx === highlightStepIdx ? `q-digit q-digit--active` : `q-digit q-digit--done`;
+        return `<span class="${cls}">${d}</span>`;
+      }).join(``);
+
+      let rowsHtml = ``;
+      if (visibleStepsCount === 0) {
+        const spacedPairs = data.pairs.join(`  `);
+        rowsHtml = `
+          <div class="div-left-col"><span class="muted">?</span></div>
+          <div class="div-right-col div-row-active"><strong>${spacedPairs}</strong></div>
+        `;
+      } else {
+        for (let idx = 0; idx < visibleStepsCount; idx++) {
+          const st = data.steps[idx];
+          const isCurrent = idx === highlightStepIdx;
+          const isLast = idx === data.steps.length - 1;
+          const rowCls = isCurrent ? `div-row-active` : ``;
+
+          const leftDisplay = st.prefix === 0
+            ? `<span class="digit-badge">${st.digit}</span>`
+            : `${st.prefix}<span class="digit-badge">${st.digit}</span>`;
+
+          const addDisplay = (!isLast && (idx < visibleStepsCount - 1 || visibleStepsCount === data.steps.length))
+            ? `<div class="div-add-line">+${st.digit} → ${st.nextPrefix}</div>`
+            : (isLast ? `<div class="div-add-line muted">अंतिम जोड़ा</div>` : `<div class="div-add-line">+${st.digit} → ${st.nextPrefix}</div>`);
+
+          const dividendDisplay = idx === 0
+            ? data.pairs.map((p, pI) => pI === 0 ? `<strong>${p}</strong>` : `<span class="muted">${p}</span>`).join(` `)
+            : `<strong>${st.dividend}</strong>`;
+
+          const remDisplay = isLast && idx === visibleStepsCount - 1
+            ? `<span class="rem-badge">शेष = ${st.remainderAfter}</span>`
+            : `${st.remainderAfter}`;
+
+          rowsHtml += `
+            <div class="div-left-col ${rowCls}">
+              <div>${leftDisplay}</div>
+              ${addDisplay}
+            </div>
+            <div class="div-right-col ${rowCls}">
+              <div>${dividendDisplay}</div>
+              <div class="div-sub-line">− ${st.product}</div>
+              <div>${remDisplay}</div>
+            </div>
+          `;
+        }
+      }
+
+      return `
+        <div class="div-grid">
+          <div class="div-quotient-row">
+            <span class="muted" style="font-size: 0.78rem; margin-right: var(--space-xs);">भागफल:</span>
+            ${qDigits}
+          </div>
+          ${rowsHtml}
+        </div>
+      `;
+    }
+
+    function setStep(idx) {
+      currentStepIdx = Math.max(0, Math.min(walkthroughSteps.length - 1, idx));
+      const stepObj = walkthroughSteps[currentStepIdx];
+      selectedTestDigit = stepObj.correctDigit;
+      renderWalkthrough();
+    }
+
+    function changeStep(delta) {
+      setStep(currentStepIdx + delta);
+    }
+
+    function testStepDigit(d) {
+      selectedTestDigit = d;
+      renderWalkthrough();
+    }
+
+    function renderWalkthrough() {
+      const stepObj = walkthroughSteps[currentStepIdx];
+
+      // Tabs
+      const tabsEl = document.getElementById('step-tabs');
+      if (tabsEl) {
+        tabsEl.innerHTML = walkthroughSteps.map((s, idx) => `
+          <button type="button" class="step-tab ${idx === currentStepIdx ? `step-tab--active` : ``}" onclick="setStep(${idx})">${s.label}</button>
+        `).join(``);
+      }
+
+      const counterEl = document.getElementById('step-counter-label');
+      if (counterEl) counterEl.textContent = `चरण ${currentStepIdx} / ${walkthroughSteps.length - 1}`;
+
+      const titleEl = document.getElementById('step-title');
+      if (titleEl) titleEl.textContent = stepObj.title;
+
+      const explainEl = document.getElementById('step-explain');
+      if (explainEl) explainEl.textContent = stepObj.explain;
+
+      // Pair strip
+      const pairStrip = document.getElementById('main-pair-strip');
+      if (pairStrip) {
+        pairStrip.innerHTML = mainDivisionData.pairs.map((p, idx) => {
+          let cls = `pair-pill`;
+          if (idx === stepObj.activePairIndex) cls += ` pair-pill--active`;
+          else if (idx < stepObj.completedPairs) cls += ` pair-pill--done`;
+          return `<span class="${cls}">${p}</span>`;
+        }).join(``);
+      }
+
+      // Tableau
+      const tableauEl = document.getElementById('main-div-tableau');
+      if (tableauEl) {
+        const visibleCount = currentStepIdx === 0 ? 0 : Math.min(currentStepIdx, mainDivisionData.steps.length);
+        const activeRow = currentStepIdx >= 1 && currentStepIdx <= 4 ? currentStepIdx - 1 : -1;
+        tableauEl.innerHTML = renderTableauHTML(mainDivisionData, visibleCount, activeRow);
+      }
+
+      // Footer status
+      const qSoFarEl = document.getElementById('main-q-so-far');
+      const statusTextEl = document.getElementById('main-status-text');
+      if (qSoFarEl) {
+        if (currentStepIdx === 0) qSoFarEl.textContent = `अभी शुरू नहीं`;
+        else {
+          const sIdx = Math.min(currentStepIdx - 1, mainDivisionData.steps.length - 1);
+          qSoFarEl.textContent = mainDivisionData.steps[sIdx].quotientSoFar;
+        }
+      }
+      if (statusTextEl) {
+        if (currentStepIdx === 0) statusTextEl.textContent = `4 जोड़े बनाए गए`;
+        else if (currentStepIdx < 5) statusTextEl.textContent = `जोड़ा '${mainDivisionData.pairs[currentStepIdx - 1]}' हल हुआ`;
+        else statusTextEl.textContent = `अंतिम शेष = 444`;
+      }
+
+      // Digit tester
+      const testerBox = document.getElementById('digit-tester');
+      const testerBtns = document.getElementById('tester-buttons');
+      const testerFb = document.getElementById('tester-feedback');
+      if (testerBox && testerBtns && testerFb) {
+        if (stepObj.testDigits.length === 0) {
+          testerBox.style.display = `none`;
+        } else {
+          testerBox.style.display = `flex`;
+          testerBtns.innerHTML = stepObj.testDigits.map(d => `
+            <button type="button" class="btn ${selectedTestDigit === d ? `btn--active` : ``}" onclick="testStepDigit(${d})">अंक ${d} आज़माएँ</button>
+          `).join(``);
+          const fb = stepObj.feedbackMap[selectedTestDigit];
+          if (fb) {
+            testerFb.className = fb.ok ? `feedback-panel feedback-panel--ok` : `feedback-panel feedback-panel--error`;
+            testerFb.innerHTML = `<span class="${fb.ok ? `ok-text` : `error-text`}">${fb.ok ? `उपयुक्त अंक:` : `असफल:`}</span> ${fb.msg}`;
+          }
+        }
+      }
+
+      // Prev / Next state
+      const prevBtn = document.getElementById('btn-prev-step');
+      const nextBtn = document.getElementById('btn-next-step');
+      if (prevBtn) prevBtn.disabled = currentStepIdx === 0;
+      if (nextBtn) nextBtn.disabled = currentStepIdx === walkthroughSteps.length - 1;
+    }
+
+    /* ==========================================================
+       SECTION 5: CUSTOM LONG DIVISION SOLVER & QUIZ
+       ========================================================== */
+    function loadPreset(val) {
+      const inp = document.getElementById('custom-num-input');
+      if (inp) inp.value = val;
+      solveCustomNumber();
+    }
+
+    function solveCustomFromInput(val) {
+      solveCustomNumber();
+    }
+
+    function solveCustomNumber() {
+      const inp = document.getElementById('custom-num-input');
+      const errEl = document.getElementById('custom-error');
+      const summaryEl = document.getElementById('custom-summary');
+      const stripEl = document.getElementById('custom-pair-strip');
+      const tableauEl = document.getElementById('custom-div-tableau');
+      if (!inp || !errEl || !summaryEl || !stripEl || !tableauEl) return;
+
+      const raw = inp.value.replace(/[\s,]/g, ``);
+      if (!raw) {
+        errEl.textContent = `कृपया 1 से 10 अंकों की कोई धनात्मक संख्या दर्ज करें।`;
+        return;
+      }
+      if (!/^\d+$/.test(raw)) {
+        errEl.textContent = `केवल 0 से 9 तक के अंक लिखें (दशमलव या अक्षर नहीं)।`;
+        return;
+      }
+      const numVal = Number(raw);
+      if (numVal < 1) {
+        errEl.textContent = `संख्या 1 या उससे बड़ी होनी चाहिए।`;
+        return;
+      }
+      errEl.textContent = ``;
+
+      const cleanStr = String(numVal);
+      const data = computeLongDivisionSteps(cleanStr);
+      const qNum = Number(data.quotient);
+      const qSq = qNum * qNum;
+      const isPerf = data.remainder === 0;
+
+      stripEl.innerHTML = data.pairs.map(p => `<span class="pair-pill pair-pill--done">${p}</span>`).join(``);
+      tableauEl.innerHTML = renderTableauHTML(data, data.steps.length, data.steps.length - 1);
+
+      summaryEl.innerHTML = `
+        <div class="sign-card ${isPerf ? `sign-card--accent` : ``}">
+          <div class="stat-label">पूर्णांक भागफल</div>
+          <div class="mono" style="font-size: 1.5rem; font-weight: 700;">${qNum.toLocaleString('en-IN')}</div>
+          <div class="stat-caption">वास्तविक मान: <span class="mono">√${cleanStr} ${isPerf ? `= ${qNum}` : `≈ ${Math.sqrt(numVal).toFixed(4)}`}</span></div>
+        </div>
+        <div class="sign-card ${!isPerf ? `sign-card--accent` : ``}">
+          <div class="stat-label">शेषफल एवं सत्यापन</div>
+          <div class="mono" style="font-size: 1.5rem; font-weight: 700;">${data.remainder} ${isPerf ? `(पूर्ण वर्ग)` : `(अपूर्ण वर्ग)`}</div>
+          <div class="stat-caption"><span class="mono">${qNum}² (${qSq}) + ${data.remainder} = ${numVal}</span></div>
+        </div>
+      `;
+    }
+
+    /* Quick 3-question check grounded in source */
+    const quizData = [
+      {
+        q: `1. संख्या 6875328 में इकाई के अंक से जोड़े बनाने पर कितने जोड़े (समूह) बनते हैं?`,
+        options: [
+          `3 जोड़े (68 | 75 | 328)`,
+          `4 समूह (6 | 87 | 53 | 28)`,
+          `4 समूह (68 | 75 | 32 | 8)`
+        ],
+        correctIdx: 1,
+        explanation: `जोड़े हमेशा दाईं ओर (इकाई के अंक) से दो-दो करके बनाए जाते हैं: 28, 53, 87 और बाईं ओर बचा 6 अकेला रहता है।`
+      },
+      {
+        q: `2. दूसरे चरण में 287 को भाग देने के लिए 4 के बगल में 7 क्यों नहीं रखा जा सका?`,
+        options: [
+          `क्योंकि 47 × 7 = 329 आता है, जो 287 से बड़ा है`,
+          `क्योंकि 7 एक विषम संख्या है`,
+          `क्योंकि भाजक हमेशा 5 से छोटा होना चाहिए`
+        ],
+        correctIdx: 0,
+        explanation: `4×7 = 28 देखकर 7 लेने पर 7×7 = 49 की हासिल 4 जुड़ती है और 329 मिल जाता है, जो 287 से बड़ा है। इसलिए 6 रखकर 46 × 6 = 276 लिया गया।`
+      },
+      {
+        q: `3. यदि 6875328 में से अंतिम शेषफल 444 घटा दें, तो प्राप्त संख्या 6874884 का वर्गमूल क्या होगा?`,
+        options: [
+          `2623`,
+          `2622`,
+          `2620`
+        ],
+        correctIdx: 1,
+        explanation: `2622 × 2622 = 6874884 होता है। मूल संख्या में यही 444 अतिरिक्त था, जिसे घटाने पर शेषफल 0 और सटीक वर्गमूल 2622 मिलता है।`
+      }
+    ];
+
+    const quizAnswers = {};
+
+    function answerQuiz(qIdx, optIdx) {
+      quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+      container.innerHTML = quizData.map((item, qIdx) => {
+        const chosen = quizAnswers[qIdx];
+        const hasAnswered = chosen !== undefined;
+        const isRight = chosen === item.correctIdx;
+
+        const optsHtml = item.options.map((optText, oIdx) => {
+          let cls = `quiz-opt`;
+          if (hasAnswered && oIdx === item.correctIdx) cls += ` quiz-opt--correct`;
+          else if (hasAnswered && oIdx === chosen && !isRight) cls += ` quiz-opt--wrong`;
+          return `<button type="button" class="${cls}" onclick="answerQuiz(${qIdx}, ${oIdx})">${optText}</button>`;
+        }).join(``);
+
+        const fbHtml = hasAnswered
+          ? `<div class="feedback-panel ${isRight ? `feedback-panel--ok` : `feedback-panel--error`}">
+               <span class="${isRight ? `ok-text` : `error-text`}">${isRight ? `सही उत्तर!` : `पुनः प्रयास करें:`}</span> ${item.explanation}
+             </div>`
+          : ``;
+
+        return `
+          <div class="quiz-item">
+            <div style="font-weight: 700;">${item.q}</div>
+            <div class="quiz-options">${optsHtml}</div>
+            ${fbHtml}
+          </div>
+        `;
+      }).join(``);
+    }
+
+    /* Initialize all interactive modules on load */
+    document.addEventListener('DOMContentLoaded', function () {
+      renderGeometry(4);
+      renderNumberLine();
+      setStep(0);
+      solveCustomNumber();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>

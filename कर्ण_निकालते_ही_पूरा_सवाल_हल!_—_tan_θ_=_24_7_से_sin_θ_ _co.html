@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>कर्ण निकालते ही पूरा सवाल हल! — tan θ = 24/7 से sin θ + cos θ का चरणबद्ध पाठ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Bauhaus) */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --on-tertiary: #ffffff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans Devanagari', 'Space Grotesk', sans-serif;
+      --font-body: 'Noto Sans Devanagari', 'Inter', sans-serif;
+      --font-label: 'Noto Sans Devanagari', 'Space Grotesk', sans-serif;
+      --font-num: 'Space Grotesk', 'Noto Sans Devanagari', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Shared tokens */
+      --positive: #137333;
+      --positive-bg: #e3f2e8;
+      --warning: #9a7300;
+      --focus: #0055ff;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.35rem + 3.1vw, 3.65rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.2rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.03rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.78rem, 0.74rem + 0.14vw, 0.875rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .num {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      line-height: 1.3;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      margin-bottom: var(--space-md);
+      letter-spacing: 0;
+    }
+
+    .kicker--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+
+    .kicker--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    h1.hero-title {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.22;
+      margin-bottom: var(--space-md);
+      max-width: 24ch;
+    }
+
+    h1.hero-title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 var(--space-sm);
+      border: var(--border-medium);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      display: inline-block;
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: var(--space-sm);
+      max-width: 34ch;
+    }
+
+    .subhead {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      max-width: 64ch;
+      margin: 0 0 var(--space-xl);
+      line-height: 1.6;
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+
+    /* Bauhaus Blocks & Buttons */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+
+    .block--white {
+      background: var(--background);
+    }
+
+    .block--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .block--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-1px, -1px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn--primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn--primary:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn--active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Stacked mathematical fraction */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.2em;
+      line-height: 1.15;
+      font-weight: 700;
+    }
+
+    .frac .num-part {
+      padding: 0 0.25em 0.12em;
+      border-bottom: 2px solid currentColor;
+    }
+
+    .frac .den-part {
+      padding: 0.12em 0.25em 0;
+    }
+
+    .eq-inline {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.3em;
+      font-weight: 700;
+    }
+
+    /* Hero section */
+    .hero-band {
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--border-medium);
+      padding-bottom: var(--space-sm);
+    }
+
+    .hero-source-note {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .key-figures-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1.25fr;
+      gap: var(--space-lg);
+    }
+
+    .key-fig-card {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .key-fig-card--accent {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .key-fig-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .key-fig-card--accent .key-fig-label {
+      color: var(--on-primary-container);
+    }
+
+    .key-fig-value {
+      font-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.4rem);
+      font-weight: 800;
+      line-height: 1.2;
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .key-fig-caption {
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Section opening rule (One-accent per section) */
+    .section-open {
+      border-top: var(--space-sm) solid var(--section-accent, var(--tertiary));
+      padding-top: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .section--blue { --section-accent: var(--tertiary); }
+    .section--red { --section-accent: var(--secondary); }
+    .section--yellow { --section-accent: var(--primary-container); }
+    .section--black { --section-accent: var(--primary); }
+
+    /* Section 1: Walkthrough layout (Asymmetric 1.15 : 1) */
+    .walkthrough-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .stage-panel {
+      position: sticky;
+      top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .triangle-box {
+      background: var(--background);
+      border: var(--border-medium);
+      padding: var(--space-md);
+      min-height: 310px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .triangle-svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+    }
+
+    .legend-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--border-medium);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--outline);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .swatch--red { background: var(--data-1); }
+    .swatch--blue { background: var(--data-2); }
+    .swatch--black { background: var(--data-3); }
+    .swatch--yellow { background: var(--primary-container); }
+
+    .live-formula-bar {
+      background: var(--surface-container-high);
+      border: var(--border-medium);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .live-formula-tag {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .live-formula-content {
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .steps-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .step-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .step-cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .step-card {
+      text-align: left;
+      width: 100%;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .step-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    .step-card.is-active {
+      background: var(--primary-container);
+      box-shadow: var(--offset-shadow);
+      transform: translate(-2px, -2px);
+    }
+
+    .step-num-badge {
+      width: 34px;
+      height: 34px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-num);
+      font-weight: 700;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-card-title {
+      font-weight: 800;
+      font-size: 1.08rem;
+      margin-bottom: var(--space-xs);
+      line-height: 1.35;
+    }
+
+    .step-card-body {
+      font-size: 0.98rem;
+      color: var(--on-surface);
+      line-height: 1.6;
+    }
+
+    .step-math-callout {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--border-medium);
+      font-weight: 700;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Section 2: Pythagoras Visual Area + Table */
+    .pythagoras-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .area-bars-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .area-bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .area-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .area-track {
+      height: 28px;
+      background: var(--background);
+      border: var(--border-medium);
+      display: flex;
+      overflow: hidden;
+    }
+
+    .area-fill-red {
+      background: var(--data-1);
+      height: 100%;
+    }
+
+    .area-fill-blue {
+      background: var(--data-2);
+      height: 100%;
+    }
+
+    .area-fill-black {
+      background: var(--data-3);
+      height: 100%;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.98rem;
+    }
+
+    .data-table th {
+      text-align: left;
+      background: var(--surface-container-high);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-thick);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+
+    .data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: middle;
+    }
+
+    .data-table td.num-cell, .data-table th.num-cell {
+      text-align: right;
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+
+    .data-table tr.row-highlight td {
+      background: var(--primary-container);
+      font-weight: 800;
+      border-top: var(--border-medium);
+      border-bottom: var(--border-thick);
+    }
+
+    /* Section 3: Common Factor X Explorer */
+    .factor-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .control-label {
+      font-weight: 700;
+      font-size: var(--label-size);
+      display: block;
+    }
+
+    .slider-pair {
+      display: flex;
+      align-items: end;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .slider-wrap {
+      flex: 1 1 180px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--tertiary);
+      height: 36px;
+      cursor: pointer;
+    }
+
+    .num-input {
+      width: 84px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: none;
+      border-bottom: var(--border-thick);
+      background: var(--background);
+      font-family: var(--font-num);
+      font-weight: 700;
+      font-size: 1.15rem;
+      text-align: center;
+    }
+
+    .num-input:focus {
+      border-bottom-color: var(--tertiary);
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .ratio-proof-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .proof-mini-card {
+      border: var(--border-medium);
+      background: var(--background);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .proof-mini-card--accent {
+      background: var(--primary-container);
+      border: var(--border-thick);
+    }
+
+    .example-12-16-note {
+      border-left: 5px solid var(--outline);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+      font-size: 0.96rem;
+    }
+
+    /* Section 4: Practice Lab */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .inputs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .input-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 130px;
+    }
+
+    .lab-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      border-bottom: var(--border-thick);
+      background: var(--background);
+      font-family: var(--font-num);
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .error-msg {
+      color: var(--error);
+      font-weight: 700;
+      font-size: 0.9rem;
+      min-height: 1.4em;
+    }
+
+    .lab-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .lab-step-tile {
+      border: var(--border-medium);
+      background: var(--background);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .lab-step-tile--result {
+      background: var(--primary-container);
+      border: var(--border-thick);
+    }
+
+    /* Section 5: Quiz */
+    .quiz-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .quiz-card {
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-medium);
+      background: var(--background);
+      text-align: left;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      transform: translate(-1px, -1px);
+    }
+
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-bg);
+      border: var(--border-thick);
+      color: var(--positive);
+    }
+
+    .quiz-opt-btn.is-wrong {
+      background: var(--surface-container-high);
+      border: 2px solid var(--error);
+      color: var(--error);
+    }
+
+    .quiz-feedback {
+      font-weight: 600;
+      font-size: 0.96rem;
+      padding: var(--space-sm) var(--space-md);
+      border-left: 5px solid var(--outline);
+      background: var(--background);
+      display: none;
+    }
+
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+
+    .quiz-feedback.is-ok {
+      border-left-color: var(--positive);
+    }
+
+    .quiz-feedback.is-bad {
+      border-left-color: var(--error);
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 900px) {
+      .key-figures-grid,
+      .walkthrough-grid,
+      .pythagoras-grid,
+      .factor-grid,
+      .lab-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .stage-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+
+      .block, .key-fig-card, .quiz-card {
+        padding: var(--space-md);
+        box-shadow: var(--offset-shadow-sm);
+      }
+
+      .step-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO / OPENING -->
+    <header class="hero-band">
+      <div class="hero-meta-row">
+        <span class="kicker">त्रिकोणमिति कार्यशाला · समकोण त्रिभुज</span>
+        <span class="hero-source-note">आधार व्याख्यान: YouTube चैनल slevelcc</span>
+      </div>
+
+      <div>
+        <h1 class="hero-title">
+          कर्ण निकालते ही पूरा सवाल हल! यदि <mark class="num">tan θ = 24 / 7</mark> तो <span class="num">sin θ + cos θ</span> कितना होगा?
+        </h1>
+        <p class="lede">
+          परीक्षाओं में जब भी <strong>tan θ</strong> का मान दिया हो और <strong>sin θ + cos θ</strong> पूछा जाए, तो अलग-अलग सूत्रों में उलझने की ज़रूरत नहीं है। एक समकोण त्रिभुज बनाकर पाइथागोरस प्रमेय से केवल <strong>कर्ण</strong> निकालते ही तीनों भुजाएँ मिल जाती हैं — और पूरा सवाल चार आसान चरणों में हल हो जाता है।
+        </p>
+      </div>
+
+      <div class="key-figures-grid" aria-label="सवाल का मुख्य सारांश">
+        <div class="key-fig-card">
+          <span class="key-fig-label">दिया गया अनुपात</span>
+          <div class="key-fig-value">
+            tan θ = <span class="frac"><span class="num-part">24</span><span class="den-part">7</span></span>
+          </div>
+          <p class="key-fig-caption">लंब = 24 तथा आधार = 7 मान सकते हैं</p>
+        </div>
+
+        <div class="key-fig-card">
+          <span class="key-fig-label">पाइथागोरस से तीसरी भुजा</span>
+          <div class="key-fig-value">कर्ण = 25</div>
+          <p class="key-fig-caption"><span class="num">√(24² + 7²) = √(576 + 49) = √625</span></p>
+        </div>
+
+        <div class="key-fig-card key-fig-card--accent">
+          <span class="key-fig-label">अंतिम उत्तर</span>
+          <div class="key-fig-value">
+            sin θ + cos θ = <span class="frac"><span class="num-part">31</span><span class="den-part">25</span></span>
+          </div>
+          <p class="key-fig-caption"><span class="num">24/25 + 7/25 = (24 + 7)/25 = 31/25</span></p>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: 4-STEP INTERACTIVE WALKTHROUGH -->
+    <section class="section-open section--blue" aria-labelledby="sec1-title">
+      <div>
+        <span class="kicker kicker--blue">भाग 01 · चरणबद्ध समाधान</span>
+        <h2 id="sec1-title" class="section-title">चार चरण चुनें और त्रिभुज पर हर मान को सीधे बनते देखें</h2>
+        <p>
+          बाएँ समकोण त्रिभुज पर ध्यान रखें और दाएँ चरणों पर क्लिक करें। हर चरण बताता है कि कौन-सी भुजा कहाँ रखी गई है और कर्ण निकलते ही दोनों अनुपात कैसे बनते हैं।
+        </p>
+      </div>
+
+      <div class="walkthrough-grid">
+        <!-- Interactive Triangle Stage -->
+        <div class="block block--white stage-panel">
+          <div class="triangle-box">
+            <svg class="triangle-svg" viewBox="0 0 460 330" role="img" aria-label="समकोण त्रिभुज ABC जिसमें कोण A बराबर θ है, आधार 7, लंब 24 और कर्ण 25 दर्शाया गया है">
+              <!-- Angle theta highlight at vertex A (70, 265) -->
+              <path id="svg-theta-sector" d="M 70 265 L 132 265 A 62 62 0 0 0 118 228 Z" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"></path>
+              <text x="142" y="252" font-family="var(--font-num)" font-weight="700" font-size="19" fill="var(--on-surface)">θ</text>
+
+              <!-- Right angle box at vertex C (370, 265) -->
+              <rect x="346" y="241" width="24" height="24" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"></rect>
+              <text x="328" y="294" font-family="var(--font-num)" font-weight="700" font-size="14" fill="var(--on-surface-variant)">90° (C)</text>
+
+              <!-- Side: Base AC (7) -->
+              <line id="svg-side-base" x1="70" y1="265" x2="370" y2="265" stroke="var(--data-2)" stroke-width="7" stroke-linecap="square"></line>
+              <!-- Side: Perpendicular BC (24) -->
+              <line id="svg-side-perp" x1="370" y1="265" x2="370" y2="45" stroke="var(--data-1)" stroke-width="7" stroke-linecap="square"></line>
+              <!-- Side: Hypotenuse AB (25) -->
+              <line id="svg-side-hyp" x1="70" y1="265" x2="370" y2="45" stroke="var(--data-3)" stroke-width="6" stroke-dasharray="9 6" stroke-linecap="square"></line>
+
+              <!-- Vertices -->
+              <circle cx="70" cy="265" r="6" fill="var(--primary)"></circle>
+              <circle cx="370" cy="265" r="6" fill="var(--primary)"></circle>
+              <circle cx="370" cy="45" r="6" fill="var(--primary)"></circle>
+              <text x="48" y="286" font-family="var(--font-num)" font-weight="700" font-size="16" fill="var(--on-surface)">A</text>
+              <text x="380" y="42" font-family="var(--font-num)" font-weight="700" font-size="16" fill="var(--on-surface)">B</text>
+
+              <!-- Label: Base -->
+              <g id="svg-lbl-base" transform="translate(155, 282)">
+                <rect x="0" y="0" width="130" height="34" fill="var(--background)" stroke="var(--outline)" stroke-width="2.5"></rect>
+                <rect x="0" y="0" width="8" height="34" fill="var(--data-2)"></rect>
+                <text x="69" y="22" text-anchor="middle" font-family="var(--font-body)" font-weight="700" font-size="15" fill="var(--on-surface)">आधार = 7</text>
+              </g>
+
+              <!-- Label: Perpendicular -->
+              <g id="svg-lbl-perp" transform="translate(324, 136)">
+                <rect x="0" y="0" width="126" height="36" fill="var(--background)" stroke="var(--outline)" stroke-width="2.5"></rect>
+                <rect x="0" y="0" width="8" height="36" fill="var(--data-1)"></rect>
+                <text x="68" y="23" text-anchor="middle" font-family="var(--font-body)" font-weight="700" font-size="15" fill="var(--on-surface)">लंब = 24</text>
+              </g>
+
+              <!-- Label: Hypotenuse -->
+              <g id="svg-lbl-hyp" transform="translate(120, 108)">
+                <rect id="svg-hyp-bg" x="0" y="0" width="144" height="38" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2.5"></rect>
+                <rect x="0" y="0" width="8" height="38" fill="var(--data-3)"></rect>
+                <text id="svg-hyp-text" x="76" y="24" text-anchor="middle" font-family="var(--font-body)" font-weight="800" font-size="15" fill="var(--on-surface)">कर्ण = ?</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="live-formula-bar" aria-live="polite">
+            <span id="stage-step-tag" class="live-formula-tag">चरण 1 सक्रिय</span>
+            <div id="stage-step-formula" class="live-formula-content">
+              <span class="eq-inline">
+                tan θ =
+                <span class="frac"><span class="num-part">लंब</span><span class="den-part">आधार</span></span>
+                =
+                <span class="frac"><span class="num-part">24</span><span class="den-part">7</span></span>
+              </span>
+            </div>
+          </div>
+
+          <div class="legend-strip">
+            <span class="legend-item"><span class="swatch swatch--red" aria-hidden="true"></span> लंब (24)</span>
+            <span class="legend-item"><span class="swatch swatch--blue" aria-hidden="true"></span> आधार (7)</span>
+            <span class="legend-item"><span class="swatch swatch--black" aria-hidden="true"></span> कर्ण (25)</span>
+            <span class="legend-item"><span class="swatch swatch--yellow" aria-hidden="true"></span> कोण θ</span>
+          </div>
+        </div>
+
+        <!-- Step Cards -->
+        <div class="steps-column">
+          <div class="step-nav-bar">
+            <button type="button" class="btn" id="btn-prev-step" onclick="prevStep()">पिछला चरण</button>
+            <span class="num" id="step-counter-label" style="font-weight:700;">चरण 1 / 4</span>
+            <button type="button" class="btn btn--primary" id="btn-next-step" onclick="nextStep()">अगला चरण</button>
+          </div>
+
+          <div class="step-cards-list">
+            <button type="button" class="step-card is-active" id="step-card-1" onclick="selectStep(1)" aria-pressed="true">
+              <span class="step-num-badge">1</span>
+              <div>
+                <div class="step-card-title">tan θ से लंब और आधार की पहचान</div>
+                <div class="step-card-body">
+                  क्योंकि <strong>tan θ = लंब / आधार</strong> होता है और प्रश्न में <span class="num">24 / 7</span> दिया है, इसलिए हम एक समकोण त्रिभुज में <strong>लंब = 24</strong> और <strong>आधार = 7</strong> मान लेते हैं।
+                </div>
+                <div class="step-math-callout">
+                  लंब = <span class="num">24</span> · आधार = <span class="num">7</span>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="step-card" id="step-card-2" onclick="selectStep(2)" aria-pressed="false">
+              <span class="step-num-badge">2</span>
+              <div>
+                <div class="step-card-title">पाइथागोरस प्रमेय से कर्ण ज्ञात करना</div>
+                <div class="step-card-body">
+                  समकोण त्रिभुज में <span class="num">कर्ण² = लंब² + आधार²</span>। दोनों मान रखने पर <span class="num">24² + 7² = 576 + 49 = 625</span> मिलता है। वर्गमूल लेने पर <strong>कर्ण = 25</strong> आता है।
+                </div>
+                <div class="step-math-callout">
+                  कर्ण = <span class="num">√625 = 25</span>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="step-card" id="step-card-3" onclick="selectStep(3)" aria-pressed="false">
+              <span class="step-num-badge">3</span>
+              <div>
+                <div class="step-card-title">sin θ और cos θ के मान निकालना</div>
+                <div class="step-card-body">
+                  तीनों भुजाएँ मिल जाने के बाद उसी कोण <strong>θ</strong> के लिए अनुपात लिखें: <strong>sin θ = लंब / कर्ण</strong> और <strong>cos θ = आधार / कर्ण</strong>।
+                </div>
+                <div class="step-math-callout">
+                  <span class="eq-inline">
+                    sin θ = <span class="frac"><span class="num-part">24</span><span class="den-part">25</span></span>
+                    &nbsp;तथा&nbsp;
+                    cos θ = <span class="frac"><span class="num-part">7</span><span class="den-part">25</span></span>
+                  </span>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="step-card" id="step-card-4" onclick="selectStep(4)" aria-pressed="false">
+              <span class="step-num-badge">4</span>
+              <div>
+                <div class="step-card-title">मान रखकर जोड़ना (अंतिम उत्तर)</div>
+                <div class="step-card-body">
+                  दोनों भिन्नों का <strong>हर (25) समान</strong> है। हर को एक बार नीचे लिखकर दोनों अंशों (<span class="num">24</span> और <span class="num">7</span>) को सीधे जोड़ देते हैं।
+                </div>
+                <div class="step-math-callout">
+                  <span class="eq-inline">
+                    sin θ + cos θ =
+                    <span class="frac"><span class="num-part">24 + 7</span><span class="den-part">25</span></span>
+                    =
+                    <span class="frac"><span class="num-part">31</span><span class="den-part">25</span></span>
+                  </span>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PYTHAGORAS ARITHMETIC VISUAL -->
+    <section class="section-open section--red" aria-labelledby="sec2-title">
+      <div>
+        <span class="kicker">भाग 02 · पाइथागोरस की गणना</span>
+        <h2 id="sec2-title" class="section-title">576 और 49 का योग ठीक 625 यानी 25 के वर्ग के बराबर क्यों है?</h2>
+        <p>
+          व्याख्यान में <span class="num">24²</span> को <span class="num">24 × 24 = 576</span> और <span class="num">7²</span> को <span class="num">49</span> निकालकर जोड़ा गया। नीचे दोनों वर्गों के क्षेत्रफल का अनुपात देखें: <span class="num">576</span> का बड़ा लाल भाग और <span class="num">49</span> का छोटा नीला भाग मिलकर पूरा <span class="num">625</span> बनाते हैं।
+        </p>
+      </div>
+
+      <div class="pythagoras-grid">
+        <div class="block block--white">
+          <h3 class="subhead" style="margin-bottom: var(--space-md);">क्षेत्रफल तुलना (कुल 625 इकाई²)</h3>
+          <div class="area-bars-wrap">
+            <div class="area-bar-row">
+              <div class="area-bar-label">
+                <span>लंब का वर्ग (24 × 24)</span>
+                <span class="num">576 (92.2%)</span>
+              </div>
+              <div class="area-track" aria-hidden="true">
+                <div class="area-fill-red" style="width: 92.16%;"></div>
+              </div>
+            </div>
+
+            <div class="area-bar-row">
+              <div class="area-bar-label">
+                <span>आधार का वर्ग (7 × 7)</span>
+                <span class="num">49 (7.8%)</span>
+              </div>
+              <div class="area-track" aria-hidden="true">
+                <div class="area-fill-blue" style="width: 7.84%;"></div>
+              </div>
+            </div>
+
+            <div class="area-bar-row">
+              <div class="area-bar-label">
+                <span>दोनों का योग = कर्ण का वर्ग (25 × 25)</span>
+                <span class="num">576 + 49 = 625</span>
+              </div>
+              <div class="area-track" aria-hidden="true">
+                <div class="area-fill-red" style="width: 92.16%;"></div>
+                <div class="area-fill-blue" style="width: 7.84%;"></div>
+              </div>
+            </div>
+
+            <div class="area-bar-row">
+              <div class="area-bar-label">
+                <span>वर्गमूल लेने पर: कर्ण = √625</span>
+                <span class="num">25</span>
+              </div>
+              <div class="area-track" aria-hidden="true">
+                <div class="area-fill-black" style="width: 100%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="block">
+          <h3 class="subhead" style="margin-bottom: var(--space-md);">संपूर्ण गणना तालिका</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>राशि / चरण</th>
+                <th>प्रयुक्त संबंध</th>
+                <th class="num-cell">प्राप्त मान</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>लंब (Perpendicular)</td>
+                <td>tan θ के अंश से</td>
+                <td class="num-cell">24</td>
+              </tr>
+              <tr>
+                <td>आधार (Base)</td>
+                <td>tan θ के हर से</td>
+                <td class="num-cell">7</td>
+              </tr>
+              <tr>
+                <td>लंब² + आधार²</td>
+                <td>24² + 7² = 576 + 49</td>
+                <td class="num-cell">625</td>
+              </tr>
+              <tr>
+                <td>कर्ण (Hypotenuse)</td>
+                <td>√625</td>
+                <td class="num-cell">25</td>
+              </tr>
+              <tr>
+                <td>sin θ</td>
+                <td>लंब / कर्ण</td>
+                <td class="num-cell">24 / 25</td>
+              </tr>
+              <tr>
+                <td>cos θ</td>
+                <td>आधार / कर्ण</td>
+                <td class="num-cell">7 / 25</td>
+              </tr>
+              <tr class="row-highlight">
+                <td>sin θ + cos θ</td>
+                <td>(24 + 7) / 25</td>
+                <td class="num-cell">31 / 25</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: COMMON FACTOR X EXPLORER -->
+    <section class="section-open section--yellow" aria-labelledby="sec3-title">
+      <div>
+        <span class="kicker kicker--yellow">भाग 03 · अनुपात का नियम</span>
+        <h2 id="sec3-title" class="section-title">वास्तविक भुजाओं में कोई उभयनिष्ठ गुणनखंड x हो, तब भी उत्तर 31/25 ही क्यों रहता है?</h2>
+        <p>
+          व्याख्यान में एक ज़रूरी बात समझाई गई है: <strong>tan θ = 24/7</strong> एक <em>अनुपात</em> है। असली त्रिभुज में लंब <span class="num">24x</span> और आधार <span class="num">7x</span> रहे होंगे — जहाँ उभयनिष्ठ गुणनखंड <span class="num">x</span> कट गया होगा। नीचे <span class="num">x</span> का मान बदलकर देखें कि त्रिभुज बड़ा होने पर भी अंतिम उत्तर बिल्कुल नहीं बदलता।
+        </p>
+      </div>
+
+      <div class="factor-grid">
+        <div class="block block--white">
+          <div class="control-group">
+            <label for="slider-x" class="control-label">उभयनिष्ठ गुणनखंड <span class="num">x</span> चुनें (1 से 6):</label>
+            <div class="slider-pair">
+              <div class="slider-wrap">
+                <input type="range" id="slider-x" min="1" max="6" step="1" value="1" oninput="syncMultiplierFromSlider(this.value)">
+              </div>
+              <div>
+                <label for="input-x" class="control-label">मान</label>
+                <input type="number" id="input-x" class="num-input" min="1" max="20" step="1" value="1" oninput="syncMultiplierFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: var(--space-md);">
+            <span class="control-label" style="margin-bottom: var(--space-xs);">त्वरित उदाहरण:</span>
+            <div class="preset-row">
+              <button type="button" class="btn btn--primary" onclick="setMultiplier(1)">x = 1 (24 व 7)</button>
+              <button type="button" class="btn" onclick="setMultiplier(2)">x = 2 (48 व 14)</button>
+              <button type="button" class="btn" onclick="setMultiplier(3)">x = 3 (72 व 21)</button>
+              <button type="button" class="btn" onclick="setMultiplier(4)">x = 4 (96 व 28)</button>
+            </div>
+          </div>
+
+          <div class="example-12-16-note">
+            <strong>वीडियो का उदाहरण (12 और 16):</strong> जिस तरह किसी त्रिभुज में लंब <span class="num">12</span> और आधार <span class="num">16</span> हों, तो दोनों में उभयनिष्ठ गुणनखंड <span class="num">4</span> से भाग देकर अनुपात <span class="num">3/4</span> बनता है — ठीक वैसे ही <span class="num">24x</span> और <span class="num">7x</span> में <span class="num">x</span> कटकर <span class="num">24/7</span> बचता है।
+          </div>
+        </div>
+
+        <div class="block">
+          <h3 class="subhead" style="margin-bottom: var(--space-md);">
+            वर्तमान गुणक <span class="num" id="x-heading-badge">x = 1</span> पर वास्तविक बनाम सरलीकृत मान
+          </h3>
+
+          <div class="ratio-proof-cards">
+            <div class="proof-mini-card">
+              <span class="key-fig-label">त्रिभुज की वास्तविक भुजाएँ</span>
+              <div style="font-weight: 800; font-size: 1.15rem;">
+                लंब = <span class="num" id="x-perp-val">24</span><br>
+                आधार = <span class="num" id="x-base-val">7</span><br>
+                कर्ण = <span class="num" id="x-hyp-val">25</span>
+              </div>
+            </div>
+
+            <div class="proof-mini-card">
+              <span class="key-fig-label">sin θ (x ऊपर-नीचे कटता है)</span>
+              <div class="eq-inline" id="x-sin-expr" style="font-size: 1.05rem;">
+                <span class="frac"><span class="num-part">24</span><span class="den-part">25</span></span>
+                =
+                <span class="frac"><span class="num-part">24</span><span class="den-part">25</span></span>
+              </div>
+              <span class="key-fig-label" style="margin-top: var(--space-xs);">cos θ (x ऊपर-नीचे कटता है)</span>
+              <div class="eq-inline" id="x-cos-expr" style="font-size: 1.05rem;">
+                <span class="frac"><span class="num-part">7</span><span class="den-part">25</span></span>
+                =
+                <span class="frac"><span class="num-part">7</span><span class="den-part">25</span></span>
+              </div>
+            </div>
+
+            <div class="proof-mini-card proof-mini-card--accent">
+              <span class="key-fig-label">अंतिम योग (हमेशा अचर)</span>
+              <div class="eq-inline" id="x-sum-expr" style="font-size: 1.25rem;">
+                <span class="frac"><span class="num-part">31</span><span class="den-part">25</span></span>
+              </div>
+              <p style="margin: var(--space-xs) 0 0; font-size: 0.9rem;">
+                अनुपात पूछने पर <span class="num">x</span> का कोई प्रभाव नहीं पड़ता; सीधे लंब और आधार मानकर हल करना पूरी तरह सही है।
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INTERACTIVE PRACTICE SOLVER -->
+    <section class="section-open section--blue" aria-labelledby="sec4-title">
+      <div>
+        <span class="kicker kicker--blue">भाग 04 · अभ्यास प्रयोगशाला</span>
+        <h2 id="sec4-title" class="section-title">किसी भी अन्य tan θ प्रश्न को इन्हीं चार चरणों से तुरंत हल करके देखें</h2>
+        <p>
+          नीचे प्रसिद्ध पाइथागोरस त्रिक चुनें या अपना कोई भी धनात्मक पूर्णांक लंब और आधार भरें। पूरा चार-चरणीय हल अपने-आप अद्यतन होगा।
+        </p>
+      </div>
+
+      <div class="lab-grid">
+        <div class="block block--white">
+          <div style="margin-bottom: var(--space-md);">
+            <span class="control-label" style="margin-bottom: var(--space-xs);">प्रसिद्ध अभ्यास प्रश्न:</span>
+            <div class="preset-row">
+              <button type="button" class="btn btn--primary" onclick="loadTriple(24, 7)">24 / 7 (मुख्य सवाल)</button>
+              <button type="button" class="btn" onclick="loadTriple(3, 4)">3 / 4 (12/16 रूप)</button>
+              <button type="button" class="btn" onclick="loadTriple(5, 12)">5 / 12</button>
+              <button type="button" class="btn" onclick="loadTriple(8, 15)">8 / 15</button>
+            </div>
+          </div>
+
+          <div class="inputs-row">
+            <div class="input-field">
+              <label for="lab-perp" class="control-label">लंब (अंश)</label>
+              <input type="number" id="lab-perp" class="lab-input" min="1" max="200" step="1" value="24" oninput="updatePracticeLab()">
+            </div>
+            <div class="input-field">
+              <label for="lab-base" class="control-label">आधार (हर)</label>
+              <input type="number" id="lab-base" class="lab-input" min="1" max="200" step="1" value="7" oninput="updatePracticeLab()">
+            </div>
+          </div>
+          <div id="lab-error" class="error-msg" role="alert"></div>
+
+          <div style="margin-top: var(--space-md); border-top: var(--border-medium); padding-top: var(--space-md);">
+            <svg id="lab-mini-svg" viewBox="0 0 360 200" style="width: 100%; max-width: 360px; height: auto; display: block;" role="img" aria-label="चयनित लंब और आधार का गतिशील समकोण त्रिभुज">
+              <polygon id="lab-poly" points="35,170 235,170 235,35" fill="var(--surface-container-low)" stroke="none"></polygon>
+              <line id="lab-line-base" x1="35" y1="170" x2="235" y2="170" stroke="var(--data-2)" stroke-width="5"></line>
+              <line id="lab-line-perp" x1="235" y1="170" x2="235" y2="35" stroke="var(--data-1)" stroke-width="5"></line>
+              <line id="lab-line-hyp" x1="35" y1="170" x2="235" y2="35" stroke="var(--data-3)" stroke-width="4.5"></line>
+              <rect x="221" y="156" width="14" height="14" fill="none" stroke="var(--outline)" stroke-width="2"></rect>
+              <text id="lab-svg-base" x="135" y="192" text-anchor="middle" font-family="var(--font-num)" font-weight="700" font-size="14" fill="var(--on-surface)">आधार = 7</text>
+              <text id="lab-svg-perp" x="246" y="106" text-anchor="start" font-family="var(--font-num)" font-weight="700" font-size="14" fill="var(--on-surface)">लंब = 24</text>
+              <text id="lab-svg-hyp" x="122" y="88" text-anchor="end" font-family="var(--font-num)" font-weight="700" font-size="14" fill="var(--on-surface)">कर्ण = 25</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="block">
+          <h3 class="subhead" style="margin-bottom: var(--space-md);">स्वचालित 4-चरणीय हल</h3>
+          <div class="lab-steps-grid">
+            <div class="lab-step-tile">
+              <span class="key-fig-label">चरण 1 · tan θ से भुजाएँ</span>
+              <div id="lab-out-tan" class="eq-inline" style="font-size: 1.1rem;"></div>
+              <span id="lab-out-sides" style="font-size: 0.92rem; color: var(--on-surface-variant);"></span>
+            </div>
+
+            <div class="lab-step-tile">
+              <span class="key-fig-label">चरण 2 · कर्ण (पाइथागोरस)</span>
+              <div id="lab-out-hyp" class="eq-inline" style="font-size: 1.1rem;"></div>
+              <span id="lab-out-hyp-detail" style="font-size: 0.92rem; color: var(--on-surface-variant);"></span>
+            </div>
+
+            <div class="lab-step-tile">
+              <span class="key-fig-label">चरण 3 · sin θ और cos θ</span>
+              <div id="lab-out-sincos" style="font-size: 1.05rem; font-weight: 700;"></div>
+            </div>
+
+            <div class="lab-step-tile lab-step-tile--result">
+              <span class="key-fig-label">चरण 4 · sin θ + cos θ</span>
+              <div id="lab-out-sum" class="eq-inline" style="font-size: 1.25rem;"></div>
+              <span id="lab-out-sum-dec" style="font-size: 0.92rem;"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: QUICK CHECK QUIZ -->
+    <section class="section-open section--black" aria-labelledby="sec5-title">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-md);">
+        <div>
+          <span class="kicker">भाग 05 · स्व-मूल्यांकन</span>
+          <h2 id="sec5-title" class="section-title">तीन छोटे प्रश्नों से अपनी समझ जाँचें</h2>
+        </div>
+        <button type="button" class="btn" onclick="resetQuiz()">सभी उत्तर रीसेट करें</button>
+      </div>
+
+      <div class="quiz-list">
+        <div class="quiz-card" id="quiz-1">
+          <div class="subhead">1. यदि tan θ = 24 / 7 दिया हो, तो समकोण त्रिभुज में 24 किस भुजा को दर्शाता है?</div>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz(1, 0, true)">क) लंब (Perpendicular)</button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz(1, 1, false)">ख) आधार (Base)</button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz(1, 2, false)">ग) कर्ण (Hypotenuse)</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-1"></div>
+        </div>
+
+        <div class="quiz-card" id="quiz-2">
+          <div class="subhead">2. 24² + 7² जोड़ने पर 625 प्राप्त होता है। इसका वर्गमूल लेने पर कर्ण कितना मिलेगा?</div>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz(2, 0, false)">क) 31</button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz(2, 1, true)">ख) 25</button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz(2, 2, false)">ग) 17</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-2"></div>
+        </div>
+
+        <div class="quiz-card" id="quiz-3">
+          <div class="subhead">3. यदि किसी प्रश्न में tan θ = 3 / 4 दिया हो (जैसे 12 व 16 को 4 से काटने पर मिलता है), तो sin θ + cos θ कितना होगा?</div>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz(3, 0, false)">क) 5 / 7</button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz(3, 1, true)">ख) 7 / 5</button>
+            <button type="button" class="quiz-opt-btn" onclick="answerQuiz(3, 2, false)">ग) 12 / 5</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span>स्रोत: यह संवादात्मक गणितीय पाठ YouTube चैनल slevelcc के वीडियो व्याख्यान "कर्ण निकालते ही पूरा सवाल हल! tan θ = 24/7 तो sin θ + cos θ = ?" पर आधारित है।</span>
+      <span class="num">tan θ = 24/7 → sin θ + cos θ = 31/25</span>
+    </footer>
+  </main>
+
+  <script>
+    const STEP_DATA = [
+      {
+        step: 1,
+        tag: `चरण 1 सक्रिय · लंब व आधार की पहचान`,
+        hypText: `कर्ण = ?`,
+        hypKnown: false,
+        highlightSide: `both`,
+        formulaHtml: `<span class="eq-inline">tan θ = <span class="frac"><span class="num-part">लंब</span><span class="den-part">आधार</span></span> = <span class="frac"><span class="num-part">24</span><span class="den-part">7</span></span> &nbsp;⇒&nbsp; लंब = 24, आधार = 7</span>`
+      },
+      {
+        step: 2,
+        tag: `चरण 2 सक्रिय · पाइथागोरस प्रमेय से कर्ण`,
+        hypText: `कर्ण = 25`,
+        hypKnown: true,
+        highlightSide: `hyp`,
+        formulaHtml: `<span class="eq-inline">कर्ण = √(24² + 7²) = √(576 + 49) = √625 = 25</span>`
+      },
+      {
+        step: 3,
+        tag: `चरण 3 सक्रिय · sin θ और cos θ के मान`,
+        hypText: `कर्ण = 25`,
+        hypKnown: true,
+        highlightSide: `ratios`,
+        formulaHtml: `<span class="eq-inline">sin θ = <span class="frac"><span class="num-part">24</span><span class="den-part">25</span></span> &nbsp;तथा&nbsp; cos θ = <span class="frac"><span class="num-part">7</span><span class="den-part">25</span></span></span>`
+      },
+      {
+        step: 4,
+        tag: `चरण 4 सक्रिय · समान हर से अंतिम उत्तर`,
+        hypText: `कर्ण = 25`,
+        hypKnown: true,
+        highlightSide: `all`,
+        formulaHtml: `<span class="eq-inline">sin θ + cos θ = <span class="frac"><span class="num-part">24</span><span class="den-part">25</span></span> + <span class="frac"><span class="num-part">7</span><span class="den-part">25</span></span> = <span class="frac"><span class="num-part">31</span><span class="den-part">25</span></span></span>`
+      }
+    ];
+
+    let currentStep = 1;
+
+    function selectStep(stepNum) {
+      if (stepNum < 1 || stepNum > 4) return;
+      currentStep = stepNum;
+      const data = STEP_DATA[stepNum - 1];
+
+      for (let i = 1; i <= 4; i++) {
+        const card = document.getElementById(`step-card-${i}`);
+        if (card) {
+          if (i === stepNum) {
+            card.classList.add(`is-active`);
+            card.setAttribute(`aria-pressed`, `true`);
+          } else {
+            card.classList.remove(`is-active`);
+            card.setAttribute(`aria-pressed`, `false`);
+          }
+        }
+      }
+
+      const counterEl = document.getElementById(`step-counter-label`);
+      if (counterEl) counterEl.textContent = `चरण ${stepNum} / 4`;
+
+      const prevBtn = document.getElementById(`btn-prev-step`);
+      const nextBtn = document.getElementById(`btn-next-step`);
+      if (prevBtn) prevBtn.disabled = (stepNum === 1);
+      if (nextBtn) nextBtn.disabled = (stepNum === 4);
+
+      const tagEl = document.getElementById(`stage-step-tag`);
+      const formulaEl = document.getElementById(`stage-step-formula`);
+      if (tagEl) tagEl.textContent = data.tag;
+      if (formulaEl) formulaEl.innerHTML = data.formulaHtml;
+
+      const hypLine = document.getElementById(`svg-side-hyp`);
+      const hypBg = document.getElementById(`svg-hyp-bg`);
+      const hypText = document.getElementById(`svg-hyp-text`);
+      if (hypLine) {
+        if (data.hypKnown) {
+          hypLine.removeAttribute(`stroke-dasharray`);
+          hypLine.setAttribute(`stroke-width`, `7`);
+        } else {
+          hypLine.setAttribute(`stroke-dasharray`, `9 6`);
+          hypLine.setAttribute(`stroke-width`, `6`);
+        }
+      }
+      if (hypBg) {
+        hypBg.setAttribute(`fill`, data.hypKnown ? `var(--primary-container)` : `var(--surface-container-high)`);
+      }
+      if (hypText) {
+        hypText.textContent = data.hypText;
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 1) selectStep(currentStep - 1);
+    }
+
+    function nextStep() {
+      if (currentStep < 4) selectStep(currentStep + 1);
+    }
+
+    function makeFracHtml(numStr, denStr) {
+      return `<span class="frac"><span class="num-part">${numStr}</span><span class="den-part">${denStr}</span></span>`;
+    }
+
+    function updateMultiplierView(rawVal) {
+      let x = parseInt(rawVal, 10);
+      if (isNaN(x) || x < 1) x = 1;
+      if (x > 20) x = 20;
+
+      const perp = 24 * x;
+      const base = 7 * x;
+      const hyp = 25 * x;
+
+      const headingBadge = document.getElementById(`x-heading-badge`);
+      const perpEl = document.getElementById(`x-perp-val`);
+      const baseEl = document.getElementById(`x-base-val`);
+      const hypEl = document.getElementById(`x-hyp-val`);
+      const sinEl = document.getElementById(`x-sin-expr`);
+      const cosEl = document.getElementById(`x-cos-expr`);
+      const sumEl = document.getElementById(`x-sum-expr`);
+
+      if (headingBadge) headingBadge.textContent = `x = ${x}`;
+      if (perpEl) perpEl.textContent = `${perp}`;
+      if (baseEl) baseEl.textContent = `${base}`;
+      if (hypEl) hypEl.textContent = `${hyp}`;
+
+      if (sinEl) {
+        sinEl.innerHTML = `${makeFracHtml(perp, hyp)} = ${makeFracHtml(24, 25)}`;
+      }
+      if (cosEl) {
+        cosEl.innerHTML = `${makeFracHtml(base, hyp)} = ${makeFracHtml(7, 25)}`;
+      }
+      if (sumEl) {
+        sumEl.innerHTML = `${makeFracHtml(perp + base, hyp)} = ${makeFracHtml(31, 25)}`;
+      }
+    }
+
+    function syncMultiplierFromSlider(val) {
+      const numInput = document.getElementById(`input-x`);
+      if (numInput) numInput.value = val;
+      updateMultiplierView(val);
+    }
+
+    function syncMultiplierFromNumber(val) {
+      const slider = document.getElementById(`slider-x`);
+      const parsed = parseInt(val, 10);
+      if (slider && !isNaN(parsed)) {
+        slider.value = Math.min(6, Math.max(1, parsed));
+      }
+      updateMultiplierView(val);
+    }
+
+    function setMultiplier(val) {
+      const slider = document.getElementById(`slider-x`);
+      const numInput = document.getElementById(`input-x`);
+      if (slider) slider.value = Math.min(6, Math.max(1, val));
+      if (numInput) numInput.value = val;
+      updateMultiplierView(val);
+    }
+
+    function gcd(a, b) {
+      let x = Math.abs(a);
+      let y = Math.abs(b);
+      while (y !== 0) {
+        const t = y;
+        y = x % y;
+        x = t;
+      }
+      return x || 1;
+    }
+
+    function loadTriple(p, b) {
+      const perpEl = document.getElementById(`lab-perp`);
+      const baseEl = document.getElementById(`lab-base`);
+      if (perpEl) perpEl.value = p;
+      if (baseEl) baseEl.value = b;
+      updatePracticeLab();
+    }
+
+    function updatePracticeLab() {
+      const perpInput = document.getElementById(`lab-perp`);
+      const baseInput = document.getElementById(`lab-base`);
+      const errEl = document.getElementById(`lab-error`);
+      if (!perpInput || !baseInput) return;
+
+      const p = parseInt(perpInput.value, 10);
+      const b = parseInt(baseInput.value, 10);
+
+      if (isNaN(p) || isNaN(b) || p < 1 || b < 1 || p > 200 || b > 200) {
+        if (errEl) {
+          errEl.textContent = `कृपया लंब और आधार दोनों के लिए 1 से 200 के बीच पूर्ण संख्या दर्ज करें।`;
+        }
+        return;
+      }
+      if (errEl) errEl.textContent = ``;
+
+      const hSq = p * p + b * b;
+      const hExact = Math.sqrt(hSq);
+      const isPerfect = Number.isInteger(hExact);
+      const hypStr = isPerfect ? `${hExact}` : `√${hSq}`;
+
+      const svgBase = document.getElementById(`lab-svg-base`);
+      const svgPerp = document.getElementById(`lab-svg-perp`);
+      const svgHyp = document.getElementById(`lab-svg-hyp`);
+      if (svgBase) svgBase.textContent = `आधार = ${b}`;
+      if (svgPerp) svgPerp.textContent = `लंब = ${p}`;
+      if (svgHyp) svgHyp.textContent = `कर्ण = ${hypStr}`;
+
+      const outTan = document.getElementById(`lab-out-tan`);
+      const outSides = document.getElementById(`lab-out-sides`);
+      const outHyp = document.getElementById(`lab-out-hyp`);
+      const outHypDetail = document.getElementById(`lab-out-hyp-detail`);
+      const outSinCos = document.getElementById(`lab-out-sincos`);
+      const outSum = document.getElementById(`lab-out-sum`);
+      const outSumDec = document.getElementById(`lab-out-sum-dec`);
+
+      if (outTan) {
+        outTan.innerHTML = `tan θ = ${makeFracHtml(p, b)}`;
+      }
+      if (outSides) {
+        outSides.textContent = `लंब = ${p}, आधार = ${b}`;
+      }
+      if (outHyp) {
+        outHyp.innerHTML = `कर्ण = ${hypStr}`;
+      }
+      if (outHypDetail) {
+        outHypDetail.textContent = `${p}² + ${b}² = ${p * p} + ${b * b} = ${hSq}`;
+      }
+      if (outSinCos) {
+        outSinCos.innerHTML = `sin θ = ${makeFracHtml(p, hypStr)} &nbsp;·&nbsp; cos θ = ${makeFracHtml(b, hypStr)}`;
+      }
+
+      const sumNum = p + b;
+      if (outSum) {
+        if (isPerfect) {
+          const g = gcd(sumNum, hExact);
+          if (g > 1) {
+            outSum.innerHTML = `${makeFracHtml(sumNum, hExact)} = ${makeFracHtml(sumNum / g, hExact / g)}`;
+          } else {
+            outSum.innerHTML = `${makeFracHtml(sumNum, hExact)}`;
+          }
+        } else {
+          outSum.innerHTML = `${makeFracHtml(sumNum, hypStr)}`;
+        }
+      }
+      if (outSumDec) {
+        const dec = (sumNum / hExact).toFixed(4);
+        outSumDec.textContent = `दशमलव मान ≈ ${dec}`;
+      }
+    }
+
+    const QUIZ_FEEDBACK = {
+      1: {
+        ok: `बिलकुल सही! क्योंकि tan θ = लंब / आधार होता है, इसलिए 24/7 में अंश 24 लंब है और हर 7 आधार।`,
+        bad: `ध्यान दें: tan θ = लंब / आधार होता है। यहाँ अंश 24 लंब है और हर 7 आधार है।`
+      },
+      2: {
+        ok: `सही उत्तर! 625 का वर्गमूल 25 होता है (25 × 25 = 625), यही कर्ण का मान है।`,
+        bad: `फिर से जाँचें: √625 = 25 होता है। 31 तो अंत में (24 + 7) जोड़ने पर प्राप्त अंश है।`
+      },
+      3: {
+        ok: `शाबाश! 3 और 4 का कर्ण √(9 + 16) = √25 = 5 होगा। तब sin θ + cos θ = 3/5 + 4/5 = 7/5 मिलेगा।`,
+        bad: `आइए फिर से हल करें: लंब = 3, आधार = 4 ⇒ कर्ण = √(3² + 4²) = 5। इसलिए 3/5 + 4/5 = 7/5 होगा।`
+      }
+    };
+
+    function answerQuiz(qNum, optIdx, isCorrect) {
+      const card = document.getElementById(`quiz-${qNum}`);
+      const fb = document.getElementById(`quiz-fb-${qNum}`);
+      if (!card || !fb) return;
+
+      const btns = card.querySelectorAll(`.quiz-opt-btn`);
+      btns.forEach(function (btn, idx) {
+        btn.classList.remove(`is-correct`, `is-wrong`);
+        if (idx === optIdx) {
+          btn.classList.add(isCorrect ? `is-correct` : `is-wrong`);
+        }
+      });
+
+      fb.classList.add(`is-visible`);
+      fb.classList.remove(`is-ok`, `is-bad`);
+      fb.classList.add(isCorrect ? `is-ok` : `is-bad`);
+      fb.textContent = isCorrect ? QUIZ_FEEDBACK[qNum].ok : QUIZ_FEEDBACK[qNum].bad;
+    }
+
+    function resetQuiz() {
+      for (let q = 1; q <= 3; q++) {
+        const card = document.getElementById(`quiz-${q}`);
+        const fb = document.getElementById(`quiz-fb-${q}`);
+        if (card) {
+          const btns = card.querySelectorAll(`.quiz-opt-btn`);
+          btns.forEach(function (btn) {
+            btn.classList.remove(`is-correct`, `is-wrong`);
+          });
+        }
+        if (fb) {
+          fb.classList.remove(`is-visible`, `is-ok`, `is-bad`);
+          fb.textContent = ``;
+        }
+      }
+    }
+
+    // Initialize interactive modules on load
+    selectStep(1);
+    updateMultiplierView(1);
+    updatePracticeLab();
+  </script>
+</body>
+</html>

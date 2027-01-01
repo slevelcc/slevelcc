@@ -1,0 +1,2409 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>पाइथागोरस प्रमेय से sin²θ + cos²θ = 1 का संपूर्ण प्रमाण</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Bauhaus Page and Surfaces */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      /* Fonts (Devanagari first, then geometric sans + monospace) */
+      --font-headline: 'Noto Sans Devanagari', 'Space Grotesk', sans-serif;
+      --font-body: 'Noto Sans Devanagari', 'Space Grotesk', sans-serif;
+      --font-label: 'Noto Sans Devanagari', 'IBM Plex Mono', monospace;
+      --font-mono: 'IBM Plex Mono', 'Noto Sans Devanagari', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Bauhaus effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Shared Semantic & Focus Tokens */
+      --positive: #0f7644;
+      --on-positive: #ffffff;
+      --warning: #9a7300;
+      --focus: #0055ff;
+
+      /* Narrative Type Scale (tuned for Devanagari legibility & strong Bauhaus hierarchy) */
+      --display-size: clamp(2.15rem, 1.35rem + 3.2vw, 3.85rem);
+      --headline-size: clamp(1.55rem, 1.15rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.22vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.875rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0;
+    }
+
+    /* Hero Masthead */
+    .hero {
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-heavy);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .hero-top-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: fit-content;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.15;
+      font-weight: 800;
+      max-width: 24ch;
+    }
+
+    .title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 var(--space-sm);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      border-bottom: var(--border-thick);
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+    }
+
+    /* Key Figure Row */
+    .figure-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-sm);
+    }
+
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+
+    .block-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .block-blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .block-blue .figure-label,
+    .block-blue .figure-caption {
+      color: var(--on-primary);
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    .figure-val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.65rem);
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+
+    .figure-caption {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Section Openings (One-Accent Bauhaus Treatment) */
+    .section-block {
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .section-open {
+      --section-accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--section-accent);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .section-open--blue { --section-accent: var(--tertiary); }
+    .section-open--yellow { --section-accent: var(--primary-container); }
+    .section-open--red { --section-accent: var(--secondary); }
+    .section-open--black { --section-accent: var(--primary); }
+
+    .kicker {
+      display: inline-block;
+      width: fit-content;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .section-open--blue .kicker {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .section-open--yellow .kicker {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+
+    .section-headline {
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      max-width: 30ch;
+    }
+
+    /* Asymmetric Split Layouts */
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .split-asymmetric-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .prose-col {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Callouts */
+    .callout {
+      border: var(--border-thick);
+      border-left-width: 8px;
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-1px, -1px);
+      box-shadow: var(--offset-shadow);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn-blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn.is-active:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Form Controls */
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .control-val-badge {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: 0.85rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 36px;
+      accent-color: var(--tertiary);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .controls-panel {
+      border: var(--border-thick);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    /* SVG Canvas Frame */
+    .viz-frame {
+      border: var(--border-thick);
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .viz-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-height: 240px;
+    }
+
+    /* Readout Strip */
+    .readout-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+      border-top: var(--border-thick);
+      padding-top: var(--space-md);
+    }
+
+    .readout-cell {
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .readout-cell-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .readout-k {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .readout-cell-highlight .readout-k {
+      color: var(--on-primary-container);
+    }
+
+    .readout-v {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.15rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Equation Formatting */
+    .math-display {
+      border: var(--border-thick);
+      background: var(--background);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.1rem, 0.95rem + 0.5vw, 1.4rem);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      line-height: 1.5;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.15;
+      margin: 0 2px;
+    }
+
+    .frac-num {
+      border-bottom: 2px solid var(--on-surface);
+      padding: 0 4px 2px 4px;
+    }
+
+    .frac-den {
+      padding: 2px 4px 0 4px;
+    }
+
+    .tag-chip {
+      display: inline-block;
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .tag-blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .tag-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Status Pill (Positive / Warning / Error) */
+    .status-banner {
+      border: var(--border-thick);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .status-banner--ok {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    .status-banner--warn {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .status-banner--diff {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border-left: 8px solid var(--secondary);
+    }
+
+    /* Proof Stepper List */
+    .proof-steps {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .proof-step-btn {
+      width: 100%;
+      text-align: left;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      box-shadow: var(--offset-shadow-sm);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .proof-step-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: var(--offset-shadow);
+    }
+
+    .proof-step-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-shadow);
+    }
+
+    .step-badge {
+      display: inline-block;
+      width: fit-content;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .step-eq {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    /* Stacked Proportion Bar (sin^2 + cos^2 = 1) */
+    .identity-bar-wrap {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--background);
+      height: 44px;
+      display: flex;
+      overflow: hidden;
+    }
+
+    .identity-bar-sin {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: var(--border-medium);
+      transition: width var(--dur-micro) var(--ease-out);
+    }
+
+    .identity-bar-cos {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      white-space: nowrap;
+      transition: width var(--dur-micro) var(--ease-out);
+    }
+
+    /* Comparison Cards for Notation Section */
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Quiz Cards */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .quiz-card {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt {
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt:hover {
+      background: var(--surface-container-high);
+      transform: translate(-1px, -1px);
+    }
+
+    .quiz-opt.is-correct {
+      background: var(--positive);
+      color: var(--on-positive);
+      border-color: var(--outline);
+    }
+
+    .quiz-opt.is-wrong {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--outline);
+    }
+
+    .quiz-feedback {
+      font-size: 0.92rem;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      display: none;
+    }
+
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+
+    /* Heavy Divider */
+    .divider {
+      border: 0;
+      border-top: var(--rule-heavy);
+      margin: var(--space-lg) 0 0 0;
+    }
+
+    /* Table for Real-Life 90 degree examples & Summary */
+    .bauhaus-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    .bauhaus-table th {
+      background: var(--surface-container-high);
+      border-bottom: var(--border-thick);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 700;
+    }
+
+    .bauhaus-table td {
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: top;
+    }
+
+    .bauhaus-table td.num {
+      font-family: var(--font-mono);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateX(-12px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal.is-shown {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Container queries for interactive cards */
+    .card-container {
+      container-type: inline-size;
+    }
+
+    @container (max-width: 480px) {
+      .controls-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .split-asymmetric,
+      .split-asymmetric-reverse {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .block {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-top-tag">ज्यामिति से त्रिकोणमिति · इंटरैक्टिव पाठ</div>
+      <h1 class="title">पाइथागोरस प्रमेय से <mark>sin²θ + cos²θ = 1</mark> का संपूर्ण प्रमाण</h1>
+      <p class="lede">
+        किसी सूत्र को केवल रटने के बजाय उसकी जड़ तक चलिए। समझिए कि संख्या के घात 2 को ‘वर्ग’ क्यों कहते हैं,
+        समकोण (90°) क्यों अनिवार्य है, और कर्ण² से भाग देने पर त्रिकोणमिति की सबसे प्रमुख सर्वसमिका स्वतः कैसे बनती है।
+      </p>
+
+      <div class="figure-grid">
+        <div class="block">
+          <span class="figure-label">बुनियादी संबंध</span>
+          <div class="figure-val">कर्ण² = लंब² + आधार²</div>
+          <p class="figure-caption">समकोण त्रिभुज की दो छोटी भुजाओं के वर्गों का योग बड़ी भुजा के वर्ग के बराबर होता है।</p>
+        </div>
+        <div class="block block-yellow">
+          <span class="figure-label">अनिवार्य शर्त</span>
+          <div class="figure-val">कोण = 90° (समकोण)</div>
+          <p class="figure-caption">90° से कम या अधिक कोण होने पर यह बराबरी टूट जाती है — नीचे प्रयोग करके देखें।</p>
+        </div>
+        <div class="block block-blue">
+          <span class="figure-label">त्रिकोणमितीय परिणाम</span>
+          <div class="figure-val">sin²θ + cos²θ = 1</div>
+          <p class="figure-caption">0° से 90° के बीच प्रत्येक कोण θ के लिए यह योगफल हमेशा 1 रहता है।</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: WHY SQUARE & AREA UNITS -->
+    <section class="section-block reveal" aria-labelledby="sec1-heading">
+      <div class="section-open section-open--blue">
+        <span class="kicker">अध्याय ०१ · वर्ग और क्षेत्रफल की इकाई</span>
+        <h2 id="sec1-heading" class="section-headline">दो बार गुणा करने को ‘वर्ग’ क्यों कहते हैं?</h2>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="prose-col">
+          <p>
+            जैसे वज़न नापने के लिए <strong>1 किलो का बाट</strong> या लंबाई नापने के लिए <strong>1 मीटर या 1 सेंटीमीटर</strong>
+            (या खेत नापने के लिए लट्ठा) एक तय पैमाना होता है, वैसे ही किसी सतह का क्षेत्रफल नापने के लिए सबसे सरल पैमाना
+            <strong>1 वर्ग सेंटीमीटर</strong> (1 सेमी × 1 सेमी का चौकोर टुकड़ा) चुना जाता है।
+          </p>
+          <p>
+            वर्ग की चारों भुजाएँ बराबर होती हैं और चारों कोण 90° के होते हैं। यदि किसी वर्ग की भुजा <strong>a</strong> हो,
+            तो उसमें समाने वाली इकाइयों की संख्या <strong>a × a = a²</strong> होती है। चूँकि यह मान <strong>a</strong> भुजा वाले
+            वर्ग के क्षेत्रफल के ठीक बराबर आता है, इसलिए गणित में घात 2 को सीधे <strong>‘वर्ग’</strong> बोल दिया जाता है।
+          </p>
+          <div class="callout">
+            <span class="callout-title">गुणा, भाग और वर्गमूल का मूल अर्थ</span>
+            <p>
+              <strong>गुणा</strong> का अर्थ है एक ही संख्या को <strong>बार-बार जोड़ना</strong> (जैसे 3 + 3 + 3 = 9), जबकि
+              <strong>भाग</strong> का अर्थ है <strong>बार-बार घटाना</strong>। वहीं <strong>वर्गमूल (√)</strong> का अर्थ है
+              <em>‘वर्ग की जड़ (मूल)’</em> — यानी उस वर्ग की एक भुजा की लंबाई निकालना। इसलिए वर्ग और वर्गमूल एक-दूसरे को काट देते हैं।
+            </p>
+          </div>
+        </div>
+
+        <div class="block card-container">
+          <div class="controls-panel">
+            <div class="btn-row" role="group" aria-label="पूर्व-निर्धारित आकार चुनें">
+              <button type="button" class="btn is-active" id="preset-3-3" onclick="setAreaPreset(3, 3)">3 × 3 वर्ग</button>
+              <button type="button" class="btn" id="preset-3-4" onclick="setAreaPreset(3, 4)">3 × 4 आयत</button>
+              <button type="button" class="btn" id="preset-4-4" onclick="setAreaPreset(4, 4)">4 × 4 वर्ग</button>
+              <button type="button" class="btn" id="preset-5-5" onclick="setAreaPreset(5, 5)">5 × 5 वर्ग</button>
+            </div>
+            <div class="controls-row">
+              <div class="control-group">
+                <label class="control-label" for="len-slider">
+                  <span>लंबाई (सेमी)</span>
+                  <span class="control-val-badge" id="len-val">3 सेमी</span>
+                </label>
+                <input type="range" id="len-slider" min="1" max="6" step="1" value="3" oninput="updateAreaGrid()">
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="wid-slider">
+                  <span>चौड़ाई (सेमी)</span>
+                  <span class="control-val-badge" id="wid-val">3 सेमी</span>
+                </label>
+                <input type="range" id="wid-slider" min="1" max="6" step="1" value="3" oninput="updateAreaGrid()">
+              </div>
+            </div>
+          </div>
+
+          <div class="viz-frame" style="margin-top: var(--space-md);">
+            <svg id="area-svg" class="viz-svg" viewBox="0 0 380 300" role="img" aria-label="1 वर्ग सेंटीमीटर इकाइयों से बना क्षेत्रफल ग्रिड"></svg>
+            <div class="readout-strip">
+              <div class="readout-cell">
+                <span class="readout-k">आकृति</span>
+                <span class="readout-v" id="area-shape">वर्ग (Square)</span>
+              </div>
+              <div class="readout-cell readout-cell-highlight">
+                <span class="readout-k">कुल इकाई वर्ग (क्षेत्रफल)</span>
+                <span class="readout-v" id="area-total">9 सेमी²</span>
+              </div>
+              <div class="readout-cell">
+                <span class="readout-k">बार-बार जोड़ रूप</span>
+                <span class="readout-v" id="area-repeat">3 + 3 + 3 = 9</span>
+              </div>
+            </div>
+            <p id="area-root-note" style="font-size: 0.94rem; color: var(--on-surface-variant);"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- SECTION 2: PYTHAGORAS ANGLE & CUT-AND-FIT -->
+    <section class="section-block reveal" aria-labelledby="sec2-heading">
+      <div class="section-open section-open--yellow">
+        <span class="kicker">अध्याय ०२ · ज्यामितीय प्रयोगशाला</span>
+        <h2 id="sec2-heading" class="section-headline">लंब² + आधार² = कर्ण² केवल 90° पर ही सत्य क्यों होता है?</h2>
+      </div>
+
+      <div class="split-asymmetric-reverse">
+        <div class="block card-container">
+          <div class="controls-panel">
+            <div class="btn-row" role="group" aria-label="कोण और भुजा के उदाहरण">
+              <button type="button" class="btn is-active" id="btn-angle-90" onclick="setAngleLab(90, 4, 3)">समकोण 90° (3-4-5)</button>
+              <button type="button" class="btn" id="btn-angle-50" onclick="setAngleLab(50, 4, 3)">न्यूनकोण 50°</button>
+              <button type="button" class="btn" id="btn-angle-125" onclick="setAngleLab(125, 4, 3)">अधिककोण 125°</button>
+              <button type="button" class="btn" id="btn-angle-5-3" onclick="setAngleLab(90, 5, 3)">90° (आधार 5, लंब 3)</button>
+            </div>
+
+            <div class="controls-row">
+              <div class="control-group">
+                <label class="control-label" for="angle-slider">
+                  <span>लंब व आधार के बीच कोण</span>
+                  <span class="control-val-badge" id="angle-val">90°</span>
+                </label>
+                <input type="range" id="angle-slider" min="30" max="150" step="1" value="90" oninput="updateAngleLab()">
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="base-slider">
+                  <span>आधार (b)</span>
+                  <span class="control-val-badge" id="base-val">4</span>
+                </label>
+                <input type="range" id="base-slider" min="2" max="5" step="1" value="4" oninput="updateAngleLab()">
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="perp-slider">
+                  <span>लंब (p)</span>
+                  <span class="control-val-badge" id="perp-val">3</span>
+                </label>
+                <input type="range" id="perp-slider" min="2" max="5" step="1" value="3" oninput="updateAngleLab()">
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-blue" id="btn-cut-fit" onclick="toggleCutFit()">
+                टुकड़े काटकर कर्ण के वर्ग पर सजाएँ
+              </button>
+            </div>
+          </div>
+
+          <div class="viz-frame" style="margin-top: var(--space-md);">
+            <svg id="pyth-svg" class="viz-svg" viewBox="0 0 560 440" style="min-height: 320px;" role="img" aria-label="त्रिभुज की तीनों भुजाओं पर बने वर्गों का ज्यामितीय तुलनात्मक चित्र"></svg>
+
+            <div id="pyth-status" class="status-banner status-banner--ok">
+              समकोण (90°): लंब² + आधार² का क्षेत्रफल ठीक कर्ण² के बराबर है।
+            </div>
+
+            <div class="readout-strip">
+              <div class="readout-cell">
+                <span class="readout-k">आधार² (नीला वर्ग)</span>
+                <span class="readout-v" id="ro-b2">16.00</span>
+              </div>
+              <div class="readout-cell readout-cell-highlight">
+                <span class="readout-k">लंब² (पीला वर्ग)</span>
+                <span class="readout-v" id="ro-p2">9.00</span>
+              </div>
+              <div class="readout-cell">
+                <span class="readout-k">दोनों का योग (p² + b²)</span>
+                <span class="readout-v" id="ro-sum">25.00</span>
+              </div>
+              <div class="readout-cell">
+                <span class="readout-k">तीसरी भुजा² (लाल सीमा)</span>
+                <span class="readout-v" id="ro-c2">25.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="prose-col">
+          <p>
+            यहाँ त्रिभुज की तीनों भुजाओं पर बाहर की ओर एक-एक वर्ग बना है:
+            <span class="tag-chip tag-blue">आधार का वर्ग</span>,
+            <span class="tag-chip tag-yellow">लंब का वर्ग</span> और
+            <span class="tag-chip">तीसरी भुजा (कर्ण) का वर्ग</span>।
+          </p>
+          <p>
+            <strong>90° से कम करने पर:</strong> यदि आप कोण को छोटा करते हुए 0° की ओर ले जाएँ, तो लंब आधार की ओर झुक जाता है।
+            तीसरी भुजा बहुत छोटी हो जाती है, इसलिए उसका वर्ग (लाल सीमा) लंब² + आधार² से काफी <strong>कम</strong> रह जाता है।
+          </p>
+          <p>
+            <strong>90° से बड़ा करने पर:</strong> यदि कोण को 90° से अधिक (180° की ओर) फैला दें, तो दोनों भुजाओं के सिरे दूर हो जाते हैं
+            और तीसरी भुजा का वर्ग दोनों छोटे वर्गों के जोड़ से <strong>बड़ा</strong> हो जाता है।
+          </p>
+          <p>
+            <strong>ठीक 90° पर चमत्कार:</strong> कागज़ पर एक समकोण त्रिभुज बनाकर यदि आप आधार और लंब के वर्गों को कैंची से काटें
+            और कर्ण के वर्ग पर रखें, तो वे बिना किसी कमी या अतिरिक्त हिस्से के उसे <strong>पूरा-पूरा ढक लेते हैं</strong>।
+            ऊपर <em>“टुकड़े काटकर कर्ण के वर्ग पर सजाएँ”</em> बटन दबाकर इसे तुरंत देख सकते हैं।
+          </p>
+
+          <table class="bauhaus-table" aria-label="दैनिक जीवन में 90 डिग्री के उपयोग">
+            <thead>
+              <tr>
+                <th>दैनिक जीवन में 90° क्यों अहम है?</th>
+                <th>ज्यामितीय लाभ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>ज़मीन पर खड़ी दीवार या इमारत</td>
+                <td>ज़मीन (180° समतल) पर 90° सीधा खड़ा होने से संतुलन और मजबूती मिलती है।</td>
+              </tr>
+              <tr>
+                <td>सीधा बढ़ता पेड़ या खड़ा मनुष्य</td>
+                <td>गुरुत्वाकर्षण के विरुद्ध 90° की सीध में न्यूनतम बल से स्थिर खड़ा रहना संभव है।</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- SECTION 3: STEP-BY-STEP DERIVATION -->
+    <section class="section-block reveal" aria-labelledby="sec3-heading">
+      <div class="section-open section-open--red">
+        <span class="kicker">अध्याय ०३ · बीजीय व्युत्पत्ति</span>
+        <h2 id="sec3-heading" class="section-headline">पाइथागोरस प्रमेय से sin²θ + cos²θ = 1 कैसे निकलता है?</h2>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="prose-col">
+          <p>
+            अब हमारे पास समकोण त्रिभुज का अटल नियम है: <strong>कर्ण² = लंब² + आधार²</strong>।
+            गणित का सरल सिद्धांत है कि यदि किसी समीकरण के दोनों पक्ष बराबर हैं, तो दोनों ओर एक ही अशून्य संख्या से भाग देने पर भी
+            मान बराबर बना रहता है।
+          </p>
+          <p>
+            यहाँ हम दोनों पक्षों में <strong>कर्ण²</strong> से भाग देते हैं। बाईं ओर कर्ण² को कर्ण² से भाग देने पर उत्तर <strong>1</strong> आता है —
+            क्योंकि किसी संख्या में से वही संख्या बार-बार घटाएँ, तो वह ठीक <strong>1 बार</strong> घटती है और शेषफल शून्य बचता है।
+          </p>
+
+          <div class="proof-steps" role="group" aria-label="प्रमाण के पाँच चरण">
+            <button type="button" class="proof-step-btn is-active" id="step-btn-1" onclick="selectProofStep(1)">
+              <span class="step-badge">चरण 01 · प्रारंभिक प्रमेय</span>
+              <span class="step-eq">कर्ण² = लंब² + आधार²</span>
+            </button>
+            <button type="button" class="proof-step-btn" id="step-btn-2" onclick="selectProofStep(2)">
+              <span class="step-badge">चरण 02 · दोनों पक्षों में कर्ण² से भाग</span>
+              <span class="step-eq">कर्ण² / कर्ण² = (लंब² + आधार²) / कर्ण²</span>
+            </button>
+            <button type="button" class="proof-step-btn" id="step-btn-3" onclick="selectProofStep(3)">
+              <span class="step-badge">चरण 03 · दोनों पदों में अलग-अलग भाग</span>
+              <span class="step-eq">कर्ण² / कर्ण² = (लंब² / कर्ण²) + (आधार² / कर्ण²)</span>
+            </button>
+            <button type="button" class="proof-step-btn" id="step-btn-4" onclick="selectProofStep(4)">
+              <span class="step-badge">चरण 04 · समान संख्या से भाग = 1</span>
+              <span class="step-eq">1 = (लंब / कर्ण)² + (आधार / कर्ण)²</span>
+            </button>
+            <button type="button" class="proof-step-btn" id="step-btn-5" onclick="selectProofStep(5)">
+              <span class="step-badge">चरण 05 · sin θ व cos θ का मान रखने पर</span>
+              <span class="step-eq">1 = sin²θ + cos²θ &nbsp;अर्थात&nbsp; sin²θ + cos²θ = 1</span>
+            </button>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn" id="btn-prev-step" onclick="moveProofStep(-1)">पिछला चरण</button>
+            <button type="button" class="btn btn-primary" id="btn-next-step" onclick="moveProofStep(1)">अगला चरण</button>
+          </div>
+        </div>
+
+        <div class="block card-container">
+          <span class="figure-label">अंकीय सत्यापन (चयनित पाइथागोरस त्रिक से जाँचें)</span>
+          <div class="btn-row" style="margin-bottom: var(--space-md);" role="group" aria-label="पाइथागोरस त्रिक चुनें">
+            <button type="button" class="btn is-active" id="trip-3-4-5" onclick="setTriplet(3, 4, 5)">3, 4, 5</button>
+            <button type="button" class="btn" id="trip-5-12-13" onclick="setTriplet(5, 12, 13)">5, 12, 13</button>
+            <button type="button" class="btn" id="trip-8-15-17" onclick="setTriplet(8, 15, 17)">8, 15, 17</button>
+            <button type="button" class="btn" id="trip-6-8-10" onclick="setTriplet(6, 8, 10)">6, 8, 10</button>
+          </div>
+
+          <div class="viz-frame">
+            <div class="readout-strip" style="border-top: 0; padding-top: 0;">
+              <div class="readout-cell readout-cell-highlight">
+                <span class="readout-k">लंब (p)</span>
+                <span class="readout-v" id="tr-p">3</span>
+              </div>
+              <div class="readout-cell">
+                <span class="readout-k">आधार (b)</span>
+                <span class="readout-v" id="tr-b">4</span>
+              </div>
+              <div class="readout-cell">
+                <span class="readout-k">कर्ण (h)</span>
+                <span class="readout-v" id="tr-h">5</span>
+              </div>
+            </div>
+
+            <div class="math-display" id="proof-formula-box">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="math-display" id="proof-numeric-box" style="background: var(--surface-container);">
+              <!-- Populated by JS -->
+            </div>
+
+            <p id="proof-explain-text" style="font-size: 0.96rem; color: var(--on-surface-variant);"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- SECTION 4: NOTATION INSIGHT sin^2(theta) vs sin(theta^2) -->
+    <section class="section-block reveal" aria-labelledby="sec4-heading">
+      <div class="section-open section-open--black">
+        <span class="kicker">अध्याय ०४ · संकेतन की सूक्ष्म समझ</span>
+        <h2 id="sec4-heading" class="section-headline">घात 2 ‘sin’ पर क्यों लगती है, कोण ‘θ’ पर क्यों नहीं?</h2>
+      </div>
+
+      <p>
+        जब हम लिखते हैं कि <span class="mono-num"><strong>(लंब / कर्ण) × (लंब / कर्ण) = sin θ × sin θ</strong></span>,
+        तो यहाँ हम <strong>sin θ के संपूर्ण मान</strong> का दो बार गुणा कर रहे हैं — न कि कोण θ (जैसे 30° या 60°) का।
+        इसलिए इसे कोष्ठक में <strong>(sin θ)²</strong> या संक्षेप में <strong>sin²θ</strong> लिखते हैं।
+        यदि घात θ पर लिख दी जाए (<strong>sin θ²</strong>), तो उसका अर्थ पूरी तरह बदल जाता है।
+      </p>
+
+      <div class="controls-panel" style="max-width: 680px;">
+        <div class="control-label">
+          <span>कोण θ चुनकर दोनों का अंतर देखें</span>
+        </div>
+        <div class="btn-row" role="group" aria-label="कोण θ का चयन">
+          <button type="button" class="btn" id="not-15" onclick="setNotationAngle(15)">15°</button>
+          <button type="button" class="btn is-active" id="not-30" onclick="setNotationAngle(30)">30°</button>
+          <button type="button" class="btn" id="not-45" onclick="setNotationAngle(45)">45°</button>
+          <button type="button" class="btn" id="not-60" onclick="setNotationAngle(60)">60°</button>
+          <button type="button" class="btn" id="not-90" onclick="setNotationAngle(90)">90°</button>
+        </div>
+      </div>
+
+      <div class="card-grid-2">
+        <div class="block block-yellow">
+          <span class="figure-label">सही सर्वसमिका रूप · पूरे अनुपात का वर्ग</span>
+          <div class="figure-val" id="not-correct-title">sin²(30°) = (sin 30°)²</div>
+          <p id="not-correct-steps" style="font-weight: 600; margin-bottom: var(--space-sm);"></p>
+          <div class="readout-cell" style="background: var(--background);">
+            <span class="readout-k">अंतिम मान</span>
+            <span class="readout-v" id="not-correct-val">0.2500</span>
+          </div>
+        </div>
+
+        <div class="block">
+          <span class="figure-label">भिन्न अर्थ · केवल कोण का वर्ग</span>
+          <div class="figure-val" id="not-wrong-title">sin(30°²) = sin(30 × 30)</div>
+          <p id="not-wrong-steps" style="color: var(--on-surface-variant); margin-bottom: var(--space-sm);"></p>
+          <div class="readout-cell">
+            <span class="readout-k">अंतिम मान (पूरी तरह अलग!)</span>
+            <span class="readout-v" id="not-wrong-val">0.0000</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- SECTION 5: LIVE UNIT TRIG EXPLORER & CONCEPT CHECK -->
+    <section class="section-block reveal" aria-labelledby="sec5-heading">
+      <div class="section-open section-open--blue">
+        <span class="kicker">अध्याय ०५ · लाइव त्रिकोणमिति सत्यापन</span>
+        <h2 id="sec5-heading" class="section-headline">कोण θ बदलें — sin²θ और cos²θ का जोड़ हमेशा 1 रहेगा</h2>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="block card-container">
+          <div class="controls-panel">
+            <div class="control-group">
+              <label class="control-label" for="theta-slider">
+                <span>न्यूनकोण θ (0° से 90°)</span>
+                <span class="control-val-badge" id="theta-val">37°</span>
+              </label>
+              <input type="range" id="theta-slider" min="0" max="90" step="1" value="37" oninput="updateTrigPlayground()">
+            </div>
+            <div class="btn-row" role="group" aria-label="मानक कोण">
+              <button type="button" class="btn" id="th-0" onclick="setTheta(0)">0°</button>
+              <button type="button" class="btn" id="th-30" onclick="setTheta(30)">30°</button>
+              <button type="button" class="btn" id="th-45" onclick="setTheta(45)">45°</button>
+              <button type="button" class="btn" id="th-60" onclick="setTheta(60)">60°</button>
+              <button type="button" class="btn" id="th-90" onclick="setTheta(90)">90°</button>
+            </div>
+          </div>
+
+          <div class="viz-frame" style="margin-top: var(--space-md);">
+            <svg id="trig-svg" class="viz-svg" viewBox="0 0 400 280" role="img" aria-label="कर्ण = 1 वाले समकोण त्रिभुज में sin θ और cos θ"></svg>
+          </div>
+        </div>
+
+        <div class="prose-col">
+          <div class="block">
+            <span class="figure-label">इकाई कर्ण (कर्ण = 1) पर लाइव गणना</span>
+            <div class="readout-strip" style="border-top: 0; padding-top: 0; margin-bottom: var(--space-md);">
+              <div class="readout-cell readout-cell-highlight">
+                <span class="readout-k">sin θ (लंब / 1)</span>
+                <span class="readout-v" id="trig-sin">0.6018</span>
+              </div>
+              <div class="readout-cell">
+                <span class="readout-k">cos θ (आधार / 1)</span>
+                <span class="readout-v" id="trig-cos">0.7986</span>
+              </div>
+              <div class="readout-cell readout-cell-highlight">
+                <span class="readout-k">sin²θ</span>
+                <span class="readout-v" id="trig-sin2">0.3622</span>
+              </div>
+              <div class="readout-cell">
+                <span class="readout-k">cos²θ</span>
+                <span class="readout-v" id="trig-cos2">0.6378</span>
+              </div>
+            </div>
+
+            <span class="figure-label">100% अनुपात पट्टी · sin²θ + cos²θ = 1</span>
+            <div class="identity-bar-wrap" aria-label="sin वर्ग और cos वर्ग का संचयी योग बराबर 1">
+              <div class="identity-bar-sin" id="bar-sin2" style="width: 36.2%;">36.2%</div>
+              <div class="identity-bar-cos" id="bar-cos2" style="width: 63.8%;">63.8%</div>
+            </div>
+
+            <div class="readout-cell" style="margin-top: var(--space-md); background: var(--positive); color: var(--on-positive);">
+              <span class="readout-k" style="color: var(--on-positive);">कुल योग (sin²θ + cos²θ)</span>
+              <span class="readout-v" id="trig-sum">1.0000</span>
+            </div>
+          </div>
+
+          <p>
+            ध्यान दें कि जैसे-जैसे कोण θ बढ़ता है, <span class="tag-chip tag-yellow">लंब (sin θ)</span> बड़ा होता जाता है
+            और <span class="tag-chip tag-blue">आधार (cos θ)</span> ठीक उसी अनुपात में घटता जाता है — लेकिन दोनों के वर्गों का
+            योग कभी 1 से न कम होता है, न अधिक। यही पाइथागोरस प्रमेय का त्रिकोणमितीय रूप है।
+          </p>
+        </div>
+      </div>
+
+      <!-- Concept Check Quiz -->
+      <div style="margin-top: var(--space-lg); display: grid; gap: var(--space-md);">
+        <h3 style="font-size: var(--subhead-size);">त्वरित अभ्यास — अपनी समझ जाँचें</h3>
+        <div class="quiz-grid">
+          <div class="quiz-card">
+            <span class="step-badge">प्रश्न 01</span>
+            <p><strong>किसी संख्या a के घात 2 (a²) को ‘वर्ग’ क्यों कहा जाता है?</strong></p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" onclick="answerQuiz(1, 0, this)">क्योंकि इसका मान a भुजा वाले वर्ग के क्षेत्रफल (a × a) के बराबर होता है।</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(1, 1, this)">क्योंकि यह संख्या को 2 से जोड़ने का नियम है।</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(1, 2, this)">क्योंकि इसमें कोण 180° का होता है।</button>
+            </div>
+            <div class="quiz-feedback" id="qfb-1"></div>
+          </div>
+
+          <div class="quiz-card">
+            <span class="step-badge">प्रश्न 02</span>
+            <p><strong>पाइथागोरस प्रमेय से sin²θ + cos²θ = 1 सिद्ध करने के लिए दोनों पक्षों को किससे भाग देते हैं?</strong></p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" onclick="answerQuiz(2, 0, this)">आधार² से</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(2, 1, this)">लंब × आधार से</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(2, 2, this)">कर्ण² से</button>
+            </div>
+            <div class="quiz-feedback" id="qfb-2"></div>
+          </div>
+
+          <div class="quiz-card">
+            <span class="step-badge">प्रश्न 03</span>
+            <p><strong>यदि θ = 30° हो, तो sin²(30°) का सही मान क्या होगा?</strong></p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" onclick="answerQuiz(3, 0, this)">0 (क्योंकि sin 900° = 0)</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(3, 1, this)">0.25 (क्योंकि (sin 30°)² = 0.5 × 0.5)</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(3, 2, this)">1.0 (क्योंकि यह हमेशा 1 होता है)</button>
+            </div>
+            <div class="quiz-feedback" id="qfb-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>स्रोत: slevelcc यूट्यूब चैनल के भोजपुरी शैक्षणिक व्याख्यान “[भोजपुरी में] पाइथागोरस प्रमेय से sin²θ + cos²θ = 1 कैसे सिद्ध करें?” पर आधारित।</span>
+      <span class="mono-num">sin²θ + cos²θ = 1</span>
+    </footer>
+  </main>
+
+  <script>
+    const SVG_NS = `http://www.w3.org/2000/svg`;
+
+    function el(id) {
+      return document.getElementById(id);
+    }
+
+    function clearSvg(svgEl) {
+      while (svgEl.firstChild) {
+        svgEl.removeChild(svgEl.firstChild);
+      }
+    }
+
+    function svgNode(tag, attrs, text) {
+      const node = document.createElementNS(SVG_NS, tag);
+      if (attrs) {
+        const keys = Object.keys(attrs);
+        for (let i = 0; i < keys.length; i++) {
+          node.setAttribute(keys[i], String(attrs[keys[i]]));
+        }
+      }
+      if (text !== undefined) {
+        node.textContent = text;
+      }
+      return node;
+    }
+
+    /* ============================================================
+       SECTION 1: UNIT SQUARE AREA GRID
+    ============================================================ */
+    function setAreaPreset(len, wid) {
+      const lSlider = el(`len-slider`);
+      const wSlider = el(`wid-slider`);
+      if (lSlider) lSlider.value = String(len);
+      if (wSlider) wSlider.value = String(wid);
+      updateAreaGrid();
+    }
+
+    function updateAreaPresetButtons(len, wid) {
+      const presets = [
+        { id: `preset-3-3`, l: 3, w: 3 },
+        { id: `preset-3-4`, l: 3, w: 4 },
+        { id: `preset-4-4`, l: 4, w: 4 },
+        { id: `preset-5-5`, l: 5, w: 5 }
+      ];
+      for (let i = 0; i < presets.length; i++) {
+        const btn = el(presets[i].id);
+        if (!btn) continue;
+        if (presets[i].l === len && presets[i].w === wid) {
+          btn.classList.add(`is-active`);
+        } else {
+          btn.classList.remove(`is-active`);
+        }
+      }
+    }
+
+    function updateAreaGrid() {
+      const lSlider = el(`len-slider`);
+      const wSlider = el(`wid-slider`);
+      const svg = el(`area-svg`);
+      if (!lSlider || !wSlider || !svg) return;
+
+      const len = parseInt(lSlider.value, 10);
+      const wid = parseInt(wSlider.value, 10);
+      const area = len * wid;
+      const isSquare = (len === wid);
+
+      updateAreaPresetButtons(len, wid);
+
+      const lenValEl = el(`len-val`);
+      const widValEl = el(`wid-val`);
+      if (lenValEl) lenValEl.textContent = `${len} सेमी`;
+      if (widValEl) widValEl.textContent = `${wid} सेमी`;
+
+      const shapeEl = el(`area-shape`);
+      const totalEl = el(`area-total`);
+      const repeatEl = el(`area-repeat`);
+      const rootNoteEl = el(`area-root-note`);
+
+      if (shapeEl) shapeEl.textContent = isSquare ? `वर्ग (Square)` : `आयत (Rectangle)`;
+      if (totalEl) totalEl.textContent = `${area} सेमी²`;
+
+      const terms = [];
+      for (let r = 0; r < wid; r++) {
+        terms.push(String(len));
+      }
+      if (repeatEl) {
+        repeatEl.textContent = `${terms.join(` + `)} = ${area}`;
+      }
+
+      if (rootNoteEl) {
+        if (isSquare) {
+          rootNoteEl.textContent = `यहाँ लंबाई = चौड़ाई = ${len} सेमी है, इसलिए यह ${len} भुजा वाला वर्ग है (क्षेत्रफल = ${len}² = ${area}) और इसका वर्गमूल √${area} = ${len} सेमी होगा।`;
+        } else {
+          rootNoteEl.textContent = `यहाँ लंबाई (${len} सेमी) और चौड़ाई (${wid} सेमी) अलग हैं, इसलिए यह आयत बना (क्षेत्रफल = लंबाई × चौड़ाई = ${area} सेमी²)।`;
+        }
+      }
+
+      clearSvg(svg);
+
+      const maxCols = 6;
+      const cell = 38;
+      const gridW = len * cell;
+      const gridH = wid * cell;
+      const startX = Math.round((380 - gridW) / 2);
+      const startY = Math.round((275 - gridH) / 2) + 10;
+
+      // Dimension Labels
+      svg.appendChild(svgNode(`text`, {
+        x: startX + gridW / 2,
+        y: startY - 14,
+        'text-anchor': `middle`,
+        'font-family': `var(--font-mono)`,
+        'font-weight': `700`,
+        'font-size': `14`,
+        fill: `var(--on-surface)`
+      }, `लंबाई = ${len} सेमी`));
+
+      svg.appendChild(svgNode(`text`, {
+        x: startX - 14,
+        y: startY + gridH / 2,
+        'text-anchor': `middle`,
+        'font-family': `var(--font-mono)`,
+        'font-weight': `700`,
+        'font-size': `14`,
+        fill: `var(--on-surface)`,
+        transform: `rotate(-90 ${startX - 14} ${startY + gridH / 2})`
+      }, `चौड़ाई = ${wid} सेमी`));
+
+      // Offset shadow under grid
+      svg.appendChild(svgNode(`rect`, {
+        x: startX + 5,
+        y: startY + 5,
+        width: gridW,
+        height: gridH,
+        fill: `var(--outline)`
+      }));
+
+      let count = 1;
+      for (let row = 0; row < wid; row++) {
+        for (let col = 0; col < len; col++) {
+          const cx = startX + col * cell;
+          const cy = startY + row * cell;
+          const fillCol = isSquare
+            ? `var(--primary-container)`
+            : (row === wid - 1 ? `var(--tertiary)` : `var(--surface-container-low)`);
+          const textCol = (!isSquare && row === wid - 1)
+            ? `var(--on-primary)`
+            : `var(--on-surface)`;
+
+          svg.appendChild(svgNode(`rect`, {
+            x: cx,
+            y: cy,
+            width: cell,
+            height: cell,
+            fill: fillCol,
+            stroke: `var(--outline)`,
+            'stroke-width': `2`
+          }));
+
+          svg.appendChild(svgNode(`text`, {
+            x: cx + cell / 2,
+            y: cy + cell / 2 + 5,
+            'text-anchor': `middle`,
+            'font-family': `var(--font-mono)`,
+            'font-weight': `700`,
+            'font-size': `13`,
+            fill: textCol
+          }, String(count)));
+
+          count++;
+        }
+      }
+
+      // Outer 3px thick border
+      svg.appendChild(svgNode(`rect`, {
+        x: startX,
+        y: startY,
+        width: gridW,
+        height: gridH,
+        fill: `none`,
+        stroke: `var(--outline)`,
+        'stroke-width': `3`
+      }));
+
+      // Reference 1x1 legend at bottom-right
+      if (maxCols >= len) {
+        svg.appendChild(svgNode(`text`, {
+          x: 190,
+          y: 290,
+          'text-anchor': `middle`,
+          'font-family': `var(--font-label)`,
+          'font-weight': `600`,
+          'font-size': `12`,
+          fill: `var(--on-surface-variant)`
+        }, `प्रत्येक छोटा डिब्बा = 1 वर्ग सेंटीमीटर (1 सेमी × 1 सेमी)`));
+      }
+    }
+
+    /* ============================================================
+       SECTION 2: PYTHAGORAS ANGLE & PERIGAL DISSECTION LAB
+    ============================================================ */
+    let cutFitActive = false;
+
+    function setAngleLab(angle, base, perp) {
+      const aS = el(`angle-slider`);
+      const bS = el(`base-slider`);
+      const pS = el(`perp-slider`);
+      if (aS) aS.value = String(angle);
+      if (bS) bS.value = String(base);
+      if (pS) pS.value = String(perp);
+      if (angle !== 90) {
+        cutFitActive = false;
+      }
+      updateAngleLab();
+    }
+
+    function toggleCutFit() {
+      const aS = el(`angle-slider`);
+      if (!aS) return;
+      const angle = parseInt(aS.value, 10);
+      if (angle !== 90) {
+        aS.value = `90`;
+        cutFitActive = true;
+      } else {
+        cutFitActive = !cutFitActive;
+      }
+      updateAngleLab();
+    }
+
+    function updateAnglePresetButtons(angle, base, perp) {
+      const list = [
+        { id: `btn-angle-90`, a: 90, b: 4, p: 3 },
+        { id: `btn-angle-50`, a: 50, b: 4, p: 3 },
+        { id: `btn-angle-125`, a: 125, b: 4, p: 3 },
+        { id: `btn-angle-5-3`, a: 90, b: 5, p: 3 }
+      ];
+      for (let i = 0; i < list.length; i++) {
+        const btn = el(list[i].id);
+        if (!btn) continue;
+        if (list[i].a === angle && list[i].b === base && list[i].p === perp) {
+          btn.classList.add(`is-active`);
+        } else {
+          btn.classList.remove(`is-active`);
+        }
+      }
+    }
+
+    function polyPointsStr(pts) {
+      return pts.map(function (pt) {
+        return `${pt[0].toFixed(2)},${pt[1].toFixed(2)}`;
+      }).join(` `);
+    }
+
+    function centroid(pts) {
+      let sx = 0;
+      let sy = 0;
+      for (let i = 0; i < pts.length; i++) {
+        sx += pts[i][0];
+        sy += pts[i][1];
+      }
+      return [sx / pts.length, sy / pts.length];
+    }
+
+    function updateAngleLab() {
+      const aS = el(`angle-slider`);
+      const bS = el(`base-slider`);
+      const pS = el(`perp-slider`);
+      const svg = el(`pyth-svg`);
+      if (!aS || !bS || !pS || !svg) return;
+
+      const angle = parseInt(aS.value, 10);
+      const b = parseFloat(bS.value);
+      const p = parseFloat(pS.value);
+
+      if (angle !== 90) {
+        cutFitActive = false;
+      }
+
+      updateAnglePresetButtons(angle, b, p);
+
+      const angleValEl = el(`angle-val`);
+      const baseValEl = el(`base-val`);
+      const perpValEl = el(`perp-val`);
+      if (angleValEl) angleValEl.textContent = `${angle}°`;
+      if (baseValEl) baseValEl.textContent = String(b);
+      if (perpValEl) perpValEl.textContent = String(p);
+
+      const cutBtn = el(`btn-cut-fit`);
+      if (cutBtn) {
+        cutBtn.textContent = cutFitActive
+          ? `मूल वर्ग दिखाएँ`
+          : (angle === 90 ? `टुकड़े काटकर कर्ण के वर्ग पर सजाएँ` : `90° पर लाकर टुकड़े सजाएँ`);
+        if (cutFitActive) {
+          cutBtn.classList.add(`is-active`);
+        } else {
+          cutBtn.classList.remove(`is-active`);
+        }
+      }
+
+      const rad = angle * Math.PI / 180;
+      const b2 = b * b;
+      const p2 = p * p;
+      const sumPB = b2 + p2;
+      // Law of cosines for arbitrary angle
+      const c2 = b2 + p2 - 2 * b * p * Math.cos(rad);
+      const c = Math.sqrt(c2);
+
+      const roB2 = el(`ro-b2`);
+      const roP2 = el(`ro-p2`);
+      const roSum = el(`ro-sum`);
+      const roC2 = el(`ro-c2`);
+      if (roB2) roB2.textContent = b2.toFixed(2);
+      if (roP2) roP2.textContent = p2.toFixed(2);
+      if (roSum) roSum.textContent = sumPB.toFixed(2);
+      if (roC2) roC2.textContent = c2.toFixed(2);
+
+      const statusEl = el(`pyth-status`);
+      if (statusEl) {
+        statusEl.className = `status-banner`;
+        if (angle === 90) {
+          statusEl.classList.add(`status-banner--ok`);
+          statusEl.textContent = cutFitActive
+            ? `समकोण (90°): देखें, दोनों छोटे वर्गों के टुकड़े कर्ण के वर्ग को बिना किसी अंतराल के पूरा ढक लेते हैं!`
+            : `समकोण (90°): आधार² (${b2}) + लंब² (${p2}) = ${sumPB}, और कर्ण² = ${c2.toFixed(2)} — दोनों ठीक बराबर हैं!`;
+        } else if (angle < 90) {
+          statusEl.classList.add(`status-banner--warn`);
+          statusEl.textContent = `न्यूनकोण (${angle}° < 90°): तीसरी भुजा छोटी हो गई है! इसका वर्ग (${c2.toFixed(2)}) जोड़ (${sumPB}) से छोटा है।`;
+        } else {
+          statusEl.classList.add(`status-banner--diff`);
+          statusEl.textContent = `अधिककोण (${angle}° > 90°): भुजा फैलने से तीसरी भुजा बड़ी हो गई है! इसका वर्ग (${c2.toFixed(2)}) जोड़ (${sumPB}) से बड़ा है।`;
+        }
+      }
+
+      // Math coordinates (+x right, +y up)
+      const O = [0, 0];
+      const B = [b, 0];
+      const P = [p * Math.cos(rad), p * Math.sin(rad)];
+
+      // Base square (downward)
+      const sqBase = [
+        [0, 0],
+        [b, 0],
+        [b, -b],
+        [0, -b]
+      ];
+
+      // Perp square (outward left of OP)
+      const nxP = -P[1];
+      const nyP = P[0];
+      const sqPerp = [
+        O,
+        P,
+        [P[0] + nxP, P[1] + nyP],
+        [nxP, nyP]
+      ];
+
+      // Hypotenuse / Third side square (outward up-right of PB)
+      const vxC = B[0] - P[0];
+      const vyC = B[1] - P[1];
+      const nxC = -vyC;
+      const nyC = vxC;
+      const sqHyp = [
+        P,
+        B,
+        [B[0] + nxC, B[1] + nyC],
+        [P[0] + nxC, P[1] + nyC]
+      ];
+
+      // Bounding box across all polygons
+      const allPts = [O, B, P].concat(sqBase, sqPerp, sqHyp);
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (let i = 0; i < allPts.length; i++) {
+        if (allPts[i][0] < minX) minX = allPts[i][0];
+        if (allPts[i][0] > maxX) maxX = allPts[i][0];
+        if (allPts[i][1] < minY) minY = allPts[i][1];
+        if (allPts[i][1] > maxY) maxY = allPts[i][1];
+      }
+
+      const W = 560;
+      const H = 440;
+      const pad = 34;
+      const spanX = maxX - minX;
+      const spanY = maxY - minY;
+      const scale = Math.min((W - 2 * pad) / spanX, (H - 2 * pad) / spanY);
+      const offsetX = (W - spanX * scale) / 2 - minX * scale;
+      const offsetY = (H + spanY * scale) / 2 + minY * scale; // y flipped
+
+      function toSvg(pt) {
+        return [offsetX + pt[0] * scale, offsetY - pt[1] * scale];
+      }
+
+      function mapPoly(poly) {
+        return poly.map(toSvg);
+      }
+
+      clearSvg(svg);
+
+      // Draw Base Square
+      const svgBase = mapPoly(sqBase);
+      svg.appendChild(svgNode(`polygon`, {
+        points: polyPointsStr(svgBase),
+        fill: cutFitActive ? `var(--surface-container)` : `var(--tertiary)`,
+        stroke: `var(--outline)`,
+        'stroke-width': `3`,
+        'stroke-dasharray': cutFitActive ? `6 4` : `none`
+      }));
+
+      // Draw Perp Square
+      const svgPerp = mapPoly(sqPerp);
+      svg.appendChild(svgNode(`polygon`, {
+        points: polyPointsStr(svgPerp),
+        fill: cutFitActive ? `var(--surface-container)` : `var(--primary-container)`,
+        stroke: `var(--outline)`,
+        'stroke-width': `3`,
+        'stroke-dasharray': cutFitActive ? `6 4` : `none`
+      }));
+
+      // Draw Hypotenuse Square
+      const svgHyp = mapPoly(sqHyp);
+      svg.appendChild(svgNode(`polygon`, {
+        points: polyPointsStr(svgHyp),
+        fill: `var(--surface-container-low)`,
+        stroke: `var(--secondary)`,
+        'stroke-width': `4`
+      }));
+
+      // If cutFitActive at 90 degrees, render exact Perigal's dissection inside sqHyp!
+      if (cutFitActive && angle === 90) {
+        if (b >= p) {
+          // Dissect base square (side b) into 4 pieces + central p x p square
+          const M = [b / 2, -b / 2];
+          const C0 = P; // (0, p)
+          const C1 = B; // (b, 0)
+          const C2 = [b + p, b];
+          const C3 = [p, p + b];
+
+          // 4 pieces of base square:
+          const P1 = [[b, 0], [(b + p) / 2, 0], M, [b, -(b + p) / 2]];
+          const P2 = [[b, -(b + p) / 2], M, [(b - p) / 2, -b], [b, -b]];
+          const P3 = [[(b - p) / 2, -b], M, [0, -(b - p) / 2], [0, -b]];
+          const P4 = [[0, -(b - p) / 2], M, [(b + p) / 2, 0], [0, 0]];
+
+          function shiftPoly(poly, dx, dy) {
+            return poly.map(function (pt) { return [pt[0] + dx, pt[1] + dy]; });
+          }
+
+          const T1 = [C0[0] - M[0], C0[1] - M[1]];
+          const T2 = [C3[0] - M[0], C3[1] - M[1]];
+          const T3 = [C2[0] - M[0], C2[1] - M[1]];
+          const T4 = [C1[0] - M[0], C1[1] - M[1]];
+
+          const pieces = [
+            shiftPoly(P1, T1[0], T1[1]),
+            shiftPoly(P2, T2[0], T2[1]),
+            shiftPoly(P3, T3[0], T3[1]),
+            shiftPoly(P4, T4[0], T4[1])
+          ];
+
+          for (let i = 0; i < pieces.length; i++) {
+            svg.appendChild(svgNode(`polygon`, {
+              points: polyPointsStr(mapPoly(pieces[i])),
+              fill: `var(--tertiary)`,
+              stroke: `var(--outline)`,
+              'stroke-width': `2`
+            }));
+          }
+
+          // Central p x p square
+          const centerSq = [
+            [b / 2, b / 2],
+            [b / 2 + p, b / 2],
+            [b / 2 + p, b / 2 + p],
+            [b / 2, b / 2 + p]
+          ];
+          svg.appendChild(svgNode(`polygon`, {
+            points: polyPointsStr(mapPoly(centerSq)),
+            fill: `var(--primary-container)`,
+            stroke: `var(--outline)`,
+            'stroke-width': `2.5`
+          }));
+        } else {
+          // p > b: dissect perp square (side p) into 4 pieces + central b x b square
+          // Reflect coordinates across x = y, compute Perigal, reflect back!
+          const aBig = p;
+          const bSmall = b;
+          const M = [aBig / 2, -aBig / 2];
+          const C0 = [0, bSmall];
+          const C1 = [aBig, 0];
+          const C2 = [aBig + bSmall, aBig];
+          const C3 = [bSmall, bSmall + aBig];
+
+          const P1 = [[aBig, 0], [(aBig + bSmall) / 2, 0], M, [aBig, -(aBig + bSmall) / 2]];
+          const P2 = [[aBig, -(aBig + bSmall) / 2], M, [(aBig - bSmall) / 2, -aBig], [aBig, -aBig]];
+          const P3 = [[(aBig - bSmall) / 2, -aBig], M, [0, -(aBig - bSmall) / 2], [0, -aBig]];
+          const P4 = [[0, -(aBig - bSmall) / 2], M, [(aBig + bSmall) / 2, 0], [0, 0]];
+
+          function shiftAndSwap(poly, dx, dy) {
+            return poly.map(function (pt) { return [pt[1] + dy, pt[0] + dx]; });
+          }
+
+          const T1 = [C0[0] - M[0], C0[1] - M[1]];
+          const T2 = [C3[0] - M[0], C3[1] - M[1]];
+          const T3 = [C2[0] - M[0], C2[1] - M[1]];
+          const T4 = [C1[0] - M[0], C1[1] - M[1]];
+
+          const pieces = [
+            shiftAndSwap(P1, T1[0], T1[1]),
+            shiftAndSwap(P2, T2[0], T2[1]),
+            shiftAndSwap(P3, T3[0], T3[1]),
+            shiftAndSwap(P4, T4[0], T4[1])
+          ];
+
+          for (let i = 0; i < pieces.length; i++) {
+            svg.appendChild(svgNode(`polygon`, {
+              points: polyPointsStr(mapPoly(pieces[i])),
+              fill: `var(--primary-container)`,
+              stroke: `var(--outline)`,
+              'stroke-width': `2`
+            }));
+          }
+
+          const centerSq = [
+            [aBig / 2, aBig / 2],
+            [aBig / 2 + bSmall, aBig / 2],
+            [aBig / 2 + bSmall, aBig / 2 + bSmall],
+            [aBig / 2, aBig / 2 + bSmall]
+          ];
+          svg.appendChild(svgNode(`polygon`, {
+            points: polyPointsStr(mapPoly(centerSq)),
+            fill: `var(--tertiary)`,
+            stroke: `var(--outline)`,
+            'stroke-width': `2.5`
+          }));
+        }
+
+        // Re-stroke outer red border of hypotenuse square
+        svg.appendChild(svgNode(`polygon`, {
+          points: polyPointsStr(svgHyp),
+          fill: `none`,
+          stroke: `var(--secondary)`,
+          'stroke-width': `4`
+        }));
+      }
+
+      // Labels inside squares
+      if (!cutFitActive) {
+        const cBase = centroid(svgBase);
+        svg.appendChild(svgNode(`text`, {
+          x: cBase[0],
+          y: cBase[1] + 5,
+          'text-anchor': `middle`,
+          'font-family': `var(--font-mono)`,
+          'font-weight': `700`,
+          'font-size': `15`,
+          fill: `var(--on-primary)`
+        }, `${b2.toFixed(0)}`));
+
+        const cPerp = centroid(svgPerp);
+        svg.appendChild(svgNode(`text`, {
+          x: cPerp[0],
+          y: cPerp[1] + 5,
+          'text-anchor': `middle`,
+          'font-family': `var(--font-mono)`,
+          'font-weight': `700`,
+          'font-size': `15`,
+          fill: `var(--on-primary-container)`
+        }, `${p2.toFixed(0)}`));
+
+        const cHyp = centroid(svgHyp);
+        svg.appendChild(svgNode(`rect`, {
+          x: cHyp[0] - 32,
+          y: cHyp[1] - 13,
+          width: 64,
+          height: 24,
+          fill: `var(--primary)`,
+          rx: `2`
+        }));
+        svg.appendChild(svgNode(`text`, {
+          x: cHyp[0],
+          y: cHyp[1] + 4,
+          'text-anchor': `middle`,
+          'font-family': `var(--font-mono)`,
+          'font-weight': `700`,
+          'font-size': `14`,
+          fill: `var(--on-primary)`
+        }, `${c2.toFixed(1)}`));
+      } else {
+        const cHyp = centroid(svgHyp);
+        svg.appendChild(svgNode(`rect`, {
+          x: cHyp[0] - 48,
+          y: cHyp[1] - 13,
+          width: 96,
+          height: 24,
+          fill: `var(--primary)`,
+          rx: `2`
+        }));
+        svg.appendChild(svgNode(`text`, {
+          x: cHyp[0],
+          y: cHyp[1] + 4,
+          'text-anchor': `middle`,
+          'font-family': `var(--font-mono)`,
+          'font-weight': `700`,
+          'font-size': `13`,
+          fill: `var(--on-primary)`
+        }, `${b2} + ${p2} = ${c2.toFixed(0)}`));
+      }
+
+      // Draw Triangle
+      const svgO = toSvg(O);
+      const svgB = toSvg(B);
+      const svgP = toSvg(P);
+      svg.appendChild(svgNode(`polygon`, {
+        points: polyPointsStr([svgO, svgB, svgP]),
+        fill: `var(--background)`,
+        stroke: `var(--outline)`,
+        'stroke-width': `3.5`
+      }));
+
+      // Angle arc or 90° square marker at O
+      if (angle === 90) {
+        const m = 16;
+        svg.appendChild(svgNode(`polyline`, {
+          points: `${svgO[0]},${svgO[1] - m} ${svgO[0] + m},${svgO[1] - m} ${svgO[0] + m},${svgO[1]}`,
+          fill: `none`,
+          stroke: `var(--outline)`,
+          'stroke-width': `2`
+        }));
+      } else {
+        const arcR = 22;
+        const endAx = svgO[0] + arcR * Math.cos(rad);
+        const endAy = svgO[1] - arcR * Math.sin(rad);
+        svg.appendChild(svgNode(`path`, {
+          d: `M ${svgO[0] + arcR} ${svgO[1]} A ${arcR} ${arcR} 0 0 0 ${endAx.toFixed(1)} ${endAy.toFixed(1)}`,
+          fill: `none`,
+          stroke: `var(--tertiary)`,
+          'stroke-width': `2.5`
+        }));
+      }
+
+      svg.appendChild(svgNode(`text`, {
+        x: svgO[0] + 18,
+        y: svgO[1] - 12,
+        'font-family': `var(--font-mono)`,
+        'font-weight': `700`,
+        'font-size': `12`,
+        fill: `var(--on-surface)`
+      }, `${angle}°`));
+    }
+
+    /* ============================================================
+       SECTION 3: STEP-BY-STEP DERIVATION + TRIPLET VERIFIER
+    ============================================================ */
+    let currentProofStep = 1;
+    let currentTriplet = { p: 3, b: 4, h: 5 };
+
+    function setTriplet(p, b, h) {
+      currentTriplet = { p: p, b: b, h: h };
+      const ids = [`trip-3-4-5`, `trip-5-12-13`, `trip-8-15-17`, `trip-6-8-10`];
+      const target = `trip-${p}-${b}-${h}`;
+      for (let i = 0; i < ids.length; i++) {
+        const btn = el(ids[i]);
+        if (!btn) continue;
+        if (ids[i] === target) btn.classList.add(`is-active`);
+        else btn.classList.remove(`is-active`);
+      }
+      renderProofBox();
+    }
+
+    function selectProofStep(step) {
+      currentProofStep = step;
+      for (let i = 1; i <= 5; i++) {
+        const btn = el(`step-btn-${i}`);
+        if (!btn) continue;
+        if (i === step) btn.classList.add(`is-active`);
+        else btn.classList.remove(`is-active`);
+      }
+      const prevBtn = el(`btn-prev-step`);
+      const nextBtn = el(`btn-next-step`);
+      if (prevBtn) prevBtn.disabled = (step <= 1);
+      if (nextBtn) nextBtn.disabled = (step >= 5);
+      renderProofBox();
+    }
+
+    function moveProofStep(delta) {
+      const next = currentProofStep + delta;
+      if (next >= 1 && next <= 5) {
+        selectProofStep(next);
+      }
+    }
+
+    function makeFracHtml(num, den) {
+      return `<span class="frac"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
+    }
+
+    function renderProofBox() {
+      const p = currentTriplet.p;
+      const b = currentTriplet.b;
+      const h = currentTriplet.h;
+      const p2 = p * p;
+      const b2 = b * b;
+      const h2 = h * h;
+
+      const elP = el(`tr-p`);
+      const elB = el(`tr-b`);
+      const elH = el(`tr-h`);
+      if (elP) elP.textContent = String(p);
+      if (elB) elB.textContent = String(b);
+      if (elH) elH.textContent = String(h);
+
+      const fBox = el(`proof-formula-box`);
+      const nBox = el(`proof-numeric-box`);
+      const exEl = el(`proof-explain-text`);
+      if (!fBox || !nBox || !exEl) return;
+
+      const sinVal = (p / h).toFixed(4);
+      const cosVal = (b / h).toFixed(4);
+      const sin2Val = (p2 / h2).toFixed(4);
+      const cos2Val = (b2 / h2).toFixed(4);
+
+      if (currentProofStep === 1) {
+        fBox.innerHTML = `<span>कर्ण²</span> <span>=</span> <span>लंब²</span> <span>+</span> <span>आधार²</span>`;
+        nBox.innerHTML = `<span class="mono-num">${h}² = ${p}² + ${b}² &nbsp;→&nbsp; ${h2} = ${p2} + ${b2}</span>`;
+        exEl.textContent = `यह समकोण त्रिभुज का मूल पाइथागोरस प्रमेय है। चयनित त्रिक (${p}, ${b}, ${h}) में दोनों पक्ष ${h2} के बराबर हैं।`;
+      } else if (currentProofStep === 2) {
+        fBox.innerHTML = `${makeFracHtml(`कर्ण²`, `कर्ण²`)} <span>=</span> ${makeFracHtml(`लंब² + आधार²`, `कर्ण²`)}`;
+        nBox.innerHTML = `${makeFracHtml(String(h2), String(h2))} <span>=</span> ${makeFracHtml(`${p2} + ${b2}`, String(h2))}`;
+        exEl.textContent = `समीकरण के दोनों पक्षों को एक ही संख्या (कर्ण² = ${h2}) से भाग देने पर तराज़ू जैसा संतुलन बना रहता है।`;
+      } else if (currentProofStep === 3) {
+        fBox.innerHTML = `${makeFracHtml(`कर्ण²`, `कर्ण²`)} <span>=</span> ${makeFracHtml(`लंब²`, `कर्ण²`)} <span>+</span> ${makeFracHtml(`आधार²`, `कर्ण²`)}`;
+        nBox.innerHTML = `${makeFracHtml(String(h2), String(h2))} <span>=</span> ${makeFracHtml(String(p2), String(h2))} <span>+</span> ${makeFracHtml(String(b2), String(h2))}`;
+        exEl.textContent = `दायाँ पक्ष दो पदों के जोड़ से बना है, इसलिए हर (कर्ण²) दोनों पदों में अलग-अलग विभाजित हो जाता है।`;
+      } else if (currentProofStep === 4) {
+        fBox.innerHTML = `<span>1</span> <span>=</span> <span>(</span>${makeFracHtml(`लंब`, `कर्ण`)}<span>)²</span> <span>+</span> <span>(</span>${makeFracHtml(`आधार`, `कर्ण`)}<span>)²</span>`;
+        nBox.innerHTML = `<span class="mono-num">1 = (${p}/${h})² + (${b}/${h})² = (${sinVal})² + (${cosVal})²</span>`;
+        exEl.textContent = `${h2} में से ${h2} ठीक 1 बार घटता है (शेषफल 0), इसलिए बायाँ पक्ष 1 हो जाता है। दाईं ओर अंश व हर दोनों पर वर्ग एक साथ कोष्ठक में लिखा जा सकता है।`;
+      } else {
+        fBox.innerHTML = `<span class="tag-chip tag-yellow">sin²θ</span> <span>+</span> <span class="tag-chip tag-blue">cos²θ</span> <span>=</span> <span>1</span>`;
+        nBox.innerHTML = `<span class="mono-num">${sin2Val} + ${cos2Val} = ${(parseFloat(sin2Val) + parseFloat(cos2Val)).toFixed(4)}</span>`;
+        exEl.textContent = `चूँकि लंब / कर्ण = sin θ और आधार / कर्ण = cos θ होता है, इसलिए दोनों पदों के वर्ग रखने पर सर्वसमिका sin²θ + cos²θ = 1 सिद्ध हो जाती है!`;
+      }
+    }
+
+    /* ============================================================
+       SECTION 4: NOTATION COMPARISON sin^2(theta) vs sin(theta^2)
+    ============================================================ */
+    function setNotationAngle(deg) {
+      const angles = [15, 30, 45, 60, 90];
+      for (let i = 0; i < angles.length; i++) {
+        const btn = el(`not-${angles[i]}`);
+        if (!btn) continue;
+        if (angles[i] === deg) btn.classList.add(`is-active`);
+        else btn.classList.remove(`is-active`);
+      }
+
+      const sinVal = Math.sin(deg * Math.PI / 180);
+      const sin2Val = sinVal * sinVal;
+
+      const degSq = deg * deg;
+      const sinDegSq = Math.sin(degSq * Math.PI / 180);
+
+      const cTitle = el(`not-correct-title`);
+      const cSteps = el(`not-correct-steps`);
+      const cVal = el(`not-correct-val`);
+      const wTitle = el(`not-wrong-title`);
+      const wSteps = el(`not-wrong-steps`);
+      const wVal = el(`not-wrong-val`);
+
+      if (cTitle) cTitle.textContent = `sin²(${deg}°) = (sin ${deg}°)²`;
+      if (cSteps) cSteps.textContent = `यहाँ sin(${deg}°) = ${sinVal.toFixed(4)} है, जिसका दो बार गुणा: ${sinVal.toFixed(4)} × ${sinVal.toFixed(4)}`;
+      if (cVal) cVal.textContent = sin2Val.toFixed(4);
+
+      if (wTitle) wTitle.textContent = `sin(${deg}°²) = sin(${deg} × ${deg})`;
+      if (wSteps) wSteps.textContent = `यहाँ पहले कोण का वर्ग होकर ${degSq}° बन गया, फिर sin(${degSq}°) निकाला गया।`;
+      if (wVal) wVal.textContent = sinDegSq.toFixed(4);
+    }
+
+    /* ============================================================
+       SECTION 5: LIVE UNIT TRIG PLAYGROUND & CONCEPT CHECK
+    ============================================================ */
+    function setTheta(deg) {
+      const slider = el(`theta-slider`);
+      if (slider) slider.value = String(deg);
+      updateTrigPlayground();
+    }
+
+    function updateThetaPresetButtons(deg) {
+      const angles = [0, 30, 45, 60, 90];
+      for (let i = 0; i < angles.length; i++) {
+        const btn = el(`th-${angles[i]}`);
+        if (!btn) continue;
+        if (angles[i] === deg) btn.classList.add(`is-active`);
+        else btn.classList.remove(`is-active`);
+      }
+    }
+
+    function updateTrigPlayground() {
+      const slider = el(`theta-slider`);
+      const svg = el(`trig-svg`);
+      if (!slider || !svg) return;
+
+      const deg = parseInt(slider.value, 10);
+      updateThetaPresetButtons(deg);
+
+      const thetaValEl = el(`theta-val`);
+      if (thetaValEl) thetaValEl.textContent = `${deg}°`;
+
+      const rad = deg * Math.PI / 180;
+      const sinV = Math.sin(rad);
+      const cosV = Math.cos(rad);
+      const sin2 = sinV * sinV;
+      const cos2 = cosV * cosV;
+      const sum = sin2 + cos2;
+
+      const elSin = el(`trig-sin`);
+      const elCos = el(`trig-cos`);
+      const elSin2 = el(`trig-sin2`);
+      const elCos2 = el(`trig-cos2`);
+      const elSum = el(`trig-sum`);
+
+      if (elSin) elSin.textContent = sinV.toFixed(4);
+      if (elCos) elCos.textContent = cosV.toFixed(4);
+      if (elSin2) elSin2.textContent = sin2.toFixed(4);
+      if (elCos2) elCos2.textContent = cos2.toFixed(4);
+      if (elSum) elSum.textContent = sum.toFixed(4);
+
+      const barSin = el(`bar-sin2`);
+      const barCos = el(`bar-cos2`);
+      const pctSin = sin2 * 100;
+      const pctCos = cos2 * 100;
+
+      if (barSin) {
+        barSin.style.width = `${pctSin.toFixed(2)}%`;
+        barSin.textContent = pctSin >= 14 ? `${pctSin.toFixed(1)}%` : ``;
+      }
+      if (barCos) {
+        barCos.style.width = `${pctCos.toFixed(2)}%`;
+        barCos.textContent = pctCos >= 14 ? `${pctCos.toFixed(1)}%` : ``;
+      }
+
+      // Draw Unit Right Triangle (Hypotenuse = R = 210px)
+      clearSvg(svg);
+      const ox = 70;
+      const oy = 240;
+      const R = 200;
+      const bx = ox + R * cosV;
+      const by = oy;
+      const px = ox + R * cosV;
+      const py = oy - R * sinV;
+
+      // Quarter circle guide arc
+      svg.appendChild(svgNode(`path`, {
+        d: `M ${ox + R} ${oy} A ${R} ${R} 0 0 0 ${ox} ${oy - R}`,
+        fill: `none`,
+        stroke: `var(--outline-variant)`,
+        'stroke-width': `2`,
+        'stroke-dasharray': `5 4`
+      }));
+
+      // Triangle fill
+      if (deg > 0 && deg < 90) {
+        svg.appendChild(svgNode(`polygon`, {
+          points: `${ox},${oy} ${bx.toFixed(1)},${by.toFixed(1)} ${px.toFixed(1)},${py.toFixed(1)}`,
+          fill: `var(--surface-container-low)`,
+          stroke: `none`
+        }));
+      }
+
+      // Base line (cos theta)
+      svg.appendChild(svgNode(`line`, {
+        x1: ox, y1: oy, x2: bx.toFixed(1), y2: by.toFixed(1),
+        stroke: `var(--tertiary)`,
+        'stroke-width': `5`,
+        'stroke-linecap': `square`
+      }));
+
+      // Perpendicular line (sin theta)
+      svg.appendChild(svgNode(`line`, {
+        x1: bx.toFixed(1), y1: by.toFixed(1), x2: px.toFixed(1), y2: py.toFixed(1),
+        stroke: `var(--primary-container)`,
+        'stroke-width': `6`,
+        'stroke-linecap': `square`
+      }));
+      // Thin black outline on yellow perpendicular for sharpness
+      svg.appendChild(svgNode(`line`, {
+        x1: bx.toFixed(1), y1: by.toFixed(1), x2: px.toFixed(1), y2: py.toFixed(1),
+        stroke: `var(--outline)`,
+        'stroke-width': `1.5`
+      }));
+
+      // Hypotenuse (length = 1)
+      svg.appendChild(svgNode(`line`, {
+        x1: ox, y1: oy, x2: px.toFixed(1), y2: py.toFixed(1),
+        stroke: `var(--outline)`,
+        'stroke-width': `4`
+      }));
+
+      // Angle theta arc
+      if (deg > 2) {
+        const arcR = 34;
+        const ax = ox + arcR * cosV;
+        const ay = oy - arcR * sinV;
+        svg.appendChild(svgNode(`path`, {
+          d: `M ${ox + arcR} ${oy} A ${arcR} ${arcR} 0 0 0 ${ax.toFixed(1)} ${ay.toFixed(1)}`,
+          fill: `none`,
+          stroke: `var(--secondary)`,
+          'stroke-width': `3`
+        }));
+      }
+
+      // Right-angle marker at B
+      if (deg > 6 && deg < 84) {
+        const sq = 12;
+        svg.appendChild(svgNode(`polyline`, {
+          points: `${(bx - sq).toFixed(1)},${by} ${(bx - sq).toFixed(1)},${by - sq} ${bx.toFixed(1)},${by - sq}`,
+          fill: `none`,
+          stroke: `var(--outline)`,
+          'stroke-width': `2`
+        }));
+      }
+
+      // Direct Labels
+      svg.appendChild(svgNode(`text`, {
+        x: ox + 46,
+        y: oy - 10,
+        'font-family': `var(--font-mono)`,
+        'font-weight': `700`,
+        'font-size': `13`,
+        fill: `var(--on-surface)`
+      }, `θ = ${deg}°`));
+
+      svg.appendChild(svgNode(`text`, {
+        x: (ox + bx) / 2,
+        y: oy + 22,
+        'text-anchor': `middle`,
+        'font-family': `var(--font-mono)`,
+        'font-weight': `700`,
+        'font-size': `13`,
+        fill: `var(--tertiary)`
+      }, `cos θ = ${cosV.toFixed(2)}`));
+
+      svg.appendChild(svgNode(`text`, {
+        x: bx + 12,
+        y: (by + py) / 2 + 4,
+        'font-family': `var(--font-mono)`,
+        'font-weight': `700`,
+        'font-size': `13`,
+        fill: `var(--on-surface)`
+      }, `sin θ = ${sinV.toFixed(2)}`));
+
+      const midHx = (ox + px) / 2 - (deg < 15 ? 0 : 28);
+      const midHy = (oy + py) / 2 - (deg < 15 ? 24 : 14);
+      svg.appendChild(svgNode(`rect`, {
+        x: midHx - 32,
+        y: midHy - 14,
+        width: 64,
+        height: 20,
+        fill: `var(--primary)`,
+        rx: `2`
+      }));
+      svg.appendChild(svgNode(`text`, {
+        x: midHx,
+        y: midHy,
+        'text-anchor': `middle`,
+        'font-family': `var(--font-mono)`,
+        'font-weight': `700`,
+        'font-size': `12`,
+        fill: `var(--on-primary)`
+      }, `कर्ण = 1`));
+
+      // Endpoint dot
+      svg.appendChild(svgNode(`circle`, {
+        cx: px.toFixed(1),
+        cy: py.toFixed(1),
+        r: `6`,
+        fill: `var(--primary-container)`,
+        stroke: `var(--outline)`,
+        'stroke-width': `2.5`
+      }));
+    }
+
+    /* ============================================================
+       CONCEPT CHECK QUIZ
+    ============================================================ */
+    const quizData = {
+      1: {
+        correct: 0,
+        okMsg: `बिल्कुल सही! a भुजा वाले वर्ग का क्षेत्रफल a × a = a² होता है, इसलिए घात 2 को ‘वर्ग’ कहते हैं।`,
+        errMsg: `सही उत्तर पहला विकल्प है — a × a का मान a भुजा वाले वर्ग के क्षेत्रफल के बराबर होता है।`
+      },
+      2: {
+        correct: 2,
+        okMsg: `सटीक! कर्ण² = लंब² + आधार² के दोनों पक्षों को कर्ण² से भाग देने पर 1 = sin²θ + cos²θ मिलता है।`,
+        errMsg: `ध्यान दें: बाईं ओर 1 और दाईं ओर (लंब/कर्ण)² + (आधार/कर्ण)² लाने के लिए कर्ण² से भाग देते हैं।`
+      },
+      3: {
+        correct: 1,
+        okMsg: `सही जवाब! sin²(30°) का अर्थ (sin 30°)² = 0.5 × 0.5 = 0.25 है, न कि कोण 30° का वर्ग (900°)।`,
+        errMsg: `गलत: sin²θ का अर्थ पूरे मान (sin θ) का वर्ग होता है। चूँकि sin 30° = 0.5, इसलिए (0.5)² = 0.25 होगा।`
+      }
+    };
+
+    function answerQuiz(qNum, optIdx, btnEl) {
+      const card = btnEl ? btnEl.closest(`.quiz-card`) : null;
+      const fb = el(`qfb-${qNum}`);
+      const info = quizData[qNum];
+      if (!card || !fb || !info) return;
+
+      const allBtns = card.querySelectorAll(`.quiz-opt`);
+      for (let i = 0; i < allBtns.length; i++) {
+        allBtns[i].classList.remove(`is-correct`, `is-wrong`);
+      }
+
+      if (optIdx === info.correct) {
+        btnEl.classList.add(`is-correct`);
+        fb.textContent = info.okMsg;
+      } else {
+        btnEl.classList.add(`is-wrong`);
+        if (allBtns[info.correct]) {
+          allBtns[info.correct].classList.add(`is-correct`);
+        }
+        fb.textContent = info.errMsg;
+      }
+      fb.classList.add(`is-visible`);
+    }
+
+    /* ============================================================
+       SCROLL REVEAL & INITIALIZATION
+    ============================================================ */
+    function initReveals() {
+      const nodes = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        for (let i = 0; i < nodes.length; i++) {
+          nodes[i].classList.add(`is-shown`);
+        }
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries) {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add(`is-shown`);
+            obs.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.1 });
+
+      for (let i = 0; i < nodes.length; i++) {
+        obs.observe(nodes[i]);
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      updateAreaGrid();
+      updateAngleLab();
+      selectProofStep(1);
+      setNotationAngle(30);
+      updateTrigPlayground();
+      initReveals();
+    });
+  </script>
+</body>
+</html>

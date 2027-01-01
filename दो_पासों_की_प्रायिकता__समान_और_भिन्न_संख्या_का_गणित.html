@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="riso">
+  <title>दो पासों की प्रायिकता: समान और भिन्न संख्या का गणित</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Riso Style Tokens */
+      --background: #f7f3ea;
+      --surface-container-low: #ffffff;
+      --surface-container: #efe8d8;
+      --surface-container-high: #fff8b3;
+
+      --on-surface: #1d2a5a;
+      --on-surface-variant: #3d4775;
+
+      --outline: #1d2a5a;
+      --outline-variant: #c3c6d9;
+
+      --primary: #006aa8;
+      --on-primary: #ffffff;
+      --primary-container: #ffe800;
+      --on-primary-container: #1d2a5a;
+      --secondary: #ff52b4;
+      --tertiary: #d00074;
+      --error: #c0262d;
+      --on-error: #ffffff;
+
+      --data-1: #0078bf;
+      --data-2: #d00074;
+      --data-3: #1d2a5a;
+      --data-4: #d9531e;
+      --data-context: #b4b8cc;
+
+      /* Fonts: Devanagari first for crisp Hindi rendering */
+      --font-headline: 'Noto Sans Devanagari', 'Archivo', sans-serif;
+      --font-body: 'Noto Sans Devanagari', 'Work Sans', sans-serif;
+      --font-label: 'Noto Sans Devanagari', 'Space Mono', monospace;
+      --font-mono: 'Space Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      --misregister: 3px 2px 0 rgb(255 82 180 / 0.85);
+      --ink-border: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --offset-pink: 5px 5px 0 var(--secondary);
+      --offset-blue: 5px 5px 0 var(--primary);
+      --offset-sm: 3px 3px 0 var(--primary);
+      --offset-sm-pink: 3px 3px 0 var(--secondary);
+      --halftone: radial-gradient(rgb(29 42 90 / 0.07) 1px, transparent 1.2px);
+      --halftone-size: 6px 6px;
+
+      /* 3. Shared Tokens */
+      --positive: #0f7b55;
+      --warning: #b45309;
+      --focus: #006aa8;
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.12vw, 0.875rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      background-image: var(--halftone);
+      background-size: var(--halftone-size);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    .misregister {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      letter-spacing: 0;
+      text-transform: none;
+      line-height: 1.15;
+      color: var(--primary);
+      text-shadow: var(--misregister);
+      margin: 0;
+    }
+
+    h1.misregister {
+      font-size: var(--display-size);
+    }
+
+    h2.misregister {
+      font-size: var(--headline-size);
+    }
+
+    h3.subhead {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: none;
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .stamp-alt {
+      background: var(--on-surface);
+      color: var(--on-primary);
+    }
+
+    .hl-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 var(--space-xs);
+      font-weight: 700;
+      border-radius: var(--rounded);
+    }
+
+    .ink-rule {
+      border: 0;
+      border-top: var(--ink-border);
+      margin: 0;
+    }
+
+    /* Ink Blocks */
+    .ink-block {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+    }
+
+    .ink-block.offset-blue {
+      box-shadow: var(--offset-blue);
+    }
+
+    .ink-block.yellow-stock {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-blue);
+    }
+
+    .ink-block.recessed {
+      background: var(--surface-container);
+      box-shadow: none;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--ink-border);
+    }
+
+    .hero-lede {
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      line-height: 1.6;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-sm);
+    }
+
+    .kpi-tile {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: clamp(2.25rem, 1.8rem + 1.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-note {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    .kpi-tile.yellow-stock .kpi-note {
+      color: var(--primary);
+    }
+
+    /* Section Header */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .section-head {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      display: inline-block;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--secondary);
+      color: var(--on-surface);
+      box-shadow: var(--offset-sm);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 0 0 0 var(--primary);
+    }
+
+    .btn-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-sm);
+    }
+
+    .btn-yellow:hover:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: none;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-secondary.active,
+    .btn-toggle.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--offset-sm-pink);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Two-Dice Pair Explorer */
+    .two-col-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .dice-picker-panel {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .die-group {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .die-group-title {
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .color-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .color-dot.blue { background: var(--data-1); }
+    .color-dot.pink { background: var(--data-2); }
+
+    .face-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .face-btn {
+      min-height: 48px;
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: 1.125rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .face-btn:hover {
+      background: var(--surface-container);
+      transform: translateY(-1px);
+    }
+
+    .face-btn.selected-blue {
+      background: var(--data-1);
+      color: var(--on-primary);
+      box-shadow: var(--offset-sm-pink);
+    }
+
+    .face-btn.selected-pink {
+      background: var(--data-2);
+      color: var(--on-primary);
+      box-shadow: var(--offset-sm);
+    }
+
+    .pair-stage {
+      display: grid;
+      gap: var(--space-md);
+      text-align: left;
+    }
+
+    .dice-visual-pair {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .die-svg-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .die-svg-label {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .pair-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      font-size: 1rem;
+      width: fit-content;
+    }
+
+    .pair-badge.is-same {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .pair-badge.is-diff {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* 6x6 Sample Space Matrix */
+    .matrix-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .matrix-container {
+      overflow-x: auto;
+      padding-bottom: var(--space-xs);
+    }
+
+    .sample-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 6px;
+      min-width: 340px;
+    }
+
+    .sample-table th {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 700;
+      padding: var(--space-xs);
+      text-align: center;
+      color: var(--on-surface);
+    }
+
+    .sample-table th.col-head {
+      background: var(--surface-container);
+      border-bottom: var(--ink-border);
+      border-radius: var(--rounded);
+      color: var(--tertiary);
+    }
+
+    .sample-table th.row-head {
+      background: var(--surface-container);
+      border-right: var(--ink-border);
+      border-radius: var(--rounded);
+      color: var(--primary);
+      width: 44px;
+    }
+
+    .cell-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cell-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 2px 2px 0 var(--outline);
+    }
+
+    .cell-btn.cell-same {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .cell-btn.cell-diff {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .cell-btn.cell-dimmed {
+      opacity: 0.25;
+      background: var(--surface-container);
+    }
+
+    .cell-btn.cell-hidden-step {
+      opacity: 0.12;
+      border-style: dashed;
+    }
+
+    .cell-btn.cell-active {
+      outline: 3px solid var(--tertiary);
+      outline-offset: 1px;
+      background: var(--secondary);
+      color: var(--on-surface);
+    }
+
+    .step-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+    }
+
+    .step-readout {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin-left: auto;
+    }
+
+    /* Formula & Proof Cards */
+    .math-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .formula-box {
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .fraction-equation {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.1;
+      padding: 0 var(--space-xs);
+    }
+
+    .frac-num {
+      border-bottom: 2px solid var(--outline);
+      padding: 2px 6px;
+    }
+
+    .frac-den {
+      padding: 2px 6px;
+    }
+
+    .frac-highlight {
+      background: var(--primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      border: 2px solid var(--outline);
+    }
+
+    /* 6-pair strip & 36-unit bar */
+    .favorable-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .fav-chip {
+      background: var(--surface-container-high);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .unit-bar-36 {
+      display: grid;
+      grid-template-columns: repeat(36, minmax(0, 1fr));
+      gap: 2px;
+      padding: var(--space-xs);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+    }
+
+    .unit-cell {
+      height: 18px;
+      background: var(--data-context);
+      border-radius: 1px;
+    }
+
+    .unit-cell.mark-blue {
+      background: var(--data-1);
+    }
+
+    .unit-cell.mark-pink {
+      background: var(--data-2);
+    }
+
+    /* Complement Interactive Stepper */
+    .complement-steps {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .six-bar {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .six-slice {
+      min-height: 44px;
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      transition: background-color var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+
+    .six-slice.slice-same {
+      background: var(--data-1);
+      color: var(--on-primary);
+    }
+
+    .six-slice.slice-diff {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .six-slice.slice-removed {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      opacity: 0.45;
+      text-decoration: line-through;
+    }
+
+    /* Simulator & Overprint Chart */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .sim-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .sim-stat-box {
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .sim-stat-box .num {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: block;
+      color: var(--on-surface);
+    }
+
+    .sim-stat-box .lbl {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .chart-wrap {
+      width: 100%;
+      min-height: 240px;
+    }
+
+    .chart .mark {
+      fill: var(--data-1);
+      mix-blend-mode: multiply;
+    }
+
+    .chart .mark.series-2 {
+      fill: var(--data-2);
+    }
+
+    .roll-history {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      min-height: 36px;
+      align-items: center;
+    }
+
+    .history-chip {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      padding: 2px var(--space-sm);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .history-chip.same {
+      background: var(--primary-container);
+    }
+
+    /* Quiz Section */
+    .quiz-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-card {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .quiz-opt.opt-correct {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-sm);
+    }
+
+    .quiz-opt.opt-wrong {
+      background: var(--surface-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .quiz-feedback {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-left: 4px solid var(--primary);
+      background: var(--surface-container);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+
+    .quiz-feedback.fb-error {
+      border-left-color: var(--error);
+      color: var(--error);
+    }
+
+    .quiz-feedback.fb-ok {
+      border-left-color: var(--positive);
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--ink-border);
+      padding-top: var(--space-lg);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Die animation */
+    @keyframes diePop {
+      0% { transform: scale(0.92) rotate(-3deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .die-pop {
+      animation: diePop var(--dur-short) var(--ease-out);
+    }
+
+    @media (max-width: 820px) {
+      .two-col-split,
+      .matrix-shell,
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .face-btn-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .sim-stats-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+      <div>
+        <span class="stamp">प्रायिकता · संभाव्यता अध्ययन</span>
+        <h1 class="misregister">दो पासों की प्रायिकता: समान बनाम भिन्न संख्या</h1>
+      </div>
+      <p class="hero-lede">
+        जब दो अलग-अलग रंगों के लूडो पासे एक साथ उछाले जाते हैं, तो कुल <span class="mono-num">36</span> परिणाम संभव होते हैं। इनमें से दोनों पासों पर एक जैसी (समान) संख्या आने की संभावना बहुत कम (<span class="mono-num">1/6</span>) होती है, जबकि अलग-अलग (भिन्न) संख्या आने की संभावना पाँच गुना अधिक (<span class="mono-num">5/6</span>) होती है। नीचे दिए गए इंटरैक्टिव चरणों से इसे खुद जांचें।
+      </p>
+
+      <div class="kpi-grid">
+        <div class="ink-block kpi-tile">
+          <span class="kpi-label">कुल संभव परिणाम (प्रतिदर्श समष्टि)</span>
+          <span class="kpi-value">36</span>
+          <span class="kpi-note">6 × 6 (पहले पासे के 6 × दूसरे पासे के 6)</span>
+        </div>
+        <div class="ink-block yellow-stock kpi-tile">
+          <span class="kpi-label">समान संख्या की प्रायिकता P(E)</span>
+          <span class="kpi-value">1/6</span>
+          <span class="kpi-note">36 में से 6 अनुकूल परिणाम (16.67%)</span>
+        </div>
+        <div class="ink-block kpi-tile">
+          <span class="kpi-label">भिन्न संख्या की प्रायिकता P(E नहीं)</span>
+          <span class="kpi-value">5/6</span>
+          <span class="kpi-note">36 में से 30 अनुकूल परिणाम (83.33%)</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: TWO DICE BASICS -->
+    <section class="section-block" aria-labelledby="sec-1-title">
+      <div class="section-head">
+        <span class="section-kicker">चरण 1 · दो अलग-अलग रंग के पासे</span>
+        <h2 id="sec-1-title" class="misregister">प्रत्येक पासे पर 1 से 6 तक केवल छह अंक आते हैं</h2>
+        <p>
+          लूडो के एक पासे में छह फलक (दिशाएं) होती हैं — इसलिए इस पर <span class="mono-num">1, 2, 3, 4, 5, 6</span> ही आ सकते हैं, शून्य कभी नहीं आता। पहचान को स्पष्ट रखने के लिए हम पहले पासे को <span class="hl-yellow">नीला पासा</span> और दूसरे पासे को <span class="hl-yellow">गुलाबी पासा</span> मान रहे हैं। दोनों पासों से एक-एक अंक चुनकर देखें कि जोड़ा कैसे बनता है:
+        </p>
+      </div>
+
+      <div class="two-col-split">
+        <div class="ink-block offset-blue dice-picker-panel">
+          <div class="die-group">
+            <div class="die-group-title">
+              <span class="color-dot blue" aria-hidden="true"></span>
+              <span>पहला पासा चुनें (नीला): {1, 2, 3, 4, 5, 6}</span>
+            </div>
+            <div class="face-btn-grid" id="blue-face-buttons" role="group" aria-label="पहला पासा अंक चुनें">
+              <button type="button" class="face-btn selected-blue" onclick="selectManualDie(1, 1)">1</button>
+              <button type="button" class="face-btn" onclick="selectManualDie(1, 2)">2</button>
+              <button type="button" class="face-btn" onclick="selectManualDie(1, 3)">3</button>
+              <button type="button" class="face-btn" onclick="selectManualDie(1, 4)">4</button>
+              <button type="button" class="face-btn" onclick="selectManualDie(1, 5)">5</button>
+              <button type="button" class="face-btn" onclick="selectManualDie(1, 6)">6</button>
+            </div>
+          </div>
+
+          <div class="die-group">
+            <div class="die-group-title">
+              <span class="color-dot pink" aria-hidden="true"></span>
+              <span>दूसरा पासा चुनें (गुलाबी): {1, 2, 3, 4, 5, 6}</span>
+            </div>
+            <div class="face-btn-grid" id="pink-face-buttons" role="group" aria-label="दूसरा पासा अंक चुनें">
+              <button type="button" class="face-btn selected-pink" onclick="selectManualDie(2, 1)">1</button>
+              <button type="button" class="face-btn" onclick="selectManualDie(2, 2)">2</button>
+              <button type="button" class="face-btn" onclick="selectManualDie(2, 3)">3</button>
+              <button type="button" class="face-btn" onclick="selectManualDie(2, 4)">4</button>
+              <button type="button" class="face-btn" onclick="selectManualDie(2, 5)">5</button>
+              <button type="button" class="face-btn" onclick="selectManualDie(2, 6)">6</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ink-block pair-stage" aria-live="polite">
+          <span class="kpi-label">बना हुआ परिणाम (कोष्ठक में)</span>
+          <div class="dice-visual-pair">
+            <div class="die-svg-wrap" id="manual-die-1-svg"></div>
+            <span class="mono-num" style="font-size: 1.75rem;">+</span>
+            <div class="die-svg-wrap" id="manual-die-2-svg"></div>
+          </div>
+          <div style="font-size: 1.5rem;" class="mono-num" id="manual-pair-text">(1, 1)</div>
+          <div class="pair-badge is-same" id="manual-pair-status">समान संख्या — दोनों पासों पर एक ही अंक है</div>
+          <p id="manual-pair-explain" style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+            चूंकि पहले पासे पर 1 और दूसरे पासे पर भी 1 आया है, इसलिए यह हमारे 6 समान परिणामों में से एक है।
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 6x6 SAMPLE SPACE MATRIX -->
+    <section class="section-block" aria-labelledby="sec-2-title">
+      <div class="section-head">
+        <span class="section-kicker">चरण 2 · सभी 36 संभावित परिणाम</span>
+        <h2 id="sec-2-title" class="misregister">6 पंक्तियाँ × 6 स्तंभ = कुल 36 जोड़े कैसे बनते हैं</h2>
+        <p>
+          पहले पासे के अंक <span class="mono-num">1</span> के साथ दूसरे पासे के <span class="mono-num">1 से 6</span> तक कोई भी अंक आ सकता है। इसी तरह पहले पासे के हर अंक के लिए <span class="mono-num">6-6</span> जोड़ बनते हैं: <span class="mono-num">6, 12, 18, 24, 30, 36</span>। नीचे किसी भी फ़िल्टर को चुनें या तालिका के किसी भी जोड़े पर क्लिक करें:
+        </p>
+      </div>
+
+      <div class="btn-row" role="group" aria-label="परिणाम फ़िल्टर">
+        <button type="button" class="btn btn-secondary active" id="filter-all" onclick="setMatrixFilter('all')">सभी 36 परिणाम दिखाएं</button>
+        <button type="button" class="btn btn-secondary" id="filter-same" onclick="setMatrixFilter('same')">केवल समान संख्या (6)</button>
+        <button type="button" class="btn btn-secondary" id="filter-diff" onclick="setMatrixFilter('diff')">केवल भिन्न संख्या (30)</button>
+      </div>
+
+      <div class="step-controls">
+        <span style="font-weight: 700; font-size: 0.9375rem;">पंक्ति-दर-पंक्ति गिनती देखें:</span>
+        <button type="button" class="btn btn-secondary" id="btn-step-prev" onclick="stepMatrixRow(-1)">पिछली पंक्ति (-6)</button>
+        <button type="button" class="btn btn-yellow" id="btn-step-next" onclick="stepMatrixRow(1)">अगली पंक्ति (+6)</button>
+        <button type="button" class="btn btn-secondary" onclick="setMatrixRows(6)">सभी 6 पंक्तियाँ (36)</button>
+        <span class="step-readout" id="step-readout">दिखाई दे रहे परिणाम: 36 / 36</span>
+      </div>
+
+      <div class="matrix-shell">
+        <div class="ink-block offset-blue matrix-container">
+          <table class="sample-table" aria-label="दो पासों के 36 संभावित परिणामों की तालिका">
+            <thead>
+              <tr>
+                <th scope="col" aria-label="पासा 1 बनाम पासा 2">1 \ 2</th>
+                <th scope="col" class="col-head">दूसरा: 1</th>
+                <th scope="col" class="col-head">दूसरा: 2</th>
+                <th scope="col" class="col-head">दूसरा: 3</th>
+                <th scope="col" class="col-head">दूसरा: 4</th>
+                <th scope="col" class="col-head">दूसरा: 5</th>
+                <th scope="col" class="col-head">दूसरा: 6</th>
+              </tr>
+            </thead>
+            <tbody id="sample-matrix-body"></tbody>
+          </table>
+        </div>
+
+        <aside class="ink-block yellow-stock" id="matrix-inspector" aria-live="polite">
+          <span class="kpi-label">चयनित परिणाम का विश्लेषण</span>
+          <h3 class="subhead" id="insp-title" style="margin-top: var(--space-xs);">परिणाम (1, 1)</h3>
+          <div class="dice-visual-pair" style="margin: var(--space-md) 0;">
+            <div class="die-svg-wrap" id="insp-die-1"></div>
+            <div class="die-svg-wrap" id="insp-die-2"></div>
+          </div>
+          <p id="insp-desc" style="font-size: 0.9375rem;">
+            दोनों पासों पर <strong>समान संख्या (1 और 1)</strong> आई है। पीले रंग के विकर्ण (diagonal) में ऐसे कुल 6 परिणाम हैं।
+          </p>
+          <hr class="ink-rule" style="margin: var(--space-md) 0;">
+          <div style="font-size: 0.875rem; color: var(--on-surface-variant);">
+            <strong>प्रायिकता में योगदान:</strong> 36 में से 1 हिस्सा (<span class="mono-num">1/36</span>)
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 3: QUESTION 1 - SAME NUMBER -->
+    <section class="section-block" aria-labelledby="sec-3-title">
+      <div class="section-head">
+        <span class="section-kicker">प्रश्न 1 · दोनों पासों पर समान संख्या आए</span>
+        <h2 id="sec-3-title" class="misregister">36 में से केवल 6 बार ही दोनों अंक बराबर आते हैं: प्रायिकता = 1/6</h2>
+        <p>
+          प्रायिकता (संभावना) का मूल सूत्र है — हमारे पक्ष में आने वाले <strong>अनुकूल परिणामों</strong> की संख्या को <strong>कुल संभव परिणामों</strong> से भाग देना। जब दोनों पासों पर समान संख्या चाहिए, तो केवल ये 6 जोड़े हमारे अनुकूल होते हैं:
+        </p>
+      </div>
+
+      <div class="favorable-strip" aria-label="समान संख्या के 6 अनुकूल परिणाम">
+        <div class="fav-chip">
+          <span class="mono-num" style="font-size: 1.125rem;">(1, 1)</span>
+          <span style="font-size: 0.8125rem; color: var(--on-surface-variant);">दोनों पर 1</span>
+        </div>
+        <div class="fav-chip">
+          <span class="mono-num" style="font-size: 1.125rem;">(2, 2)</span>
+          <span style="font-size: 0.8125rem; color: var(--on-surface-variant);">दोनों पर 2</span>
+        </div>
+        <div class="fav-chip">
+          <span class="mono-num" style="font-size: 1.125rem;">(3, 3)</span>
+          <span style="font-size: 0.8125rem; color: var(--on-surface-variant);">दोनों पर 3</span>
+        </div>
+        <div class="fav-chip">
+          <span class="mono-num" style="font-size: 1.125rem;">(4, 4)</span>
+          <span style="font-size: 0.8125rem; color: var(--on-surface-variant);">दोनों पर 4</span>
+        </div>
+        <div class="fav-chip">
+          <span class="mono-num" style="font-size: 1.125rem;">(5, 5)</span>
+          <span style="font-size: 0.8125rem; color: var(--on-surface-variant);">दोनों पर 5</span>
+        </div>
+        <div class="fav-chip">
+          <span class="mono-num" style="font-size: 1.125rem;">(6, 6)</span>
+          <span style="font-size: 0.8125rem; color: var(--on-surface-variant);">दोनों पर 6</span>
+        </div>
+      </div>
+
+      <div class="ink-block">
+        <h3 class="subhead">गणना के चरण — P(E)</h3>
+        <div class="formula-box">
+          <div style="font-weight: 600;">P(समान संख्या) = अनुकूल परिणाम ÷ कुल संभव परिणाम</div>
+          <div class="fraction-equation">
+            <span>P(E) =</span>
+            <span class="frac"><span class="frac-num">6</span><span class="frac-den">36</span></span>
+            <span>=</span>
+            <span style="font-size: 0.9375rem; color: var(--on-surface-variant);">(6 से भाग देने पर)</span>
+            <span>=</span>
+            <span class="frac frac-highlight"><span class="frac-num">1</span><span class="frac-den">6</span></span>
+          </div>
+          <div style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+            अर्थात 36 कुल चांस में से केवल 6 चांस हमारे फायदे में हैं (लगभग <span class="mono-num">16.67%</span>)।
+          </div>
+        </div>
+
+        <div style="margin-top: var(--space-md);">
+          <div class="kpi-label" style="margin-bottom: var(--space-xs);">36 परिणामों की पट्टी (नीले 6 खाने = समान संख्या)</div>
+          <div class="unit-bar-36" id="bar-same-36" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: QUESTION 2 - DIFFERENT NUMBERS (TWO METHODS) -->
+    <section class="section-block" aria-labelledby="sec-4-title">
+      <div class="section-head">
+        <span class="section-kicker">प्रश्न 2 · दोनों पासों पर भिन्न संख्याएं आए</span>
+        <h2 id="sec-4-title" class="misregister">दो तरीके, एक ही सटीक उत्तर: भिन्न संख्या की प्रायिकता = 5/6</h2>
+        <p>
+          "भिन्न संख्याएं" का अर्थ है दोनों पासों पर अलग-अलग अंक आना। कुल 36 परिणामों में से यदि 6 समान परिणाम हटा दिए जाएं, तो बाकी बचे सभी <span class="mono-num">30</span> परिणामों में दोनों अंक अलग ही होंगे। इसे दो तरीकों से हल किया जा सकता है:
+        </p>
+      </div>
+
+      <div class="math-cards-grid">
+        <article class="ink-block offset-blue">
+          <span class="stamp">विधि 1 · घटाव और सीधी गिनती</span>
+          <h3 class="subhead">कुल में से समान परिणाम घटाएं</h3>
+          <p style="font-size: 0.9375rem;">
+            कुल <span class="mono-num">36</span> संभावित परिणामों में से <span class="mono-num">6</span> समान परिणाम घटाने पर अनुकूल परिणाम मिलते हैं:
+          </p>
+          <div class="formula-box">
+            <div>अनुकूल परिणाम = <span class="mono-num">36 − 6 = 30</span></div>
+            <div class="fraction-equation">
+              <span>P(भिन्न) =</span>
+              <span class="frac"><span class="frac-num">30</span><span class="frac-den">36</span></span>
+              <span>=</span>
+              <span class="frac frac-highlight"><span class="frac-num">5</span><span class="frac-den">6</span></span>
+            </div>
+            <div style="font-size: 0.875rem; color: var(--on-surface-variant);">
+              अंश और हर दोनों में <span class="mono-num">6</span> से भाग देने पर <span class="mono-num">5/6</span> प्राप्त होता है।
+            </div>
+          </div>
+          <div style="margin-top: var(--space-md);">
+            <div class="kpi-label" style="margin-bottom: var(--space-xs);">36 में से 30 अनुकूल परिणाम (गुलाबी खाने)</div>
+            <div class="unit-bar-36" id="bar-diff-36" aria-hidden="true"></div>
+          </div>
+        </article>
+
+        <article class="ink-block yellow-stock">
+          <span class="stamp stamp-alt">विधि 2 · पूरक घटना सूत्र P(E नहीं)</span>
+          <h3 class="subhead">1 में से होने की प्रायिकता घटाएं</h3>
+          <p style="font-size: 0.9375rem;">
+            किसी घटना के न होने की प्रायिकता <span class="mono-num">1 − P(E)</span> होती है। यदि समान संख्या न आए, तो भिन्न संख्या ही आएगी। चरण बदलकर देखें:
+          </p>
+
+          <div class="complement-steps">
+            <div class="btn-row" role="group" aria-label="पूरक सूत्र चरण">
+              <button type="button" class="btn btn-secondary active" id="comp-btn-1" onclick="setComplementStep(1)">चरण 1: सूत्र</button>
+              <button type="button" class="btn btn-secondary" id="comp-btn-2" onclick="setComplementStep(2)">चरण 2: हर बराबर</button>
+              <button type="button" class="btn btn-secondary" id="comp-btn-3" onclick="setComplementStep(3)">चरण 3: उत्तर 5/6</button>
+            </div>
+
+            <div class="formula-box" id="comp-formula-display" aria-live="polite">
+              <div style="font-weight: 700;">P(E नहीं) = 1 − P(E)</div>
+              <div class="fraction-equation">
+                <span>= 1 −</span>
+                <span class="frac"><span class="frac-num">1</span><span class="frac-den">6</span></span>
+              </div>
+              <div style="font-size: 0.875rem; color: var(--on-surface-variant);">
+                यहाँ 1 को 6 बराबर भागों के रूप में समझें, जिसमें से 1/6 (समान संख्या) को घटाना है।
+              </div>
+            </div>
+
+            <div class="six-bar" id="comp-six-bar" aria-label="छह में से एक भाग हटाने का दृश्य"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 5: LIVE DICE SIMULATOR & OVERPRINT CHART -->
+    <section class="section-block" aria-labelledby="sec-5-title">
+      <div class="section-head">
+        <span class="section-kicker">चरण 5 · प्रायोगिक प्रायिकता प्रयोगशाला</span>
+        <h2 id="sec-5-title" class="misregister">खुद दो पासे उछालें और देखें कि परिणाम 1/6 व 5/6 के पास कैसे आते हैं</h2>
+        <p>
+          सैद्धांतिक गणित कहता है कि समान संख्या लगभग <span class="mono-num">16.7% (1/6)</span> और भिन्न संख्या लगभग <span class="mono-num">83.3% (5/6)</span> बार आनी चाहिए। नीचे दिए बटनों से पासे उछालें — जितने अधिक उछाल होंगे, वास्तविक प्रतिशत उतना ही सिद्धांत के करीब पहुँचेगा।
+        </p>
+      </div>
+
+      <div class="sim-grid">
+        <div class="ink-block offset-blue" style="display: grid; gap: var(--space-md);">
+          <div class="dice-visual-pair" style="justify-content: flex-start;">
+            <div class="die-svg-wrap" id="sim-die-1"></div>
+            <div class="die-svg-wrap" id="sim-die-2"></div>
+            <div style="display: grid; gap: var(--space-xs);">
+              <span class="kpi-label">ताज़ा उछाल</span>
+              <span class="mono-num" style="font-size: 1.5rem;" id="sim-last-pair">उछालने के लिए तैयार</span>
+              <span style="font-size: 0.9375rem; font-weight: 700; color: var(--tertiary);" id="sim-last-status">कोई भी बटन दबाएं</span>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="rollDice(1)">1 बार उछालें</button>
+            <button type="button" class="btn btn-yellow" onclick="rollDice(10)">10 बार उछालें</button>
+            <button type="button" class="btn btn-secondary" onclick="rollDice(100)">100 बार उछालें</button>
+            <button type="button" class="btn btn-secondary" onclick="resetSimulator()">रीसेट करें</button>
+          </div>
+
+          <div class="sim-stats-row">
+            <div class="sim-stat-box">
+              <span class="num" id="stat-total">0</span>
+              <span class="lbl">कुल उछाल</span>
+            </div>
+            <div class="sim-stat-box">
+              <span class="num" id="stat-same">0 (0.0%)</span>
+              <span class="lbl">समान संख्या</span>
+            </div>
+            <div class="sim-stat-box">
+              <span class="num" id="stat-diff">0 (0.0%)</span>
+              <span class="lbl">भिन्न संख्या</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="kpi-label" style="margin-bottom: var(--space-xs);">अंतिम 8 उछाल</div>
+            <div class="roll-history" id="roll-history">
+              <span style="font-size: 0.875rem; color: var(--on-surface-variant);">अभी कोई उछाल दर्ज नहीं है।</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ink-block" style="display: grid; gap: var(--space-sm);">
+          <h3 class="subhead" style="margin-bottom: 0;">सैद्धांतिक लक्ष्य बनाम आपका प्रयोग (%)</h3>
+          <div style="font-size: 0.875rem; color: var(--on-surface-variant);">
+            हल्की धारी = सैद्धांतिक मान (<span class="mono-num">16.7%</span> व <span class="mono-num">83.3%</span>) · ठोस रंग = आपका प्रायोगिक प्रतिशत
+          </div>
+          <div class="chart-wrap">
+            <svg id="sim-chart-svg" class="chart" viewBox="0 0 520 240" width="100%" height="240" role="img" aria-label="समान और भिन्न संख्या का प्रायोगिक बनाम सैद्धांतिक प्रतिशत चार्ट">
+              <!-- Dashed gridlines -->
+              <line x1="60" y1="30" x2="500" y2="30" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"></line>
+              <line x1="60" y1="70" x2="500" y2="70" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"></line>
+              <line x1="60" y1="110" x2="500" y2="110" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"></line>
+              <line x1="60" y1="150" x2="500" y2="150" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"></line>
+              <!-- 2px Navy baseline -->
+              <line x1="60" y1="190" x2="500" y2="190" stroke="var(--outline)" stroke-width="2"></line>
+
+              <!-- Y Axis labels -->
+              <text x="50" y="34" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-mono)" font-size="11">100%</text>
+              <text x="50" y="74" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-mono)" font-size="11">75%</text>
+              <text x="50" y="114" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-mono)" font-size="11">50%</text>
+              <text x="50" y="154" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-mono)" font-size="11">25%</text>
+              <text x="50" y="194" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-mono)" font-size="11">0%</text>
+
+              <!-- Theoretical ghost bars (16.67% -> height 26.67px -> y=163.3; 83.33% -> height 133.33px -> y=56.7) -->
+              <rect x="115" y="163" width="52" height="27" fill="var(--data-context)" opacity="0.65"></rect>
+              <text x="141" y="156" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-mono)" font-size="11" font-weight="700">1/6 (16.7%)</text>
+
+              <rect x="315" y="57" width="52" height="133" fill="var(--data-context)" opacity="0.65"></rect>
+              <text x="341" y="50" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-mono)" font-size="11" font-weight="700">5/6 (83.3%)</text>
+
+              <!-- Experimental live overprint bars -->
+              <rect id="chart-bar-same" class="mark" x="155" y="190" width="56" height="0" rx="2"></rect>
+              <text id="chart-val-same" x="183" y="182" text-anchor="middle" fill="var(--primary)" font-family="var(--font-mono)" font-size="12" font-weight="700">0%</text>
+
+              <rect id="chart-bar-diff" class="mark series-2" x="355" y="190" width="56" height="0" rx="2"></rect>
+              <text id="chart-val-diff" x="383" y="182" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-mono)" font-size="12" font-weight="700">0%</text>
+
+              <!-- X Axis Labels -->
+              <text x="165" y="215" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="700">समान संख्या</text>
+              <text x="365" y="215" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="700">भिन्न संख्या</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: SELF CHECK QUIZ -->
+    <section class="section-block" aria-labelledby="sec-6-title">
+      <div class="section-head">
+        <span class="section-kicker">अभ्यास जांच</span>
+        <h2 id="sec-6-title" class="misregister">तीन प्रश्नों से अपनी समझ पक्की करें</h2>
+      </div>
+
+      <div class="quiz-grid">
+        <div class="ink-block quiz-card">
+          <div style="font-weight: 700;">1. दो अलग-अलग रंगों के पासे एक साथ उछालने पर कुल कितने संभावित परिणाम बनते हैं?</div>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="checkQuiz(1, this, false)">12 परिणाम (6 + 6)</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(1, this, true)">36 परिणाम (6 × 6)</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(1, this, false)">30 परिणाम</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-1" hidden></div>
+        </div>
+
+        <div class="ink-block yellow-stock quiz-card">
+          <div style="font-weight: 700;">2. दोनों पासों पर समान संख्या आने के कितने अनुकूल परिणाम होते हैं?</div>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="checkQuiz(2, this, true)">6 परिणाम — (1,1) से (6,6) तक</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(2, this, false)">5 परिणाम</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(2, this, false)">30 परिणाम</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-2" hidden></div>
+        </div>
+
+        <div class="ink-block quiz-card">
+          <div style="font-weight: 700;">3. यदि समान संख्या आने की प्रायिकता 1/6 है, तो भिन्न संख्या आने की प्रायिकता सूत्र 1 − P(E) से क्या होगी?</div>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="checkQuiz(3, this, false)">1/6</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(3, this, false)">4/6</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(3, this, true)">5/6 (30/36)</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-3" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <strong>स्रोत एवं संदर्भ:</strong>
+      <span>यूट्यूब चैनल "slevelcc" पर प्रकाशित वीडियो "दो पासों को एक साथ उछालने पर समान और भिन्न संख्या की प्रायिकता निकालना सीखें" की व्याख्या पर आधारित।</span>
+    </footer>
+  </main>
+
+  <script>
+    // State
+    var manualD1 = 1;
+    var manualD2 = 1;
+    var matrixFilter = 'all';
+    var matrixVisibleRows = 6;
+    var activeMatrixPair = { a: 1, b: 1 };
+
+    var simTotal = 0;
+    var simSame = 0;
+    var simDiff = 0;
+    var simHistory = [];
+
+    // Pip coordinates in 64x64 viewBox
+    var pipLayouts = {
+      1: [[32, 32]],
+      2: [[18, 18], [46, 46]],
+      3: [[18, 18], [32, 32], [46, 46]],
+      4: [[18, 18], [46, 18], [18, 46], [46, 46]],
+      5: [[18, 18], [46, 18], [32, 32], [18, 46], [46, 46]],
+      6: [[18, 16], [46, 16], [18, 32], [46, 32], [18, 48], [46, 48]]
+    };
+
+    function createDieSvg(val, colorVar, labelText) {
+      var pips = pipLayouts[val] || pipLayouts[1];
+      var circles = '';
+      for (var i = 0; i < pips.length; i++) {
+        circles += `<circle cx="${pips[i][0]}" cy="${pips[i][1]}" r="5.5" fill="var(--on-primary)"></circle>`;
+      }
+      return `
+        <svg class="die-pop" width="68" height="68" viewBox="0 0 64 64" role="img" aria-label="${labelText} पासा अंक ${val}">
+          <rect x="3" y="3" width="58" height="58" rx="10" fill="${colorVar}" stroke="var(--outline)" stroke-width="3"></rect>
+          ${circles}
+        </svg>
+        <span class="die-svg-label">${labelText}: ${val}</span>
+      `;
+    }
+
+    function renderManualStage() {
+      var d1Wrap = document.getElementById('manual-die-1-svg');
+      var d2Wrap = document.getElementById('manual-die-2-svg');
+      var pairText = document.getElementById('manual-pair-text');
+      var pairStatus = document.getElementById('manual-pair-status');
+      var pairExplain = document.getElementById('manual-pair-explain');
+
+      if (d1Wrap) d1Wrap.innerHTML = createDieSvg(manualD1, 'var(--data-1)', 'नीला पासा');
+      if (d2Wrap) d2Wrap.innerHTML = createDieSvg(manualD2, 'var(--data-2)', 'गुलाबी पासा');
+      if (pairText) pairText.textContent = `(${manualD1}, ${manualD2})`;
+
+      var isSame = manualD1 === manualD2;
+      if (pairStatus) {
+        pairStatus.className = isSame ? 'pair-badge is-same' : 'pair-badge is-diff';
+        pairStatus.textContent = isSame
+          ? 'समान संख्या — दोनों पासों पर एक ही अंक है'
+          : 'भिन्न संख्या — दोनों पासों पर अलग-अलग अंक हैं';
+      }
+      if (pairExplain) {
+        pairExplain.textContent = isSame
+          ? `चूंकि पहले पासे पर ${manualD1} और दूसरे पासे पर भी ${manualD2} आया है, इसलिए यह हमारे 6 समान परिणामों में से एक है।`
+          : `पहले पासे पर ${manualD1} और दूसरे पासे पर ${manualD2} आया है — दोनों अलग हैं, इसलिए यह 30 भिन्न परिणामों में गिना जाएगा।`;
+      }
+    }
+
+    function selectManualDie(dieIndex, val) {
+      if (dieIndex === 1) {
+        manualD1 = val;
+        var blueBtns = document.querySelectorAll('#blue-face-buttons .face-btn');
+        for (var i = 0; i < blueBtns.length; i++) {
+          blueBtns[i].classList.toggle('selected-blue', i + 1 === val);
+        }
+      } else {
+        manualD2 = val;
+        var pinkBtns = document.querySelectorAll('#pink-face-buttons .face-btn');
+        for (var j = 0; j < pinkBtns.length; j++) {
+          pinkBtns[j].classList.toggle('selected-pink', j + 1 === val);
+        }
+      }
+      renderManualStage();
+    }
+
+    // Section 2: 6x6 Sample Space Matrix
+    function buildSampleMatrix() {
+      var tbody = document.getElementById('sample-matrix-body');
+      if (!tbody) return;
+      var html = '';
+      for (var r = 1; r <= 6; r++) {
+        html += `<tr><th scope="row" class="row-head">पहला: ${r}</th>`;
+        for (var c = 1; c <= 6; c++) {
+          var isSame = r === c;
+          var classes = ['cell-btn', isSame ? 'cell-same' : 'cell-diff'];
+          if (r > matrixVisibleRows) {
+            classes.push('cell-hidden-step');
+          } else if (matrixFilter === 'same' && !isSame) {
+            classes.push('cell-dimmed');
+          } else if (matrixFilter === 'diff' && isSame) {
+            classes.push('cell-dimmed');
+          }
+          if (activeMatrixPair.a === r && activeMatrixPair.b === c) {
+            classes.push('cell-active');
+          }
+          html += `<td><button type="button" class="${classes.join(' ')}" onclick="inspectMatrixCell(${r}, ${c})" aria-label="पहला पासा ${r}, दूसरा पासा ${c}">${r}, ${c}</button></td>`;
+        }
+        html += '</tr>';
+      }
+      tbody.innerHTML = html;
+
+      var readout = document.getElementById('step-readout');
+      if (readout) {
+        readout.textContent = `दिखाई दे रहे परिणाम: ${matrixVisibleRows * 6} / 36`;
+      }
+
+      var prevBtn = document.getElementById('btn-step-prev');
+      var nextBtn = document.getElementById('btn-step-next');
+      if (prevBtn) prevBtn.disabled = matrixVisibleRows <= 1;
+      if (nextBtn) nextBtn.disabled = matrixVisibleRows >= 6;
+    }
+
+    function setMatrixFilter(mode) {
+      matrixFilter = mode;
+      var ids = ['filter-all', 'filter-same', 'filter-diff'];
+      var modes = ['all', 'same', 'diff'];
+      for (var i = 0; i < ids.length; i++) {
+        var btn = document.getElementById(ids[i]);
+        if (btn) btn.classList.toggle('active', modes[i] === mode);
+      }
+      buildSampleMatrix();
+    }
+
+    function stepMatrixRow(delta) {
+      var next = matrixVisibleRows + delta;
+      if (next < 1) next = 1;
+      if (next > 6) next = 6;
+      matrixVisibleRows = next;
+      buildSampleMatrix();
+    }
+
+    function setMatrixRows(count) {
+      matrixVisibleRows = count;
+      buildSampleMatrix();
+    }
+
+    function inspectMatrixCell(a, b) {
+      activeMatrixPair = { a: a, b: b };
+      buildSampleMatrix();
+
+      var title = document.getElementById('insp-title');
+      var d1 = document.getElementById('insp-die-1');
+      var d2 = document.getElementById('insp-die-2');
+      var desc = document.getElementById('insp-desc');
+
+      if (title) title.textContent = `परिणाम (${a}, ${b})`;
+      if (d1) d1.innerHTML = createDieSvg(a, 'var(--data-1)', 'पहला');
+      if (d2) d2.innerHTML = createDieSvg(b, 'var(--data-2)', 'दूसरा');
+
+      if (desc) {
+        if (a === b) {
+          desc.innerHTML = `दोनों पासों पर <strong>समान संख्या (${a} और ${b})</strong> आई है। पीले रंग के विकर्ण (diagonal) में ऐसे कुल 6 परिणाम हैं।`;
+        } else {
+          desc.innerHTML = `पहले पासे पर <strong>${a}</strong> और दूसरे पर <strong>${b}</strong> आया है — यह एक <strong>भिन्न संख्या</strong> वाला परिणाम है। ऐसे कुल 30 परिणाम हैं।`;
+        }
+      }
+    }
+
+    // 36-unit visual bars
+    function buildUnitBars() {
+      var sameBar = document.getElementById('bar-same-36');
+      var diffBar = document.getElementById('bar-diff-36');
+      if (sameBar) {
+        var sHtml = '';
+        for (var i = 1; i <= 36; i++) {
+          sHtml += `<span class="unit-cell ${i <= 6 ? 'mark-blue' : ''}"></span>`;
+        }
+        sameBar.innerHTML = sHtml;
+      }
+      if (diffBar) {
+        var dHtml = '';
+        for (var j = 1; j <= 36; j++) {
+          dHtml += `<span class="unit-cell ${j <= 30 ? 'mark-pink' : ''}"></span>`;
+        }
+        diffBar.innerHTML = dHtml;
+      }
+    }
+
+    // Complement Stepper
+    function setComplementStep(step) {
+      var btns = ['comp-btn-1', 'comp-btn-2', 'comp-btn-3'];
+      for (var i = 0; i < btns.length; i++) {
+        var b = document.getElementById(btns[i]);
+        if (b) b.classList.toggle('active', i + 1 === step);
+      }
+
+      var box = document.getElementById('comp-formula-display');
+      var bar = document.getElementById('comp-six-bar');
+      if (!box || !bar) return;
+
+      if (step === 1) {
+        box.innerHTML = `
+          <div style="font-weight: 700;">P(E नहीं) = 1 − P(E)</div>
+          <div class="fraction-equation">
+            <span>= 1 −</span>
+            <span class="frac"><span class="frac-num">1</span><span class="frac-den">6</span></span>
+          </div>
+          <div style="font-size: 0.875rem; color: var(--on-surface-variant);">
+            यहाँ 1 को 6 बराबर भागों के रूप में समझें, जिसमें से 1/6 (समान संख्या) को घटाना है।
+          </div>
+        `;
+        bar.innerHTML = renderSixSlices(1, false);
+      } else if (step === 2) {
+        box.innerHTML = `
+          <div style="font-weight: 700;">हर (Denominator) बराबर करने पर (6/6 से गुणा)</div>
+          <div class="fraction-equation">
+            <span>=</span>
+            <span class="frac"><span class="frac-num">6</span><span class="frac-den">6</span></span>
+            <span>−</span>
+            <span class="frac"><span class="frac-num">1</span><span class="frac-den">6</span></span>
+            <span>=</span>
+            <span class="frac"><span class="frac-num">6 − 1</span><span class="frac-den">6</span></span>
+          </div>
+          <div style="font-size: 0.875rem; color: var(--on-surface-variant);">
+            1 का मान 6/6 ही होता है, इसलिए दोनों के हर 6 एक समान हो गए।
+          </div>
+        `;
+        bar.innerHTML = renderSixSlices(1, true);
+      } else {
+        box.innerHTML = `
+          <div style="font-weight: 700;">अंशों को घटाने पर अंतिम उत्तर</div>
+          <div class="fraction-equation">
+            <span>P(भिन्न संख्या) =</span>
+            <span class="frac frac-highlight"><span class="frac-num">5</span><span class="frac-den">6</span></span>
+          </div>
+          <div style="font-size: 0.875rem; color: var(--on-surface-variant);">
+            दोनों विधियों (30/36 और 1 − 1/6) से ठीक एक ही उत्तर 5/6 प्राप्त होता है।
+          </div>
+        `;
+        bar.innerHTML = renderSixSlices(1, true);
+      }
+    }
+
+    function renderSixSlices(removedCount, strikethrough) {
+      var html = '';
+      for (var i = 1; i <= 6; i++) {
+        if (i <= removedCount) {
+          html += `<div class="six-slice ${strikethrough ? 'slice-removed' : 'slice-same'}">1/6</div>`;
+        } else {
+          html += `<div class="six-slice slice-diff">1/6</div>`;
+        }
+      }
+      return html;
+    }
+
+    // Simulator
+    function rollDice(times) {
+      var lastA = 1;
+      var lastB = 1;
+      for (var i = 0; i < times; i++) {
+        lastA = Math.floor(Math.random() * 6) + 1;
+        lastB = Math.floor(Math.random() * 6) + 1;
+        simTotal += 1;
+        var isSame = lastA === lastB;
+        if (isSame) {
+          simSame += 1;
+        } else {
+          simDiff += 1;
+        }
+        simHistory.unshift({ a: lastA, b: lastB, same: isSame });
+        if (simHistory.length > 8) {
+          simHistory.pop();
+        }
+      }
+      updateSimulatorUI(lastA, lastB);
+    }
+
+    function resetSimulator() {
+      simTotal = 0;
+      simSame = 0;
+      simDiff = 0;
+      simHistory = [];
+      updateSimulatorUI(null, null);
+    }
+
+    function updateSimulatorUI(lastA, lastB) {
+      var d1 = document.getElementById('sim-die-1');
+      var d2 = document.getElementById('sim-die-2');
+      var lastPair = document.getElementById('sim-last-pair');
+      var lastStatus = document.getElementById('sim-last-status');
+
+      if (lastA !== null && lastB !== null) {
+        if (d1) d1.innerHTML = createDieSvg(lastA, 'var(--data-1)', 'नीला');
+        if (d2) d2.innerHTML = createDieSvg(lastB, 'var(--data-2)', 'गुलाबी');
+        if (lastPair) lastPair.textContent = `(${lastA}, ${lastB})`;
+        if (lastStatus) {
+          lastStatus.textContent = lastA === lastB ? 'समान संख्या आई!' : 'भिन्न संख्या आई';
+          lastStatus.style.color = lastA === lastB ? 'var(--primary)' : 'var(--tertiary)';
+        }
+      } else {
+        if (d1) d1.innerHTML = createDieSvg(1, 'var(--data-1)', 'नीला');
+        if (d2) d2.innerHTML = createDieSvg(2, 'var(--data-2)', 'गुलाबी');
+        if (lastPair) lastPair.textContent = 'उछालने के लिए तैयार';
+        if (lastStatus) {
+          lastStatus.textContent = 'कोई भी बटन दबाएं';
+          lastStatus.style.color = 'var(--tertiary)';
+        }
+      }
+
+      var samePct = simTotal > 0 ? (simSame / simTotal) * 100 : 0;
+      var diffPct = simTotal > 0 ? (simDiff / simTotal) * 100 : 0;
+
+      var elTotal = document.getElementById('stat-total');
+      var elSame = document.getElementById('stat-same');
+      var elDiff = document.getElementById('stat-diff');
+      if (elTotal) elTotal.textContent = `${simTotal}`;
+      if (elSame) elSame.textContent = `${simSame} (${samePct.toFixed(1)}%)`;
+      if (elDiff) elDiff.textContent = `${simDiff} (${diffPct.toFixed(1)}%)`;
+
+      // Update SVG Chart (max height = 160px from y=190 up to y=30)
+      var sameH = (samePct / 100) * 160;
+      var diffH = (diffPct / 100) * 160;
+
+      var barSame = document.getElementById('chart-bar-same');
+      var valSame = document.getElementById('chart-val-same');
+      var barDiff = document.getElementById('chart-bar-diff');
+      var valDiff = document.getElementById('chart-val-diff');
+
+      if (barSame) {
+        barSame.setAttribute('y', (190 - sameH).toFixed(1));
+        barSame.setAttribute('height', sameH.toFixed(1));
+      }
+      if (valSame) {
+        valSame.setAttribute('y', Math.max(20, 182 - sameH).toFixed(1));
+        valSame.textContent = `${samePct.toFixed(1)}%`;
+      }
+
+      if (barDiff) {
+        barDiff.setAttribute('y', (190 - diffH).toFixed(1));
+        barDiff.setAttribute('height', diffH.toFixed(1));
+      }
+      if (valDiff) {
+        valDiff.setAttribute('y', Math.max(20, 182 - diffH).toFixed(1));
+        valDiff.textContent = `${diffPct.toFixed(1)}%`;
+      }
+
+      var histEl = document.getElementById('roll-history');
+      if (histEl) {
+        if (simHistory.length === 0) {
+          histEl.innerHTML = `<span style="font-size: 0.875rem; color: var(--on-surface-variant);">अभी कोई उछाल दर्ज नहीं है।</span>`;
+        } else {
+          var chips = '';
+          for (var i = 0; i < simHistory.length; i++) {
+            var item = simHistory[i];
+            chips += `<span class="history-chip ${item.same ? 'same' : ''}">(${item.a},${item.b}) ${item.same ? 'समान' : 'भिन्न'}</span>`;
+          }
+          histEl.innerHTML = chips;
+        }
+      }
+    }
+
+    // Quiz
+    var quizExplanations = {
+      1: {
+        ok: 'सही उत्तर! पहले पासे के 6 और दूसरे पासे के 6 अंक मिलकर 6 × 6 = 36 कुल परिणाम बनाते हैं।',
+        err: 'ध्यान दें: प्रत्येक पासे के 1 अंक के साथ दूसरे पासे के 6 अंक आते हैं, इसलिए इन्हें जोड़ते नहीं बल्कि गुणा (6 × 6 = 36) करते हैं।'
+      },
+      2: {
+        ok: 'बिल्कुल सही! (1,1), (2,2), (3,3), (4,4), (5,5) और (6,6) — यही 6 परिणाम समान हैं।',
+        err: 'फिर से सोचें: पासे में 1 से 6 तक 6 अंक होते हैं, तो दोनों पर बराबर अंक भी 6 बार ही आ सकते हैं।'
+      },
+      3: {
+        ok: 'सही! 1 − 1/6 = 6/6 − 1/6 = 5/6 (जो 30/36 के बराबर है)।',
+        err: 'सूत्र P(E नहीं) = 1 − P(E) लगाएं: 1 − 1/6 को हल करने पर (6−1)/6 = 5/6 प्राप्त होता है।'
+      }
+    };
+
+    function checkQuiz(qNum, btnEl, isCorrect) {
+      var card = btnEl.closest('.quiz-card');
+      if (card) {
+        var opts = card.querySelectorAll('.quiz-opt');
+        for (var i = 0; i < opts.length; i++) {
+          opts[i].classList.remove('opt-correct', 'opt-wrong');
+        }
+      }
+      btnEl.classList.add(isCorrect ? 'opt-correct' : 'opt-wrong');
+
+      var fb = document.getElementById(`quiz-fb-${qNum}`);
+      if (fb) {
+        fb.hidden = false;
+        fb.className = `quiz-feedback ${isCorrect ? 'fb-ok' : 'fb-error'}`;
+        fb.textContent = isCorrect ? quizExplanations[qNum].ok : quizExplanations[qNum].err;
+      }
+    }
+
+    // Initialize on DOM ready
+    function initPage() {
+      renderManualStage();
+      buildSampleMatrix();
+      inspectMatrixCell(1, 1);
+      buildUnitBars();
+      setComplementStep(1);
+      updateSimulatorUI(null, null);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPage);
+    } else {
+      initPage();
+    }
+  </script>
+</body>
+</html>
