@@ -1,9 +1,10 @@
-const CACHE_NAME = "slevelcc-pwa-v1";
+const CACHE_NAME = "slevelcc-pwa-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./favicon.svg",
+  "./logo.svg",
   "./icon-192.svg",
   "./icon-512.svg"
 ];
