@@ -44,12 +44,23 @@ self.addEventListener("message", event => {
   });
 
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => Promise.allSettled(
-      lessonUrls.map(async url => {
-        const response = await fetch(url, { cache: "reload" });
-        if (response.ok) await cache.put(url, response);
-      })
-    ))
+    caches.open(CACHE_NAME).then(async cache => {
+      const results = await Promise.allSettled(
+        lessonUrls.map(async url => {
+          const response = await fetch(url, { cache: "reload" });
+          if (!response.ok) return false;
+          await cache.put(url, response);
+          return true;
+        })
+      );
+      const cached = results.filter(result => result.status === "fulfilled" && result.value).length;
+      event.ports[0]?.postMessage({
+        type: "CACHE_LESSONS_RESULT",
+        total: lessonUrls.length,
+        cached,
+        failed: lessonUrls.length - cached
+      });
+    })
   );
 });
 
