@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="modern-light">
+  <title>समीकरण में पक्षांतर के 5 आसान नियम — संवादात्मक मार्गदर्शिका</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Light Modern Blue-Green) */
+      --background: #f4f8fb;
+      --surface-container-low: #ffffff;
+      --surface-container: #edf4f7;
+      --surface-container-high: #e2eef2;
+
+      /* Ink */
+      --on-surface: #0f172a;
+      --on-surface-variant: #475569;
+
+      /* Lines */
+      --outline: #cbd5e1;
+      --outline-variant: #e2e8f0;
+
+      /* Accents (Modern Teal-Green & Royal Blue) */
+      --primary: #0f172a;
+      --on-primary: #ffffff;
+      --primary-container: #dcfce7;
+      --on-primary-container: #14532d;
+      --secondary: #0d9488;
+      --tertiary: #2563eb;
+      --on-tertiary: #ffffff;
+      --error: #dc2626;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #059669;
+      --on-positive: #ffffff;
+      --warning: #b45309;
+      --focus: #2563eb;
+
+      /* Data series */
+      --data-1: #0d9488;
+      --data-2: #2563eb;
+      --data-3: #0f172a;
+      --data-4: #d97706;
+      --data-context: #94a3b8;
+
+      /* Fonts (Devanagari listed first for non-Latin legibility) */
+      --font-headline: 'Noto Sans Devanagari', 'Space Grotesk', sans-serif;
+      --font-body: 'Noto Sans Devanagari', 'Inter', sans-serif;
+      --font-label: 'Noto Sans Devanagari', 'Space Grotesk', sans-serif;
+      --font-math: 'IBM Plex Mono', 'Noto Sans Devanagari', monospace;
+
+      /* Shape (Soft Modern) */
+      --rounded: 0.75rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Style effects (Soft borders & subtle elevation) */
+      --border-thick: 1px solid #cbd5e1;
+      --border-medium: 1px solid #e2e8f0;
+      --offset-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.05);
+      --offset-shadow-sm: 0 4px 10px -2px rgba(15, 23, 42, 0.06);
+      --rule-heavy: 2px solid #e2e8f0;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.3rem + 3.2vw, 3.6rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.2rem);
+      --subhead-size: clamp(1.15rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.18vw, 1.12rem);
+      --label-size: clamp(0.78rem, 0.74rem + 0.12vw, 0.875rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 3.75rem;
+      --space-3xl: 5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.16;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 var(--space-sm);
+      box-decoration-break: clone;
+      border-bottom: var(--border-thick);
+    }
+
+    .lede {
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+      line-height: 1.65;
+      color: var(--on-surface);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.22;
+      margin: var(--space-sm) 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.28;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Bauhaus core treatments */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+
+    .block-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .block-blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    .section-open {
+      --accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--accent);
+      padding-top: var(--space-lg);
+    }
+    .section-open--blue { --accent: var(--tertiary); }
+    .section-open--red { --accent: var(--secondary); }
+    .section-open--yellow { --accent: var(--primary-container); }
+    .section-open--black { --accent: var(--primary); }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .kicker--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+    .kicker--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    .divider {
+      border: 0;
+      border-top: var(--rule-heavy);
+      margin: 0;
+    }
+
+    /* Hero asymmetric 2:1 layout */
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+      align-items: stretch;
+    }
+
+    .stat-figure {
+      font-family: var(--font-math);
+      font-weight: 700;
+      font-size: clamp(2.5rem, 2rem + 1.5vw, 3.5rem);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      margin: var(--space-sm) 0;
+    }
+
+    .stat-caption {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--on-primary-container);
+    }
+
+    .magic-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .magic-pill {
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .magic-pill strong {
+      display: block;
+      font-family: var(--font-math);
+      font-size: 1.35rem;
+      line-height: 1.2;
+    }
+
+    /* Math formatting */
+    .math-expr {
+      font-family: var(--font-math);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.28em;
+      direction: ltr;
+    }
+
+    .math-inline {
+      font-family: var(--font-math);
+      font-weight: 700;
+      background: var(--surface-container-high);
+      padding: 0.08em 0.35em;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      white-space: nowrap;
+    }
+
+    .eq-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.15;
+      margin: 0 0.15em;
+    }
+    .eq-frac__num {
+      padding: 0 0.3em 0.12em 0.3em;
+      border-bottom: 2px solid currentColor;
+    }
+    .eq-frac__den {
+      padding: 0.12em 0.3em 0 0.3em;
+    }
+
+    .term-var {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0.05em 0.35em;
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+    }
+
+    .term-op {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+      padding: 0.05em 0.35em;
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+    }
+
+    .term-cancel {
+      position: relative;
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      padding: 0.05em 0.35em;
+      border: 2px dashed var(--outline);
+      border-radius: var(--rounded);
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+      text-decoration-color: var(--error);
+    }
+
+    .term-badge {
+      font-size: 0.78em;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 0.05em 0.3em;
+      border-radius: var(--rounded);
+    }
+
+    /* Buttons (Bauhaus) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-1px, -1px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn--primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .btn--blue:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn--active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: none;
+      transform: translate(2px, 2px);
+    }
+
+    /* Interactive Lab */
+    .lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .lab-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-lg);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .field-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 0;
+      border-bottom: var(--border-thick);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-math);
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: var(--rounded) var(--rounded) 0 0;
+    }
+
+    .field-input:focus-visible {
+      border-bottom-color: var(--tertiary);
+    }
+
+    .lab-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .scale-box {
+      border: var(--border-thick);
+      background: var(--background);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .scale-svg {
+      width: 100%;
+      height: auto;
+      min-height: 220px;
+      display: block;
+    }
+
+    .scale-beam-group {
+      transform-origin: 210px 76px;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+
+    .eq-display-panel {
+      border: var(--border-thick);
+      background: var(--background);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .eq-big {
+      font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.9rem);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      overflow-x: auto;
+    }
+
+    .step-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .lab-feedback {
+      padding: var(--space-md);
+      border-left: 5px solid var(--tertiary);
+      background: var(--surface-container);
+      font-size: 1rem;
+    }
+
+    .lab-feedback--error {
+      border-left-color: var(--error);
+      background: var(--surface-container-high);
+      color: var(--error);
+      font-weight: 700;
+    }
+
+    .lab-feedback--success {
+      border-left-color: var(--positive);
+    }
+
+    /* 5 Rules Asymmetric Cards */
+    .rules-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+
+    .rule-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      align-items: start;
+    }
+
+    .rule-card--featured {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .rule-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .rule-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-math);
+      font-weight: 700;
+      font-size: 1.1rem;
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+    }
+
+    .rule-accent-bar {
+      height: 8px;
+      width: 72px;
+      background: var(--secondary);
+      margin-bottom: var(--space-sm);
+    }
+    .rule-accent-bar--blue { background: var(--tertiary); }
+    .rule-accent-bar--black { background: var(--primary); }
+
+    .derivation-box {
+      border: var(--border-medium);
+      background: var(--background);
+      color: var(--on-surface);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .deriv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+      flex-wrap: wrap;
+    }
+    .deriv-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .deriv-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .example-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container-high);
+      border: var(--border-medium);
+      padding: var(--space-xs) var(--space-sm);
+      margin-top: var(--space-sm);
+      font-size: 0.92rem;
+      border-radius: var(--rounded);
+    }
+
+    /* Reference Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--background);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: var(--space-md);
+      border-bottom: var(--border-thick);
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Practice Quiz */
+    .quiz-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-thick);
+      margin-bottom: var(--space-lg);
+    }
+
+    .quiz-stats {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .quiz-badge {
+      border: var(--border-medium);
+      padding: var(--space-xs) var(--space-sm);
+      font-weight: 700;
+      font-size: 0.92rem;
+      background: var(--background);
+      border-radius: var(--rounded);
+    }
+    .quiz-badge--score {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .quiz-prompt {
+      font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
+      font-weight: 700;
+      margin-bottom: var(--space-md);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .quiz-opt {
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      box-shadow: var(--offset-shadow-sm);
+      font-family: var(--font-math);
+      font-size: 1.08rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--primary-container);
+      transform: translate(-1px, -1px);
+    }
+
+    .quiz-opt:disabled {
+      cursor: default;
+    }
+
+    .quiz-opt--correct {
+      background: var(--positive);
+      color: var(--on-positive);
+      box-shadow: none;
+      transform: translate(2px, 2px);
+    }
+
+    .quiz-opt--wrong {
+      background: var(--error);
+      color: var(--on-error);
+      box-shadow: none;
+      transform: translate(2px, 2px);
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      margin-top: var(--space-md);
+    }
+
+    /* Source Footer */
+    .source-footer {
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+
+    /* Container queries */
+    .rule-wrap { container-type: inline-size; }
+    @container (max-width: 660px) {
+      .rule-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Mobile page breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-grid,
+      .lab-stage,
+      .magic-pair {
+        grid-template-columns: 1fr;
+      }
+      .block,
+      .rule-card,
+      .eq-display-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Modern Light Refinements */
+    body {
+      background: linear-gradient(180deg, #f0f7ff 0%, #f4f8fb 40%, #f0fdf8 100%);
+    }
+    .title mark {
+      background: linear-gradient(120deg, #dbeafe 0%, #bbf7d0 100%);
+      color: #0f172a;
+      border-bottom: 3px solid #0d9488;
+      border-radius: 0.35rem;
+      padding: 0 0.4rem;
+    }
+    .block {
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      box-shadow: var(--offset-shadow);
+    }
+    .block-yellow {
+      background: linear-gradient(135deg, #ecfdf5 0%, #dbeafe 100%);
+      color: #0f172a;
+      border: 1px solid #99f6e4;
+    }
+    .block-yellow .stat-caption {
+      color: #1e293b;
+    }
+    .kicker {
+      border-radius: 9999px;
+      padding: 0.3rem 0.85rem;
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+    .kicker--yellow {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+    .kicker--blue {
+      background: #dbeafe;
+      color: #1d4ed8;
+      border: 1px solid #93c5fd;
+    }
+    .section-open {
+      border-top: 4px solid var(--accent);
+      border-radius: 2px;
+    }
+    .btn {
+      border-radius: 0.65rem;
+      box-shadow: var(--offset-shadow-sm);
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+    }
+    .btn:hover:not(:disabled) {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+      transform: translateY(-1px);
+    }
+    .btn--active,
+    .btn--primary {
+      background: linear-gradient(135deg, #2563eb 0%, #0d9488 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 14px -4px rgba(37, 99, 235, 0.35);
+      transform: none;
+    }
+    .btn--blue {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+    .btn--blue:hover:not(:disabled) {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+    }
+    .rule-card {
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--outline-variant);
+      background: #ffffff;
+      box-shadow: var(--offset-shadow);
+    }
+    .rule-card--featured {
+      background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+      border: 1px solid #a7f3d0;
+      color: #0f172a;
+    }
+    .rule-num {
+      background: linear-gradient(135deg, #2563eb 0%, #0d9488 100%);
+      color: #ffffff;
+      border-radius: 0.55rem;
+    }
+    .rule-accent-bar {
+      height: 5px;
+      border-radius: 9999px;
+      background: #0d9488;
+    }
+    .rule-accent-bar--blue { background: #2563eb; }
+    .rule-accent-bar--black { background: #0f172a; }
+    .derivation-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;
+    }
+    .magic-pill {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;
+    }
+    .term-var {
+      background: #dcfce7;
+      color: #14532d;
+      border: 1px solid #86efac;
+    }
+    .term-op {
+      background: #dbeafe;
+      color: #1e40af;
+      border: 1px solid #93c5fd;
+    }
+    .table-wrap {
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--outline-variant);
+      box-shadow: var(--offset-shadow);
+      background: #ffffff;
+    }
+    thead th {
+      background: #f1f5f9;
+      border-bottom: 1px solid #cbd5e1;
+    }
+    .quiz-opt {
+      border: 1px solid #cbd5e1;
+      border-radius: 0.75rem;
+      background: #ffffff;
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: #eff6ff;
+      border-color: #60a5fa;
+      transform: translateY(-1px);
+    }
+    .quiz-opt--correct {
+      background: #059669;
+      color: #ffffff;
+      border-color: #059669;
+      transform: none;
+    }
+    .quiz-opt--wrong {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #dc2626;
+      transform: none;
+    }
+    .scale-box, .eq-display-panel {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.85rem;
+    }
+    .eq-big {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.75rem;
+    }
+    .lab-feedback {
+      border-radius: 0.5rem;
+    }
+    .field-input {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.5rem;
+    }
+    .field-input:focus-visible {
+      border-color: #2563eb;
+    }
+
+    /* Video Embed Section */
+    .video-frame-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-shadow);
+      background: #0f172a;
+      overflow: hidden;
+    }
+    .video-frame-wrapper iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .video-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      background: #ffffff;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .video-link {
+      color: var(--tertiary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .video-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO SECTION -->
+    <header>
+      <div class="hero-top">
+        <span class="kicker">बीजगणित कार्यशाला · मूल सिद्धांत</span>
+        <span class="kicker kicker--yellow">x + a = b से घात तक</span>
+      </div>
+
+      <h1 class="title">समीकरण में <mark>पक्षांतर</mark> के 5 आसान नियम</h1>
+
+      <p class="lede">
+        अक्सर सिखाया जाता है कि किसी संख्या को बराबर के दूसरी तरफ़ भेजने पर उसका चिह्न बदल जाता है।
+        लेकिन गणित में कोई संख्या अपने आप उछलकर दूसरी तरफ़ नहीं जाती—असली नियम यह है कि
+        <strong>बराबर के दोनों पक्षों में एक जैसी संक्रिया करने से समीकरण का संतुलन बना रहता है।</strong>
+      </p>
+
+      <div class="hero-grid">
+        <div class="block">
+          <div class="rule-accent-bar rule-accent-bar--blue"></div>
+          <h3>पक्षांतर का असली रहस्य क्या है?</h3>
+          <p>
+            मान लीजिए हमारे पास <span class="math-inline">x + a = b</span> है और हमें केवल चर <span class="math-inline">x</span> का मान निकालना है।
+            इसके लिए हमें <span class="math-inline">x</span> के साथ जुड़े <span class="math-inline">a</span> को वहाँ से हटाना होगा।
+            चूँकि <span class="math-inline">a</span> जुड़ रहा है, उसे हटाने के लिए बराबर के दोनों तरफ़ <span class="math-inline">a</span> घटाते हैं।
+            बाईं ओर <span class="math-inline">+a - a = 0</span> हो जाता है और दाईं ओर <span class="math-inline">b - a</span> बचता है।
+          </p>
+          <div class="magic-pair">
+            <div class="magic-pill">
+              <strong>0 (शून्य)</strong>
+              <span>जोड़ और घटाव को समाप्त करने के लिए दोनों पक्षों में विपरीत चिह्न से <span class="math-inline">0</span> बनाया जाता है।</span>
+            </div>
+            <div class="magic-pill">
+              <strong>1 (एक)</strong>
+              <span>गुणा, भाग और घात को समाप्त करने के लिए दोनों पक्षों में गुणांक या घात को <span class="math-inline">1</span> बनाया जाता है।</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="block block-yellow">
+          <span class="kicker">कुल नियम</span>
+          <div class="stat-figure">5</div>
+          <p class="stat-caption">
+            <strong>जोड़, घटाव, गुणा, भाग और घात</strong>—ये पाँचों नियम एक ही आधारभूत सिद्धांत से निकलते हैं: दोनों पक्षों में समान विपरीत संक्रिया।
+          </p>
+        </aside>
+      </div>
+    </header>
+
+    <hr class="divider">
+
+
+    <!-- VIDEO LECTURE SECTION -->
+    <section class="section-open section-open--blue" aria-labelledby="video-heading">
+      <span class="kicker kicker--yellow">वीडियो व्याख्यान</span>
+      <h2 id="video-heading">पूरा पाठ वीडियो में देखें</h2>
+      <p>
+        अभ्यास करने से पहले मूल यूट्यूब वीडियो व्याख्यान यहाँ सीधे चलाएँ और हर नियम को विस्तार से समझें।
+      </p>
+      <div style="display: grid; gap: var(--space-md); margin-top: var(--space-md);">
+        <div class="video-frame-wrapper">
+          <iframe
+            src="https://www.youtube.com/embed/rIWNz3tl80E"
+            title="समीकरण में पक्षांतर के 5 आसान नियम — यूट्यूब वीडियो व्याख्यान"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="video-meta-bar">
+          <span><strong>स्रोत:</strong> यूट्यूब वीडियो व्याख्यान (rIWNz3tl80E)</span>
+          <a class="video-link" href="https://youtu.be/rIWNz3tl80E" target="_blank" rel="noopener noreferrer">यूट्यूब पर खोलें ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- INTERACTIVE LAB SECTION -->
+    <section class="section-open section-open--blue" aria-labelledby="lab-heading">
+      <span class="kicker kicker--blue">संवादात्मक प्रयोगशाला</span>
+      <h2 id="lab-heading">तुला और चरण-दर-चरण पक्षांतर: स्वयं करके देखें</h2>
+      <p>
+        नीचे किसी एक नियम को चुनें, चाहें तो <span class="math-inline">a</span> और <span class="math-inline">b</span> के मान बदलें,
+        और देखें कि बराबर के दोनों पक्षों पर संक्रिया करने से कैसे एक पद गायब होता है और पक्षांतर पूरा होता है।
+      </p>
+
+      <div class="block">
+        <div class="lab-tabs" role="tablist" aria-label="पक्षांतर नियम चुनें">
+          <button type="button" class="btn btn--active" id="tab-add" role="tab" aria-selected="true" onclick="selectLabRule('add')">1. जोड़ (x + a = b)</button>
+          <button type="button" class="btn" id="tab-sub" role="tab" aria-selected="false" onclick="selectLabRule('sub')">2. घटाव (x - a = b)</button>
+          <button type="button" class="btn" id="tab-mul" role="tab" aria-selected="false" onclick="selectLabRule('mul')">3. गुणा (x × a = b)</button>
+          <button type="button" class="btn" id="tab-div" role="tab" aria-selected="false" onclick="selectLabRule('div')">4. भाग (x / a = b)</button>
+          <button type="button" class="btn" id="tab-pow" role="tab" aria-selected="false" onclick="selectLabRule('pow')">5. घात (x¹/² = a)</button>
+        </div>
+
+        <div class="lab-controls">
+          <div class="field-group">
+            <label class="field-label" for="lab-mode">प्रदर्शन का रूप चुनें</label>
+            <select class="field-input" id="lab-mode" onchange="onModeChange()">
+              <option value="symbolic">प्रतीकात्मक (x, a, b)</option>
+              <option value="numeric">संख्यात्मक उदाहरण</option>
+            </select>
+          </div>
+          <div class="field-group" id="group-val-a">
+            <label class="field-label" for="val-a">संख्या a का मान</label>
+            <input class="field-input" type="number" id="val-a" value="5" min="-50" max="50" oninput="onParamChange()">
+          </div>
+          <div class="field-group" id="group-val-b">
+            <label class="field-label" for="val-b">संख्या b का मान</label>
+            <input class="field-input" type="number" id="val-b" value="12" min="-50" max="100" oninput="onParamChange()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="btn-imbalance">संतुलन जाँच प्रयोग</label>
+            <button type="button" class="btn btn--blue" id="btn-imbalance" onclick="toggleImbalance()">केवल एक तरफ़ संक्रिया करें</button>
+          </div>
+        </div>
+
+        <div id="lab-validation-msg" class="lab-feedback lab-feedback--error" hidden></div>
+
+        <div class="lab-stage">
+          <!-- Balance Scale SVG -->
+          <div class="scale-box">
+            <div>
+              <strong>समीकरण तुला (दोनों पक्षों का संतुलन)</strong>
+            </div>
+            <svg class="scale-svg" viewBox="0 0 420 230" role="img" aria-label="समीकरण संतुलन तुला चित्र">
+              <!-- Base & Pillar -->
+              <rect x="150" y="204" width="120" height="16" fill="var(--primary)" />
+              <rect x="202" y="76" width="16" height="128" fill="var(--primary)" />
+              <polygon points="196,76 224,76 210,54" fill="var(--secondary)" stroke="var(--outline)" stroke-width="3" />
+
+              <!-- Tilting Beam Group -->
+              <g id="scale-beam" class="scale-beam-group">
+                <rect x="55" y="70" width="310" height="12" fill="var(--primary)" />
+                <!-- Left Pan -->
+                <line x1="75" y1="82" x2="55" y2="132" stroke="var(--outline)" stroke-width="3" />
+                <line x1="75" y1="82" x2="95" y2="132" stroke="var(--outline)" stroke-width="3" />
+                <rect x="22" y="132" width="126" height="44" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+                <text id="svg-lhs-text" x="85" y="160" text-anchor="middle" font-family="IBM Plex Mono, Noto Sans Devanagari, monospace" font-weight="700" font-size="16" fill="var(--on-primary-container)">x + a</text>
+
+                <!-- Right Pan -->
+                <line x1="345" y1="82" x2="325" y2="132" stroke="var(--outline)" stroke-width="3" />
+                <line x1="345" y1="82" x2="365" y2="132" stroke="var(--outline)" stroke-width="3" />
+                <rect x="272" y="132" width="126" height="44" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3" />
+                <text id="svg-rhs-text" x="335" y="160" text-anchor="middle" font-family="IBM Plex Mono, Noto Sans Devanagari, monospace" font-weight="700" font-size="16" fill="var(--on-surface)">b</text>
+              </g>
+
+              <!-- Equals / Not-Equals Badge -->
+              <rect x="188" y="134" width="44" height="40" fill="var(--background)" stroke="var(--outline)" stroke-width="3" />
+              <text id="svg-eq-sign" x="210" y="162" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="700" font-size="24" fill="var(--on-surface)">=</text>
+            </svg>
+            <div id="scale-status-note" class="lab-feedback">
+              दोनों पलड़े बराबर हैं (<span class="math-inline">=</span>)। संतुलन बनाए रखने के लिए बाईं और दाईं ओर एक समान संक्रिया आवश्यक है।
+            </div>
+          </div>
+
+          <!-- Step-by-step Equation Panel -->
+          <div class="eq-display-panel">
+            <div>
+              <div class="step-pills" role="group" aria-label="समीकरण के चरण">
+                <button type="button" class="btn btn--active" id="step-btn-1" onclick="setLabStep(1)">चरण 1: मूल समीकरण</button>
+                <button type="button" class="btn" id="step-btn-2" onclick="setLabStep(2)">चरण 2: दोनों पक्षों में संक्रिया</button>
+                <button type="button" class="btn" id="step-btn-3" onclick="setLabStep(3)">चरण 3: पक्षांतर रूप</button>
+              </div>
+            </div>
+
+            <div class="eq-big" id="eq-big-display" aria-live="polite"></div>
+
+            <div id="step-explanation" class="lab-feedback lab-feedback--success"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- 5 RULES WALKTHROUGH SECTION -->
+    <section class="section-open section-open--red" aria-labelledby="rules-heading">
+      <span class="kicker">5 आसान नियम · विस्तृत व्याख्या</span>
+      <h2 id="rules-heading">जोड़ से लेकर घात तक: हर नियम का गणितीय तर्क</h2>
+      <p>
+        नीचे पाँचों नियम उसी क्रम में दिए गए हैं जिस क्रम में बीजगणित में सरल समीकरणों से लेकर करणी वाले समीकरण हल किए जाते हैं।
+        प्रत्येक कार्ड दिखाता है कि बाईं ओर से संख्या वास्तव में कैसे हटती है।
+      </p>
+
+      <div class="rules-list">
+
+        <!-- Rule 1 -->
+        <div class="rule-wrap">
+          <article class="rule-card">
+            <div>
+              <div class="rule-accent-bar"></div>
+              <div class="rule-header">
+                <span class="rule-num">01</span>
+                <h3>जोड़ का पक्षांतर घटाव में</h3>
+              </div>
+              <p>
+                जब समीकरण <span class="math-inline">x + a = b</span> के रूप में हो, तो <span class="math-inline">x</span> का मान निकालने के लिए
+                जुड़ी हुई संख्या <span class="math-inline">a</span> को हटाना होता है। बराबर के दोनों पक्षों से <span class="math-inline">a</span> घटाने पर
+                <span class="math-inline">+a - a = 0</span> बन जाता है और दाईं ओर <span class="math-inline">b - a</span> शेष बचता है।
+              </p>
+              <div class="example-chip">
+                <strong>उदाहरण:</strong>
+                <span class="math-expr">x + 7 = 15 &rarr; x = 15 - 7 = 8</span>
+              </div>
+            </div>
+            <div class="derivation-box">
+              <div class="deriv-row">
+                <span class="deriv-tag">मूल समीकरण</span>
+                <span class="math-expr"><span class="term-var">x</span> + a = b</span>
+              </div>
+              <div class="deriv-row">
+                <span class="deriv-tag">दोनों पक्षों से a घटाएँ</span>
+                <span class="math-expr"><span class="term-var">x</span> <span class="term-cancel">+ a - a</span> = b <span class="term-op">- a</span></span>
+              </div>
+              <div class="deriv-row">
+                <span class="deriv-tag">शून्य हटाने पर</span>
+                <span class="math-expr"><span class="term-var">x</span> = b - a</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Rule 2 -->
+        <div class="rule-wrap">
+          <article class="rule-card">
+            <div>
+              <div class="rule-accent-bar rule-accent-bar--blue"></div>
+              <div class="rule-header">
+                <span class="rule-num">02</span>
+                <h3>घटाव का पक्षांतर जोड़ में</h3>
+              </div>
+              <p>
+                यदि समीकरण <span class="math-inline">x - a = b</span> है, तो <span class="math-inline">-a</span> को हटाने के लिए इसे जोड़ना पड़ेगा।
+                दोनों पक्षों में <span class="math-inline">a</span> जोड़ने पर <span class="math-inline">-a + a = 0</span> हो जाता है।
+                शून्य को लिखा नहीं जाता, इसलिए बाईं ओर का <span class="math-inline">-a</span> दाईं ओर <span class="math-inline">+a</span> के रूप में दिखता है।
+              </p>
+              <div class="example-chip">
+                <strong>उदाहरण:</strong>
+                <span class="math-expr">x - 6 = 10 &rarr; x = 10 + 6 = 16</span>
+              </div>
+            </div>
+            <div class="derivation-box">
+              <div class="deriv-row">
+                <span class="deriv-tag">मूल समीकरण</span>
+                <span class="math-expr"><span class="term-var">x</span> - a = b</span>
+              </div>
+              <div class="deriv-row">
+                <span class="deriv-tag">दोनों पक्षों में a जोड़ें</span>
+                <span class="math-expr"><span class="term-var">x</span> <span class="term-cancel">- a + a</span> = b <span class="term-op">+ a</span></span>
+              </div>
+              <div class="deriv-row">
+                <span class="deriv-tag">शून्य हटाने पर</span>
+                <span class="math-expr"><span class="term-var">x</span> = b + a</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Rule 3 -->
+        <div class="rule-wrap">
+          <article class="rule-card">
+            <div>
+              <div class="rule-accent-bar rule-accent-bar--black"></div>
+              <div class="rule-header">
+                <span class="rule-num">03</span>
+                <h3>गुणा का पक्षांतर भाग में</h3>
+              </div>
+              <p>
+                जब <span class="math-inline">x × a = b</span> हो, तब <span class="math-inline">a</span> को हटाने के लिए दोनों पक्षों में
+                <span class="math-inline">a</span> का भाग (भिन्न के रूप में) देते हैं। समान संख्या से भाग देने पर <span class="math-inline">a / a = 1</span> बनता है,
+                और किसी भी संख्या में <span class="math-inline">1</span> के गुणा से मान नहीं बदलता।
+              </p>
+              <div class="example-chip">
+                <strong>उदाहरण:</strong>
+                <span class="math-expr">x × 4 = 20 &rarr; x = 20 / 4 = 5</span>
+              </div>
+            </div>
+            <div class="derivation-box">
+              <div class="deriv-row">
+                <span class="deriv-tag">मूल समीकरण</span>
+                <span class="math-expr"><span class="term-var">x</span> × a = b</span>
+              </div>
+              <div class="deriv-row">
+                <span class="deriv-tag">दोनों पक्षों में a से भाग</span>
+                <span class="math-expr">
+                  <span class="term-var">x</span> ×
+                  <span class="eq-frac term-cancel">
+                    <span class="eq-frac__num">a</span>
+                    <span class="eq-frac__den">a</span>
+                  </span>
+                  =
+                  <span class="eq-frac term-op">
+                    <span class="eq-frac__num">b</span>
+                    <span class="eq-frac__den">a</span>
+                  </span>
+                </span>
+              </div>
+              <div class="deriv-row">
+                <span class="deriv-tag">गुणज 1 हटाने पर</span>
+                <span class="math-expr">
+                  <span class="term-var">x</span> =
+                  <span class="eq-frac">
+                    <span class="eq-frac__num">b</span>
+                    <span class="eq-frac__den">a</span>
+                  </span>
+                </span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Rule 4 -->
+        <div class="rule-wrap">
+          <article class="rule-card">
+            <div>
+              <div class="rule-accent-bar"></div>
+              <div class="rule-header">
+                <span class="rule-num">04</span>
+                <h3>भाग का पक्षांतर गुणा में</h3>
+              </div>
+              <p>
+                यदि <span class="math-inline">x / a = b</span> दिया हो, तो हर में स्थित <span class="math-inline">a</span> को हटाने के लिए
+                दोनों पक्षों में <span class="math-inline">a</span> का गुणा करते हैं।
+                बाईं ओर <span class="math-inline">a / a = 1</span> होने से <span class="math-inline">x</span> अकेला बचता है और दाईं ओर <span class="math-inline">b × a</span> प्राप्त होता है।
+              </p>
+              <div class="example-chip">
+                <strong>उदाहरण:</strong>
+                <span class="math-expr">x / 3 = 8 &rarr; x = 8 × 3 = 24</span>
+              </div>
+            </div>
+            <div class="derivation-box">
+              <div class="deriv-row">
+                <span class="deriv-tag">मूल समीकरण</span>
+                <span class="math-expr">
+                  <span class="eq-frac">
+                    <span class="eq-frac__num"><span class="term-var">x</span></span>
+                    <span class="eq-frac__den">a</span>
+                  </span> = b
+                </span>
+              </div>
+              <div class="deriv-row">
+                <span class="deriv-tag">दोनों पक्षों में a से गुणा</span>
+                <span class="math-expr">
+                  <span class="term-var">x</span> ×
+                  <span class="eq-frac term-cancel">
+                    <span class="eq-frac__num">a</span>
+                    <span class="eq-frac__den">a</span>
+                  </span>
+                  = b <span class="term-op">× a</span>
+                </span>
+              </div>
+              <div class="deriv-row">
+                <span class="deriv-tag">गुणज 1 हटाने पर</span>
+                <span class="math-expr"><span class="term-var">x</span> = b × a</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Rule 5 (Featured yellow card) -->
+        <div class="rule-wrap">
+          <article class="rule-card rule-card--featured">
+            <div>
+              <div class="rule-accent-bar rule-accent-bar--black"></div>
+              <div class="rule-header">
+                <span class="rule-num">05</span>
+                <h3>घात और करणी का पक्षांतर</h3>
+              </div>
+              <p>
+                जब <span class="math-inline">x<sup>1/2</sup> = a</span> (अर्थात् करणी <span class="math-inline">√x = a</span>) हो,
+                तो याद रखें कि <strong>घात के ऊपर घात लगाने पर दोनों घातों का गुणा हो जाता है</strong>।
+                दोनों पक्षों की घात <span class="math-inline">2</span> लेने पर बाईं ओर <span class="math-inline">1/2 × 2 = 1</span> बनता है।
+                हर संख्या की घात <span class="math-inline">1</span> छिपी होती है, इसलिए <span class="math-inline">x = a<sup>2</sup></span> प्राप्त होता है—अर्थात् घात <span class="math-inline">1/2</span> दूसरी ओर पलटकर <span class="math-inline">2/1</span> बन जाती है।
+              </p>
+              <div class="example-chip">
+                <strong>उदाहरण:</strong>
+                <span class="math-expr">x<sup>1/2</sup> = 5 &rarr; x = 5<sup>2</sup> = 25</span>
+              </div>
+            </div>
+            <div class="derivation-box">
+              <div class="deriv-row">
+                <span class="deriv-tag">मूल समीकरण (करणी)</span>
+                <span class="math-expr"><span class="term-var">x</span><sup>1/2</sup> = a</span>
+              </div>
+              <div class="deriv-row">
+                <span class="deriv-tag">दोनों पक्षों की घात 2 लें</span>
+                <span class="math-expr">(<span class="term-var">x</span><sup>1/2</sup>)<sup><span class="term-op">2</span></sup> = a<sup><span class="term-op">2</span></sup></span>
+              </div>
+              <div class="deriv-row">
+                <span class="deriv-tag">घातों का गुणा</span>
+                <span class="math-expr"><span class="term-var">x</span><sup class="term-cancel">1/2 × 2</sup> = a<sup>2</sup></span>
+              </div>
+              <div class="deriv-row">
+                <span class="deriv-tag">घात 1 लिखने की ज़रूरत नहीं</span>
+                <span class="math-expr"><span class="term-var">x</span> = a<sup>2/1</sup> = a<sup>2</sup></span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- SUMMARY TABLE SECTION -->
+    <section class="section-open section-open--yellow" aria-labelledby="table-heading">
+      <span class="kicker kicker--yellow">सारांश तालिका</span>
+      <h2 id="table-heading">पाँचों नियमों की तुलना एक नज़र में</h2>
+      <p>
+        प्रत्येक नियम में बाईं ओर के पद को हटाने के लिए चुनी गई विपरीत संक्रिया और उससे बनने वाला उदासीन मान (<span class="math-inline">0</span> या <span class="math-inline">1</span>) नीचे सारणीबद्ध है।
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>नियम</th>
+              <th>मूल समीकरण</th>
+              <th>दोनों पक्षों पर संक्रिया</th>
+              <th>विलुप्त होने वाला भाग</th>
+              <th>अंतिम पक्षांतर रूप</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. जोड़</strong></td>
+              <td><span class="math-expr">x + a = b</span></td>
+              <td>दोनों तरफ़ <span class="math-inline">a</span> घटाना</td>
+              <td><span class="math-expr">+a - a = 0</span></td>
+              <td><span class="math-expr">x = b - a</span></td>
+            </tr>
+            <tr>
+              <td><strong>2. घटाव</strong></td>
+              <td><span class="math-expr">x - a = b</span></td>
+              <td>दोनों तरफ़ <span class="math-inline">a</span> जोड़ना</td>
+              <td><span class="math-expr">-a + a = 0</span></td>
+              <td><span class="math-expr">x = b + a</span></td>
+            </tr>
+            <tr>
+              <td><strong>3. गुणा</strong></td>
+              <td><span class="math-expr">x × a = b</span></td>
+              <td>दोनों तरफ़ <span class="math-inline">a</span> से भाग</td>
+              <td><span class="math-expr">a / a = 1</span></td>
+              <td><span class="math-expr">x = b / a</span></td>
+            </tr>
+            <tr>
+              <td><strong>4. भाग</strong></td>
+              <td><span class="math-expr">x / a = b</span></td>
+              <td>दोनों तरफ़ <span class="math-inline">a</span> से गुणा</td>
+              <td><span class="math-expr">a / a = 1</span></td>
+              <td><span class="math-expr">x = b × a</span></td>
+            </tr>
+            <tr>
+              <td><strong>5. घात / करणी</strong></td>
+              <td><span class="math-expr">x<sup>1/2</sup> = a</span></td>
+              <td>दोनों तरफ़ घात <span class="math-inline">2</span> लेना</td>
+              <td><span class="math-expr">(1/2) × 2 = 1</span></td>
+              <td><span class="math-expr">x = a<sup>2</sup></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- PRACTICE QUIZ SECTION -->
+    <section class="section-open section-open--black" aria-labelledby="quiz-heading">
+      <span class="kicker">अभ्यास प्रश्नोत्तरी</span>
+      <h2 id="quiz-heading">अपने ज्ञान की जाँच करें</h2>
+      <p>
+        पाँचों नियमों पर आधारित नीचे दिए गए 5 प्रश्नों को हल करें। उत्तर चुनते ही आपको दोनों पक्षों वाली संक्रिया के अनुसार स्पष्टीकरण मिलेगा।
+      </p>
+
+      <div class="block" id="quiz-container">
+        <div class="quiz-top">
+          <div>
+            <strong id="quiz-rule-label">नियम 1 पर आधारित</strong>
+          </div>
+          <div class="quiz-stats">
+            <span class="quiz-badge" id="quiz-progress">प्रश्न 1 / 5</span>
+            <span class="quiz-badge quiz-badge--score" id="quiz-score">सही उत्तर: 0 / 5</span>
+          </div>
+        </div>
+
+        <div class="quiz-prompt" id="quiz-question-text"></div>
+
+        <div class="quiz-options" id="quiz-options-grid"></div>
+
+        <div id="quiz-feedback-box" class="lab-feedback" hidden aria-live="polite"></div>
+
+        <div class="quiz-actions">
+          <button type="button" class="btn btn--primary" id="btn-next-q" onclick="nextQuizQuestion()" hidden>अगला प्रश्न</button>
+          <button type="button" class="btn" id="btn-restart-quiz" onclick="restartQuiz()">फिर से अभ्यास शुरू करें</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCE FOOTER -->
+    <footer class="source-footer">
+      <p>
+        <strong>स्रोत टिप्पणी:</strong> यह संवादात्मक मार्गदर्शिका YouTube चैनल <strong>slevelcc</strong> के व्याख्यान
+        “समीकरण में पक्षांतर (x + A = B से घात तक) के 5 आसान नियम कैसे सीखें?” की प्रतिलिपि के आधार पर तैयार की गई है।
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    const LAB_RULES = {
+      add: {
+        id: 'add',
+        defaultA: 5,
+        defaultB: 12
+      },
+      sub: {
+        id: 'sub',
+        defaultA: 4,
+        defaultB: 9
+      },
+      mul: {
+        id: 'mul',
+        defaultA: 3,
+        defaultB: 15
+      },
+      div: {
+        id: 'div',
+        defaultA: 4,
+        defaultB: 6
+      },
+      pow: {
+        id: 'pow',
+        defaultA: 5,
+        defaultB: 2
+      }
+    };
+
+    const QUIZ_DATA = [
+      {
+        ruleTag: `नियम 1: जोड़ का पक्षांतर`,
+        promptHTML: `समीकरण <span class="math-expr">x + 9 = 14</span> में <span class="math-inline">x</span> का मान निकालने के लिए दोनों पक्षों में क्या करना होगा और उत्तर क्या आएगा?`,
+        options: [
+          { label: `दोनों तरफ़ 9 घटाएँ, x = 5`, correct: true },
+          { label: `दोनों तरफ़ 9 जोड़ें, x = 23`, correct: false },
+          { label: `दोनों तरफ़ 9 से भाग दें, x = 14 / 9`, correct: false },
+          { label: `दोनों तरफ़ 14 घटाएँ, x = -5`, correct: false }
+        ],
+        explanation: `सही उत्तर: दोनों तरफ़ 9 घटाने पर बाईं ओर +9 - 9 = 0 हो जाता है और दाईं ओर 14 - 9 = 5 बचता है।`
+      },
+      {
+        ruleTag: `नियम 2: घटाव का पक्षांतर`,
+        promptHTML: `समीकरण <span class="math-expr">x - 8 = 11</span> का सही हल कौन-सा है?`,
+        options: [
+          { label: `x = 11 - 8 = 3`, correct: false },
+          { label: `x = 11 + 8 = 19`, correct: true },
+          { label: `x = 11 × 8 = 88`, correct: false },
+          { label: `x = 8 - 11 = -3`, correct: false }
+        ],
+        explanation: `सही उत्तर: -8 को हटाने के लिए दोनों पक्षों में 8 जोड़ना होगा, जिससे -8 + 8 = 0 और x = 11 + 8 = 19 मिलता है।`
+      },
+      {
+        ruleTag: `नियम 3: गुणा का पक्षांतर`,
+        promptHTML: `समीकरण <span class="math-expr">x × 6 = 42</span> में गुणा वाले 6 को हटाकर <span class="math-inline">1</span> कैसे बनाया जाता है?`,
+        options: [
+          { label: `दोनों तरफ़ 6 घटाकर, x = 36`, correct: false },
+          { label: `दोनों तरफ़ 6 से गुणा करके, x = 252`, correct: false },
+          { label: `दोनों तरफ़ 6 से भाग देकर, x = 7`, correct: true },
+          { label: `दोनों तरफ़ वर्ग करके, x = 36`, correct: false }
+        ],
+        explanation: `सही उत्तर: गुणा को हटाने के लिए दोनों पक्षों में 6 का भाग दिया जाता है। 6 / 6 = 1 होता है और x = 42 / 6 = 7 आता है।`
+      },
+      {
+        ruleTag: `नियम 4: भाग का पक्षांतर`,
+        promptHTML: `यदि <span class="math-expr">x / 5 = 9</span> है, तो <span class="math-inline">x</span> का मान क्या होगा?`,
+        options: [
+          { label: `x = 9 / 5`, correct: false },
+          { label: `x = 9 + 5 = 14`, correct: false },
+          { label: `x = 9 - 5 = 4`, correct: false },
+          { label: `x = 9 × 5 = 45`, correct: true }
+        ],
+        explanation: `सही उत्तर: भाग के 5 को हटाने के लिए दोनों पक्षों में 5 का गुणा करेंगे। 5 / 5 = 1 बनकर हट जाएगा और x = 9 × 5 = 45 मिलेगा।`
+      },
+      {
+        ruleTag: `नियम 5: घात / करणी का पक्षांतर`,
+        promptHTML: `समीकरण <span class="math-expr">x<sup>1/2</sup> = 6</span> को हल करने के लिए दोनों पक्षों पर कौन-सी संक्रिया की जाती है?`,
+        options: [
+          { label: `दोनों पक्षों में 2 से भाग, x = 3`, correct: false },
+          { label: `दोनों पक्षों की घात 2 लेना, x = 36`, correct: true },
+          { label: `दोनों पक्षों में 1/2 जोड़ना, x = 6.5`, correct: false },
+          { label: `दोनों पक्षों से 2 घटाना, x = 4`, correct: false }
+        ],
+        explanation: `सही उत्तर: घात 1/2 को 1 बनाने के लिए दोनों पक्षों की घात 2 लेते हैं। (1/2) × 2 = 1 होता है और x = 6² = 36 प्राप्त होता है।`
+      }
+    ];
+
+    let currentRule = 'add';
+    let currentStep = 1;
+    let currentMode = 'symbolic';
+    let isImbalanced = false;
+
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function formatNum(n) {
+      if (!Number.isFinite(n)) return '0';
+      if (Number.isInteger(n)) return String(n);
+      return Number(n.toFixed(2)).toString();
+    }
+
+    function getNumericValues() {
+      const inputA = document.getElementById('val-a');
+      const inputB = document.getElementById('val-b');
+      const a = inputA ? parseFloat(inputA.value) : 5;
+      const b = inputB ? parseFloat(inputB.value) : 12;
+      return {
+        a: Number.isFinite(a) ? a : 5,
+        b: Number.isFinite(b) ? b : 12
+      };
+    }
+
+    function selectLabRule(ruleId) {
+      if (!LAB_RULES[ruleId]) return;
+      currentRule = ruleId;
+      currentStep = 1;
+      isImbalanced = false;
+
+      const inputA = document.getElementById('val-a');
+      const inputB = document.getElementById('val-b');
+      if (inputA) inputA.value = LAB_RULES[ruleId].defaultA;
+      if (inputB) inputB.value = LAB_RULES[ruleId].defaultB;
+
+      const ruleKeys = ['add', 'sub', 'mul', 'div', 'pow'];
+      for (let i = 0; i < ruleKeys.length; i++) {
+        const key = ruleKeys[i];
+        const btn = document.getElementById(`tab-${key}`);
+        if (btn) {
+          const active = key === ruleId;
+          btn.classList.toggle('btn--active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        }
+      }
+
+      updateLabUI();
+    }
+
+    function setLabStep(stepNum) {
+      currentStep = stepNum;
+      isImbalanced = false;
+      updateLabUI();
+    }
+
+    function onModeChange() {
+      const sel = document.getElementById('lab-mode');
+      currentMode = sel ? sel.value : 'symbolic';
+      isImbalanced = false;
+      updateLabUI();
+    }
+
+    function onParamChange() {
+      const sel = document.getElementById('lab-mode');
+      if (sel && currentMode !== 'numeric') {
+        sel.value = 'numeric';
+        currentMode = 'numeric';
+      }
+      isImbalanced = false;
+      updateLabUI();
+    }
+
+    function toggleImbalance() {
+      isImbalanced = !isImbalanced;
+      if (isImbalanced && currentStep === 1) {
+        currentStep = 2;
+      }
+      updateLabUI();
+    }
+
+    function updateLabUI() {
+      for (let s = 1; s <= 3; s++) {
+        const sBtn = document.getElementById(`step-btn-${s}`);
+        if (sBtn) sBtn.classList.toggle('btn--active', s === currentStep);
+      }
+
+      const groupA = document.getElementById('group-val-a');
+      const groupB = document.getElementById('group-val-b');
+      const labelA = groupA ? groupA.querySelector('.field-label') : null;
+      const isNum = currentMode === 'numeric';
+
+      if (groupA) groupA.hidden = !isNum;
+      if (groupB) groupB.hidden = !isNum || currentRule === 'pow';
+      if (labelA) {
+        labelA.textContent = currentRule === 'pow' ? `संख्या a का मान (दायाँ पक्ष)` : `संख्या a का मान`;
+      }
+
+      const vals = getNumericValues();
+      const valA = vals.a;
+      const valB = vals.b;
+
+      const msgBox = document.getElementById('lab-validation-msg');
+      let hasError = false;
+      if (isNum && (currentRule === 'mul' || currentRule === 'div') && valA === 0) {
+        hasError = true;
+        if (msgBox) {
+          msgBox.hidden = false;
+          msgBox.textContent = `गुणा और भाग के नियम में a का मान 0 नहीं हो सकता क्योंकि शून्य से भाग अपरिभाषित है। कृपया a के लिए 1 या कोई अन्य अशून्य संख्या लिखें।`;
+        }
+      } else if (msgBox) {
+        msgBox.hidden = true;
+      }
+
+      const symA = isNum ? (valA < 0 ? `(${formatNum(valA)})` : formatNum(valA)) : `a`;
+      const rawA = isNum ? formatNum(valA) : `a`;
+      const symB = isNum ? formatNum(valB) : `b`;
+
+      let eqHTML = ``;
+      let explainText = ``;
+      let svgLhs = ``;
+      let svgRhs = ``;
+
+      const eqSignText = isImbalanced ? `≠` : `=`;
+
+      if (currentRule === 'add') {
+        if (currentStep === 1) {
+          eqHTML = `<span class="term-var">x</span> + ${symA} = ${symB}`;
+          svgLhs = `x + ${rawA}`;
+          svgRhs = `${symB}`;
+          explainText = `चरण 1: यहाँ x के साथ ${rawA} जुड़ रहा है। हमारा लक्ष्य बाईं ओर केवल x को अकेला छोड़ना है।`;
+        } else if (currentStep === 2) {
+          if (isImbalanced) {
+            eqHTML = `<span class="term-var">x</span> <span class="term-cancel">+ ${symA} - ${symA}</span> ≠ ${symB}`;
+            svgLhs = `x`;
+            svgRhs = `${symB}`;
+            explainText = `असंतुलन! हमने केवल बाईं तरफ़ से ${rawA} घटाया और दाईं तरफ़ कुछ नहीं किया—इसलिए दोनों पक्ष बराबर नहीं रहे।`;
+          } else {
+            eqHTML = `<span class="term-var">x</span> <span class="term-cancel">+ ${symA} - ${symA}</span> = ${symB} <span class="term-op">- ${symA}</span>`;
+            svgLhs = `x + ${rawA} - ${rawA}`;
+            svgRhs = `${symB} - ${rawA}`;
+            explainText = `चरण 2: बराबर के दोनों पक्षों से ${rawA} घटाने पर बाईं ओर +${rawA} - ${rawA} = 0 बन जाता है और संतुलन बना रहता है।`;
+          }
+        } else {
+          const ans = isNum ? ` = ${formatNum(valB - valA)}` : ``;
+          eqHTML = `<span class="term-var">x</span> = ${symB} - ${symA}${ans}`;
+          svgLhs = `x`;
+          svgRhs = isNum ? `${formatNum(valB - valA)}` : `b - a`;
+          explainText = `चरण 3: शून्य (0) को लिखा नहीं जाता। अब स्पष्ट दिखता है कि जोड़ का ${rawA} दूसरी ओर जाकर घटाव बन गया है।`;
+        }
+      } else if (currentRule === 'sub') {
+        if (currentStep === 1) {
+          eqHTML = `<span class="term-var">x</span> - ${symA} = ${symB}`;
+          svgLhs = `x - ${rawA}`;
+          svgRhs = `${symB}`;
+          explainText = `चरण 1: यहाँ x में से ${rawA} घट रहा है। इसे हटाने के लिए दोनों पक्षों में समान संख्या जोड़नी होगी।`;
+        } else if (currentStep === 2) {
+          if (isImbalanced) {
+            eqHTML = `<span class="term-var">x</span> <span class="term-cancel">- ${symA} + ${symA}</span> ≠ ${symB}`;
+            svgLhs = `x`;
+            svgRhs = `${symB}`;
+            explainText = `असंतुलन! केवल बाईं ओर ${rawA} जोड़ने से तराज़ू एक तरफ़ झुक गया। बराबर बनाए रखने के लिए दाईं ओर भी जोड़ना आवश्यक है।`;
+          } else {
+            eqHTML = `<span class="term-var">x</span> <span class="term-cancel">- ${symA} + ${symA}</span> = ${symB} <span class="term-op">+ ${symA}</span>`;
+            svgLhs = `x - ${rawA} + ${rawA}`;
+            svgRhs = `${symB} + ${rawA}`;
+            explainText = `चरण 2: दोनों पक्षों में ${rawA} जोड़ने पर -${rawA} + ${rawA} = 0 हो जाता है और समीकरण बराबर रहता है।`;
+          }
+        } else {
+          const ans = isNum ? ` = ${formatNum(valB + valA)}` : ``;
+          eqHTML = `<span class="term-var">x</span> = ${symB} + ${symA}${ans}`;
+          svgLhs = `x`;
+          svgRhs = isNum ? `${formatNum(valB + valA)}` : `b + a`;
+          explainText = `चरण 3: बाईं ओर से शून्य हटने के बाद -${rawA} दाईं ओर +${rawA} के रूप में दिखाई देता है।`;
+        }
+      } else if (currentRule === 'mul') {
+        const safeA = hasError ? `1` : symA;
+        const safeRawA = hasError ? `1` : rawA;
+        const numA = hasError ? 1 : valA;
+        if (currentStep === 1) {
+          eqHTML = `<span class="term-var">x</span> × ${safeA} = ${symB}`;
+          svgLhs = `x × ${safeRawA}`;
+          svgRhs = `${symB}`;
+          explainText = `चरण 1: यहाँ ${safeRawA} गुणा में है। गुणा में गुणज को 0 नहीं, बल्कि 1 बनाकर हटाया जाता है।`;
+        } else if (currentStep === 2) {
+          if (isImbalanced) {
+            eqHTML = `<span class="term-var">x</span> × <span class="eq-frac term-cancel"><span class="eq-frac__num">${safeRawA}</span><span class="eq-frac__den">${safeRawA}</span></span> ≠ ${symB}`;
+            svgLhs = `x`;
+            svgRhs = `${symB}`;
+            explainText = `असंतुलन! केवल बाएँ पक्ष में ${safeRawA} से भाग देने पर समीकरण का मान बदल गया। दोनों तरफ़ भाग देना ज़रूरी है।`;
+          } else {
+            eqHTML = `<span class="term-var">x</span> × <span class="eq-frac term-cancel"><span class="eq-frac__num">${safeRawA}</span><span class="eq-frac__den">${safeRawA}</span></span> = <span class="eq-frac term-op"><span class="eq-frac__num">${symB}</span><span class="eq-frac__den">${safeRawA}</span></span>`;
+            svgLhs = `(x×${safeRawA})/${safeRawA}`;
+            svgRhs = `${symB} / ${safeRawA}`;
+            explainText = `चरण 2: दोनों पक्षों में ${safeRawA} का भाग (भिन्न रूप में) देते हैं। ${safeRawA} / ${safeRawA} = 1 आता है और 1 के गुणा से x नहीं बदलता।`;
+          }
+        } else {
+          const ans = isNum ? ` = ${formatNum(valB / numA)}` : ``;
+          eqHTML = `<span class="term-var">x</span> = <span class="eq-frac"><span class="eq-frac__num">${symB}</span><span class="eq-frac__den">${safeRawA}</span></span>${ans}`;
+          svgLhs = `x`;
+          svgRhs = isNum ? `${formatNum(valB / numA)}` : `b / a`;
+          explainText = `चरण 3: 1 से गुणा छिप जाता है, जिससे गुणा का ${safeRawA} दूसरी ओर भाग (बटे) में आ जाता है।`;
+        }
+      } else if (currentRule === 'div') {
+        const safeRawA = hasError ? `1` : rawA;
+        const safeA = hasError ? `1` : symA;
+        const numA = hasError ? 1 : valA;
+        if (currentStep === 1) {
+          eqHTML = `<span class="eq-frac"><span class="eq-frac__num"><span class="term-var">x</span></span><span class="eq-frac__den">${safeRawA}</span></span> = ${symB}`;
+          svgLhs = `x / ${safeRawA}`;
+          svgRhs = `${symB}`;
+          explainText = `चरण 1: यहाँ x में ${safeRawA} का भाग दिया जा रहा है। इसे हटाने के लिए समान संख्या से गुणा करना होगा।`;
+        } else if (currentStep === 2) {
+          if (isImbalanced) {
+            eqHTML = `<span class="term-var">x</span> × <span class="eq-frac term-cancel"><span class="eq-frac__num">${safeRawA}</span><span class="eq-frac__den">${safeRawA}</span></span> ≠ ${symB}`;
+            svgLhs = `x`;
+            svgRhs = `${symB}`;
+            explainText = `असंतुलन! केवल बाईं तरफ़ ${safeRawA} का गुणा करने से संतुलन बिगड़ गया। दाईं तरफ़ भी गुणा करना आवश्यक है।`;
+          } else {
+            eqHTML = `<span class="term-var">x</span> × <span class="eq-frac term-cancel"><span class="eq-frac__num">${safeRawA}</span><span class="eq-frac__den">${safeRawA}</span></span> = ${symB} <span class="term-op">× ${safeA}</span>`;
+            svgLhs = `(x/${safeRawA})×${safeRawA}`;
+            svgRhs = `${symB} × ${safeRawA}`;
+            explainText = `चरण 2: दोनों पक्षों में ${safeRawA} से गुणा करने पर ${safeRawA} / ${safeRawA} = 1 बन जाता है और बाईं ओर केवल x बचता है।`;
+          }
+        } else {
+          const ans = isNum ? ` = ${formatNum(valB * numA)}` : ``;
+          eqHTML = `<span class="term-var">x</span> = ${symB} × ${safeA}${ans}`;
+          svgLhs = `x`;
+          svgRhs = isNum ? `${formatNum(valB * numA)}` : `b × a`;
+          explainText = `चरण 3: गुणज 1 को हटाने के बाद भाग का ${safeRawA} दाईं ओर गुणा के रूप में दिखता है।`;
+        }
+      } else if (currentRule === 'pow') {
+        if (currentStep === 1) {
+          eqHTML = `<span class="term-var">x</span><sup>1/2</sup> = ${symA}`;
+          svgLhs = `x^(1/2)`;
+          svgRhs = `${rawA}`;
+          explainText = `चरण 1: करणी (√x) का अर्थ है x की घात 1/2। इसे हटाकर x की घात 1 बनानी है।`;
+        } else if (currentStep === 2) {
+          if (isImbalanced) {
+            eqHTML = `<span class="term-var">x</span><sup class="term-cancel">1/2 × 2</sup> ≠ ${symA}`;
+            svgLhs = `x¹`;
+            svgRhs = `${rawA}`;
+            explainText = `असंतुलन! केवल बाईं ओर घात 2 लेने से मान बदल गया। दोनों पक्षों की समान घात लेना अनिवार्य है।`;
+          } else {
+            eqHTML = `(<span class="term-var">x</span><sup>1/2</sup>)<sup><span class="term-op">2</span></sup> = ${symA}<sup><span class="term-op">2</span></sup> <span class="term-badge">1/2 × 2 = 1</span>`;
+            svgLhs = `(x^1/2)²`;
+            svgRhs = `${rawA}²`;
+            explainText = `चरण 2: घात के ऊपर घात होने पर गुणा होता है। दोनों पक्षों की घात 2 लेने पर बाएँ पक्ष में (1/2) × 2 = 1 बनता है।`;
+          }
+        } else {
+          const ans = isNum ? ` = ${formatNum(valA * valA)}` : ``;
+          eqHTML = `<span class="term-var">x</span> = ${symA}<sup>2/1</sup> = ${symA}<sup>2</sup>${ans}`;
+          svgLhs = `x`;
+          svgRhs = isNum ? `${formatNum(valA * valA)}` : `a²`;
+          explainText = `चरण 3: हर संख्या की घात 1 छिपी रहती है। बाएँ पक्ष की घात 1/2 दाईं ओर पलटकर 2/1 (वर्ग) बन जाती है।`;
+        }
+      }
+
+      const eqDisplay = document.getElementById('eq-big-display');
+      if (eqDisplay) eqDisplay.innerHTML = `<div class="math-expr">${eqHTML}</div>`;
+
+      const expBox = document.getElementById('step-explanation');
+      if (expBox) {
+        expBox.textContent = explainText;
+        expBox.classList.toggle('lab-feedback--error', isImbalanced);
+        expBox.classList.toggle('lab-feedback--success', !isImbalanced);
+      }
+
+      const svgLhsEl = document.getElementById('svg-lhs-text');
+      const svgRhsEl = document.getElementById('svg-rhs-text');
+      const svgEqEl = document.getElementById('svg-eq-sign');
+      const beamEl = document.getElementById('scale-beam');
+      const scaleNote = document.getElementById('scale-status-note');
+      const btnImb = document.getElementById('btn-imbalance');
+
+      if (svgLhsEl) svgLhsEl.textContent = svgLhs;
+      if (svgRhsEl) svgRhsEl.textContent = svgRhs;
+      if (svgEqEl) {
+        svgEqEl.textContent = eqSignText;
+        svgEqEl.setAttribute('fill', isImbalanced ? 'var(--error)' : 'var(--on-surface)');
+      }
+      if (beamEl) {
+        beamEl.style.transform = isImbalanced ? 'rotate(-11deg)' : 'rotate(0deg)';
+      }
+      if (btnImb) {
+        btnImb.textContent = isImbalanced ? `संतुलन बहाल करें` : `केवल एक तरफ़ संक्रिया करें`;
+      }
+      if (scaleNote) {
+        if (isImbalanced) {
+          scaleNote.className = 'lab-feedback lab-feedback--error';
+          scaleNote.textContent = `संतुलन बिगड़ गया (बायाँ पक्ष ≠ दायाँ पक्ष)! जब संक्रिया केवल एक तरफ़ होती है, तो समीकरण टूट जाता है।`;
+        } else {
+          scaleNote.className = 'lab-feedback';
+          scaleNote.innerHTML = `दोनों पलड़े बराबर हैं (<span class="math-inline">=</span>)। संतुलन बनाए रखने के लिए बाईं और दाईं ओर एक समान संक्रिया आवश्यक है।`;
+        }
+      }
+    }
+
+    function renderQuizQuestion() {
+      const q = QUIZ_DATA[quizIdx];
+      if (!q) return;
+
+      quizAnswered = false;
+
+      const ruleLabel = document.getElementById('quiz-rule-label');
+      const progress = document.getElementById('quiz-progress');
+      const scoreEl = document.getElementById('quiz-score');
+      const promptEl = document.getElementById('quiz-question-text');
+      const gridEl = document.getElementById('quiz-options-grid');
+      const fbEl = document.getElementById('quiz-feedback-box');
+      const nextBtn = document.getElementById('btn-next-q');
+
+      if (ruleLabel) ruleLabel.textContent = q.ruleTag;
+      if (progress) progress.textContent = `प्रश्न ${quizIdx + 1} / ${QUIZ_DATA.length}`;
+      if (scoreEl) scoreEl.textContent = `सही उत्तर: ${quizScore} / ${QUIZ_DATA.length}`;
+      if (promptEl) promptEl.innerHTML = q.promptHTML;
+      if (fbEl) fbEl.hidden = true;
+      if (nextBtn) nextBtn.hidden = true;
+
+      if (gridEl) {
+        gridEl.innerHTML = '';
+        for (let i = 0; i < q.options.length; i++) {
+          const opt = q.options[i];
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt';
+          btn.innerHTML = `<span>${opt.label}</span><span aria-hidden="true">${i + 1}</span>`;
+          btn.onclick = function() {
+            handleQuizAnswer(i);
+          };
+          gridEl.appendChild(btn);
+        }
+      }
+    }
+
+    function handleQuizAnswer(chosenIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const q = QUIZ_DATA[quizIdx];
+      if (!q) return;
+      const chosen = q.options[chosenIdx];
+      if (!chosen) return;
+
+      if (chosen.correct) {
+        quizScore += 1;
+      }
+
+      const scoreEl = document.getElementById('quiz-score');
+      if (scoreEl) scoreEl.textContent = `सही उत्तर: ${quizScore} / ${QUIZ_DATA.length}`;
+
+      const gridEl = document.getElementById('quiz-options-grid');
+      if (gridEl) {
+        const buttons = gridEl.querySelectorAll('button');
+        for (let i = 0; i < buttons.length; i++) {
+          buttons[i].disabled = true;
+          const opt = q.options[i];
+          if (opt && opt.correct) {
+            buttons[i].classList.add('quiz-opt--correct');
+            const badge = buttons[i].querySelector('span[aria-hidden]');
+            if (badge) badge.textContent = `सही`;
+          } else if (i === chosenIdx && !opt.correct) {
+            buttons[i].classList.add('quiz-opt--wrong');
+            const badge = buttons[i].querySelector('span[aria-hidden]');
+            if (badge) badge.textContent = `गलत`;
+          }
+        }
+      }
+
+      const fbEl = document.getElementById('quiz-feedback-box');
+      if (fbEl) {
+        fbEl.hidden = false;
+        fbEl.className = chosen.correct ? 'lab-feedback lab-feedback--success' : 'lab-feedback lab-feedback--error';
+        fbEl.textContent = (chosen.correct ? `बहुत बढ़िया! ` : `ध्यान दें: `) + q.explanation;
+      }
+
+      const nextBtn = document.getElementById('btn-next-q');
+      if (nextBtn) {
+        nextBtn.hidden = false;
+        nextBtn.textContent = quizIdx < QUIZ_DATA.length - 1 ? `अगला प्रश्न` : `अंतिम परिणाम देखें`;
+      }
+    }
+
+    function nextQuizQuestion() {
+      if (quizIdx < QUIZ_DATA.length - 1) {
+        quizIdx += 1;
+        renderQuizQuestion();
+      } else {
+        const fbEl = document.getElementById('quiz-feedback-box');
+        const gridEl = document.getElementById('quiz-options-grid');
+        const promptEl = document.getElementById('quiz-question-text');
+        const ruleLabel = document.getElementById('quiz-rule-label');
+        const nextBtn = document.getElementById('btn-next-q');
+
+        if (ruleLabel) ruleLabel.textContent = `अभ्यास पूर्ण`;
+        if (promptEl) promptEl.textContent = `आपने पाँचों नियमों की प्रश्नोत्तरी पूरी कर ली है! आपका कुल स्कोर: ${quizScore} / ${QUIZ_DATA.length}`;
+        if (gridEl) gridEl.innerHTML = '';
+        if (nextBtn) nextBtn.hidden = true;
+        if (fbEl) {
+          fbEl.hidden = false;
+          fbEl.className = 'lab-feedback lab-feedback--success';
+          fbEl.textContent = quizScore === QUIZ_DATA.length
+            ? `शानदार! आपने जोड़ से लेकर घात तक पक्षांतर के सभी पाँचों नियम पूरी तरह समझ लिए हैं।`
+            : `अच्छा प्रयास! आप ऊपर तुला प्रयोगशाला में उन नियमों का फिर से अभ्यास कर सकते हैं जहाँ कठिनाई आई हो।`;
+        }
+      }
+    }
+
+    function restartQuiz() {
+      quizIdx = 0;
+      quizScore = 0;
+      renderQuizQuestion();
+    }
+
+    // Initialize on load
+    selectLabRule('add');
+    renderQuizQuestion();
+  </script>
+</body>
+</html>
