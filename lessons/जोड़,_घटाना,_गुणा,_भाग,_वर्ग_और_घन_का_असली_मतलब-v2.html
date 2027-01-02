@@ -1,0 +1,2623 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>जोड़, घटाना, गुणा, भाग, वर्ग और घन का असली मतलब</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Figtree:wght@400;600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Blue & Green Vitals palette) */
+      --background: #ffffff;
+      --surface-container-low: #eff7fb;
+      --surface-container: #e0f0f8;
+      --surface-container-high: #cde5f2;
+      --green-wash: #edf8f1;
+      --green-tint: #dcf2e4;
+      --green-tint-strong: #c5e8d2;
+
+      /* Text */
+      --on-surface: #132636;
+      --on-surface-variant: #3e5669;
+
+      /* Rules */
+      --outline: #6d8799;
+      --outline-variant: #cfe0ea;
+
+      /* Accents: Blue (Primary) & Green (Tertiary/Secondary) */
+      --primary: #145da0;
+      --primary-hover: #0e4a82;
+      --on-primary: #ffffff;
+      --primary-container: #e1eff9;
+      --on-primary-container: #0d4172;
+      --secondary: #155d34;
+      --tertiary: #1f7a46;
+      --tertiary-hover: #176037;
+      --tertiary-container: #e2f4ea;
+      --on-tertiary-container: #124f2c;
+      --error: #b3261e;
+      --on-error: #ffffff;
+      --error-container: #fceceb;
+
+      /* Data series */
+      --data-1: #145da0;
+      --data-2: #1f7a46;
+      --data-3: #0e808a;
+      --data-4: #2b7bb9;
+      --data-context: #b7cad6;
+
+      /* Semantic */
+      --positive: var(--tertiary);
+      --warning: #9a5b00;
+      --focus: var(--primary);
+
+      /* Fonts */
+      --font-headline: 'Noto Sans Devanagari', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans Devanagari', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Noto Sans Devanagari', 'Figtree', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Noto Sans Devanagari', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(19 38 54 / 0.05), 0 6px 16px rgb(19 38 54 / 0.06);
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 3.1vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.78rem, 0.75rem + 0.15vw, 0.85rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page container */
+    .page-shell {
+      border-top: var(--top-bar);
+      background: var(--background);
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero / Title block */
+    .hero {
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-container);
+      color: var(--secondary);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="alert"] {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 24ch;
+    }
+
+    .title-accent {
+      color: var(--primary);
+    }
+    .title-accent-green {
+      color: var(--tertiary);
+    }
+
+    .lede {
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.28rem);
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: var(--space-md) 0 0 0;
+    }
+
+    /* Concept Ladder Strip */
+    .ladder-band {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .ladder-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .ladder-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .ladder-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .ladder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(138px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .ladder-step {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      text-decoration: none;
+      color: var(--on-surface);
+      min-height: 44px;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .ladder-step[data-tone="green"] {
+      border-left-color: var(--tertiary);
+    }
+    .ladder-step:hover {
+      background: var(--primary-container);
+      transform: translateY(-2px);
+    }
+    .ladder-step[data-tone="green"]:hover {
+      background: var(--green-wash);
+    }
+
+    .ladder-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .ladder-step[data-tone="green"] .ladder-num {
+      color: var(--tertiary);
+    }
+
+    .ladder-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.25;
+    }
+
+    .ladder-meaning {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.35;
+    }
+
+    /* Narrative Sections */
+    .story-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .section-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .section-layout--reversed {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    }
+
+    .prose-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      max-width: 65ch;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      width: fit-content;
+    }
+    .section-kicker--green {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      letter-spacing: 0;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .prose-col p {
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.65;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.92em;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      padding: 0.08rem 0.35rem;
+      border-radius: 0.3rem;
+      border: 1px solid var(--outline-variant);
+    }
+
+    .hl-blue {
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: 0 var(--space-xs);
+      border-radius: 0.25rem;
+      font-weight: 700;
+    }
+
+    .hl-green {
+      color: var(--on-tertiary-container);
+      background: var(--tertiary-container);
+      padding: 0 var(--space-xs);
+      border-radius: 0.25rem;
+      font-weight: 700;
+    }
+
+    /* Status Accent Callout (Vitals Treatment 1) */
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .status-card[data-status="ok"] {
+      border-left-color: var(--tertiary);
+      background: var(--green-wash);
+    }
+    .status-card[data-status="info"] {
+      border-left-color: var(--primary);
+      background: var(--surface-container-low);
+    }
+    .status-card-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .status-card p {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Lab Panel */
+    .lab-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+
+    .lab-card--green {
+      background: var(--green-wash);
+    }
+
+    .lab-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .lab-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Controls & Inputs */
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .mono-badge {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: 0.1rem 0.5rem;
+      border-radius: var(--rounded-full);
+    }
+    .mono-badge--green {
+      color: var(--on-tertiary-container);
+      background: var(--green-tint);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .lab-card--green input[type="range"] {
+      accent-color: var(--tertiary);
+    }
+
+    .num-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .num-input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Buttons & Segmented Toggles */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-green {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-green:hover:not(:disabled) {
+      background: var(--tertiary-hover);
+    }
+
+    .btn-outline {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+
+    .btn-outline-green {
+      background: var(--background);
+      color: var(--secondary);
+      border-color: var(--tertiary);
+    }
+    .btn-outline-green:hover:not(:disabled) {
+      background: var(--green-tint);
+    }
+
+    .seg-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--background);
+      padding: var(--space-xs);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: none;
+      border-radius: calc(var(--rounded) - 2px);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .seg-btn[data-tone="green"][aria-pressed="true"] {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    /* Visual Stage inside Labs */
+    .stage-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .equation-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border-left: var(--status-bar-width) solid var(--primary);
+    }
+    .equation-banner--green {
+      background: var(--green-wash);
+      border-left-color: var(--tertiary);
+    }
+
+    .equation-math {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: clamp(1.15rem, 1rem + 0.7vw, 1.55rem);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .equation-note {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    /* KPI / Readout Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .kpi-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .kpi-card[data-status="ok"] {
+      border-left-color: var(--tertiary);
+    }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.75rem);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.2;
+      margin-top: var(--space-xs);
+    }
+
+    .kpi-sub {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+
+    /* Token / Mango Counter Grid */
+    .counter-groups {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 92px;
+    }
+
+    .token-tray {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding: var(--space-sm);
+      background: var(--primary-container);
+      border-radius: var(--rounded);
+      align-items: center;
+    }
+    .token-tray--green {
+      background: var(--tertiary-container);
+    }
+
+    .op-symbol {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Repeated Addition Group Pills */
+    .repeat-groups {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .repeat-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      min-width: 68px;
+    }
+
+    .repeat-pill-dots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 3px;
+      max-width: 84px;
+    }
+
+    .dot-blue {
+      width: 11px;
+      height: 11px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+    }
+    .dot-green {
+      width: 11px;
+      height: 11px;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+    }
+
+    .repeat-pill-sum {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    /* Division Stepper Waterfall */
+    .div-steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .div-step-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+    }
+    .div-step-row[data-final="true"] {
+      background: var(--green-wash);
+      border-left-color: var(--tertiary);
+    }
+
+    .div-step-tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-primary-container);
+    }
+    .div-step-row[data-final="true"] .div-step-tag {
+      color: var(--on-tertiary-container);
+    }
+
+    /* SVG Stage Sizing */
+    .svg-stage {
+      width: 100%;
+      min-height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      max-height: 310px;
+      display: block;
+    }
+
+    .svg-fill-blue { fill: var(--primary); }
+    .svg-fill-blue-soft { fill: var(--primary-container); }
+    .svg-fill-blue-mid { fill: var(--data-4); }
+    .svg-fill-green { fill: var(--tertiary); }
+    .svg-fill-green-soft { fill: var(--green-tint); }
+    .svg-fill-green-dark { fill: var(--secondary); }
+    .svg-stroke-blue { stroke: var(--primary); }
+    .svg-stroke-green { stroke: var(--tertiary); }
+    .svg-stroke-ink { stroke: var(--on-surface); }
+    .svg-stroke-grid { stroke: var(--outline-variant); }
+    .svg-text-ink { fill: var(--on-surface); font-family: var(--font-mono); font-weight: 700; }
+    .svg-text-blue { fill: var(--primary); font-family: var(--font-label); font-weight: 700; }
+    .svg-text-green { fill: var(--secondary); font-family: var(--font-label); font-weight: 700; }
+    .svg-text-muted { fill: var(--on-surface-variant); font-family: var(--font-mono); font-weight: 500; }
+
+    /* Summary Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .td-mono {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Quick Understanding Check */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .quiz-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-card:nth-child(even) {
+      border-top-color: var(--tertiary);
+    }
+
+    .quiz-q {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .quiz-opt {
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .quiz-opt[data-state="correct"] {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+    .quiz-opt[data-state="wrong"] {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .quiz-feedback {
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      margin: 0;
+      min-height: 1.5em;
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Container queries for labs */
+    @container (max-width: 460px) {
+      .controls-row {
+        grid-template-columns: 1fr;
+      }
+      .div-step-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+    }
+
+    /* Responsive layout */
+    @media (max-width: 860px) {
+      .section-layout,
+      .section-layout--reversed {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .lab-card {
+        padding: var(--space-md);
+      }
+      .ladder-band {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Video Embed Section */
+    .video-section-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--card-lift);
+    }
+    .video-frame-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-lift);
+      background: #0f172a;
+      overflow: hidden;
+    }
+    .video-frame-wrapper iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .video-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .video-link {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .video-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Extra Interactive Tools */
+    .tool-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xs);
+    }
+    .tool-tab-btn {
+      flex: 1 1 160px;
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      border: none;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tool-tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--card-lift);
+    }
+    .tool-panel {
+      display: none;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      gap: var(--space-md);
+      box-shadow: var(--card-lift);
+    }
+    .tool-panel.is-active {
+      display: grid;
+    }
+
+    /* Array Grid for Multiplication */
+    .array-grid {
+      display: inline-grid;
+      gap: 6px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      margin: 0 auto;
+    }
+    .array-cell {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .array-cell.alt {
+      background: var(--tertiary);
+    }
+
+    /* Equal Sharing Boxes for Division */
+    .sharing-boxes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: var(--space-sm);
+    }
+    .share-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      text-align: center;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .share-box.rem-box {
+      background: var(--green-wash);
+      border-top-color: var(--tertiary);
+    }
+    .share-dots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      min-height: 24px;
+    }
+    .share-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      background: var(--primary);
+    }
+    .share-box.rem-box .share-dot {
+      background: var(--tertiary);
+    }
+
+    /* Challenge Game */
+    .challenge-display {
+      text-align: center;
+      padding: var(--space-lg);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .challenge-question {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: clamp(1.8rem, 1.3rem + 2vw, 2.6rem);
+      color: var(--on-surface);
+    }
+    .challenge-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-md);
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- HERO -->
+      <header class="hero">
+        <div class="kicker-row">
+          <span class="chip" data-status="info">गणित की बुनियादी समझ</span>
+          <span class="chip">7 मूल संकल्पनाएँ · इंटरैक्टिव व्याख्या</span>
+        </div>
+        <h1 class="title">
+          <span class="title-accent">जोड़, घटाना, गुणा, भाग</span> और <span class="title-accent-green">वर्ग-घन</span> का असली मतलब
+        </h1>
+        <p class="lede">
+          गणित के ये सातों विचार रटने वाले अलग-अलग नियम नहीं हैं। ये एक ही सीढ़ी के कदम हैं—जहाँ चीज़ों को मिलाने और कम करने से शुरुआत होती है, और वही विचार आगे चलकर 2D वर्ग की भुजा और 3D घन के आयतन को मापता है।
+        </p>
+      </header>
+
+
+      <!-- VIDEO LECTURE SECTION -->
+      <section class="video-section-card" aria-labelledby="video-heading">
+        <div class="ladder-header" style="margin-bottom: 0;">
+          <div>
+            <span class="section-kicker section-kicker--green" style="margin-bottom: 0.4rem;">वीडियो व्याख्यान</span>
+            <h2 id="video-heading" class="ladder-title" style="font-size: var(--headline-size);">पूरा पाठ वीडियो में देखें</h2>
+          </div>
+          <p class="ladder-hint">जोड़, घटाना, गुणा, भाग, वर्ग और घन का असली मतलब सीधे समझें</p>
+        </div>
+        <div class="video-frame-wrapper">
+          <iframe
+            src="https://www.youtube.com/embed/VD6MpgRtE7s"
+            title="जोड़, घटाना, गुणा, भाग, वर्ग और घन का असली मतलब — यूट्यूब वीडियो व्याख्यान"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="video-meta-bar">
+          <span><strong>स्रोत:</strong> यूट्यूब वीडियो व्याख्यान (VD6MpgRtE7s)</span>
+          <a class="video-link" href="https://youtu.be/VD6MpgRtE7s" target="_blank" rel="noopener noreferrer">यूट्यूब पर खोलें ↗</a>
+        </div>
+      </section>
+
+      <!-- CONCEPT LADDER -->
+      <section class="ladder-band" aria-label="संकल्पना की सीढ़ी">
+        <div class="ladder-header">
+          <h2 class="ladder-title">एक सीढ़ी में पूरा गणित: कौन किससे जुड़ा है?</h2>
+          <p class="ladder-hint">किसी भी चरण पर क्लिक करके सीधे उस भाग पर जाएँ</p>
+        </div>
+        <nav class="ladder-grid" aria-label="अध्याय सूची">
+          <a class="ladder-step" href="#sec-add-sub">
+            <span class="ladder-num">01 · बुनियाद</span>
+            <span class="ladder-name">जोड़ और घटाना</span>
+            <span class="ladder-meaning">मिलाना और कम करना</span>
+          </a>
+          <a class="ladder-step" data-tone="green" href="#sec-multiply">
+            <span class="ladder-num">02 · संक्षिप्त रूप</span>
+            <span class="ladder-name">गुणा</span>
+            <span class="ladder-meaning">कई बार जोड़</span>
+          </a>
+          <a class="ladder-step" href="#sec-divide">
+            <span class="ladder-num">03 · संक्षिप्त रूप</span>
+            <span class="ladder-name">भाग</span>
+            <span class="ladder-meaning">कई बार घटाना</span>
+          </a>
+          <a class="ladder-step" data-tone="green" href="#sec-power">
+            <span class="ladder-num">04 · विस्तार</span>
+            <span class="ladder-name">घात</span>
+            <span class="ladder-meaning">कई बार गुणा</span>
+          </a>
+          <a class="ladder-step" href="#sec-square">
+            <span class="ladder-num">05 · 2D आकृति</span>
+            <span class="ladder-name">वर्ग और वर्गमूल</span>
+            <span class="ladder-meaning">क्षेत्रफल व भुजा</span>
+          </a>
+          <a class="ladder-step" data-tone="green" href="#sec-cube">
+            <span class="ladder-num">06 · 3D आकृति</span>
+            <span class="ladder-name">घन और घनमूल</span>
+            <span class="ladder-meaning">आयतन व भुजा</span>
+          </a>
+        </nav>
+      </section>
+
+      <!-- SECTION 1: ADDITION & SUBTRACTION -->
+      <section id="sec-add-sub" class="story-section">
+        <div class="section-layout">
+          <div class="prose-col">
+            <span class="section-kicker">01 · आधारभूत संक्रियाएँ</span>
+            <h2 class="section-heading">जोड़ का मतलब है मिलाना, और घटाने का मतलब है कम करना</h2>
+            <p>
+              <strong>जोड़</strong> का सीधा और असली अर्थ है दो या अधिक समूहों को आपस में <span class="hl-blue">मिलाना</span>। मान लीजिए आपके पास 2 आम हैं और 5 आम और आ गए—दोनों को साथ मिला देने पर कुल 7 आम हो जाते हैं। जोड़ में <strong>क्रम से कोई फर्क नहीं पड़ता</strong>: 2 में 5 मिलाएँ या 5 में 2, दोनों बार नतीजा 7 ही आएगा।
+            </p>
+            <p>
+              इसके विपरीत, <strong>घटाने</strong> का अर्थ है किसी मौजूद समूह में से कुछ हिस्सा <span class="hl-green">कम करना</span>। जैसे 5 आमों में से यदि 2 आम कम कर दिए जाएँ, तो 3 आम शेष बचते हैं।
+            </p>
+            <div class="status-card" data-status="info">
+              <h3 class="status-card-title">मुख्य अंतर: क्रम का नियम</h3>
+              <p>जोड़ में संख्याओं की जगह बदलने से उत्तर नहीं बदलता, पर घटाने में हमेशा पहले वाले पूरे हिस्से में से दूसरा हिस्सा कम किया जाता है।</p>
+            </div>
+          </div>
+
+          <div class="lab-card" aria-label="जोड़ और घटाना प्रयोगशाला">
+            <div class="lab-head">
+              <h3 class="lab-title">प्रयोग करें: आम मिलाकर और कम करके देखें</h3>
+              <div class="seg-group" role="group" aria-label="संक्रिया चुनें">
+                <button type="button" class="seg-btn" id="btn-mode-add" aria-pressed="true" onclick="setAddSubMode('add')">जोड़ (मिलाना)</button>
+                <button type="button" class="seg-btn" data-tone="green" id="btn-mode-sub" aria-pressed="false" onclick="setAddSubMode('sub')">घटाना (कम करना)</button>
+              </div>
+            </div>
+
+            <div class="controls-row">
+              <div class="field-group">
+                <label class="field-label" for="addsub-a">
+                  <span id="addsub-a-label">पहला समूह (नीले आम)</span>
+                  <span class="mono-badge" id="addsub-a-val">2</span>
+                </label>
+                <input type="range" id="addsub-a" min="1" max="10" value="2" oninput="updateAddSub()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="addsub-b">
+                  <span id="addsub-b-label">दूसरा समूह (हरे आम)</span>
+                  <span class="mono-badge mono-badge--green" id="addsub-b-val">5</span>
+                </label>
+                <input type="range" id="addsub-b" min="1" max="10" value="5" oninput="updateAddSub()">
+              </div>
+            </div>
+
+            <div class="stage-box">
+              <div class="equation-banner" id="addsub-banner">
+                <span class="equation-math" id="addsub-eq">2 + 5 = 7</span>
+                <span class="equation-note" id="addsub-note">कुल 7 आम एक साथ मिल गए</span>
+              </div>
+              <div class="counter-groups" id="addsub-visual" aria-live="polite"></div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-outline" id="btn-swap-order" onclick="swapAddOrder()">क्रम पलटें (A ↔ B)</button>
+                <button type="button" class="btn btn-outline-green" onclick="presetAddSub()">स्रोत वाला उदाहरण दिखाएँ</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: MULTIPLICATION -->
+      <section id="sec-multiply" class="story-section">
+        <div class="section-layout section-layout--reversed">
+          <div class="lab-card lab-card--green" aria-label="गुणा प्रयोगशाला">
+            <div class="lab-head">
+              <h3 class="lab-title">प्रयोग करें: कई बार जोड़ को गुणा बनते देखें</h3>
+              <button type="button" class="btn btn-outline-green" onclick="setMulExample(2, 4)">स्रोत उदाहरण: 2 × 4</button>
+            </div>
+
+            <div class="controls-row">
+              <div class="field-group">
+                <label class="field-label" for="mul-a">
+                  <span>एक समूह में संख्या</span>
+                  <span class="mono-badge" id="mul-a-val">2</span>
+                </label>
+                <input type="range" id="mul-a" min="1" max="8" value="2" oninput="updateMultiply()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="mul-b">
+                  <span>कितनी बार जोड़ना है</span>
+                  <span class="mono-badge mono-badge--green" id="mul-b-val">4</span>
+                </label>
+                <input type="range" id="mul-b" min="1" max="8" value="4" oninput="updateMultiply()">
+              </div>
+            </div>
+
+            <div class="stage-box">
+              <div class="equation-banner equation-banner--green">
+                <span class="equation-math" id="mul-eq">2 + 2 + 2 + 2 = 2 × 4 = 8</span>
+                <span class="equation-note" id="mul-note">2 को 4 बार जोड़ा गया</span>
+              </div>
+              <div class="repeat-groups" id="mul-visual" aria-live="polite"></div>
+              <div class="kpi-grid">
+                <div class="kpi-card">
+                  <div class="kpi-label">जोड़ के रूप में</div>
+                  <div class="kpi-value" id="mul-sum-chain">2 → 4 → 6 → 8</div>
+                </div>
+                <div class="kpi-card" data-status="ok">
+                  <div class="kpi-label">गुणा के रूप में</div>
+                  <div class="kpi-value" id="mul-product">8</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prose-col">
+            <span class="section-kicker section-kicker--green">02 · दोहराव वाला जोड़</span>
+            <h2 class="section-heading">गुणा कोई अलग जादू नहीं—यह एक ही संख्या का कई बार जोड़ है</h2>
+            <p>
+              जब हमें एक ही संख्या को बार-बार जोड़ना होता है, तो लंबा जोड़ लिखने के बजाय हम <span class="hl-green">गुणा</span> का इस्तेमाल करते हैं। सोचिए यदि आपको एक ही चीज़ <strong>हज़ारों या लाखों लोगों</strong> में देनी हो—तो आप हज़ार बार जोड़ नहीं लिखेंगे; सीधे हज़ार से गुणा करके मान निकाल लेंगे।
+            </p>
+            <p>
+              उदाहरण के लिए, यदि <span class="hl-blue">2</span> को चार बार जोड़ा जाए (<code>2 + 2 + 2 + 2</code>), तो <code>2, 4, 6, 8</code> इस तरह कुल मान <strong>8</strong> आता है। इसी चार बार के जोड़ को संक्षेप में <code>2 × 4</code> लिखते हैं।
+            </p>
+            <div class="status-card" data-status="ok">
+              <h3 class="status-card-title">गुणा कब काम आता है?</h3>
+              <p>जहाँ भी एक ही मात्रा या संख्या बार-बार दोहराई जा रही हो, वहाँ जोड़ की जगह गुणा समय बचाता है और सटीक कुल मान देता है।</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: DIVISION -->
+      <section id="sec-divide" class="story-section">
+        <div class="section-layout">
+          <div class="prose-col">
+            <span class="section-kicker">03 · दोहराव वाला घटाव</span>
+            <h2 class="section-heading">भाग का असली मतलब है: किसी संख्या में से कई बार घटाना</h2>
+            <p>
+              जिस तरह गुणा 'कई बार जोड़' है, उसी तरह <span class="hl-blue">भाग का मतलब है 'कई बार घटाना'</span>। जब हम <code>11 ÷ 2</code> लिखते हैं, तो असली सवाल यह होता है कि <strong>11 में से 2 को कितनी बार घटा सकते हैं?</strong>
+            </p>
+            <p>
+              आइए गिनते हैं: पहली बार घटाया तो <code>9</code> बचा, दूसरी बार <code>7</code>, तीसरी बार <code>5</code>, चौथी बार <code>3</code>, और पाँचवीं बार घटाने पर <code>1</code> बचा। अब <code>1</code> में से <code>2</code> नहीं घटा सकते।
+            </p>
+            <p>
+              जितनी बार हमने घटाया (<strong>5 बार</strong>), वही <span class="hl-blue">भागफल</span> है। और जो आखिरी में बच गया जिसे अब नहीं घटा सकते (<strong>1</strong>), वही <span class="hl-green">शेषफल</span> कहलाता है।
+            </p>
+          </div>
+
+          <div class="lab-card" aria-label="भाग प्रयोगशाला">
+            <div class="lab-head">
+              <h3 class="lab-title">चरणबद्ध घटाव: भागफल और शेषफल खुद निकालें</h3>
+              <button type="button" class="btn btn-outline" onclick="setDivPreset(11, 2)">स्रोत उदाहरण: 11 ÷ 2</button>
+            </div>
+
+            <div class="controls-row">
+              <div class="field-group">
+                <label class="field-label" for="div-dividend">
+                  <span>भाज्य (जिसमें से घटाना है)</span>
+                  <span class="mono-badge" id="div-dividend-val">11</span>
+                </label>
+                <input type="range" id="div-dividend" min="2" max="24" value="11" oninput="resetDivision()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="div-divisor">
+                  <span>भाजक (जिसे बार-बार घटाना है)</span>
+                  <span class="mono-badge mono-badge--green" id="div-divisor-val">2</span>
+                </label>
+                <input type="range" id="div-divisor" min="1" max="8" value="2" oninput="resetDivision()">
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="btn-div-step" onclick="stepDivision()">अगला घटाव करें</button>
+              <button type="button" class="btn btn-green" id="btn-div-all" onclick="finishDivision()">सभी चरण दिखाएँ</button>
+              <button type="button" class="btn btn-outline" onclick="resetDivision()">रीसेट</button>
+            </div>
+
+            <div class="stage-box">
+              <div class="kpi-grid">
+                <div class="kpi-card">
+                  <div class="kpi-label">कितनी बार घटाया (भागफल)</div>
+                  <div class="kpi-value" id="div-quotient">0</div>
+                </div>
+                <div class="kpi-card" data-status="ok">
+                  <div class="kpi-label">अभी बचा मान / शेषफल</div>
+                  <div class="kpi-value" id="div-rem">11</div>
+                </div>
+              </div>
+              <div class="div-steps-list" id="div-steps-list" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: EXPONENTS / POWERS -->
+      <section id="sec-power" class="story-section">
+        <div class="section-layout section-layout--reversed">
+          <div class="lab-card lab-card--green" aria-label="घात प्रयोगशाला">
+            <div class="lab-head">
+              <h3 class="lab-title">तुलना: कई बार जोड़ (गुणा) बनाम कई बार गुणा (घात)</h3>
+              <button type="button" class="btn btn-outline-green" onclick="setPowerPreset(2, 3)">स्रोत उदाहरण: 2³</button>
+            </div>
+
+            <div class="controls-row">
+              <div class="field-group">
+                <label class="field-label" for="pow-base">
+                  <span>आधार संख्या</span>
+                  <span class="mono-badge" id="pow-base-val">2</span>
+                </label>
+                <input type="range" id="pow-base" min="2" max="5" value="2" oninput="updatePower()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="pow-exp">
+                  <span>दोहराव / घात</span>
+                  <span class="mono-badge mono-badge--green" id="pow-exp-val">3</span>
+                </label>
+                <input type="range" id="pow-exp" min="1" max="5" value="3" oninput="updatePower()">
+              </div>
+            </div>
+
+            <div class="stage-box">
+              <div class="kpi-grid">
+                <div class="kpi-card">
+                  <div class="kpi-label">कई बार जोड़ (गुणा)</div>
+                  <div class="kpi-value" id="pow-mul-val">6</div>
+                  <div class="kpi-sub" id="pow-mul-expr">2 + 2 + 2 = 2 × 3</div>
+                </div>
+                <div class="kpi-card" data-status="ok">
+                  <div class="kpi-label">कई बार गुणा (घात)</div>
+                  <div class="kpi-value" id="pow-exp-res">8</div>
+                  <div class="kpi-sub" id="pow-exp-expr">2 × 2 × 2 = 2³</div>
+                </div>
+              </div>
+              <div class="svg-stage" style="min-height: 180px;">
+                <svg id="pow-svg" viewBox="0 0 460 170" role="img" aria-label="गुणा और घात की तुलना चार्ट"></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="prose-col">
+            <span class="section-kicker section-kicker--green">04 · दोहराव वाला गुणा</span>
+            <h2 class="section-heading">घात का मतलब: एक ही संख्या का कई बार गुणा</h2>
+            <p>
+              अब सोचिए—यदि एक ही संख्या को बार-बार जोड़ने के बजाय <strong>बार-बार गुणा</strong> किया जाए तो? एक ही संख्या का कई बार गुणा हो रहा हो, तो उसे <span class="hl-green">घात (Power)</span> के रूप में लिखा जाता है।
+            </p>
+            <p>
+              जैसे यदि <code>2</code> का तीन बार गुणा हो (<code>2 × 2 × 2</code>), तो इसे <code>2³</code> (2 की घात 3) लिखते हैं, जिसका मान <code>8</code> होता है।
+            </p>
+            <div class="status-card" data-status="ok">
+              <h3 class="status-card-title">आगे की दोनों बड़ी आकृतियाँ यहीं से बनती हैं</h3>
+              <p>जब घात <strong>2</strong> होती है, तो वह 2D <strong>वर्ग</strong> का क्षेत्रफल बनती है। जब घात <strong>3</strong> होती है, तो वह 3D <strong>घन</strong> का आयतन बनती है।</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: SQUARE & SQUARE ROOT -->
+      <section id="sec-square" class="story-section">
+        <div class="section-layout">
+          <div class="prose-col">
+            <span class="section-kicker">05 · 2D ज्यामिति</span>
+            <h2 class="section-heading">वर्ग यानी क्षेत्रफल, और वर्गमूल (करणी) यानी वर्ग की भुजा</h2>
+            <p>
+              ज्यामिति में <strong>वर्ग (Square)</strong> वह आकृति है जिसकी <strong>चारों भुजाएँ बराबर</strong> हों और अंदर के चारों कोण <strong>90°</strong> के हों। किसी वर्ग का <span class="hl-green">क्षेत्रफल</span> होता है <code>भुजा × भुजा = भुजा²</code>। चूँकि यहाँ भुजा की घात <code>2</code> लगती है, इसलिए किसी भी संख्या की घात 2 को सीधे <strong>'वर्ग'</strong> बोल देते हैं।
+            </p>
+            <p>
+              जैसे <strong>3 का वर्ग</strong> (<code>3²</code>) का अर्थ है <code>3</code> भुजा वाले वर्ग का क्षेत्रफल, यानी <code>3 × 3 = 9</code>।
+            </p>
+            <p>
+              <strong>वर्गमूल (करणी <code>√</code>)</strong> ठीक उलटी प्रक्रिया है: यदि किसी वर्ग का कुल साइज (क्षेत्रफल) दिया हो, तो <span class="hl-blue">उसकी भुजा ज्ञात करना</span> ही वर्गमूल है। जैसे यदि <code>4</code> साइज वाला वर्ग बनाना हो, तो उसकी भुजा <code>2</code> होगी (तभी <code>2 × 2 = 4</code> आया होगा)। इस चिह्न <code>√</code> को <strong>करणी</strong> कहते हैं।
+            </p>
+          </div>
+
+          <div class="lab-card" aria-label="वर्ग और वर्गमूल प्रयोगशाला">
+            <div class="lab-head">
+              <h3 class="lab-title">2D वर्ग ग्रिड: भुजा और क्षेत्रफल का संबंध</h3>
+              <div class="seg-group" role="group" aria-label="वर्ग मोड चुनें">
+                <button type="button" class="seg-btn" id="btn-sq-mode" aria-pressed="true" onclick="setSquareMode('square')">वर्ग (भुजा → क्षेत्रफल)</button>
+                <button type="button" class="seg-btn" data-tone="green" id="btn-sqrt-mode" aria-pressed="false" onclick="setSquareMode('sqrt')">वर्गमूल / करणी (साइज → भुजा)</button>
+              </div>
+            </div>
+
+            <div class="controls-row" id="sq-controls-square">
+              <div class="field-group">
+                <label class="field-label" for="sq-side">
+                  <span>वर्ग की भुजा चुनें</span>
+                  <span class="mono-badge" id="sq-side-val">3</span>
+                </label>
+                <input type="range" id="sq-side" min="1" max="8" value="3" oninput="updateSquareViz()">
+              </div>
+            </div>
+
+            <div class="controls-row" id="sq-controls-sqrt" style="display: none;">
+              <div class="field-group">
+                <label class="field-label" for="sqrt-area">
+                  <span>वर्ग का साइज / क्षेत्रफल चुनें</span>
+                  <span class="mono-badge mono-badge--green" id="sqrt-area-val">4</span>
+                </label>
+                <input type="range" id="sqrt-area" min="1" max="64" value="4" oninput="updateSquareViz()">
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-outline-green" onclick="setSqrtPreset(4)">√4 = 2</button>
+                <button type="button" class="btn btn-outline-green" onclick="setSqrtPreset(9)">√9 = 3</button>
+                <button type="button" class="btn btn-outline-green" onclick="setSqrtPreset(16)">√16 = 4</button>
+              </div>
+            </div>
+
+            <div class="stage-box">
+              <div class="equation-banner" id="sq-banner">
+                <span class="equation-math" id="sq-eq">3² = 3 × 3 = 9</span>
+                <span class="equation-note" id="sq-note">भुजा 3, सभी कोण 90°, कुल क्षेत्रफल 9 वर्ग इकाई</span>
+              </div>
+              <div class="svg-stage">
+                <svg id="sq-svg" viewBox="0 0 360 280" role="img" aria-label="वर्ग और वर्गमूल ज्यामितीय ग्रिड"></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: CUBE & CUBE ROOT -->
+      <section id="sec-cube" class="story-section">
+        <div class="section-layout section-layout--reversed">
+          <div class="lab-card lab-card--green" aria-label="घन और घनमूल प्रयोगशाला">
+            <div class="lab-head">
+              <h3 class="lab-title">3D घन बिल्डर: आयतन और भुजा देखें</h3>
+              <div class="seg-group" role="group" aria-label="घन मोड चुनें">
+                <button type="button" class="seg-btn" data-tone="green" id="btn-cube-mode" aria-pressed="true" onclick="setCubeMode('cube')">घन (भुजा → आयतन)</button>
+                <button type="button" class="seg-btn" id="btn-cbrt-mode" aria-pressed="false" onclick="setCubeMode('cbrt')">घनमूल (आयतन → भुजा)</button>
+              </div>
+            </div>
+
+            <div class="controls-row">
+              <div class="field-group">
+                <label class="field-label" for="cube-side">
+                  <span id="cube-slider-label">घन की भुजा चुनें</span>
+                  <span class="mono-badge mono-badge--green" id="cube-side-val">2</span>
+                </label>
+                <input type="range" id="cube-side" min="1" max="5" value="2" oninput="updateCubeViz()">
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-outline-green" onclick="setCubeSide(2)">भुजा 2 (आयतन 8)</button>
+                <button type="button" class="btn btn-outline" onclick="setCubeSide(3)">भुजा 3 (आयतन 27)</button>
+                <button type="button" class="btn btn-outline-green" onclick="setCubeSide(4)">भुजा 4 (आयतन 64)</button>
+              </div>
+            </div>
+
+            <div class="stage-box">
+              <div class="equation-banner equation-banner--green" id="cube-banner">
+                <span class="equation-math" id="cube-eq">2³ = 2 × 2 × 2 = 8</span>
+                <span class="equation-note" id="cube-note">2 भुजा वाले घन का आयतन = 8 छोटे घन</span>
+              </div>
+              <div class="svg-stage" style="min-height: 270px;">
+                <svg id="cube-svg" viewBox="0 0 380 300" role="img" aria-label="3D घन और घनमूल का आइसोमेट्रिक चित्र"></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="prose-col">
+            <span class="section-kicker section-kicker--green">06 · 3D ज्यामिति</span>
+            <h2 class="section-heading">घन यानी 3D आयतन, और घनमूल यानी घन की भुजा</h2>
+            <p>
+              जब हम दो आयाम (लम्बाई-चौड़ाई) से तीन आयाम (लम्बाई, चौड़ाई और ऊँचाई) में आते हैं, तो आकृति <strong>घन (Cube)</strong> बनती है। किसी घन का <span class="hl-green">आयतन</span> भुजा का तीन बार गुणा करने से आता है: <code>भुजा × भुजा × भुजा = भुजा³</code>। इसलिए किसी भी संख्या की घात <code>3</code> को सीधे <strong>'घन'</strong> कहते हैं।
+            </p>
+            <p>
+              जैसे <code>4³</code> का अर्थ है <code>4</code> भुजा वाला घन बनाने पर उसका कुल आयतन कितना होगा (<code>4 × 4 × 4 = 64</code>)।
+            </p>
+            <p>
+              उसी तरह <strong>घनमूल (<code>∛</code>)</strong> का मतलब है <span class="hl-blue">घन की भुजा ज्ञात करना</span>। यदि किसी घन का साइज (आयतन) <code>8</code> दिया हो, तो उसकी भुजा <code>2</code> होगी—क्योंकि <code>2 × 2 × 2 = 8</code> होता है।
+            </p>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- SECTION 6.5: EXTRA INTERACTIVE TOOLS SUITE -->
+      <section id="sec-tools" class="story-section">
+        <div class="prose-col" style="max-width: 72ch;">
+          <span class="section-kicker section-kicker--green">इंटरैक्टिव गणित प्रयोगशाला</span>
+          <h2 class="section-heading">जोड़, घटाना, गुणा और भाग को और गहराई से समझने के 4 अतिरिक्त टूल</h2>
+          <p>
+            नीचे दिए गए टैब चुनकर संख्या रेखा, गुणा ग्रिड, बराबर बँटवारा और त्वरित अभ्यास गेम से सीधे प्रयोग करें।
+          </p>
+        </div>
+
+        <div class="tool-tabs" role="tablist" aria-label="इंटरैक्टिव गणित टूल">
+          <button type="button" class="tool-tab-btn" id="ttab-numline" role="tab" aria-selected="true" onclick="switchToolTab('numline')">1. संख्या रेखा (जोड़/घटाना)</button>
+          <button type="button" class="tool-tab-btn" id="ttab-array" role="tab" aria-selected="false" onclick="switchToolTab('array')">2. गुणा ग्रिड (Array)</button>
+          <button type="button" class="tool-tab-btn" id="ttab-share" role="tab" aria-selected="false" onclick="switchToolTab('share')">3. बराबर बँटवारा (भाग)</button>
+          <button type="button" class="tool-tab-btn" id="ttab-game" role="tab" aria-selected="false" onclick="switchToolTab('game')">4. लाइव अभ्यास गेम</button>
+        </div>
+
+        <!-- Tool 1: Number Line -->
+        <div id="tpanel-numline" class="tool-panel is-active" role="tabpanel">
+          <div class="controls-row">
+            <div class="field-group">
+              <label class="field-label" for="nl-start">शुरुआती संख्या <span class="mono-badge" id="nl-start-val">3</span></label>
+              <input type="range" id="nl-start" min="0" max="15" value="3" oninput="updateNumberLine()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="nl-op">संक्रिया चुनें</label>
+              <div class="seg-group">
+                <button type="button" class="seg-btn" id="nl-btn-add" aria-pressed="true" onclick="setNLOp('add')">+ आगे कूदें (जोड़)</button>
+                <button type="button" class="seg-btn" data-tone="green" id="nl-btn-sub" aria-pressed="false" onclick="setNLOp('sub')">− पीछे कूदें (घटाना)</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="nl-step">कितने कदम? <span class="mono-badge mono-badge--green" id="nl-step-val">5</span></label>
+              <input type="range" id="nl-step" min="1" max="10" value="5" oninput="updateNumberLine()">
+            </div>
+          </div>
+          <div class="stage-box">
+            <div class="equation-banner" id="nl-banner">
+              <span class="equation-math" id="nl-eq">3 + 5 = 8</span>
+              <span class="equation-note" id="nl-note">3 से दाईं ओर 5 कदम आगे बढ़ने पर 8 मिलता है</span>
+            </div>
+            <div class="svg-stage" style="min-height: 145px;">
+              <svg id="nl-svg" viewBox="0 0 640 135" role="img" aria-label="संख्या रेखा पर जोड़ और घटाना"></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tool 2: Multiplication Array Grid -->
+        <div id="tpanel-array" class="tool-panel" role="tabpanel">
+          <div class="controls-row">
+            <div class="field-group">
+              <label class="field-label" for="arr-rows">पंक्तियाँ (Rows) <span class="mono-badge" id="arr-rows-val">4</span></label>
+              <input type="range" id="arr-rows" min="1" max="8" value="4" oninput="updateArrayGrid()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="arr-cols">स्तंभ (Columns) <span class="mono-badge mono-badge--green" id="arr-cols-val">6</span></label>
+              <input type="range" id="arr-cols" min="1" max="10" value="6" oninput="updateArrayGrid()">
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline" onclick="swapArray()">पंक्ति ↔ स्तंभ पलटें</button>
+            </div>
+          </div>
+          <div class="stage-box">
+            <div class="equation-banner equation-banner--green">
+              <span class="equation-math" id="arr-eq">4 × 6 = 24</span>
+              <span class="equation-note" id="arr-note">4 पंक्तियाँ × 6 स्तंभ = कुल 24 खाने (क्रम बदलने पर भी 24 ही रहेगा)</span>
+            </div>
+            <div style="overflow-x: auto; text-align: center;">
+              <div id="arr-grid" class="array-grid" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tool 3: Equal Sharing (Division) -->
+        <div id="tpanel-share" class="tool-panel" role="tabpanel">
+          <div class="controls-row">
+            <div class="field-group">
+              <label class="field-label" for="sh-total">कुल वस्तुएँ <span class="mono-badge" id="sh-total-val">14</span></label>
+              <input type="range" id="sh-total" min="2" max="24" value="14" oninput="updateEqualSharing()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="sh-groups">कितने बराबर हिस्से? <span class="mono-badge mono-badge--green" id="sh-groups-val">3</span></label>
+              <input type="range" id="sh-groups" min="2" max="8" value="3" oninput="updateEqualSharing()">
+            </div>
+          </div>
+          <div class="stage-box">
+            <div class="equation-banner">
+              <span class="equation-math" id="sh-eq">14 ÷ 3 = 4 (शेष 2)</span>
+              <span class="equation-note" id="sh-note">हर हिस्से को 4 मिले और 2 बच गए</span>
+            </div>
+            <div id="sh-boxes" class="sharing-boxes" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Tool 4: Interactive Practice Challenge Game -->
+        <div id="tpanel-game" class="tool-panel" role="tabpanel">
+          <div class="challenge-stats">
+            <span class="chip" data-status="info" id="game-score">स्कोर: 0</span>
+            <span class="chip" id="game-streak">लगातार सही: 0</span>
+            <span class="chip" data-status="info" id="game-total">हल किए गए: 0</span>
+          </div>
+          <div class="challenge-display">
+            <p class="equation-note" id="game-op-label">प्रश्न हल करें</p>
+            <div class="challenge-question" id="game-question">6 + 7 = ?</div>
+            <div class="btn-row" style="justify-content: center;">
+              <input type="number" id="game-answer-input" class="num-input" style="max-width: 160px; text-align: center;" placeholder="उत्तर लिखें" onkeydown="if(event.key==='Enter') checkGameAnswer()">
+              <button type="button" class="btn btn-primary" onclick="checkGameAnswer()">जाँचें</button>
+              <button type="button" class="btn btn-outline-green" onclick="nextGameQuestion()">नया प्रश्न</button>
+            </div>
+            <p class="quiz-feedback" id="game-feedback" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: SUMMARY TABLE & CHECK -->
+      <section id="sec-summary" class="story-section">
+        <div class="prose-col" style="max-width: 72ch;">
+          <span class="section-kicker">07 · संपूर्ण सार</span>
+          <h2 class="section-heading">एक नज़र में सभी सातों संकल्पनाओं का असली अर्थ</h2>
+          <p>
+            पूरी यात्रा को नीचे दी गई तालिका में देखें—हर अगली संक्रिया पिछली संक्रिया के दोहराव या उसके उलटे रूप से बनी है।
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>संकल्पना</th>
+                <th>असली मतलब</th>
+                <th>संकेत / रूप</th>
+                <th>स्रोत का मुख्य उदाहरण</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>जोड़</strong></td>
+                <td>आपस में मिलाना (क्रम से फर्क नहीं)</td>
+                <td class="td-mono">+</td>
+                <td class="td-mono">2 + 5 = 7</td>
+              </tr>
+              <tr>
+                <td><strong>घटाना</strong></td>
+                <td>किसी हिस्से को कम करना</td>
+                <td class="td-mono">−</td>
+                <td class="td-mono">5 − 2 = 3</td>
+              </tr>
+              <tr>
+                <td><strong>गुणा</strong></td>
+                <td>एक ही संख्या का कई बार जोड़</td>
+                <td class="td-mono">×</td>
+                <td class="td-mono">2 + 2 + 2 + 2 = 2 × 4 = 8</td>
+              </tr>
+              <tr>
+                <td><strong>भाग</strong></td>
+                <td>किसी संख्या में से कई बार घटाना</td>
+                <td class="td-mono">÷</td>
+                <td class="td-mono">11 ÷ 2 → भागफल 5, शेषफल 1</td>
+              </tr>
+              <tr>
+                <td><strong>घात</strong></td>
+                <td>एक ही संख्या का कई बार गुणा</td>
+                <td class="td-mono">aⁿ</td>
+                <td class="td-mono">2 × 2 × 2 = 2³ = 8</td>
+              </tr>
+              <tr>
+                <td><strong>वर्ग व वर्गमूल</strong></td>
+                <td>वर्ग का क्षेत्रफल व वर्ग की भुजा (करणी)</td>
+                <td class="td-mono">a² / √</td>
+                <td class="td-mono">3² = 9 · √4 = 2</td>
+              </tr>
+              <tr>
+                <td><strong>घन व घनमूल</strong></td>
+                <td>घन का आयतन व घन की भुजा</td>
+                <td class="td-mono">a³ / ∛</td>
+                <td class="td-mono">4³ = 64 · ∛8 = 2</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose-col" style="margin-top: var(--space-md);">
+          <h3 class="ladder-title">अपनी समझ जाँचें (3 त्वरित प्रश्न)</h3>
+        </div>
+
+        <div class="quiz-grid">
+          <div class="quiz-card" id="qcard-1">
+            <p class="quiz-q">1. यदि भाग का मतलब 'कई बार घटाना' है, तो 11 में से 2 कितनी बार घटेगा और कितना शेष बचेगा?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" onclick="answerQuiz(1, this, false, '4 बार घटाने पर 3 बचता है, जिसमें से 2 एक बार और घटाया जा सकता है।')">4 बार घटेगा, शेष 3</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(1, this, true, 'बिलकुल सही! 11 → 9 → 7 → 5 → 3 → 1। कुल 5 बार घटाया (भागफल 5) और 1 बच गया (शेषफल 1)।')">5 बार घटेगा, शेष 1</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(1, this, false, '6 बार घटाने के लिए कम से कम 12 चाहिए; 11 में से 6 बार नहीं घट सकता।')">6 बार घटेगा, शेष 0</button>
+            </div>
+            <p class="quiz-feedback" id="qfb-1" aria-live="polite"></p>
+          </div>
+
+          <div class="quiz-card" id="qcard-2">
+            <p class="quiz-q">2. 'वर्गमूल' (करणी √) निकालने का ज्यामितीय अर्थ क्या होता है?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" onclick="answerQuiz(2, this, false, 'भुजा को दो बार गुणा करने से वर्ग (क्षेत्रफल) मिलता है, वर्गमूल नहीं।')">भुजा को दो बार जोड़ना</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(2, this, true, 'सही उत्तर! दिए गए साइज (क्षेत्रफल) वाले वर्ग की भुजा ज्ञात करना ही वर्गमूल है।')">दिए गए क्षेत्रफल वाले वर्ग की भुजा ज्ञात करना</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(2, this, false, 'आयतन और तीन बार गुणा घन से जुड़े हैं, वर्ग से नहीं।')">घन के चारों कोण मापना</button>
+            </div>
+            <p class="quiz-feedback" id="qfb-2" aria-live="polite"></p>
+          </div>
+
+          <div class="quiz-card" id="qcard-3">
+            <p class="quiz-q">3. यदि किसी घन का आयतन (साइज) 8 है, तो उसकी भुजा (घनमूल) कितनी होगी?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" onclick="answerQuiz(3, this, true, 'एकदम सही! 2 × 2 × 2 = 8 होता है, इसलिए 8 आयतन वाले घन की भुजा 2 होगी।')">2 (क्योंकि 2 × 2 × 2 = 8)</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(3, this, false, '4 × 4 × 4 = 64 होता है, 8 नहीं।')">4 (क्योंकि 4 × 2 = 8)</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(3, this, false, '3 × 3 × 3 = 27 होता है।')">3 (क्योंकि 3³ = 27)</button>
+            </div>
+            <p class="quiz-feedback" id="qfb-3" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="source-footer">
+        <span>स्रोत संदर्भ: यूट्यूब वीडियो "जोड़, घटाना, गुणा, भाग, वर्ग और घन का असली मतलब" (चैनल: slevelcc)</span>
+        <span>सभी इंटरैक्टिव उदाहरण स्रोत की अवधारणाओं पर आधारित हैं</span>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    // State
+    var addSubMode = 'add';
+    var divSteps = [];
+    var divCurrentRem = 11;
+    var divDone = false;
+    var squareMode = 'square';
+    var cubeMode = 'cube';
+
+    // Helper: create inline SVG mango/counter token (blue or green)
+    function createTokenSvg(tone, faded) {
+      var fillClass = tone === 'green' ? 'svg-fill-green' : 'svg-fill-blue';
+      var opacityAttr = faded ? ' opacity="0.24"' : '';
+      var strike = faded ? `<line x1="4" y1="22" x2="22" y2="4" class="svg-stroke-ink" stroke-width="2.2" stroke-linecap="round"/>` : '';
+      return `<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"${opacityAttr}>
+        <path d="M14 4 C19 4 22 8 21 14 C20 19 15 22 10 21 C6 20 5 16 6 12 C7 8 10 4 14 4 Z" class="${fillClass}"/>
+        <path d="M14 4 C14 2 16 1 18 2" fill="none" class="svg-stroke-green" stroke-width="1.8" stroke-linecap="round"/>
+        ${strike}
+      </svg>`;
+    }
+
+    // 1. Addition & Subtraction
+    function setAddSubMode(mode) {
+      addSubMode = mode;
+      var btnAdd = document.getElementById('btn-mode-add');
+      var btnSub = document.getElementById('btn-mode-sub');
+      var btnSwap = document.getElementById('btn-swap-order');
+      var labelA = document.getElementById('addsub-a-label');
+      var labelB = document.getElementById('addsub-b-label');
+      var aEl = document.getElementById('addsub-a');
+      var bEl = document.getElementById('addsub-b');
+
+      if (btnAdd) btnAdd.setAttribute('aria-pressed', mode === 'add' ? 'true' : 'false');
+      if (btnSub) btnSub.setAttribute('aria-pressed', mode === 'sub' ? 'true' : 'false');
+      if (btnSwap) btnSwap.style.display = mode === 'add' ? 'inline-flex' : 'none';
+
+      if (mode === 'add') {
+        if (labelA) labelA.textContent = `पहला समूह (नीले आम)`;
+        if (labelB) labelB.textContent = `दूसरा समूह (हरे आम)`;
+        if (aEl && bEl && Number(aEl.value) === 5 && Number(bEl.value) === 2) {
+          aEl.value = 2;
+          bEl.value = 5;
+        }
+      } else {
+        if (labelA) labelA.textContent = `कुल आम (शुरुआती संख्या)`;
+        if (labelB) labelB.textContent = `कम किए गए आम`;
+        if (aEl && bEl) {
+          aEl.value = 5;
+          bEl.value = 2;
+        }
+      }
+      updateAddSub();
+    }
+
+    function swapAddOrder() {
+      var aEl = document.getElementById('addsub-a');
+      var bEl = document.getElementById('addsub-b');
+      if (!aEl || !bEl) return;
+      var tmp = aEl.value;
+      aEl.value = bEl.value;
+      bEl.value = tmp;
+      updateAddSub();
+    }
+
+    function presetAddSub() {
+      var aEl = document.getElementById('addsub-a');
+      var bEl = document.getElementById('addsub-b');
+      if (!aEl || !bEl) return;
+      if (addSubMode === 'add') {
+        aEl.value = 2;
+        bEl.value = 5;
+      } else {
+        aEl.value = 5;
+        bEl.value = 2;
+      }
+      updateAddSub();
+    }
+
+    function updateAddSub() {
+      var aEl = document.getElementById('addsub-a');
+      var bEl = document.getElementById('addsub-b');
+      var aVal = document.getElementById('addsub-a-val');
+      var bVal = document.getElementById('addsub-b-val');
+      var eqEl = document.getElementById('addsub-eq');
+      var noteEl = document.getElementById('addsub-note');
+      var visEl = document.getElementById('addsub-visual');
+      var bannerEl = document.getElementById('addsub-banner');
+      if (!aEl || !bEl || !visEl) return;
+
+      var a = Number(aEl.value);
+      var b = Number(bEl.value);
+
+      if (addSubMode === 'sub' && b > a) {
+        b = a;
+        bEl.value = String(b);
+      }
+
+      if (aVal) aVal.textContent = String(a);
+      if (bVal) bVal.textContent = String(b);
+
+      if (addSubMode === 'add') {
+        var total = a + b;
+        if (bannerEl) bannerEl.className = 'equation-banner';
+        if (eqEl) eqEl.textContent = `${a} + ${b} = ${total}`;
+        if (noteEl) noteEl.textContent = `दोनों समूह मिल गए · कुल ${total} आम (क्रम बदलने पर भी ${total} ही रहेगा)`;
+
+        var htmlA = `<div class="token-tray" title="पहला समूह">`;
+        for (var i = 0; i < a; i++) htmlA += createTokenSvg('blue', false);
+        htmlA += `</div>`;
+
+        var htmlB = `<div class="token-tray token-tray--green" title="दूसरा समूह">`;
+        for (var j = 0; j < b; j++) htmlB += createTokenSvg('green', false);
+        htmlB += `</div>`;
+
+        visEl.innerHTML = `${htmlA}<span class="op-symbol">+</span>${htmlB}<span class="op-symbol">=</span><span class="mono-badge">${total}</span>`;
+      } else {
+        var left = a - b;
+        if (bannerEl) bannerEl.className = 'equation-banner equation-banner--green';
+        if (eqEl) eqEl.textContent = `${a} − ${b} = ${left}`;
+        if (noteEl) noteEl.textContent = `${a} में से ${b} आम कम किए गए · अब ${left} आम बचे`;
+
+        var htmlSub = `<div class="token-tray token-tray--green">`;
+        for (var k = 0; k < a; k++) {
+          var isRemoved = k >= left;
+          htmlSub += createTokenSvg(isRemoved ? 'blue' : 'green', isRemoved);
+        }
+        htmlSub += `</div>`;
+        visEl.innerHTML = `${htmlSub}<span class="op-symbol">=</span><span class="mono-badge mono-badge--green">बचे: ${left}</span>`;
+      }
+    }
+
+    // 2. Multiplication
+    function setMulExample(a, b) {
+      var aEl = document.getElementById('mul-a');
+      var bEl = document.getElementById('mul-b');
+      if (aEl) aEl.value = String(a);
+      if (bEl) bEl.value = String(b);
+      updateMultiply();
+    }
+
+    function updateMultiply() {
+      var aEl = document.getElementById('mul-a');
+      var bEl = document.getElementById('mul-b');
+      var aVal = document.getElementById('mul-a-val');
+      var bVal = document.getElementById('mul-b-val');
+      var eqEl = document.getElementById('mul-eq');
+      var noteEl = document.getElementById('mul-note');
+      var visEl = document.getElementById('mul-visual');
+      var chainEl = document.getElementById('mul-sum-chain');
+      var prodEl = document.getElementById('mul-product');
+      if (!aEl || !bEl || !visEl) return;
+
+      var a = Number(aEl.value);
+      var b = Number(bEl.value);
+      var prod = a * b;
+
+      if (aVal) aVal.textContent = String(a);
+      if (bVal) bVal.textContent = String(b);
+
+      var addParts = [];
+      var running = [];
+      var pillsHtml = '';
+      for (var g = 1; g <= b; g++) {
+        addParts.push(String(a));
+        running.push(String(a * g));
+        var dots = '';
+        for (var d = 0; d < a; d++) {
+          dots += `<span class="${g % 2 === 1 ? 'dot-blue' : 'dot-green'}"></span>`;
+        }
+        pillsHtml += `<div class="repeat-pill">
+          <div class="repeat-pill-dots">${dots}</div>
+          <span class="repeat-pill-sum">कुल ${a * g}</span>
+        </div>`;
+      }
+
+      if (eqEl) eqEl.textContent = `${addParts.join(' + ')} = ${a} × ${b} = ${prod}`;
+      if (noteEl) noteEl.textContent = `${a} को ${b} बार जोड़ा गया`;
+      if (chainEl) chainEl.textContent = running.join(' → ');
+      if (prodEl) prodEl.textContent = String(prod);
+      visEl.innerHTML = pillsHtml;
+    }
+
+    // 3. Division
+    function setDivPreset(dividend, divisor) {
+      var d1 = document.getElementById('div-dividend');
+      var d2 = document.getElementById('div-divisor');
+      if (d1) d1.value = String(dividend);
+      if (d2) d2.value = String(divisor);
+      resetDivision();
+    }
+
+    function resetDivision() {
+      var d1 = document.getElementById('div-dividend');
+      var d2 = document.getElementById('div-divisor');
+      var d1Val = document.getElementById('div-dividend-val');
+      var d2Val = document.getElementById('div-divisor-val');
+      if (!d1 || !d2) return;
+
+      var dividend = Number(d1.value);
+      var divisor = Number(d2.value);
+      if (d1Val) d1Val.textContent = String(dividend);
+      if (d2Val) d2Val.textContent = String(divisor);
+
+      divSteps = [];
+      divCurrentRem = dividend;
+      divDone = divCurrentRem < divisor;
+      renderDivision();
+    }
+
+    function stepDivision() {
+      var d2 = document.getElementById('div-divisor');
+      if (!d2) return;
+      var divisor = Number(d2.value);
+
+      if (divCurrentRem >= divisor) {
+        var nextRem = divCurrentRem - divisor;
+        divSteps.push({
+          step: divSteps.length + 1,
+          from: divCurrentRem,
+          sub: divisor,
+          to: nextRem
+        });
+        divCurrentRem = nextRem;
+      }
+      if (divCurrentRem < divisor) {
+        divDone = true;
+      }
+      renderDivision();
+    }
+
+    function finishDivision() {
+      var d2 = document.getElementById('div-divisor');
+      if (!d2) return;
+      var divisor = Number(d2.value);
+      while (divCurrentRem >= divisor) {
+        var nextRem = divCurrentRem - divisor;
+        divSteps.push({
+          step: divSteps.length + 1,
+          from: divCurrentRem,
+          sub: divisor,
+          to: nextRem
+        });
+        divCurrentRem = nextRem;
+      }
+      divDone = true;
+      renderDivision();
+    }
+
+    function renderDivision() {
+      var d2 = document.getElementById('div-divisor');
+      var qEl = document.getElementById('div-quotient');
+      var rEl = document.getElementById('div-rem');
+      var listEl = document.getElementById('div-steps-list');
+      var btnStep = document.getElementById('btn-div-step');
+      var btnAll = document.getElementById('btn-div-all');
+      if (!d2 || !listEl) return;
+
+      var divisor = Number(d2.value);
+      if (qEl) qEl.textContent = String(divSteps.length);
+      if (rEl) rEl.textContent = divDone ? `${divCurrentRem} (शेषफल)` : String(divCurrentRem);
+      if (btnStep) btnStep.disabled = divDone;
+      if (btnAll) btnAll.disabled = divDone;
+
+      var html = '';
+      if (divSteps.length === 0 && !divDone) {
+        html = `<div class="div-step-row">
+          <span class="div-step-tag">तैयार</span>
+          <span>"अगला घटाव करें" दबाकर देखें कि ${divisor} कितनी बार घटता है।</span>
+          <span>${divCurrentRem}</span>
+        </div>`;
+      } else {
+        for (var i = 0; i < divSteps.length; i++) {
+          var s = divSteps[i];
+          html += `<div class="div-step-row">
+            <span class="div-step-tag">बार #${s.step}</span>
+            <span>${s.from} − ${s.sub}</span>
+            <span>= ${s.to}</span>
+          </div>`;
+        }
+        if (divDone) {
+          html += `<div class="div-step-row" data-final="true">
+            <span class="div-step-tag">पूर्ण</span>
+            <span>अब ${divCurrentRem} में से ${divisor} नहीं घटा सकते</span>
+            <span>भागफल ${divSteps.length}, शेष ${divCurrentRem}</span>
+          </div>`;
+        }
+      }
+      listEl.innerHTML = html;
+    }
+
+    // 4. Power vs Multiplication
+    function setPowerPreset(base, exp) {
+      var bEl = document.getElementById('pow-base');
+      var eEl = document.getElementById('pow-exp');
+      if (bEl) bEl.value = String(base);
+      if (eEl) eEl.value = String(exp);
+      updatePower();
+    }
+
+    function updatePower() {
+      var bEl = document.getElementById('pow-base');
+      var eEl = document.getElementById('pow-exp');
+      var bVal = document.getElementById('pow-base-val');
+      var eVal = document.getElementById('pow-exp-val');
+      var mulValEl = document.getElementById('pow-mul-val');
+      var mulExprEl = document.getElementById('pow-mul-expr');
+      var expResEl = document.getElementById('pow-exp-res');
+      var expExprEl = document.getElementById('pow-exp-expr');
+      var svg = document.getElementById('pow-svg');
+      if (!bEl || !eEl || !svg) return;
+
+      var base = Number(bEl.value);
+      var exp = Number(eEl.value);
+      if (bVal) bVal.textContent = String(base);
+      if (eVal) eVal.textContent = String(exp);
+
+      var mulRes = base * exp;
+      var powRes = Math.pow(base, exp);
+
+      var addArr = [];
+      var mulArr = [];
+      for (var i = 0; i < exp; i++) {
+        addArr.push(String(base));
+        mulArr.push(String(base));
+      }
+
+      if (mulValEl) mulValEl.textContent = String(mulRes);
+      if (mulExprEl) mulExprEl.textContent = `${addArr.join(' + ')} = ${base} × ${exp}`;
+      if (expResEl) expResEl.textContent = String(powRes);
+      if (expExprEl) expExprEl.textContent = `${mulArr.join(' × ')} = ${base}^${exp}`;
+
+      var maxVal = Math.max(mulRes, powRes, 1);
+      var barMaxW = 280;
+      var wMul = Math.max(8, (mulRes / maxVal) * barMaxW);
+      var wPow = Math.max(8, (powRes / maxVal) * barMaxW);
+
+      svg.innerHTML = `
+        <text x="12" y="34" class="svg-text-blue" font-size="13">कई बार जोड़ (${base} × ${exp})</text>
+        <rect x="12" y="44" width="${barMaxW}" height="24" rx="5" class="svg-fill-blue-soft"/>
+        <rect x="12" y="44" width="${wMul.toFixed(1)}" height="24" rx="5" class="svg-fill-blue"/>
+        <text x="${(18 + wMul).toFixed(1)}" y="61" class="svg-text-ink" font-size="14">${mulRes}</text>
+
+        <text x="12" y="106" class="svg-text-green" font-size="13">कई बार गुणा (${base}^${exp})</text>
+        <rect x="12" y="116" width="${barMaxW}" height="24" rx="5" class="svg-fill-green-soft"/>
+        <rect x="12" y="116" width="${wPow.toFixed(1)}" height="24" rx="5" class="svg-fill-green"/>
+        <text x="${(18 + wPow).toFixed(1)}" y="133" class="svg-text-ink" font-size="14">${powRes}</text>
+      `;
+    }
+
+    // 5. Square & Square Root
+    function setSquareMode(mode) {
+      squareMode = mode;
+      var bSq = document.getElementById('btn-sq-mode');
+      var bSqrt = document.getElementById('btn-sqrt-mode');
+      var cSq = document.getElementById('sq-controls-square');
+      var cSqrt = document.getElementById('sq-controls-sqrt');
+      if (bSq) bSq.setAttribute('aria-pressed', mode === 'square' ? 'true' : 'false');
+      if (bSqrt) bSqrt.setAttribute('aria-pressed', mode === 'sqrt' ? 'true' : 'false');
+      if (cSq) cSq.style.display = mode === 'square' ? 'grid' : 'none';
+      if (cSqrt) cSqrt.style.display = mode === 'sqrt' ? 'grid' : 'none';
+      updateSquareViz();
+    }
+
+    function setSqrtPreset(area) {
+      var el = document.getElementById('sqrt-area');
+      if (el) el.value = String(area);
+      updateSquareViz();
+    }
+
+    function updateSquareViz() {
+      var svg = document.getElementById('sq-svg');
+      var eqEl = document.getElementById('sq-eq');
+      var noteEl = document.getElementById('sq-note');
+      var bannerEl = document.getElementById('sq-banner');
+      if (!svg) return;
+
+      var side = 3;
+      var area = 9;
+      var isExact = true;
+
+      if (squareMode === 'square') {
+        var sideEl = document.getElementById('sq-side');
+        var sideValEl = document.getElementById('sq-side-val');
+        side = sideEl ? Number(sideEl.value) : 3;
+        area = side * side;
+        if (sideValEl) sideValEl.textContent = String(side);
+        if (bannerEl) bannerEl.className = 'equation-banner';
+        if (eqEl) eqEl.textContent = `${side}² = ${side} × ${side} = ${area}`;
+        if (noteEl) noteEl.textContent = `भुजा ${side}, सभी कोण 90°, कुल क्षेत्रफल ${area} वर्ग इकाई`;
+      } else {
+        var areaEl = document.getElementById('sqrt-area');
+        var areaValEl = document.getElementById('sqrt-area-val');
+        area = areaEl ? Number(areaEl.value) : 4;
+        if (areaValEl) areaValEl.textContent = String(area);
+        var exactRoot = Math.sqrt(area);
+        isExact = Math.abs(exactRoot - Math.round(exactRoot)) < 0.0001;
+        side = exactRoot;
+        if (bannerEl) bannerEl.className = 'equation-banner equation-banner--green';
+        if (isExact) {
+          if (eqEl) eqEl.textContent = `√${area} = ${Math.round(side)}`;
+          if (noteEl) noteEl.textContent = `${area} साइज वाले वर्ग की भुजा ${Math.round(side)} होगी (${Math.round(side)} × ${Math.round(side)} = ${area})`;
+        } else {
+          if (eqEl) eqEl.textContent = `√${area} ≈ ${side.toFixed(2)}`;
+          if (noteEl) noteEl.textContent = `${area} साइज का पूरा-पूरा पूर्णांक वर्ग नहीं बनता; भुजा लगभग ${side.toFixed(2)} होगी`;
+        }
+      }
+
+      // Draw square grid centered in 360x280
+      var boxSize = 180;
+      var originX = 95;
+      var originY = 46;
+      var gridN = isExact ? Math.round(side) : Math.ceil(side);
+      var cell = boxSize / gridN;
+
+      var cellsHtml = '';
+      var count = 0;
+      for (var r = 0; r < gridN; r++) {
+        for (var c = 0; c < gridN; c++) {
+          count++;
+          var x = originX + c * cell;
+          var y = originY + r * cell;
+          var filled = squareMode === 'square' || count <= area;
+          var cls = filled ? (squareMode === 'square' ? 'svg-fill-blue-soft' : 'svg-fill-green-soft') : 'svg-fill-blue-soft';
+          var op = filled ? '1' : '0.28';
+          cellsHtml += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cell.toFixed(1)}" height="${cell.toFixed(1)}" class="${cls} svg-stroke-grid" stroke-width="1.2" opacity="${op}"/>`;
+        }
+      }
+
+      var borderCls = squareMode === 'square' ? 'svg-stroke-blue' : 'svg-stroke-green';
+      var sideText = isExact ? String(Math.round(side)) : side.toFixed(2);
+
+      svg.innerHTML = `
+        ${cellsHtml}
+        <rect x="${originX}" y="${originY}" width="${boxSize}" height="${boxSize}" fill="none" class="${borderCls}" stroke-width="3"/>
+        <path d="M ${originX} ${originY + 14} L ${originX + 14} ${originY + 14} L ${originX + 14} ${originY}" fill="none" class="svg-stroke-ink" stroke-width="1.5"/>
+        <text x="${originX + 18}" y="${originY + 26}" class="svg-text-muted" font-size="11">90°</text>
+        <text x="${originX + boxSize / 2}" y="${originY - 12}" text-anchor="middle" class="svg-text-blue" font-size="13">भुजा = ${sideText}</text>
+        <text x="${originX - 14}" y="${originY + boxSize / 2}" text-anchor="end" class="svg-text-blue" font-size="13">भुजा = ${sideText}</text>
+        <text x="${originX + boxSize / 2}" y="${originY + boxSize + 24}" text-anchor="middle" class="svg-text-green" font-size="14">क्षेत्रफल = ${area}</text>
+      `;
+    }
+
+    // 6. Cube & Cube Root
+    function setCubeMode(mode) {
+      cubeMode = mode;
+      var b1 = document.getElementById('btn-cube-mode');
+      var b2 = document.getElementById('btn-cbrt-mode');
+      var lbl = document.getElementById('cube-slider-label');
+      if (b1) b1.setAttribute('aria-pressed', mode === 'cube' ? 'true' : 'false');
+      if (b2) b2.setAttribute('aria-pressed', mode === 'cbrt' ? 'true' : 'false');
+      if (lbl) lbl.textContent = mode === 'cube' ? `घन की भुजा चुनें` : `घन का साइज / आयतन चुनें (भुजा के अनुसार)`;
+      updateCubeViz();
+    }
+
+    function setCubeSide(n) {
+      var el = document.getElementById('cube-side');
+      if (el) el.value = String(n);
+      updateCubeViz();
+    }
+
+    function drawIsoVoxel(cx, cy, size) {
+      var dx = size * 0.866;
+      var dy = size * 0.5;
+
+      // Top face (light green)
+      var topPts = `${cx},${cy - size} ${cx + dx},${cy - dy} ${cx},${cy} ${cx - dx},${cy - dy}`;
+      // Left face (medium blue)
+      var leftPts = `${cx - dx},${cy - dy} ${cx},${cy} ${cx},${cy + size} ${cx - dx},${cy + dy}`;
+      // Right face (deep green)
+      var rightPts = `${cx},${cy} ${cx + dx},${cy - dy} ${cx + dx},${cy + dy} ${cx},${cy + size}`;
+
+      return `<polygon points="${topPts}" class="svg-fill-green-soft svg-stroke-ink" stroke-width="0.9" stroke-linejoin="round"/>
+              <polygon points="${leftPts}" class="svg-fill-blue svg-stroke-ink" stroke-width="0.9" stroke-linejoin="round"/>
+              <polygon points="${rightPts}" class="svg-fill-green svg-stroke-ink" stroke-width="0.9" stroke-linejoin="round"/>`;
+    }
+
+    function updateCubeViz() {
+      var sideEl = document.getElementById('cube-side');
+      var sideValEl = document.getElementById('cube-side-val');
+      var eqEl = document.getElementById('cube-eq');
+      var noteEl = document.getElementById('cube-note');
+      var svg = document.getElementById('cube-svg');
+      if (!sideEl || !svg) return;
+
+      var n = Number(sideEl.value);
+      var vol = n * n * n;
+
+      if (sideValEl) sideValEl.textContent = cubeMode === 'cube' ? String(n) : `${vol} (भुजा ${n})`;
+      if (cubeMode === 'cube') {
+        if (eqEl) eqEl.textContent = `${n}³ = ${n} × ${n} × ${n} = ${vol}`;
+        if (noteEl) noteEl.textContent = `${n} भुजा वाले घन का कुल आयतन = ${vol} छोटे घन`;
+      } else {
+        if (eqEl) eqEl.textContent = `∛${vol} = ${n}`;
+        if (noteEl) noteEl.textContent = `${vol} आयतन वाले घन की भुजा ${n} होगी (${n} × ${n} × ${n} = ${vol})`;
+      }
+
+      // Render N x N x N isometric voxels back-to-front
+      var voxelSize = n <= 2 ? 32 : (n === 3 ? 23 : (n === 4 ? 18 : 14));
+      var originX = 190;
+      var originY = 148 + (n * voxelSize * 0.45);
+      var dx = voxelSize * 0.866;
+      var dy = voxelSize * 0.5;
+
+      var voxels = '';
+      for (var z = 0; z < n; z++) {
+        for (var x = 0; x < n; x++) {
+          for (var y = 0; y < n; y++) {
+            var px = originX + (x - y) * dx;
+            var py = originY + (x + y) * dy - z * voxelSize - (n * dy * 1.4);
+            voxels += drawIsoVoxel(px, py, voxelSize);
+          }
+        }
+      }
+
+      svg.innerHTML = `
+        ${voxels}
+        <text x="190" y="280" text-anchor="middle" class="svg-text-green" font-size="14">भुजा = ${n} · कुल आयतन = ${vol} इकाई घन</text>
+      `;
+    }
+
+    // 7. Quiz
+    function answerQuiz(qNum, btn, isCorrect, feedbackText) {
+      var card = document.getElementById(`qcard-${qNum}`);
+      var fb = document.getElementById(`qfb-${qNum}`);
+      if (!card || !fb) return;
+
+      var opts = card.querySelectorAll('.quiz-opt');
+      for (var i = 0; i < opts.length; i++) {
+        opts[i].removeAttribute('data-state');
+      }
+      btn.setAttribute('data-state', isCorrect ? 'correct' : 'wrong');
+      fb.textContent = feedbackText;
+    }
+
+
+    // --- Extra Interactive Tools ---
+    function switchToolTab(tabName) {
+      var tabs = ['numline', 'array', 'share', 'game'];
+      for (var i = 0; i < tabs.length; i++) {
+        var t = tabs[i];
+        var btn = document.getElementById('ttab-' + t);
+        var panel = document.getElementById('tpanel-' + t);
+        if (btn) btn.setAttribute('aria-selected', t === tabName ? 'true' : 'false');
+        if (panel) panel.classList.toggle('is-active', t === tabName);
+      }
+    }
+
+    // Tool 1: Number Line
+    var nlOp = 'add';
+    function setNLOp(op) {
+      nlOp = op;
+      var bAdd = document.getElementById('nl-btn-add');
+      var bSub = document.getElementById('nl-btn-sub');
+      if (bAdd) bAdd.setAttribute('aria-pressed', op === 'add' ? 'true' : 'false');
+      if (bSub) bSub.setAttribute('aria-pressed', op === 'sub' ? 'true' : 'false');
+      updateNumberLine();
+    }
+
+    function updateNumberLine() {
+      var sEl = document.getElementById('nl-start');
+      var stEl = document.getElementById('nl-step');
+      var sVal = document.getElementById('nl-start-val');
+      var stVal = document.getElementById('nl-step-val');
+      var eqEl = document.getElementById('nl-eq');
+      var noteEl = document.getElementById('nl-note');
+      var banner = document.getElementById('nl-banner');
+      var svg = document.getElementById('nl-svg');
+      if (!sEl || !stEl || !svg) return;
+
+      var start = Number(sEl.value);
+      var step = Number(stEl.value);
+      var result = nlOp === 'add' ? start + step : start - step;
+      if (result < 0) result = 0;
+      if (result > 20) result = 20;
+      var actualStep = nlOp === 'add' ? result - start : start - result;
+
+      if (sVal) sVal.textContent = String(start);
+      if (stVal) stVal.textContent = String(actualStep);
+      if (banner) banner.className = nlOp === 'add' ? 'equation-banner' : 'equation-banner equation-banner--green';
+      if (eqEl) eqEl.textContent = nlOp === 'add' ? `${start} + ${actualStep} = ${result}` : `${start} − ${actualStep} = ${result}`;
+      if (noteEl) noteEl.textContent = nlOp === 'add'
+        ? `${start} से दाईं ओर ${actualStep} कदम आगे बढ़ने पर ${result} मिलता है`
+        : `${start} से बाईं ओर ${actualStep} कदम पीछे आने पर ${result} मिलता है`;
+
+      var maxN = 20;
+      var padX = 28;
+      var lineW = 640 - padX * 2;
+      var lineY = 92;
+      var ticks = '';
+      for (var i = 0; i <= maxN; i++) {
+        var x = padX + (i / maxN) * lineW;
+        var isKey = (i === start || i === result);
+        ticks += `<line x1="${x.toFixed(1)}" y1="${lineY - (isKey ? 9 : 5)}" x2="${x.toFixed(1)}" y2="${lineY + (isKey ? 9 : 5)}" class="${isKey ? 'svg-stroke-blue' : 'svg-stroke-ink'}" stroke-width="${isKey ? 2.5 : 1.2}"/>`;
+        ticks += `<text x="${x.toFixed(1)}" y="${lineY + 26}" text-anchor="middle" class="${isKey ? 'svg-text-blue' : 'svg-text-muted'}" font-size="${isKey ? 13 : 11}">${i}</text>`;
+      }
+
+      var x1 = padX + (start / maxN) * lineW;
+      var x2 = padX + (result / maxN) * lineW;
+      var midX = (x1 + x2) / 2;
+      var arcH = Math.max(24, Math.min(58, Math.abs(x2 - x1) * 0.45));
+      var arcColor = nlOp === 'add' ? 'svg-stroke-blue' : 'svg-stroke-green';
+      var textColor = nlOp === 'add' ? 'svg-text-blue' : 'svg-text-green';
+      var arcPath = `M ${x1.toFixed(1)} ${lineY - 10} Q ${midX.toFixed(1)} ${(lineY - 10 - arcH).toFixed(1)} ${x2.toFixed(1)} ${lineY - 10}`;
+
+      svg.innerHTML = `
+        <line x1="${padX}" y1="${lineY}" x2="${padX + lineW}" y2="${lineY}" class="svg-stroke-ink" stroke-width="2.5"/>
+        ${ticks}
+        <path d="${arcPath}" fill="none" class="${arcColor}" stroke-width="3" stroke-dasharray="${actualStep === 0 ? '4 4' : 'none'}"/>
+        <circle cx="${x1.toFixed(1)}" cy="${lineY}" r="6" class="svg-fill-blue"/>
+        <circle cx="${x2.toFixed(1)}" cy="${lineY}" r="7" class="svg-fill-green"/>
+        <text x="${midX.toFixed(1)}" y="${Math.max(18, lineY - 18 - arcH * 0.55).toFixed(1)}" text-anchor="middle" class="${textColor}" font-size="13">${nlOp === 'add' ? '+' : '−'}${actualStep} कदम</text>
+      `;
+    }
+
+    // Tool 2: Multiplication Array Grid
+    function swapArray() {
+      var rEl = document.getElementById('arr-rows');
+      var cEl = document.getElementById('arr-cols');
+      if (!rEl || !cEl) return;
+      var tmp = rEl.value;
+      rEl.value = cEl.value;
+      cEl.value = tmp;
+      updateArrayGrid();
+    }
+
+    function updateArrayGrid() {
+      var rEl = document.getElementById('arr-rows');
+      var cEl = document.getElementById('arr-cols');
+      var rVal = document.getElementById('arr-rows-val');
+      var cVal = document.getElementById('arr-cols-val');
+      var eqEl = document.getElementById('arr-eq');
+      var noteEl = document.getElementById('arr-note');
+      var gridEl = document.getElementById('arr-grid');
+      if (!rEl || !cEl || !gridEl) return;
+
+      var rows = Number(rEl.value);
+      var cols = Number(cEl.value);
+      var total = rows * cols;
+      if (rVal) rVal.textContent = String(rows);
+      if (cVal) cVal.textContent = String(cols);
+      if (eqEl) eqEl.textContent = `${rows} × ${cols} = ${total}`;
+      if (noteEl) noteEl.textContent = `${rows} पंक्तियाँ × ${cols} स्तंभ = कुल ${total} खाने (क्रम बदलने पर भी ${total} ही रहेगा)`;
+
+      gridEl.style.gridTemplateColumns = `repeat(${cols}, 28px)`;
+      var cells = '';
+      var n = 0;
+      for (var r = 0; r < rows; r++) {
+        for (var c = 0; c < cols; c++) {
+          n++;
+          cells += `<div class="array-cell ${r % 2 === 1 ? 'alt' : ''}">${n}</div>`;
+        }
+      }
+      gridEl.innerHTML = cells;
+    }
+
+    // Tool 3: Equal Sharing (Division)
+    function updateEqualSharing() {
+      var tEl = document.getElementById('sh-total');
+      var gEl = document.getElementById('sh-groups');
+      var tVal = document.getElementById('sh-total-val');
+      var gVal = document.getElementById('sh-groups-val');
+      var eqEl = document.getElementById('sh-eq');
+      var noteEl = document.getElementById('sh-note');
+      var boxesEl = document.getElementById('sh-boxes');
+      if (!tEl || !gEl || !boxesEl) return;
+
+      var total = Number(tEl.value);
+      var groups = Number(gEl.value);
+      var each = Math.floor(total / groups);
+      var rem = total % groups;
+
+      if (tVal) tVal.textContent = String(total);
+      if (gVal) gVal.textContent = String(groups);
+      if (eqEl) eqEl.textContent = `${total} ÷ ${groups} = ${each}` + (rem > 0 ? ` (शेष ${rem})` : ``);
+      if (noteEl) noteEl.textContent = rem > 0
+        ? `हर हिस्से को बराबर ${each} वस्तुएँ मिलीं और ${rem} शेष बच गईं`
+        : `सभी ${groups} हिस्सों में बराबर ${each}-${each} वस्तुएँ बँट गईं, कुछ शेष नहीं बचा`;
+
+      var html = '';
+      for (var i = 1; i <= groups; i++) {
+        var dots = '';
+        for (var d = 0; d < each; d++) dots += `<span class="share-dot"></span>`;
+        html += `<div class="share-box"><strong>हिस्सा #${i}</strong><div class="share-dots">${dots}</div><span class="equation-note">${each} वस्तुएँ</span></div>`;
+      }
+      if (rem > 0) {
+        var rdots = '';
+        for (var r = 0; r < rem; r++) rdots += `<span class="share-dot"></span>`;
+        html += `<div class="share-box rem-box"><strong>शेषफल</strong><div class="share-dots">${rdots}</div><span class="equation-note">${rem} शेष</span></div>`;
+      }
+      boxesEl.innerHTML = html;
+    }
+
+    // Tool 4: Interactive Practice Challenge Game
+    var gameState = { score: 0, streak: 0, total: 0, ans: 13 };
+    function nextGameQuestion() {
+      var ops = ['+', '−', '×', '÷'];
+      var op = ops[Math.floor(Math.random() * ops.length)];
+      var a = 2, b = 2, ans = 4, label = '';
+      if (op === '+') {
+        a = Math.floor(Math.random() * 15) + 2;
+        b = Math.floor(Math.random() * 15) + 2;
+        ans = a + b;
+        label = 'जोड़ (मिलाना)';
+      } else if (op === '−') {
+        b = Math.floor(Math.random() * 12) + 2;
+        ans = Math.floor(Math.random() * 12) + 1;
+        a = b + ans;
+        label = 'घटाना (कम करना)';
+      } else if (op === '×') {
+        a = Math.floor(Math.random() * 9) + 2;
+        b = Math.floor(Math.random() * 9) + 2;
+        ans = a * b;
+        label = 'गुणा (कई बार जोड़)';
+      } else {
+        b = Math.floor(Math.random() * 8) + 2;
+        ans = Math.floor(Math.random() * 9) + 2;
+        a = b * ans;
+        label = 'भाग (बराबर बँटवारा)';
+      }
+      gameState.ans = ans;
+      var qEl = document.getElementById('game-question');
+      var lEl = document.getElementById('game-op-label');
+      var inp = document.getElementById('game-answer-input');
+      var fb = document.getElementById('game-feedback');
+      if (qEl) qEl.textContent = `${a} ${op} ${b} = ?`;
+      if (lEl) lEl.textContent = `संक्रिया: ${label}`;
+      if (inp) { inp.value = ''; inp.focus(); }
+      if (fb) fb.textContent = '';
+    }
+
+    function checkGameAnswer() {
+      var inp = document.getElementById('game-answer-input');
+      var fb = document.getElementById('game-feedback');
+      if (!inp || !fb || inp.value === '') return;
+      var val = Number(inp.value);
+      gameState.total += 1;
+      if (val === gameState.ans) {
+        gameState.score += 1;
+        gameState.streak += 1;
+        fb.textContent = `शाबाश! बिल्कुल सही उत्तर (${gameState.ans})।`;
+        fb.style.color = 'var(--positive)';
+      } else {
+        gameState.streak = 0;
+        fb.textContent = `सही उत्तर ${gameState.ans} है। फिर से कोशिश करें!`;
+        fb.style.color = 'var(--error)';
+      }
+      document.getElementById('game-score').textContent = `स्कोर: ${gameState.score}`;
+      document.getElementById('game-streak').textContent = `लगातार सही: ${gameState.streak}`;
+      document.getElementById('game-total').textContent = `हल किए गए: ${gameState.total}`;
+    }
+
+    window.addEventListener('DOMContentLoaded', function () {
+      updateNumberLine();
+      updateArrayGrid();
+      updateEqualSharing();
+      nextGameQuestion();
+    });
+
+    // Initialize all labs on load
+    window.addEventListener('DOMContentLoaded', function () {
+      updateAddSub();
+      updateMultiply();
+      resetDivision();
+      updatePower();
+      updateSquareViz();
+      updateCubeViz();
+    });
+  </script>
+</body>
+</html>
