@@ -661,28 +661,6 @@
   </div>
 
   <script>
-    const fallbackFiles = [
-      "topics/algebra/7_अंकों_की_संख्या_6875328_का_वर्गमूल_—_भाग_विधि_की_संवादात.html",
-      "topics/algebra/samikaran5x-6y _=_2_aur_cramik_yugm _(4,_ 3)_ki_janch.html",
-      "topics/algebra/अद्वितीय_हल_के_लिए_समीकरणों_में_p_का_मान_—_संवादात्मक_मार्.html",
-      "topics/algebra/कैलकुलेटर_चलाते_समय_‘=’_दबाना_क्यों_ज़रूरी_है_.html",
-      "topics/algebra/दो_अंकीय_संख्या_(10x_ _y)_का_रहस्य_और_हल_—_इंटरैक्टिव_गणित.html",
-      "topics/algebra/बस_एक_पक्षांतर_और_पूरा_सवाल_हल!_—_चरण-दर-चरण_सिद्धि.html",
-      "topics/algebra/समीकरण_2mx_ _3y_=_7_और_4x_ _ny_=_-10_में_m_और_n_का_मान.html",
-      "topics/arithmetic/अभाज्य_गुणनखंड_विधि_से_म.स._(HCF)_और_ल.स._(LCM).html",
-      "topics/arithmetic/बिना_रटे_समझें__म.स._(HCF)_और_ल.स._(LCM)_का_असली_अंतर.html",
-      "topics/arithmetic/लड्डू_के_टुकड़ों_से_भिन्न_का_पूरा_गणित_—_जोड़,_घटाना,_गुणा.html",
-      "topics/geometry/ग्राफ_विधि_से_त्रिभुज_के_शीर्षों_के_निर्देशांक_और_क्षेत्रफ.html",
-      "topics/geometry/दो_संकेंद्रीय_वृत्तों_में_बड़े_वृत्त_की_जीवा_की_लंबाई_—_इं.html",
-      "topics/geometry/बिना_रटे_समझें__वृत्त_की_परिधि_(2πr)_और_क्षेत्रफल_(πr²).html",
-      "topics/geometry/समरूप_त्रिभुज_(△ADE_~_△ABC)_से_x_का_मान_निकालना_सीखें-v2.html",
-      "topics/trigonometry/sin_और_cos_का_मान_हमेशा_1_से_कम_क्यों_होता_है_.html",
-      "topics/trigonometry/sin–cos_के_बिना_(1_-_tan²θ)___(1_-_cot²θ)_हल_करने_की_आसान_.html",
-      "topics/trigonometry/आधार,_लंब_और_कर्ण_से_cot²θ_−_1_sin²θ_=_−1_कैसे_सिद्ध_करें_.html",
-      "topics/trigonometry/कर्ण_निकालते_ही_पूरा_सवाल_हल!_—_tan_θ_=_24_7_से_sin_θ_ _co.html",
-      "topics/trigonometry/क्या_sec_A_=_12_5_संभव_है__—_समकोण_त्रिभुज_और_त्रिकोणमिति_.html",
-    ];
-
     const categoryStyle = {
       "बीजगणित": { icon: "x", accent: "#6c63ff", soft: "#eeecff" },
       "ज्यामिति": { icon: "△", accent: "#51a7ff", soft: "#eaf4ff" },
@@ -693,33 +671,71 @@
       "अन्य": { icon: "?", accent: "#8990a4", soft: "#eff1f5" }
     };
 
-    const fileTypes = ["index.html", "README.md"];
     let activeCategory = "सभी";
     let topics = [];
+    let uploadTimesRequested = false;
 
-    function classify(name) {
-      if (/प्रायिकता|पास/.test(name)) return "प्रायिकता";
-      if (/प्रतिरोधकता|भौतिकी|लेंस|विद्युत|तार/.test(name)) return "भौतिकी";
-      if (/त्रिकोण|sin|cos|tan|sec|cot|पाइथागोरस|θ|कोण/.test(name)) return "त्रिकोणमिति";
-      if (/त्रिभुज|वृत्त|वर्ग|क्षेत्रफल|दूरी|संकेंद्रीय|जीवा|भूमिति|लेंस|प्रतिबिंब/.test(name)) return "ज्यामिति";
-      if (/समीकरण|बहुपद|अंक|संख्या|वर्गमूल|घन|भिन्न|म\.स|LCM|HCF|पक्षांतर/.test(name)) return "बीजगणित";
-      if (/\d/.test(name)) return "संख्या";
+    function classify(name, title, keywords, requestedCategory) {
+      const categoryAliases = {
+        algebra: "बीजगणित",
+        arithmetic: "अंकगणित",
+        geometry: "ज्यामिति",
+        trigonometry: "त्रिकोणमिति",
+        probability: "प्रायिकता",
+        physics: "भौतिकी",
+        other: "अन्य"
+      };
+      const requested = requestedCategory.trim();
+      if (requested) return categoryAliases[requested.toLocaleLowerCase("en")] || requested;
+
+      const text = `${name} ${title} ${keywords}`.toLocaleLowerCase("hi");
+      if (/प्रायिकता|probability|पासा|पासों/.test(text)) return "प्रायिकता";
+      if (/भौतिकी|physics|प्रतिरोधकता|resistivity|लेंस|विद्युत|तार/.test(text)) return "भौतिकी";
+      if (/त्रिकोणमिति|trigonometry|sin|cos|tan|sec|cot|पाइथागोरस|θ|कोण/.test(text)) return "त्रिकोणमिति";
+      if (/ज्यामिति|geometry|त्रिभुज|वृत्त|क्षेत्रफल|दूरी|संकेंद्रीय|जीवा|प्रतिबिंब/.test(text)) return "ज्यामिति";
+      if (/अंकगणित|arithmetic|भिन्न|गुणनखंड|गुणा|भाग|वर्गमूल|घनमूल|hcf|lcm|म\.स|ल\.स/.test(text)) return "अंकगणित";
+      if (/बीजगणित|algebra|समीकरण|बहुपद|पक्षांतर|संख्या|अंक/.test(text)) return "बीजगणित";
       return "अन्य";
     }
 
     function cleanTitle(file) {
-      return decodeURIComponent(file.replace(/\.html$/, ""))
+      const name = file.split("/").pop().replace(/\.html$/i, "");
+      return name
         .replace(/_/g, " ")
         .replace(/\s+/g, " ")
         .replace(/[—-]\s*$/, "")
         .trim();
     }
 
-    function makeTopic(file, index) {
+    function escapeHtml(value) {
+      return value.replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "\"": "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    async function makeTopic(file, index) {
+      let title = cleanTitle(file);
+      let category = "";
+      let keywords = "";
+      try {
+        const url = `./${file.split("/").map(encodeURIComponent).join("/")}`;
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`Lesson fetch failed: ${response.status}`);
+        const document = new DOMParser().parseFromString(await response.text(), "text/html");
+        title = document.querySelector("title")?.textContent.trim() || title;
+        category = document.querySelector('meta[name="category"], meta[property="article:section"]')?.content || "";
+        keywords = document.querySelector('meta[name="keywords"]')?.content || "";
+      } catch (error) {
+        console.error(`Lesson metadata unavailable for ${file}`, error);
+      }
       return {
         file,
-        title: cleanTitle(file),
-        category: classify(file),
+        title,
+        category: classify(file, title, keywords, category),
         order: index,
         uploadedAt: 0
       };
@@ -734,8 +750,8 @@
       const nav = document.getElementById("filters");
       nav.innerHTML = categories.map(category => {
         const count = category === "सभी" ? topics.length : counts[category];
-        return `<button class="filter${category === activeCategory ? " active" : ""}" type="button" data-category="${category}">
-          ${category} <span>${count}</span>
+        return `<button class="filter${category === activeCategory ? " active" : ""}" type="button" data-category="${escapeHtml(category)}">
+          ${escapeHtml(category)} <span>${count}</span>
         </button>`;
       }).join("");
     }
@@ -764,25 +780,29 @@
       document.getElementById("clear-search").classList.toggle("visible", Boolean(query));
 
       if (!filtered.length) {
-        grid.innerHTML = `<div class="empty"><strong>कोई टॉपिक नहीं मिला</strong>कोई दूसरा शब्द या श्रेणी चुनकर देखें।</div>`;
+        grid.innerHTML = topics.length
+          ? `<div class="empty"><strong>कोई टॉपिक नहीं मिला</strong>कोई दूसरा शब्द या श्रेणी चुनकर देखें।</div>`
+          : `<div class="empty"><strong>अभी कोई पाठ अपलोड नहीं है</strong>HTML पाठ repository के <code>lessons/</code> फ़ोल्डर में अपलोड करें। शीर्षक और श्रेणी अपने-आप दिखाई देंगे।</div>`;
         return;
       }
 
       grid.innerHTML = filtered.map((topic, index) => {
         const style = categoryStyle[topic.category] || categoryStyle["अन्य"];
         return `<a class="topic-card" style="--card-accent:${style.accent};--card-soft:${style.soft};--order:${index}"
-          href="./${topic.file.split('/').map(encodeURIComponent).join('/')}" aria-label="${topic.title} खोलें">
+          href="./${topic.file.split('/').map(encodeURIComponent).join('/')}" aria-label="${escapeHtml(topic.title)} खोलें">
           <div class="card-top">
             <span class="topic-icon" aria-hidden="true">${style.icon}</span>
-            <span class="topic-category">${topic.category}</span>
+            <span class="topic-category">${escapeHtml(topic.category)}</span>
           </div>
-          <h2 class="topic-title">${topic.title}</h2>
+          <h2 class="topic-title">${escapeHtml(topic.title)}</h2>
           <span class="card-action">पेज खोलें <span aria-hidden="true">→</span></span>
         </a>`;
       }).join("");
     }
 
     function loadUploadTimes() {
+      if (uploadTimesRequested) return;
+      uploadTimesRequested = true;
       Promise.all(topics.map(async topic => {
         try {
           const response = await fetch(
@@ -800,18 +820,20 @@
 
     function initialize(files) {
       topics = files
-        .filter(file => file.type === "file" && (file.path || file.name).endsWith(".html") && (file.path || file.name) !== "index.html")
-        .map((file, index) => makeTopic(file.path || file.name, index));
-      if (!topics.length) topics = fallbackFiles.map(makeTopic);
+        .filter(file => file.type === "file" && file.name.toLowerCase().endsWith(".html"))
+        .map((file, index) => file.path || `lessons/${file.name}`)
+        .map((file, index) => makeTopic(file, index));
+      return Promise.all(topics).then(loadedTopics => {
+        topics = loadedTopics;
 
-      document.getElementById("orbit-count").innerHTML =
-        `${topics.length}<span>टॉपिक्स</span>`;
-      document.getElementById("footer-count").textContent =
-        `${topics.length} interactive learning pages`;
-      renderFilters();
-      renderTopics();
-      cacheLessonsForOffline();
-      loadUploadTimes();
+        document.getElementById("orbit-count").innerHTML =
+          `${topics.length}<span>टॉपिक्स</span>`;
+        document.getElementById("footer-count").textContent =
+          `${topics.length} interactive learning pages`;
+        renderFilters();
+        renderTopics();
+        cacheLessonsForOffline();
+      });
     }
 
     document.getElementById("filters").addEventListener("click", event => {
@@ -823,7 +845,10 @@
     });
 
     document.getElementById("search").addEventListener("input", renderTopics);
-    document.getElementById("sort").addEventListener("change", renderTopics);
+    document.getElementById("sort").addEventListener("change", event => {
+      if (["newest", "oldest"].includes(event.target.value)) loadUploadTimes();
+      renderTopics();
+    });
     document.getElementById("clear-search").addEventListener("click", () => {
       const search = document.getElementById("search");
       search.value = "";
@@ -867,34 +892,16 @@
       }).catch(error => console.error("Offline lesson setup failed:", error));
     }
 
-    async function listTopicFiles(directory = "topics") {
-      const response = await fetch(`https://api.github.com/repos/slevelcc/slevelcc/contents/${directory}`);
-      if (!response.ok) throw new Error("GitHub list unavailable");
-      const entries = await response.json();
-      const files = [];
-      for (const entry of entries) {
-        if (entry.type === "file" && entry.name.endsWith(".html")) files.push(entry);
-        if (entry.type === "dir") files.push(...await listTopicFiles(entry.path));
-      }
-      return files;
-    }
-
-    const topicSource = ["localhost", "127.0.0.1"].includes(location.hostname)
-      ? Promise.resolve(fallbackFiles.map((name, index) => ({
-          type: "file",
-          name,
-          path: name,
-          index
-        })))
-      : listTopicFiles();
-
-    topicSource
+    fetch("https://api.github.com/repos/slevelcc/slevelcc/contents/lessons", { cache: "no-store" })
+      .then(response => {
+        if (!response.ok) throw new Error(`Lesson folder listing failed: ${response.status}`);
+        return response.json();
+      })
       .then(initialize)
-      .catch(() => initialize(fallbackFiles.map((name, index) => ({
-        type: "file",
-        name,
-        index
-      }))));
+      .catch(error => {
+        console.error("Unable to load lesson list:", error);
+        initialize([]);
+      });
   </script>
 </body>
 </html>
