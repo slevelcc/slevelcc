@@ -1,5 +1,7 @@
 # slevelcc
 
+<img src="assets/logo.svg" alt="S level cc" width="180">
+
 छात्रों के लिए हिंदी गणित और विज्ञान के इंटरैक्टिव पाठों की वेबसाइट और installable PWA।
 
 ## क्या शामिल है

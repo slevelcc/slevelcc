@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <rect width="192" height="192" fill="#fff"/>
+  <rect x="26" y="13" width="140" height="166" fill="#20247f"/>
+  <g fill="#fff" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle" font-style="italic">
+    <text x="96" y="60" font-size="39">S</text>
+    <text x="96" y="104" font-size="42" letter-spacing="2">level</text>
+    <text x="96" y="153" font-size="42" letter-spacing="2">cc</text>
+  </g>
+</svg>
