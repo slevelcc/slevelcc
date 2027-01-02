@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>(-) × (-) = (+) आखिर क्यों होता है? — संवादात्मक गणितीय व्याख्या</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Modern Blue-Green Educational Palette */
+      --bg: #f4f8fb;
+      --surface: #ffffff;
+      --surface-soft: #eef5f9;
+      --surface-accent: #e6f6f2;
+      --surface-warm: #fef7e6;
+
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --primary: #0284c7;       /* Sky/Royal Blue */
+      --primary-dark: #0369a1;
+      --primary-soft: #e0f2fe;
+      --secondary: #0d9488;     /* Modern Teal/Green */
+      --secondary-soft: #ccfbf1;
+      --danger: #e11d48;        /* Crisp Rose for Negative */
+      --danger-soft: #ffe4e6;
+      --warning: #d97706;
+      --on-primary: #ffffff;
+
+      /* Fonts */
+      --font-sans: 'Noto Sans Devanagari', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Noto Sans Devanagari', monospace;
+
+      /* Shadows & Radii */
+      --radius-sm: 0.5rem;
+      --radius-md: 0.875rem;
+      --radius-lg: 1.25rem;
+      --radius-full: 9999px;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 16px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 12px 32px -6px rgba(2, 132, 199, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
+
+      /* Motion */
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(2, 132, 199, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 90% 10%, rgba(13, 148, 136, 0.08) 0%, transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, p, ul, ol { margin: 0; }
+    button, input { font-family: inherit; font-size: inherit; }
+
+    /* Top Nav Strip */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-full);
+      transition: all 0.18s var(--ease);
+    }
+    .nav-links a:hover {
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.75rem;
+    }
+
+    /* Typography helpers */
+    .display-title {
+      font-size: clamp(2rem, 1.3rem + 2.8vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #0f172a 10%, #0284c7 55%, #0d9488 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .section-title {
+      font-size: clamp(1.45rem, 1.15rem + 1.2vw, 2rem);
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--text);
+    }
+    .subhead {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text);
+    }
+    .lede {
+      font-size: clamp(1.05rem, 1rem + 0.25vw, 1.18rem);
+      color: var(--text-muted);
+      max-width: 68ch;
+      line-height: 1.7;
+    }
+    .prose {
+      color: var(--text-muted);
+      max-width: 65ch;
+      line-height: 1.65;
+    }
+    .caption {
+      font-size: 0.875rem;
+      color: var(--text-subtle);
+      line-height: 1.55;
+    }
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 700;
+      width: fit-content;
+      letter-spacing: 0.01em;
+    }
+    .badge-primary {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid rgba(2, 132, 199, 0.2);
+    }
+    .badge-teal {
+      background: var(--secondary-soft);
+      color: #0f766e;
+      border: 1px solid rgba(13, 148, 136, 0.25);
+    }
+    .badge-dark {
+      background: var(--text);
+      color: #fff;
+    }
+    .kicker {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .highlight {
+      background: linear-gradient(120deg, rgba(13, 148, 136, 0.14) 0%, rgba(2, 132, 199, 0.14) 100%);
+      color: #0f172a;
+      padding: 0.1rem 0.4rem;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .tok-pos { color: var(--primary-dark); font-weight: 700; }
+    .tok-neg { color: var(--danger); font-weight: 700; }
+    .tok-zero {
+      background: var(--secondary-soft);
+      color: #0f766e;
+      padding: 0 0.35rem;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 1.5rem;
+    }
+    .card-soft {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+    }
+    .card-accent {
+      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+      border: 1px solid #bae6fd;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 1.5rem;
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* YouTube Video Embed Card */
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .video-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0 0.25rem;
+    }
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 aspect ratio */
+      height: 0;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      background: #0f172a;
+      border: 1px solid var(--border);
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Sign Summary Matrix */
+    .sign-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .sign-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .sign-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .sign-card--focus {
+      background: linear-gradient(135deg, #f0f9ff 0%, #ecfdf5 100%);
+      border-color: #7dd3fc;
+    }
+    .sign-expr {
+      font-family: var(--font-mono);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Sections */
+    .section {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      scroll-margin-top: 4.5rem;
+    }
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    /* Layouts */
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+    .card-2col {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 40px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s var(--ease);
+      text-decoration: none;
+    }
+    .btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+    }
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.06);
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      transform: translateY(-1px);
+    }
+    .btn-pill.is-active,
+    .btn-tab.is-active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
+    }
+
+    /* Controls / Sliders */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: end;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      flex: 1 1 160px;
+    }
+    .field-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    /* Equation Stage */
+    .math-stage {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .eq-big {
+      font-family: var(--font-mono);
+      font-size: clamp(1.15rem, 1rem + 0.7vw, 1.45rem);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .feedback-box {
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .feedback-box.is-hidden { display: none; }
+
+    /* Stepper */
+    .step-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .step-pill {
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s var(--ease);
+    }
+    .step-pill:hover { background: var(--primary-soft); color: var(--primary-dark); }
+    .step-pill.is-active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .proof-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .proof-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      padding: 0.95rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      opacity: 0.55;
+      transition: all 0.2s var(--ease);
+    }
+    .proof-item.is-done { opacity: 0.85; }
+    .proof-item.is-current {
+      opacity: 1;
+      background: linear-gradient(135deg, #f0f9ff 0%, #f0fdfa 100%);
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.12);
+    }
+
+    /* Visualization Frame */
+    .viz-frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .viz-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Modern Table */
+    .table-wrap { overflow-x: auto; }
+    .modern-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+    .modern-table th {
+      padding: 0.65rem 0.85rem;
+      font-weight: 700;
+      color: var(--text-subtle);
+      border-bottom: 2px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .modern-table td {
+      padding: 0.7rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    .modern-table tr.row-highlight td {
+      background: var(--secondary-soft);
+      color: #0f766e;
+      font-weight: 700;
+    }
+
+    /* Quiz */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+    .quiz-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      padding: 0.65rem 0.9rem;
+      line-height: 1.4;
+    }
+    .quiz-opt.is-correct {
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #065f46;
+      font-weight: 700;
+    }
+    .quiz-opt.is-wrong {
+      background: #fff1f2;
+      border-color: #f43f5e;
+      color: #9f1239;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      text-align: center;
+      align-items: center;
+    }
+    .footer a {
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer a:hover { text-decoration: underline; }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 780px) {
+      .split, .card-2col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .topbar-inner { padding: 0.65rem 1rem; }
+      .nav-links { display: none; }
+      .container { padding: 1.25rem 1rem 3.5rem; gap: 2rem; }
+      .card, .card-accent, .viz-frame { padding: 1.15rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation Bar -->
+  <nav class="topbar" aria-label="मुख्य नेविगेशन">
+    <div class="topbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>(-) × (-) = (+)</span>
+      </a>
+      <div class="nav-links">
+        <a href="#video">वीडियो</a>
+        <a href="#foundation">नींव</a>
+        <a href="#proof">सिद्धि</a>
+        <a href="#wheat">गेहूँ उदाहरण</a>
+        <a href="#debt">कर्ज़ उदाहरण</a>
+        <a href="#quiz">क्विज़</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+      <div class="hero-badges">
+        <span class="badge badge-primary">गणित की जड़ तक</span>
+        <span class="badge badge-teal">वीडियो + 3 संवादात्मक प्रमाण</span>
+      </div>
+
+      <h1 class="display-title">(-) × (-) = (+) आखिर क्यों होता है?</h1>
+
+      <p class="lede">
+        स्कूल से हम रटते आए हैं कि “माइनस गुणा माइनस बराबर प्लस” होता है — लेकिन यह कोई मनमाना नियम नहीं है।
+        गणित का <strong>वितरण नियम</strong> और रोज़मर्रा के <strong>अनाज</strong> व <strong>कर्ज़</strong> के
+        उदाहरण साबित करते हैं कि इसके सिवा कोई और उत्तर संभव ही नहीं है।
+      </p>
+
+      <!-- Embedded YouTube Video Section -->
+      <section id="video" class="video-card" aria-label="मुख्य यूट्यूब वीडियो">
+        <div class="video-header">
+          <div>
+            <span class="kicker">वीडियो पाठ • slevelcc</span>
+            <h2 class="subhead">(-) × (-) = (+) की पूरी व्याख्या देखें</h2>
+          </div>
+          <a href="https://youtu.be/ViL4FlZ0I7U" target="_blank" rel="noopener noreferrer" class="btn">
+            YouTube पर खोलें ↗
+          </a>
+        </div>
+        <div class="video-wrapper">
+          <iframe
+            src="https://www.youtube.com/embed/ViL4FlZ0I7U"
+            title="(-) × (-) = (+) आखिर क्यों होता है? — YouTube Video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </section>
+
+      <!-- Quick summary matrix -->
+      <div class="sign-grid" aria-label="चिह्नों के गुणा का सारांश">
+        <div class="sign-card">
+          <span class="caption">दोनों धन (+)</span>
+          <div class="sign-expr"><span class="tok-pos">(+)</span> × <span class="tok-pos">(+)</span> = <span class="tok-pos">(+)</span></div>
+          <p class="caption">सामान्य बढ़ोतरी — सहज समझ आती है।</p>
+        </div>
+        <div class="sign-card">
+          <span class="caption">धन और ऋण</span>
+          <div class="sign-expr"><span class="tok-pos">(+)</span> × <span class="tok-neg">(-)</span> = <span class="tok-neg">(-)</span></div>
+          <p class="caption">घाटा कई गुना बढ़ना — नुकसान ही रहेगा।</p>
+        </div>
+        <div class="sign-card sign-card--focus">
+          <span class="kicker">मुख्य पहेली</span>
+          <div class="sign-expr"><span class="tok-neg">(-)</span> × <span class="tok-neg">(-)</span> = <span class="tok-pos">(+)</span></div>
+          <p class="caption">कमी को भी कम कर देना — आखिर कैसे बनता है फ़ायदा?</p>
+        </div>
+      </div>
+
+      <!-- Opening Problem Verifier: -(-x) = x -->
+      <section class="card card-2col" aria-labelledby="verify-heading">
+        <div style="display:flex; flex-direction:column; gap:0.9rem;">
+          <div>
+            <span class="kicker">शुरुआती प्रश्न</span>
+            <h2 id="verify-heading" class="subhead">सत्यापन: क्या -(-x) हमेशा x के बराबर होता है?</h2>
+          </div>
+          <p class="prose">
+            जब किसी संख्या <span class="mono">x</span> के आगे दो ऋण चिह्न लगें, तो बायाँ पक्ष (LHS) दाएँ पक्ष (RHS) के बराबर कैसे हो जाता है? नीचे उदाहरण चुनें या स्लाइडर घुमाएँ।
+          </p>
+          <div class="btn-row" role="group" aria-label="उदाहरण चुनें">
+            <button type="button" class="btn btn-tab is-active" id="btn-ex-1" onclick="selectVerifyPreset('11/5', 1)">उदाहरण 1: x = 11/5</button>
+            <button type="button" class="btn btn-tab" id="btn-ex-2" onclick="selectVerifyPreset('-13/17', 2)">उदाहरण 2: x = -13/17</button>
+          </div>
+          <div class="field">
+            <label class="field-label" for="verify-num-input">
+              <span>या कोई पूर्णांक x चुनें (-20 से 20)</span>
+              <span class="mono tok-pos" id="verify-x-display">11/5</span>
+            </label>
+            <input type="range" id="verify-num-input" min="-20" max="20" step="1" value="5" oninput="handleVerifySlider(this.value)">
+          </div>
+        </div>
+
+        <div class="math-stage" aria-live="polite">
+          <span class="badge badge-dark">चरण-दर-चरण जाँच</span>
+          <div id="verify-lhs-step1" class="eq-big">LHS = -(-x) = -( -(11/5) )</div>
+          <div id="verify-lhs-step2" class="eq-big">माइनस × माइनस = <span class="tok-pos">+11/5</span></div>
+          <div id="verify-rhs-match" class="feedback-box">
+            RHS = x = 11/5। यहाँ LHS = RHS सत्यापित हुआ।
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <!-- SECTION 1: DISTRIBUTIVE LAW -->
+    <section id="foundation" class="section reveal" aria-labelledby="sec1-heading">
+      <div class="section-head">
+        <span class="badge badge-primary">भाग 1 • गणितीय नींव</span>
+        <h2 id="sec1-heading" class="section-title">सिद्धि से पहले दो बुनियादी नियम समझें</h2>
+        <p class="prose">
+          <span class="highlight">(-) × (-) = (+)</span> को रटने के बजाय हम इसे <strong>वितरण नियम (Distributive Law)</strong> से सिद्ध कर सकते हैं। उससे पहले ये दो बातें समझ लें:
+        </p>
+      </div>
+
+      <div class="split">
+        <div class="card" style="display:flex; flex-direction:column; gap:1rem;">
+          <h3 class="subhead">1. वितरण नियम: a × (b + c) = a×b + a×c</h3>
+          <p class="prose">
+            कोष्ठक <span class="mono">(b + c)</span> की दोनों संख्याएँ मिलकर एक समूह बनाती हैं। जब बाहर से <span class="mono">a</span> का गुणा होता है, तो वह अंदर के <strong>दोनों भागों</strong> (<span class="mono">b</span> और <span class="mono">c</span>) में बंटता है।
+          </p>
+          <p class="prose">
+            जैसे: <span class="mono">2 × (6 + 2)</span> में पहले जोड़ने पर <span class="mono">2 × 8 = 16</span> आता है; और अलग-अलग गुणा करने पर <span class="mono">12 + 4 = 16</span>।
+          </p>
+
+          <div class="controls-row">
+            <div class="field">
+              <label class="field-label" for="dist-a"><span>a का मान</span><span class="mono" id="dist-a-val">2</span></label>
+              <input type="range" id="dist-a" min="1" max="6" value="2" oninput="updateDistributive()">
+            </div>
+            <div class="field">
+              <label class="field-label" for="dist-b"><span>b का मान</span><span class="mono" id="dist-b-val">6</span></label>
+              <input type="range" id="dist-b" min="1" max="8" value="6" oninput="updateDistributive()">
+            </div>
+            <div class="field">
+              <label class="field-label" for="dist-c"><span>c का मान</span><span class="mono" id="dist-c-val">2</span></label>
+              <input type="range" id="dist-c" min="1" max="6" value="2" oninput="updateDistributive()">
+            </div>
+          </div>
+
+          <div class="card-soft">
+            <span class="kicker">2. शून्य का नियम (a × 0 = 0)</span>
+            <p class="caption" style="color:var(--text-muted); margin-top:0.25rem;">
+              <span class="mono">a × 0</span> का मतलब है <span class="mono">a</span> को <strong>शून्य बार</strong> जोड़ना — यानी मान हमेशा <span class="mono">0</span>। और किसी संख्या में से उसी को घटाएँ (<span class="mono">b - b</span>), तो वह भी <span class="mono">0</span> ही होता है।
+            </p>
+          </div>
+        </div>
+
+        <div class="viz-frame">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <span class="subhead">क्षेत्रफल मॉडल</span>
+            <span class="badge badge-teal mono" id="dist-summary-eq">2 × (6 + 2) = 12 + 4 = 16</span>
+          </div>
+          <svg id="dist-svg" class="viz-svg" viewBox="0 0 520 230" role="img" aria-label="वितरण नियम का ज्यामितीय चित्र"></svg>
+          <p class="caption" id="dist-caption"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: THE TWO-PART DISTRIBUTIVE PROOF -->
+    <section id="proof" class="section reveal" aria-labelledby="sec2-heading">
+      <div class="section-head">
+        <span class="badge badge-teal">भाग 2 • असली गणितीय सिद्धि</span>
+        <h2 id="sec2-heading" class="section-title">वितरण नियम साबित करता है कि (-) × (-) = (+) होगा</h2>
+        <p class="prose">
+          पहले हम साबित करते हैं कि धन और ऋण का गुणा ऋण होता है; फिर उसी की मदद से साबित करते हैं कि दो ऋण संख्याओं का गुणा धन ही होना चाहिए।
+        </p>
+      </div>
+
+      <div class="card-accent" style="display:flex; flex-direction:column; gap:1.15rem;">
+        <div class="controls-row" style="justify-content:space-between;">
+          <div class="btn-row" role="group" aria-label="सिद्धि का भाग चुनें">
+            <button type="button" class="btn btn-tab is-active" id="proof-part-1-btn" onclick="switchProofPart(1)">भाग A: (+a) × (-b) = -ab</button>
+            <button type="button" class="btn btn-tab" id="proof-part-2-btn" onclick="switchProofPart(2)">भाग B: (-a) × (-b) = +ab</button>
+          </div>
+          <div class="btn-row" role="group" aria-label="प्रदर्शन का रूप चुनें">
+            <button type="button" class="btn btn-pill is-active" id="mode-sym-btn" onclick="switchProofMode('symbolic')">अक्षरों में (a, b)</button>
+            <button type="button" class="btn btn-pill" id="mode-num-btn" onclick="switchProofMode('numeric')">अंकों में (3, 4)</button>
+          </div>
+        </div>
+
+        <div id="numeric-pickers" class="controls-row" style="display:none;">
+          <div class="field">
+            <label class="field-label" for="proof-a-num"><span>अंक a चुनें</span><span class="mono" id="proof-a-label">3</span></label>
+            <input type="range" id="proof-a-num" min="1" max="9" value="3" oninput="updateProofNumbers()">
+          </div>
+          <div class="field">
+            <label class="field-label" for="proof-b-num"><span>अंक b चुनें</span><span class="mono" id="proof-b-label">4</span></label>
+            <input type="range" id="proof-b-num" min="1" max="9" value="4" oninput="updateProofNumbers()">
+          </div>
+        </div>
+
+        <div class="controls-row" style="justify-content:space-between; align-items:center;">
+          <div class="step-pills" id="proof-step-pills" role="group" aria-label="सिद्धि के चरण"></div>
+          <div class="btn-row">
+            <button type="button" class="btn" id="proof-prev-btn" onclick="stepProof(-1)">← पिछला</button>
+            <button type="button" class="btn btn-primary" id="proof-next-btn" onclick="stepProof(1)">अगला चरण →</button>
+          </div>
+        </div>
+
+        <div class="split">
+          <div id="proof-steps-container" class="proof-list" aria-live="polite"></div>
+
+          <div class="viz-frame">
+            <span class="subhead">शून्य-संतुलन तराज़ू (Zero-Sum Balance)</span>
+            <svg id="proof-balance-svg" class="viz-svg" viewBox="0 0 480 220" role="img" aria-label="समीकरण संतुलन चित्र"></svg>
+            <p class="caption" id="proof-balance-caption"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: WHEAT ANALOGY -->
+    <section id="wheat" class="section reveal" aria-labelledby="sec3-heading">
+      <div class="section-head">
+        <span class="badge badge-primary">भाग 3 • अनाज का उदाहरण</span>
+        <h2 id="sec3-heading" class="section-title">गेहूँ खाना घटना (-) है — तो खाना कम करना (-) बचत (+) कैसे बना?</h2>
+        <p class="prose">
+          मान लीजिए आपके पास एक बोरी गेहूँ है। जब आप रोटी खाते हैं तो गेहूँ घटता है — इसलिए <strong>खाना = (-)</strong>। अब अपनी खाने की मात्रा बदलकर असर देखें:
+        </p>
+      </div>
+
+      <div class="split">
+        <div class="card" style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="field">
+            <label class="field-label" for="wheat-rate-slider">
+              <span>खपत में बदलाव (गुणा गुणांक)</span>
+              <span class="mono" id="wheat-rate-val">-2× (खाना कम किया)</span>
+            </label>
+            <input type="range" id="wheat-rate-slider" min="-3" max="3" step="1" value="-2" oninput="updateWheatModel(this.value)">
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="setWheatPreset(2)">दोगुना बढ़ाया (+2)</button>
+            <button type="button" class="btn" onclick="setWheatPreset(0)">कोई बदलाव नहीं (0)</button>
+            <button type="button" class="btn btn-primary" onclick="setWheatPreset(-2)">कम किया (-2)</button>
+          </div>
+
+          <div class="math-stage" aria-live="polite">
+            <div class="eq-big" id="wheat-equation"></div>
+            <p class="prose" id="wheat-explanation"></p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="modern-table">
+              <thead>
+                <tr>
+                  <th>कार्रवाई (पहला चिह्न)</th>
+                  <th>प्रभाव (दूसरा चिह्न)</th>
+                  <th>गेहूँ पर नतीजा</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr id="wheat-row-pos">
+                  <td>बढ़ाना (+)</td>
+                  <td>खाना (-)</td>
+                  <td class="mono">तेज़ी से घाटा (-)</td>
+                </tr>
+                <tr id="wheat-row-neg" class="row-highlight">
+                  <td>कम करना (-)</td>
+                  <td>खाना (-)</td>
+                  <td class="mono">गेहूँ की बचत (+)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="viz-frame">
+          <span class="subhead">10 दिनों में बोरी के गेहूँ का असर</span>
+          <svg id="wheat-chart-svg" class="viz-svg" viewBox="0 0 500 260" role="img" aria-label="गेहूँ की बचत और खपत का ग्राफ़"></svg>
+          <p class="caption">
+            स्लेटी रेखा सामान्य खपत दिखाती है। रंगीन रेखा बदलाव के बाद बोरी में बचा गेहूँ दिखाती है — खाना कम करने पर गेहूँ ऊपर (+) बचता दिखता है।
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: DEBT ANALOGY -->
+    <section id="debt" class="section reveal" aria-labelledby="sec4-heading">
+      <div class="section-head">
+        <span class="badge badge-teal">भाग 4 • पैसे और कर्ज़ का उदाहरण</span>
+        <h2 id="sec4-heading" class="section-title">“₹2 के कर्ज़ का 3 गुना कम करना” यानी खाते में +₹6 आना</h2>
+        <p class="prose">
+          पैसे पास आना <span class="highlight">धन (+)</span> है और कर्ज़ चढ़ना <strong>ऋण (-)</strong>। अब <span class="mono">(-3) × (-2)</span> का असली अर्थ स्लाइडर से समझें:
+        </p>
+      </div>
+
+      <div class="card-accent" style="display:flex; flex-direction:column; gap:1.15rem;">
+        <div class="controls-row">
+          <div class="field">
+            <label class="field-label" for="debt-amount-slider"><span>प्रति इकाई कर्ज़ (₹)</span><span class="mono" id="debt-amount-label">-₹2</span></label>
+            <input type="range" id="debt-amount-slider" min="1" max="5" step="1" value="2" oninput="updateDebtModel()">
+          </div>
+          <div class="field">
+            <label class="field-label" for="debt-mult-slider"><span>कितनी बार जोड़ना/कम करना</span><span class="mono" id="debt-mult-label">-3 (3 गुना कम करना)</span></label>
+            <input type="range" id="debt-mult-slider" min="-4" max="4" step="1" value="-3" oninput="updateDebtModel()">
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="setDebtPreset(3, 2)">(+3) × (-2) = -6</button>
+            <button type="button" class="btn btn-primary" onclick="setDebtPreset(-3, 2)">(-3) × (-2) = +6</button>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="math-stage" aria-live="polite">
+            <span class="kicker">कर्ज़ कम करने का गणित</span>
+            <div class="eq-big" id="debt-equation">(-3) × (-₹2) = +₹6</div>
+            <p class="prose" id="debt-narrative"></p>
+            <div class="feedback-box" id="debt-insight-box"></div>
+          </div>
+
+          <div class="viz-frame">
+            <span class="subhead">संख्या रेखा पर कर्ज़ से राहत की छलाँग</span>
+            <svg id="debt-svg" class="viz-svg" viewBox="0 0 500 200" role="img" aria-label="कर्ज़ और संख्या रेखा का चित्र"></svg>
+            <p class="caption" id="debt-svg-caption"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: QUIZ -->
+    <section id="quiz" class="section reveal" aria-labelledby="sec5-heading">
+      <div class="section-head">
+        <span class="badge badge-primary">भाग 5 • अपनी समझ परखें</span>
+        <h2 id="sec5-heading" class="section-title">तीन सवाल — क्या तर्क पूरी तरह बैठ गया?</h2>
+        <p class="prose">नीचे दिए गए प्रश्नों के सही तर्क चुनकर जाँचें कि नियम के पीछे की वजह कितनी साफ़ हुई है।</p>
+      </div>
+
+      <div class="quiz-grid">
+        <article class="card quiz-card">
+          <span class="kicker">प्रश्न 01 • वितरण नियम</span>
+          <h3 class="subhead">समीकरण -ab + (-a)×(-b) = 0 से (-a)×(-b) का मान +ab ही क्यों आता है?</h3>
+          <div class="quiz-options">
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(0, 0, this)">क्योंकि गणित की किताब में यह नियम छपा है</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(0, 1, this)">क्योंकि -ab में केवल +ab जोड़ने पर ही योग 0 आता है</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(0, 2, this)">क्योंकि शून्य एक ऋणात्मक संख्या होती है</button>
+          </div>
+          <div class="feedback-box is-hidden" id="quiz-fb-0" aria-live="polite"></div>
+        </article>
+
+        <article class="card quiz-card">
+          <span class="kicker">प्रश्न 02 • अनाज का तर्क</span>
+          <h3 class="subhead">यदि गेहूँ खाना (-) है, तो “खाना कम करना” किस चिह्न को दर्शाता है?</h3>
+          <div class="quiz-options">
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(1, 0, this)">(-) × (+) = (-) यानी और ज़्यादा खर्च</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(1, 1, this)">(-) × (-) = (+) यानी गेहूँ की बचत</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(1, 2, this)">(+) × (+) = (+) यानी दो गुना खाना</button>
+          </div>
+          <div class="feedback-box is-hidden" id="quiz-fb-1" aria-live="polite"></div>
+        </article>
+
+        <article class="card quiz-card">
+          <span class="kicker">प्रश्न 03 • कर्ज़ का तर्क</span>
+          <h3 class="subhead">(-3) × (-₹2) में बाहर के (-3) और अंदर के (-₹2) का क्या अर्थ है?</h3>
+          <div class="quiz-options">
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(2, 0, this)">₹2 के कर्ज़ को 3 गुना बढ़ा देना</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(2, 1, this)">₹2 के कर्ज़ का 3 गुना (₹6 कर्ज़) कम करना, जो +₹6 मिलने से होगा</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(2, 2, this)">₹3 के कर्ज़ में से ₹2 घटा देना</button>
+          </div>
+          <div class="feedback-box is-hidden" id="quiz-fb-2" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <span class="kicker">स्रोत विवरण</span>
+      <p class="caption">
+        यह संवादात्मक हिंदी व्याख्या YouTube चैनल <strong>slevelcc</strong> के वीडियो
+        <a href="https://youtu.be/ViL4FlZ0I7U" target="_blank" rel="noopener noreferrer">“(-) × (-) = (+) आखिर क्यों होता है? जानिए असली वजह”</a>
+        की विषयवस्तु पर आधारित है।
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    /* --- 1. VERIFY -(-x) = x --- */
+    function selectVerifyPreset(label, idx) {
+      document.getElementById('btn-ex-1').classList.toggle('is-active', idx === 1);
+      document.getElementById('btn-ex-2').classList.toggle('is-active', idx === 2);
+      const slider = document.getElementById('verify-num-input');
+      if (idx === 1) {
+        renderVerifyDisplay('11/5', false);
+        if (slider) slider.value = 5;
+      } else {
+        renderVerifyDisplay('-13/17', true);
+        if (slider) slider.value = -13;
+      }
+    }
+
+    function handleVerifySlider(val) {
+      document.getElementById('btn-ex-1').classList.remove('is-active');
+      document.getElementById('btn-ex-2').classList.remove('is-active');
+      const num = parseInt(val, 10);
+      renderVerifyDisplay(String(num), num < 0);
+    }
+
+    function renderVerifyDisplay(xStr, isNegative) {
+      const disp = document.getElementById('verify-x-display');
+      const step1 = document.getElementById('verify-lhs-step1');
+      const step2 = document.getElementById('verify-lhs-step2');
+      const match = document.getElementById('verify-rhs-match');
+      if (!disp || !step1 || !step2 || !match) return;
+
+      disp.textContent = xStr;
+      if (xStr === '0') {
+        step1.innerHTML = `LHS = -(-(0))`;
+        step2.innerHTML = `0 का चिह्न बदलने पर भी मान = <span class="tok-zero">0</span>`;
+        match.textContent = `RHS = x = 0। दोनों पक्ष शून्य हैं, अतः LHS = RHS।`;
+        return;
+      }
+      if (isNegative) {
+        const absStr = xStr.replace('-', '');
+        step1.innerHTML = `LHS = <span class="tok-neg">-</span>(<span class="tok-neg">-</span>(<span class="tok-neg">-${absStr}</span>))`;
+        step2.innerHTML = `भीतरी दो (-) मिलकर (+) बने: -(<span class="tok-pos">+${absStr}</span>) = <span class="tok-neg">-${absStr}</span>`;
+        match.innerHTML = `RHS = x = <strong>${xStr}</strong>। तीन माइनस होने पर उत्तर वापस <strong>${xStr}</strong> ही आया!`;
+      } else {
+        step1.innerHTML = `LHS = <span class="tok-neg">-</span>(<span class="tok-neg">-</span>(<span class="tok-pos">${xStr}</span>))`;
+        step2.innerHTML = `दो (-) का गुणा (+) होता है = <span class="tok-pos">+${xStr}</span>`;
+        match.innerHTML = `RHS = x = <strong>${xStr}</strong>। यहाँ LHS = RHS सत्यापित हुआ।`;
+      }
+    }
+
+    /* --- 2. DISTRIBUTIVE LAW --- */
+    function updateDistributive() {
+      const a = parseInt(document.getElementById('dist-a').value, 10);
+      const b = parseInt(document.getElementById('dist-b').value, 10);
+      const c = parseInt(document.getElementById('dist-c').value, 10);
+      const ab = a * b, ac = a * c, total = ab + ac;
+
+      document.getElementById('dist-a-val').textContent = String(a);
+      document.getElementById('dist-b-val').textContent = String(b);
+      document.getElementById('dist-c-val').textContent = String(c);
+      document.getElementById('dist-summary-eq').textContent = `${a} × (${b} + ${c}) = ${ab} + ${ac} = ${total}`;
+      document.getElementById('dist-caption').textContent =
+        `नीला हिस्सा (a × b = ${ab}) और हरा हिस्सा (a × c = ${ac}) जुड़कर कुल ${total} इकाई बनाते हैं — वही जो (${b} + ${c} = ${b + c}) × ${a} देता है।`;
+
+      const maxW = 420, maxH = 140;
+      const unitW = maxW / (b + c);
+      const w1 = unitW * b, w2 = unitW * c;
+      const h = Math.max(46, (a / 6) * maxH);
+      const startX = 64, startY = 38;
+
+      let gridLines = '';
+      for (let i = 1; i < b + c; i++) {
+        const gx = startX + i * unitW;
+        gridLines += `<line x1="${gx}" y1="${startY}" x2="${gx}" y2="${startY + h}" stroke="#ffffff" stroke-width="1" stroke-opacity="0.4" />`;
+      }
+      const unitH = h / a;
+      for (let j = 1; j < a; j++) {
+        const gy = startY + j * unitH;
+        gridLines += `<line x1="${startX}" y1="${gy}" x2="${startX + w1 + w2}" y2="${gy}" stroke="#ffffff" stroke-width="1" stroke-opacity="0.4" />`;
+      }
+
+      document.getElementById('dist-svg').innerHTML = `
+        <text x="${startX + w1 / 2}" y="24" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="#0284c7">b = ${b}</text>
+        <text x="${startX + w1 + w2 / 2}" y="24" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="#0d9488">c = ${c}</text>
+        <text x="${startX - 14}" y="${startY + h / 2 + 5}" text-anchor="end" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="#0f172a">a = ${a}</text>
+
+        <rect x="${startX}" y="${startY}" width="${w1}" height="${h}" fill="#0284c7" rx="6"></rect>
+        <rect x="${startX + w1}" y="${startY}" width="${w2}" height="${h}" fill="#0d9488" rx="6"></rect>
+        ${gridLines}
+        <rect x="${startX}" y="${startY}" width="${w1 + w2}" height="${h}" fill="none" stroke="#0f172a" stroke-width="2" rx="6"></rect>
+        <line x1="${startX + w1}" y1="${startY}" x2="${startX + w1}" y2="${startY + h}" stroke="#0f172a" stroke-width="2" stroke-dasharray="4 3"></line>
+
+        <text x="${startX + w1 / 2}" y="${startY + h / 2 + 6}" text-anchor="middle" font-family="var(--font-mono)" font-size="15" font-weight="700" fill="#ffffff">${a}×${b}=${ab}</text>
+        <text x="${startX + w1 + w2 / 2}" y="${startY + h / 2 + 6}" text-anchor="middle" font-family="var(--font-mono)" font-size="15" font-weight="700" fill="#ffffff">${a}×${c}=${ac}</text>
+
+        <text x="${startX + (w1 + w2) / 2}" y="${startY + h + 32}" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="#0f172a">
+          ${a} × (${b} + ${c}) = ${ab} + ${ac} = ${total}
+        </text>
+      `;
+    }
+
+    /* --- 3. TWO-PART ALGEBRAIC PROOF --- */
+    let currentProofPart = 1, currentProofStep = 0, currentProofMode = 'symbolic';
+    let proofNumA = 3, proofNumB = 4;
+
+    function getProofSteps() {
+      const isNum = currentProofMode === 'numeric';
+      const A = isNum ? String(proofNumA) : 'a';
+      const B = isNum ? String(proofNumB) : 'b';
+      const AB = isNum ? String(proofNumA * proofNumB) : 'ab';
+
+      if (currentProofPart === 1) {
+        return [
+          { title: 'चरण 1: शून्य से गुणा', eq: `${A} × 0 = 0`, note: `किसी भी संख्या (${A}) का 0 से गुणा करने पर मान 0 ही आता है।`, leftLabel: `${A} × 0`, rightLabel: '0' },
+          { title: `चरण 2: 0 को (${B} - ${B}) लिखें`, eq: `${A} × (${B} - ${B}) = 0`, note: `0 की जगह (${B} - ${B}) लिख सकते हैं।`, leftLabel: `${A} × (${B} - ${B})`, rightLabel: '0' },
+          { title: 'चरण 3: वितरण नियम लगाएँ', eq: `(${A} × ${B}) + ${A} × (-${B}) = 0`, note: `बाहर की संख्या ${A} का गुणा ${B} और (-${B}) दोनों में होगा।`, leftLabel: `+${AB}`, rightLabel: `${A} × (-${B})` },
+          { title: `चरण 4: दोनों पक्षों से ${AB} घटाएँ`, eq: `${A} × (-${B}) = -${AB}`, note: `दो चीज़ों का जोड़ 0 तभी आता है जब दूसरी चीज़ पहली का उल्टा हो!`, leftLabel: `${A} × (-${B})`, rightLabel: `-${AB}` }
+        ];
+      }
+      return [
+        { title: 'चरण 1: ऋणात्मक से शून्य का गुणा', eq: `(-${A}) × 0 = 0`, note: `शून्य से किसी भी संख्या का गुणा 0 होता है।`, leftLabel: `(-${A}) × 0`, rightLabel: '0' },
+        { title: `चरण 2: 0 की जगह (${B} - ${B}) रखें`, eq: `(-${A}) × (${B} - ${B}) = 0`, note: `0 को दो बराबर संख्याओं के अंतर (${B} - ${B}) में लिखते हैं।`, leftLabel: `(-${A}) × (${B} - ${B})`, rightLabel: '0' },
+        { title: 'चरण 3: वितरण नियम लागू करें', eq: `(-${A}) × ${B} + (-${A}) × (-${B}) = 0`, note: `(-${A}) का गुणा कोष्ठक के दोनों हिस्सों में बंट जाता है।`, leftLabel: `(-${A}) × ${B}`, rightLabel: `(-${A}) × (-${B})` },
+        { title: `चरण 4: (-${A}) × ${B} = -${AB} रखें`, eq: `-${AB} + (-${A}) × (-${B}) = 0`, note: `भाग A के अनुसार धन × ऋण = ऋण होता है।`, leftLabel: `-${AB}`, rightLabel: `(-${A}) × (-${B})` },
+        { title: `चरण 5: निष्कर्ष! +${AB} जोड़ें`, eq: `(-${A}) × (-${B}) = +${AB}`, note: `-${AB} में केवल +${AB} जोड़ने पर ही 0 आता है! अतः (-) × (-) = (+)` , leftLabel: `(-${A}) × (-${B})`, rightLabel: `+${AB}` }
+      ];
+    }
+
+    function switchProofPart(part) {
+      currentProofPart = part; currentProofStep = 0;
+      document.getElementById('proof-part-1-btn').classList.toggle('is-active', part === 1);
+      document.getElementById('proof-part-2-btn').classList.toggle('is-active', part === 2);
+      renderProofUI();
+    }
+    function switchProofMode(mode) {
+      currentProofMode = mode;
+      document.getElementById('mode-sym-btn').classList.toggle('is-active', mode === 'symbolic');
+      document.getElementById('mode-num-btn').classList.toggle('is-active', mode === 'numeric');
+      document.getElementById('numeric-pickers').style.display = mode === 'numeric' ? 'flex' : 'none';
+      renderProofUI();
+    }
+    function updateProofNumbers() {
+      proofNumA = parseInt(document.getElementById('proof-a-num').value, 10);
+      proofNumB = parseInt(document.getElementById('proof-b-num').value, 10);
+      document.getElementById('proof-a-label').textContent = String(proofNumA);
+      document.getElementById('proof-b-label').textContent = String(proofNumB);
+      renderProofUI();
+    }
+    function jumpToProofStep(idx) { currentProofStep = idx; renderProofUI(); }
+    function stepProof(delta) {
+      const steps = getProofSteps();
+      const next = currentProofStep + delta;
+      if (next >= 0 && next < steps.length) { currentProofStep = next; renderProofUI(); }
+    }
+
+    function renderProofUI() {
+      const steps = getProofSteps();
+      document.getElementById('proof-prev-btn').disabled = currentProofStep === 0;
+      document.getElementById('proof-next-btn').disabled = currentProofStep === steps.length - 1;
+
+      document.getElementById('proof-step-pills').innerHTML = steps.map((st, idx) =>
+        `<button type="button" class="step-pill ${idx === currentProofStep ? 'is-active' : ''}" onclick="jumpToProofStep(${idx})">चरण ${idx + 1}</button>`
+      ).join('');
+
+      document.getElementById('proof-steps-container').innerHTML = steps.map((st, idx) => {
+        const cls = idx === currentProofStep ? 'is-current' : (idx < currentProofStep ? 'is-done' : '');
+        return `
+          <div class="proof-item ${cls}">
+            <span class="kicker">${st.title}</span>
+            <div class="eq-big" style="font-size:1.1rem;">${st.eq}</div>
+            ${idx === currentProofStep ? `<p class="caption" style="color:var(--text-muted);">${st.note}</p>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      const active = steps[currentProofStep];
+      const isSolved = currentProofStep === steps.length - 1;
+      const leftFill = isSolved ? '#0284c7' : (currentProofPart === 2 && currentProofStep >= 2 ? '#e11d48' : '#0284c7');
+      const rightFill = isSolved ? (currentProofPart === 1 ? '#e11d48' : '#0d9488') : '#334155';
+
+      document.getElementById('proof-balance-svg').innerHTML = `
+        <line x1="60" y1="130" x2="420" y2="130" stroke="#0f172a" stroke-width="3" stroke-linecap="round"></line>
+        <polygon points="240,130 220,175 260,175" fill="#0f172a"></polygon>
+        <rect x="190" y="175" width="100" height="10" rx="5" fill="#0d9488"></rect>
+
+        <rect x="65" y="72" width="150" height="52" rx="10" fill="${leftFill}"></rect>
+        <text x="140" y="103" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="#ffffff">${active.leftLabel}</text>
+
+        <rect x="265" y="72" width="150" height="52" rx="10" fill="${rightFill}"></rect>
+        <text x="340" y="103" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="#ffffff">${active.rightLabel}</text>
+
+        <text x="240" y="42" text-anchor="middle" font-family="var(--font-mono)" font-size="15" font-weight="700" fill="#0f172a">
+          ${isSolved ? '=' : (currentProofStep >= 2 ? '+  =  0' : '=')}
+        </text>
+      `;
+      document.getElementById('proof-balance-caption').textContent = active.note;
+    }
+
+    /* --- 4. WHEAT MODEL --- */
+    function setWheatPreset(val) {
+      document.getElementById('wheat-rate-slider').value = String(val);
+      updateWheatModel(val);
+    }
+    function updateWheatModel(rawVal) {
+      const k = parseInt(rawVal, 10);
+      const net = k * -1;
+      const valLabel = document.getElementById('wheat-rate-val');
+      if (k > 0) valLabel.textContent = `+${k}× (खाना बढ़ाया)`;
+      else if (k < 0) valLabel.textContent = `${k}× (खाना कम किया)`;
+      else valLabel.textContent = `0 (कोई बदलाव नहीं)`;
+
+      const kClass = k > 0 ? 'tok-pos' : (k < 0 ? 'tok-neg' : 'tok-zero');
+      const netClass = net > 0 ? 'tok-pos' : (net < 0 ? 'tok-neg' : 'tok-zero');
+      const kSign = k > 0 ? `+${k}` : `${k}`;
+      const netSign = net > 0 ? `+${net}` : `${net}`;
+      const actionWord = k > 0 ? 'बढ़ाना' : (k < 0 ? 'कम करना' : 'स्थिर');
+      const resWord = net > 0 ? 'बचत' : (net < 0 ? 'अतिरिक्त नुकसान' : 'कोई अंतर नहीं');
+
+      document.getElementById('wheat-equation').innerHTML =
+        `(<span class="${kClass}">${kSign}</span> ${actionWord}) × (<span class="tok-neg">-1</span> खाना) = <span class="${netClass}">${netSign}</span> ${resWord}`;
+
+      document.getElementById('wheat-explanation').innerHTML = k < 0
+        ? `चूँकि खाना नुकसान (-) है और आपने खाना <strong>${Math.abs(k)} गुना कम (-)</strong> किया, इसलिए गेहूँ की <strong>बचत (+)</strong> हो रही है!`
+        : (k > 0
+          ? `आपने खाना <strong>${k} गुना बढ़ा (+)</strong> दिया है। नुकसान बढ़ाने से बोरी तेज़ी से खाली (-) हो रही है।`
+          : `खपत में कोई बदलाव (0) नहीं किया गया, इसलिए बोरी सामान्य गति से खाली हो रही है।`);
+
+      document.getElementById('wheat-row-pos').classList.toggle('row-highlight', k > 0);
+      document.getElementById('wheat-row-neg').classList.toggle('row-highlight', k < 0);
+
+      const padL = 52, padR = 24, padT = 26, padB = 42;
+      const W = 500 - padL - padR, H = 260 - padT - padB;
+      const xForDay = d => padL + (d / 10) * W;
+      const yForKg = kg => padT + ((100 - kg) / 100) * H;
+
+      let basePts = [], modPts = [];
+      for (let d = 0; d <= 10; d++) {
+        const baseKg = Math.max(0, 100 - d * 5);
+        const modKg = Math.max(0, Math.min(100, 100 - d * Math.max(0, 5 + k * 2)));
+        basePts.push(`${xForDay(d)},${yForKg(baseKg)}`);
+        modPts.push(`${xForDay(d)},${yForKg(modKg)}`);
+      }
+      const endBase = Math.max(0, 100 - 50);
+      const endMod = Math.max(0, Math.min(100, 100 - 10 * Math.max(0, 5 + k * 2)));
+      const color = k < 0 ? '#0d9488' : '#e11d48';
+
+      document.getElementById('wheat-chart-svg').innerHTML = `
+        <line x1="${padL}" y1="${yForKg(100)}" x2="${padL + W}" y2="${yForKg(100)}" stroke="#e2e8f0" stroke-dasharray="3 3"></line>
+        <line x1="${padL}" y1="${yForKg(50)}" x2="${padL + W}" y2="${yForKg(50)}" stroke="#e2e8f0" stroke-dasharray="3 3"></line>
+        <line x1="${padL}" y1="${yForKg(0)}" x2="${padL + W}" y2="${yForKg(0)}" stroke="#94a3b8" stroke-width="1.5"></line>
+        <text x="${padL - 8}" y="${yForKg(100) + 4}" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="#64748b">100kg</text>
+        <text x="${padL - 8}" y="${yForKg(50) + 4}" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="#64748b">50kg</text>
+        <text x="${padL - 8}" y="${yForKg(0) + 4}" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="#64748b">0kg</text>
+        <text x="${xForDay(0)}" y="246" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="#64748b">दिन 0</text>
+        <text x="${xForDay(5)}" y="246" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="#64748b">दिन 5</text>
+        <text x="${xForDay(10)}" y="246" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="#64748b">दिन 10</text>
+        ${k !== 0 ? `<polygon points="${modPts.join(' ')} ${basePts.slice().reverse().join(' ')}" fill="${color}" fill-opacity="0.14"></polygon>` : ''}
+        <polyline points="${basePts.join(' ')}" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="5 4"></polyline>
+        <polyline points="${modPts.join(' ')}" fill="none" stroke="${color}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+        <circle cx="${xForDay(10)}" cy="${yForKg(endMod)}" r="5" fill="${color}"></circle>
+        <text x="${xForDay(10) - 6}" y="${yForKg(endBase) - 8}" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="#64748b">सामान्य: ${endBase}kg</text>
+        <text x="${xForDay(10) - 6}" y="${Math.max(20, yForKg(endMod) - 10)}" text-anchor="end" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="${color}">बचा: ${endMod}kg</text>
+      `;
+    }
+
+    /* --- 5. DEBT MODEL --- */
+    function setDebtPreset(mult, amt) {
+      document.getElementById('debt-amount-slider').value = String(amt);
+      document.getElementById('debt-mult-slider').value = String(mult);
+      updateDebtModel();
+    }
+    function updateDebtModel() {
+      const amt = parseInt(document.getElementById('debt-amount-slider').value, 10);
+      const mult = parseInt(document.getElementById('debt-mult-slider').value, 10);
+      const result = mult * (-amt);
+      const absProd = Math.abs(mult) * amt;
+
+      document.getElementById('debt-amount-label').textContent = `-₹${amt}`;
+      document.getElementById('debt-mult-label').textContent = mult < 0
+        ? `${mult} (${Math.abs(mult)} गुना कम करना)`
+        : (mult > 0 ? `+${mult} (${mult} गुना लेना)` : '0 (कोई गुणा नहीं)');
+
+      const mCls = mult < 0 ? 'tok-neg' : (mult > 0 ? 'tok-pos' : 'tok-zero');
+      const rCls = result > 0 ? 'tok-pos' : (result < 0 ? 'tok-neg' : 'tok-zero');
+      const multSign = mult > 0 ? `+${mult}` : `${mult}`;
+      const resSign = result > 0 ? `+₹${result}` : (result < 0 ? `-₹${Math.abs(result)}` : '₹0');
+
+      document.getElementById('debt-equation').innerHTML = `(<span class="${mCls}">${multSign}</span>) × (<span class="tok-neg">-₹${amt}</span>) = <span class="${rCls}">${resSign}</span>`;
+
+      if (mult < 0) {
+        document.getElementById('debt-narrative').innerHTML = `<strong>वाक्य में अर्थ:</strong> ₹${amt} का कर्ज़ × ${Math.abs(mult)} गुना = ₹${absProd} का कर्ज़। बाहर लगा (-) कहता है कि इस <strong>₹${absProd} के कर्ज़ को कम करना है</strong>।`;
+        document.getElementById('debt-insight-box').innerHTML = `₹${absProd} का कर्ज़ तभी कम होगा जब आपके पास <strong>+₹${absProd}</strong> आएँगे! इसलिए (-) × (-) = <strong>+₹${absProd}</strong>।`;
+      } else if (mult > 0) {
+        document.getElementById('debt-narrative').innerHTML = `<strong>वाक्य में अर्थ:</strong> ₹${amt} का कर्ज़ × ${mult} गुना (+${mult} बार लेना) = कुल <strong>-₹${absProd}</strong>।`;
+        document.getElementById('debt-insight-box').innerHTML = `यहाँ कर्ज़ घटाया नहीं बल्कि बढ़ाया गया है, इसलिए स्थिति <strong>-₹${absProd}</strong> में ही रही।`;
+      } else {
+        document.getElementById('debt-narrative').innerHTML = `<strong>वाक्य में अर्थ:</strong> किसी भी कर्ज़ का 0 गुना करने पर कुल बदलाव <strong>₹0</strong> रहता है।`;
+        document.getElementById('debt-insight-box').innerHTML = `न कोई कर्ज़ लिया गया और न चुकाया गया।`;
+      }
+
+      const xPos = v => 40 + ((v - (-20)) / 40) * 420;
+      const yLine = 118;
+      let ticks = '';
+      for (let v = -20; v <= 20; v += 5) {
+        const tx = xPos(v);
+        ticks += `
+          <line x1="${tx}" y1="${yLine - 6}" x2="${tx}" y2="${yLine + 6}" stroke="#475569" stroke-width="${v === 0 ? 2.5 : 1.5}"></line>
+          <text x="${tx}" y="${yLine + 24}" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="${v === 0 ? 700 : 400}" fill="#0f172a">${v > 0 ? '+' + v : v}</text>
+        `;
+      }
+
+      let arrowSvg = '';
+      if (mult < 0) {
+        const sx = xPos(-absProd), ex = xPos(0), midX = (sx + ex) / 2;
+        arrowSvg = `
+          <path d="M ${sx} ${yLine - 10} Q ${midX} 36 ${ex} ${yLine - 10}" fill="none" stroke="#0d9488" stroke-width="3" stroke-linecap="round"></path>
+          <circle cx="${sx}" cy="${yLine}" r="6" fill="#e11d48"></circle>
+          <circle cx="${ex}" cy="${yLine}" r="6" fill="#0d9488"></circle>
+          <text x="${midX}" y="42" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="#0d9488">कर्ज़ घटाने के लिए +₹${absProd}</text>
+        `;
+        document.getElementById('debt-svg-caption').textContent = `₹${absProd} के कर्ज़ (-₹${absProd}) को 0 तक लाने के लिए दाईं ओर +₹${absProd} की भरपाई आवश्यक है।`;
+      } else if (mult > 0) {
+        const sx = xPos(0), ex = xPos(-absProd), midX = (sx + ex) / 2;
+        arrowSvg = `
+          <path d="M ${sx} ${yLine - 10} Q ${midX} 36 ${ex} ${yLine - 10}" fill="none" stroke="#e11d48" stroke-width="3" stroke-linecap="round"></path>
+          <circle cx="${sx}" cy="${yLine}" r="6" fill="#0f172a"></circle>
+          <circle cx="${ex}" cy="${yLine}" r="6" fill="#e11d48"></circle>
+          <text x="${midX}" y="42" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="#e11d48">कुल नया कर्ज़: -₹${absProd}</text>
+        `;
+        document.getElementById('debt-svg-caption').textContent = `0 से बाईं ओर -₹${absProd} दिखाता है कि कर्ज़ और बढ़ गया है।`;
+      } else {
+        arrowSvg = `<circle cx="${xPos(0)}" cy="${yLine}" r="7" fill="#0284c7"></circle><text x="${xPos(0)}" y="56" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="#0f172a">शून्य बदलाव (₹0)</text>`;
+        document.getElementById('debt-svg-caption').textContent = `0 से गुणा करने पर स्थिति शून्य पर ही रहती है।`;
+      }
+
+      document.getElementById('debt-svg').innerHTML = `<line x1="28" y1="${yLine}" x2="472" y2="${yLine}" stroke="#0f172a" stroke-width="2"></line>${ticks}${arrowSvg}`;
+    }
+
+    /* --- 6. QUIZ --- */
+    const quizData = [
+      { correct: 1, ok: 'बिल्कुल सही! -ab में केवल +ab जोड़ने पर ही योग 0 आता है।', err: 'फिर सोचें: -ab को काटकर 0 बनाने के लिए +ab ही चाहिए।' },
+      { correct: 1, ok: 'सही पहचाना! खाना (-) नुकसान है और उसे कम करना (-) है — दो (-) मिलकर बचत (+) बनाते हैं।', err: 'ध्यान दें: खाना स्वयं (-) है और उसे कम करना भी (-) है।' },
+      { correct: 1, ok: 'एकदम सटीक! ₹2 कर्ज़ के 3 गुने (₹6 कर्ज़) को कम करने के लिए +₹6 आने पड़ेंगे।', err: 'सही विकल्प नहीं है: (-₹2) कर्ज़ है और (-3) उसे कम करने को बताता है।' }
+    ];
+    function answerQuiz(qIdx, optIdx, btn) {
+      const card = btn.closest('.quiz-card');
+      const fb = document.getElementById(`quiz-fb-${qIdx}`);
+      card.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('is-correct', 'is-wrong'));
+      const isRight = optIdx === quizData[qIdx].correct;
+      btn.classList.add(isRight ? 'is-correct' : 'is-wrong');
+      fb.classList.remove('is-hidden');
+      fb.textContent = isRight ? quizData[qIdx].ok : quizData[qIdx].err;
+    }
+
+    /* --- 7. REVEAL & INIT --- */
+    function initReveals() {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('is-visible')); return; }
+      const obs = new IntersectionObserver((entries, o) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); o.unobserve(e.target); } });
+      }, { threshold: 0.08 });
+      items.forEach(el => obs.observe(el));
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      selectVerifyPreset('11/5', 1);
+      updateDistributive();
+      renderProofUI();
+      updateWheatModel(-2);
+      updateDebtModel();
+      initReveals();
+    });
+  </script>
+</body>
+</html>
