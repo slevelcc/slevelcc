@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="modern-glass-green">
+  <title>सर्वसमिका (a − b)² = a² + b² − 2ab — ज्यामितीय एवं बीजगणितीय प्रमाण</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Modern Translucent Green (Glassmorphism) Palette */
+      --background: #e8f5ee;
+      --bg-grad-1: rgba(16, 185, 129, 0.22);
+      --bg-grad-2: rgba(5, 150, 105, 0.16);
+      --bg-grad-3: rgba(110, 231, 183, 0.28);
+
+      --surface-glass: rgba(255, 255, 255, 0.56);
+      --surface-glass-strong: rgba(255, 255, 255, 0.72);
+      --surface-glass-soft: rgba(236, 253, 245, 0.52);
+      --surface-container-low: rgba(255, 255, 255, 0.58);
+      --surface-container: rgba(236, 253, 245, 0.65);
+      --surface-container-high: rgba(209, 250, 229, 0.72);
+
+      --on-surface: #063729;
+      --on-surface-variant: #2d5a4c;
+
+      --outline: rgba(6, 95, 70, 0.26);
+      --outline-strong: rgba(6, 95, 70, 0.42);
+      --outline-variant: rgba(6, 95, 70, 0.14);
+
+      --primary: #065f46;
+      --on-primary: #ffffff;
+      --primary-container: rgba(16, 185, 129, 0.22);
+      --on-primary-container: #064e3b;
+      --secondary: #e11d48;
+      --tertiary: #0d9488;
+      --on-tertiary: #ffffff;
+      --error: #be123c;
+      --on-error: #ffffff;
+
+      /* Shared Semantic & Focus */
+      --positive: #059669;
+      --on-positive: #ffffff;
+      --warning: #b45309;
+      --focus: #10b981;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans Devanagari', 'Space Grotesk', sans-serif;
+      --font-body: 'Noto Sans Devanagari', 'Inter', sans-serif;
+      --font-label: 'Noto Sans Devanagari', 'Space Grotesk', sans-serif;
+      --font-math: 'Space Grotesk', 'Noto Sans Devanagari', sans-serif;
+
+      /* Shape */
+      --rounded: 0.75rem;
+      --rounded-lg: 1.15rem;
+      --rounded-full: 9999px;
+
+      /* Glass Effects */
+      --glass-blur: blur(16px);
+      --border-glass: 1px solid rgba(255, 255, 255, 0.72);
+      --border-thick: 1.5px solid var(--outline);
+      --border-medium: 1px solid var(--outline);
+      --shadow-glass: 0 12px 32px rgba(6, 78, 59, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --shadow-glass-sm: 0 6px 18px rgba(6, 78, 59, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      --rule-heavy: 2px solid var(--outline);
+
+      /* Type Scale */
+      --display-size: clamp(2.15rem, 1.35rem + 3.2vw, 3.6rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.4vw, 2.2rem);
+      --subhead-size: clamp(1.12rem, 1.02rem + 0.4vw, 1.35rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.1rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.14vw, 0.85rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-micro: 150ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      background-image:
+        radial-gradient(at 0% 0%, var(--bg-grad-1) 0px, transparent 52%),
+        radial-gradient(at 100% 10%, var(--bg-grad-3) 0px, transparent 48%),
+        radial-gradient(at 80% 60%, var(--bg-grad-2) 0px, transparent 55%),
+        radial-gradient(at 10% 90%, var(--bg-grad-1) 0px, transparent 50%);
+      background-attachment: fixed;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      overflow-x: clip;
+    }
+    .wrap * { min-width: 0; }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .math {
+      font-family: var(--font-math);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .math-inline {
+      font-family: var(--font-math);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.14);
+      padding: 0.05rem 0.35rem;
+      border: 1px solid rgba(5, 150, 105, 0.25);
+      border-radius: 0.4rem;
+      white-space: nowrap;
+    }
+
+    /* Glass Surface Utility */
+    .glass {
+      background: var(--surface-glass);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: var(--border-glass);
+      box-shadow: var(--shadow-glass);
+      border-radius: var(--rounded-lg);
+    }
+
+    /* Hero */
+    .hero {
+      padding: var(--space-2xl) 0 var(--space-xl);
+      border-bottom: var(--rule-heavy);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: rgba(6, 95, 70, 0.9);
+      color: #ffffff;
+      padding: 0.3rem 0.85rem;
+      border-radius: var(--rounded-full);
+      box-shadow: 0 4px 12px rgba(6, 95, 70, 0.18);
+    }
+    .kicker-yellow {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--on-primary-container);
+      border: 1px solid rgba(5, 150, 105, 0.32);
+      box-shadow: none;
+    }
+    .kicker-blue {
+      background: rgba(13, 148, 136, 0.88);
+      color: #ffffff;
+    }
+
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.18;
+      max-width: 24ch;
+    }
+    .title mark {
+      background: linear-gradient(120deg, rgba(16, 185, 129, 0.32), rgba(110, 231, 183, 0.48));
+      color: var(--on-surface);
+      padding: 0 0.35rem;
+      border-radius: 0.5rem;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .hero-lede {
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    .hero-formula-card {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(255, 255, 255, 0.62));
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-glass);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .hero-formula-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--rounded-full);
+      width: fit-content;
+    }
+    .hero-formula-big {
+      font-family: var(--font-math);
+      font-size: clamp(1.45rem, 1.1rem + 1.4vw, 2.1rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: #064e3b;
+    }
+    .hero-formula-note {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+
+    .hero-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .strip-tile {
+      background: var(--surface-glass);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: var(--border-glass);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-glass-sm);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .strip-tile-accent {
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.85), rgba(5, 150, 105, 0.88));
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    .strip-tile-accent .strip-caption {
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .strip-term {
+      font-family: var(--font-math);
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+    .strip-caption {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    /* YouTube Video Embed Section */
+    .video-card {
+      background: var(--surface-glass);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: var(--border-glass);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-glass);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .video-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 */
+      height: 0;
+      overflow: hidden;
+      border-radius: var(--rounded);
+      border: 1px solid rgba(6, 95, 70, 0.25);
+      box-shadow: 0 10px 28px rgba(6, 78, 59, 0.14);
+      background: #062c22;
+    }
+    .video-wrap iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Section Openings */
+    .section-block {
+      padding: var(--space-2xl) 0;
+    }
+    .section-open {
+      --accent: #059669;
+      border-top: 4px solid var(--accent);
+      padding-top: var(--space-lg);
+      margin-bottom: var(--space-xl);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .section-open--blue { --accent: #0d9488; }
+    .section-open--yellow { --accent: #10b981; }
+    .section-open--red { --accent: #059669; }
+    .section-open--black { --accent: #065f46; }
+
+    .section-open h2 {
+      font-size: var(--headline-size);
+      line-height: 1.24;
+      max-width: 30ch;
+    }
+    .section-open p {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    /* Glass Containers & Buttons */
+    .block {
+      background: var(--surface-glass);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: var(--border-glass);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-glass);
+      padding: var(--space-lg);
+    }
+    .block-yellow {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(255, 255, 255, 0.65));
+      color: var(--on-surface);
+    }
+    .block-blue {
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.85), rgba(6, 95, 70, 0.9));
+      color: #ffffff;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.45rem 1.05rem;
+      font-weight: 700;
+      font-size: 0.94rem;
+      background: var(--surface-glass-strong);
+      color: var(--on-surface);
+      border: 1px solid rgba(6, 95, 70, 0.28);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-glass-sm);
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+      border-color: var(--tertiary);
+    }
+    .btn:hover:not(:disabled) {
+      background: #047857;
+      color: #ffffff;
+      border-color: #047857;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(6, 95, 70, 0.16);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+    .btn.is-selected {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* ══ PIN CORE — Sticky Scroller Mechanism ═══════════════════════════════ */
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .scrolly-graphic {
+      position: sticky;
+      top: 0;
+      min-height: 100vh;
+      display: grid;
+      align-content: center;
+      margin: 0;
+      padding: var(--space-md) 0;
+    }
+    .steps {
+      padding: 18vh 0 28vh;
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .step {
+      min-height: 62vh;
+      display: grid;
+      align-content: center;
+    }
+
+    .step-card {
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: var(--border-glass);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-glass-sm);
+      padding: var(--space-lg);
+      opacity: 0.55;
+      transform: translateX(8px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: none;
+      background: rgba(255, 255, 255, 0.82);
+      border-color: rgba(16, 185, 129, 0.45);
+      box-shadow: 0 14px 34px rgba(5, 150, 105, 0.14);
+    }
+    .step-badge {
+      display: inline-block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: rgba(6, 95, 70, 0.14);
+      color: var(--primary);
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-sm);
+    }
+    .step.is-active .step-badge {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .step-card h3 {
+      font-size: var(--subhead-size);
+      margin-bottom: var(--space-sm);
+      line-height: 1.3;
+    }
+
+    .graphic-frame {
+      background: var(--surface-glass-strong);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: var(--border-glass);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-glass);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .graphic-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .step-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .step-dot-btn {
+      min-width: 40px;
+      min-height: 40px;
+      padding: 0 var(--space-sm);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-full);
+      background: rgba(255, 255, 255, 0.7);
+      font-family: var(--font-math);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .step-dot-btn.is-active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .step-dot-btn:hover:not(.is-active) {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--primary);
+    }
+
+    .svg-stage {
+      width: 100%;
+      min-height: 310px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(6, 95, 70, 0.16);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .svg-stage svg {
+      width: 100%;
+      max-width: 390px;
+      height: auto;
+      display: block;
+    }
+
+    .eq-readout {
+      border-radius: var(--rounded);
+      background: linear-gradient(135deg, #065f46, #047857);
+      color: #ffffff;
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      box-shadow: 0 8px 20px rgba(6, 95, 70, 0.18);
+    }
+    .eq-readout-formula {
+      font-family: var(--font-math);
+      font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
+      font-weight: 700;
+    }
+    .eq-readout-note {
+      font-size: 0.92rem;
+      line-height: 1.45;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .geo-el {
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Section 2: Interactive Geometry Sandbox */
+    .sandbox-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .control-stack {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .slider-field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .slider-label {
+      font-weight: 700;
+      font-size: 0.98rem;
+      display: block;
+    }
+    .slider-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 88px;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .num-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--outline);
+      border-radius: 0.6rem;
+      font-family: var(--font-math);
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-align: right;
+    }
+    .num-input:focus {
+      border-color: var(--primary);
+      outline: 3px solid rgba(16, 185, 129, 0.35);
+      outline-offset: 2px;
+    }
+    .field-msg {
+      font-size: 0.88rem;
+      color: var(--error);
+      font-weight: 600;
+      min-height: 1.3em;
+    }
+
+    .account-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    .account-table th {
+      text-align: left;
+      background: rgba(16, 185, 129, 0.14);
+      padding: var(--space-sm);
+      border-bottom: 2px solid var(--outline);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .account-table th:last-child,
+    .account-table td:last-child {
+      text-align: right;
+      font-family: var(--font-math);
+      font-weight: 700;
+    }
+    .account-table td {
+      padding: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.95rem;
+    }
+    .account-table tr.total-row td {
+      border-top: 2px solid var(--primary);
+      border-bottom: none;
+      background: rgba(16, 185, 129, 0.22);
+      font-weight: 800;
+      color: #064e3b;
+    }
+
+    .sandbox-canvas-box {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .sandbox-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .sandbox-svg-wrap {
+      min-height: 360px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      display: grid;
+      place-items: center;
+      padding: var(--space-sm);
+    }
+    .sandbox-svg-wrap svg {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      display: block;
+    }
+    .region-hit {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .region-hit:hover {
+      opacity: 0.88;
+    }
+    .inspector-bar {
+      border: 1px solid rgba(5, 150, 105, 0.22);
+      border-radius: var(--rounded);
+      background: rgba(236, 253, 245, 0.78);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.95rem;
+    }
+
+    /* Section 3: Algebraic Grid */
+    .algebra-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .mult-matrix {
+      display: grid;
+      grid-template-columns: 84px repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .matrix-head {
+      border-radius: var(--rounded);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-md) var(--space-sm);
+      text-align: center;
+      font-family: var(--font-math);
+      font-size: 1.35rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+    .matrix-corner {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+    }
+    .matrix-cell {
+      min-height: 112px;
+      border: 1px solid rgba(6, 95, 70, 0.22);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-glass-sm);
+      background: rgba(255, 255, 255, 0.72);
+      padding: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: center;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .matrix-cell:hover {
+      transform: translateY(-2px);
+      background: rgba(236, 253, 245, 0.95);
+    }
+    .matrix-cell.is-active {
+      background: rgba(16, 185, 129, 0.28);
+      border-color: var(--primary);
+    }
+    .matrix-cell-expr {
+      font-family: var(--font-math);
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+    .matrix-cell-sub {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    .sign-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .sign-tile {
+      border: 1px solid var(--outline-variant);
+      border-radius: 0.65rem;
+      padding: var(--space-sm) var(--space-md);
+      background: rgba(255, 255, 255, 0.65);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .sign-tile--pos {
+      border-left: 5px solid var(--positive);
+    }
+    .sign-tile--neg {
+      border-left: 5px solid var(--error);
+    }
+
+    .algebra-summary-eq {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-top: var(--space-lg);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: rgba(255, 255, 255, 0.72);
+      font-family: var(--font-math);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .term-chip {
+      padding: 0.2rem 0.6rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: 0.5rem;
+      background: rgba(236, 253, 245, 0.75);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .term-chip.is-lit {
+      background: rgba(16, 185, 129, 0.35);
+      border-color: var(--primary);
+    }
+
+    /* Section 4: Numerical Verifier */
+    .verify-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-lg);
+    }
+    .input-group {
+      display: grid;
+      gap: var(--space-xs);
+      min-width: 120px;
+    }
+    .input-group label {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .side-card {
+      background: var(--surface-glass);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: var(--border-glass);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-glass);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .side-result {
+      font-family: var(--font-math);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--primary);
+    }
+    .step-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .step-list li {
+      padding: var(--space-sm) var(--space-md);
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--primary);
+      border-radius: 0.5rem;
+      font-size: 0.96rem;
+    }
+    .verdict-banner {
+      margin-top: var(--space-lg);
+      border-radius: var(--rounded);
+      box-shadow: 0 10px 26px rgba(5, 150, 105, 0.22);
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #ffffff;
+      padding: var(--space-md) var(--space-lg);
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Section 5: Mental Math Lab */
+    .examples-duo {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .calc-panel {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .calc-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .calc-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .calc-step-box {
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: rgba(255, 255, 255, 0.68);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .calc-step-box--final {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.26), rgba(110, 231, 183, 0.36));
+      border-color: var(--primary);
+    }
+    .calc-step-num {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .calc-step-val {
+      font-family: var(--font-math);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #064e3b;
+    }
+
+    /* Section 6: Practice Quiz */
+    .quiz-grid {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background: var(--surface-glass);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: var(--border-glass);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-glass);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: rgba(255, 255, 255, 0.72);
+      text-align: left;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      background: rgba(16, 185, 129, 0.16);
+      transform: translateY(-1px);
+    }
+    .quiz-opt.is-correct {
+      background: var(--positive);
+      color: #ffffff;
+      border-color: var(--positive);
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error);
+      color: #ffffff;
+      border-color: var(--error);
+    }
+    .quiz-feedback {
+      border-left: 4px solid var(--primary);
+      border-radius: 0.4rem;
+      padding: var(--space-sm) var(--space-md);
+      background: rgba(236, 253, 245, 0.85);
+      font-size: 0.95rem;
+      display: none;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+
+    /* Footer */
+    .page-footer {
+      padding: var(--space-xl) 0 var(--space-2xl);
+      border-top: var(--rule-heavy);
+      margin-top: var(--space-2xl);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .scrolly,
+      .sandbox-grid,
+      .algebra-layout,
+      .compare-grid,
+      .examples-duo {
+        grid-template-columns: 1fr;
+      }
+      .scrolly-graphic {
+        position: sticky;
+        top: 0;
+        min-height: auto;
+        z-index: 2;
+        background: rgba(232, 245, 238, 0.88);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--outline);
+        padding: var(--space-sm) 0;
+      }
+      .svg-stage {
+        min-height: 230px;
+      }
+      .svg-stage svg {
+        max-width: 260px;
+      }
+      .steps {
+        padding: var(--space-md) 0 var(--space-lg);
+      }
+      .step {
+        min-height: 45vh;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        padding: 0 var(--space-md);
+      }
+      .hero {
+        padding: var(--space-xl) 0 var(--space-lg);
+      }
+      .block,
+      .side-card,
+      .quiz-card,
+      .step-card,
+      .video-card {
+        padding: var(--space-md);
+      }
+      .mult-matrix {
+        grid-template-columns: 60px repeat(2, minmax(0, 1fr));
+      }
+      .slider-row {
+        grid-template-columns: minmax(0, 1fr) 74px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- HERO -->
+    <header class="hero">
+      <span class="kicker">कक्षा 8–9 बीजगणित एवं ज्यामिति पाठ</span>
+      <h1 class="title">सर्वसमिका <span class="math">(a − b)²</span> में <mark>+b² क्यों</mark> आता है?</h1>
+
+      <div class="hero-grid">
+        <div>
+          <p class="hero-lede">
+            जब कोष्ठक के अंदर ऋण चिह्न (<span class="math-inline">a − b</span>) होता है, तो बहुत से विद्यार्थियों को लगता है कि उत्तर में <span class="math-inline">−b²</span> होना चाहिए। लेकिन सही सर्वसमिका <span class="math-inline">(a − b)² = a² + b² − 2ab</span> है।
+          </p>
+          <p>
+            किसी व्यंजक पर <strong>घात 2</strong> का अर्थ है उसका स्वयं से दो बार गुणा। और ज्यामिति में दो बार गुणा <strong>वर्ग के क्षेत्रफल</strong> (भुजा × भुजा) को दर्शाता है—इसलिए घात 2 को <em>वर्ग</em> या <em>स्क्वायर</em> कहते हैं। नीचे वीडियो देखें, फिर स्क्रॉल करके क्षेत्रफल की कतरन और बीजगणित के नियमों से समझें कि <span class="math-inline">+b²</span> क्यों आवश्यक है।
+          </p>
+        </div>
+
+        <aside class="hero-formula-card" aria-label="मुख्य सर्वसमिका">
+          <span class="hero-formula-label">मुख्य सर्वसमिका (Identity)</span>
+          <div class="hero-formula-big">(a − b)² = a² + b² − 2ab</div>
+          <p class="hero-formula-note">
+            अर्थात <span class="math">(a − b) × (a − b)</span>। यह कथन <span class="math">a</span> और <span class="math">b</span> के सभी वास्तविक मानों के लिए सत्य है।
+          </p>
+        </aside>
+      </div>
+
+      <!-- EMBEDDED YOUTUBE VIDEO -->
+      <div class="video-card" aria-label="पाठ से संबंधित वीडियो">
+        <div class="video-header">
+          <div>
+            <span class="kicker kicker-blue">वीडियो पाठ</span>
+            <h2 style="font-size: 1.3rem; margin-top: 0.35rem;">सर्वसमिका (a − b)² = a² + b² − 2ab का ज्यामितीय एवं बीजगणितीय प्रमाण</h2>
+          </div>
+          <a href="https://youtu.be/nxgse9gPd28" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="text-decoration: none;">YouTube पर खोलें ↗</a>
+        </div>
+        <div class="video-wrap">
+          <iframe
+            src="https://www.youtube.com/embed/nxgse9gPd28?rel=0"
+            title="सर्वसमिका (a − b)² = a² + b² − 2ab का ज्यामितीय एवं बीजगणितीय प्रमाण"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+
+      <div class="hero-strip">
+        <div class="strip-tile">
+          <div class="strip-term">a²</div>
+          <p class="strip-caption">भुजा <strong>a</strong> वाले सबसे बड़े वर्ग का कुल क्षेत्रफल।</p>
+        </div>
+        <div class="strip-tile strip-tile-accent">
+          <div class="strip-term">− 2ab</div>
+          <p class="strip-caption">दो बार <span class="math">a × b</span> आकार के आयतों का क्षेत्रफल घटाया जाता है।</p>
+        </div>
+        <div class="strip-tile">
+          <div class="strip-term">+ b²</div>
+          <p class="strip-caption">दोनों आयतों का कोना दो बार घट गया—संतुलन के लिए एक बार वापस जोड़ा।</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: STICKY SCROLLYTELLING GEOMETRIC PROOF -->
+    <section class="section-block" aria-labelledby="sec-geo-title">
+      <div class="section-open section-open--blue">
+        <span class="kicker">भाग 1 · ज्यामितीय प्रमाण</span>
+        <h2 id="sec-geo-title">दो <span class="math">ab</span> आयत घटाने पर कोने का <span class="math">b²</span> वर्ग दो बार घट जाता है</h2>
+        <p>नीचे दिए गए 6 चरणों को स्क्रॉल करें (या सीधे चरण बटन चुनें) और देखें कि भुजा <span class="math">a</span> वाले वर्ग में से <span class="math">(a − b)²</span> का क्षेत्रफल कैसे निकलता है।</p>
+      </div>
+
+      <div class="scrolly">
+        <figure class="scrolly-graphic">
+          <div class="graphic-frame">
+            <div class="graphic-top">
+              <span class="kicker kicker-yellow" id="scrolly-step-tag">चरण 1 / 6</span>
+              <div class="step-dots" role="group" aria-label="ज्यामितीय प्रमाण के चरण चुनें">
+                <button type="button" class="step-dot-btn is-active" onclick="jumpToStep(0)">1</button>
+                <button type="button" class="step-dot-btn" onclick="jumpToStep(1)">2</button>
+                <button type="button" class="step-dot-btn" onclick="jumpToStep(2)">3</button>
+                <button type="button" class="step-dot-btn" onclick="jumpToStep(3)">4</button>
+                <button type="button" class="step-dot-btn" onclick="jumpToStep(4)">5</button>
+                <button type="button" class="step-dot-btn" onclick="jumpToStep(5)">6</button>
+              </div>
+            </div>
+
+            <div class="svg-stage">
+              <svg id="proof-svg" viewBox="0 0 420 420" role="img" aria-labelledby="proof-svg-title">
+                <title id="proof-svg-title">सर्वसमिका (a − b)² का ज्यामितीय चित्र</title>
+                <defs>
+                  <pattern id="diag-hatch" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                    <line x1="0" y1="0" x2="0" y2="10" stroke="#064e3b" stroke-width="2" />
+                  </pattern>
+                </defs>
+
+                <g id="dim-full-a" class="geo-el">
+                  <line x1="70" y1="36" x2="350" y2="36" stroke="#065f46" stroke-width="2.5" />
+                  <line x1="70" y1="28" x2="70" y2="44" stroke="#065f46" stroke-width="2.5" />
+                  <line x1="350" y1="28" x2="350" y2="44" stroke="#065f46" stroke-width="2.5" />
+                  <rect x="194" y="22" width="32" height="26" fill="#f0fdf4" rx="4" />
+                  <text x="210" y="41" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="18" fill="#064e3b">a</text>
+
+                  <line x1="36" y1="70" x2="36" y2="350" stroke="#065f46" stroke-width="2.5" />
+                  <line x1="28" y1="70" x2="44" y2="70" stroke="#065f46" stroke-width="2.5" />
+                  <line x1="28" y1="350" x2="44" y2="350" stroke="#065f46" stroke-width="2.5" />
+                  <rect x="23" y="196" width="26" height="28" fill="#f0fdf4" rx="4" />
+                  <text x="36" y="216" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="18" fill="#064e3b">a</text>
+                </g>
+
+                <g id="dim-split" class="geo-el" opacity="0">
+                  <line x1="70" y1="56" x2="254" y2="56" stroke="#0d9488" stroke-width="2.5" />
+                  <line x1="254" y1="56" x2="350" y2="56" stroke="#e11d48" stroke-width="2.5" />
+                  <line x1="254" y1="48" x2="254" y2="64" stroke="#064e3b" stroke-width="2.5" />
+                  <text x="162" y="51" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="#0d9488">a − b</text>
+                  <text x="302" y="51" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="#064e3b">b</text>
+
+                  <line x1="56" y1="70" x2="56" y2="254" stroke="#0d9488" stroke-width="2.5" />
+                  <line x1="56" y1="254" x2="56" y2="350" stroke="#e11d48" stroke-width="2.5" />
+                  <line x1="48" y1="254" x2="64" y2="254" stroke="#064e3b" stroke-width="2.5" />
+                  <text x="50" y="162" text-anchor="end" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="#0d9488">a − b</text>
+                  <text x="50" y="305" text-anchor="end" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="#064e3b">b</text>
+                </g>
+
+                <rect id="rect-base-a2" x="70" y="70" width="280" height="280" fill="#ecfdf5" stroke="#065f46" stroke-width="2.5" rx="6" />
+                <text id="lbl-base-a2" x="210" y="216" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="34" fill="#064e3b">a²</text>
+
+                <g id="grp-target-sq" class="geo-el" opacity="0">
+                  <rect x="70" y="70" width="184" height="184" fill="#6ee7b7" stroke="#065f46" stroke-width="2.5" />
+                  <text x="162" y="168" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="24" fill="#064e3b">(a − b)²</text>
+                </g>
+
+                <g id="grp-awkward" class="geo-el" opacity="0">
+                  <rect x="254" y="70" width="96" height="184" fill="#d1fae5" stroke="#065f46" stroke-width="2" stroke-dasharray="6 4" />
+                  <text x="302" y="165" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="#064e3b">(a − b) × b</text>
+                  <rect x="70" y="254" width="184" height="96" fill="#d1fae5" stroke="#065f46" stroke-width="2" stroke-dasharray="6 4" />
+                  <text x="162" y="306" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="#064e3b">(a − b) × b</text>
+                </g>
+
+                <g id="grp-strip-1" class="geo-el" opacity="0">
+                  <rect x="254" y="70" width="96" height="280" fill="#0d9488" stroke="#065f46" stroke-width="2.5" />
+                  <rect x="266" y="144" width="72" height="32" fill="#064e3b" rx="4" />
+                  <text x="302" y="166" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="17" fill="#ffffff">− ab (1)</text>
+                </g>
+
+                <g id="grp-strip-2" class="geo-el" opacity="0">
+                  <rect x="70" y="254" width="280" height="96" fill="#0d9488" stroke="#065f46" stroke-width="2.5" />
+                  <rect x="122" y="286" width="78" height="32" fill="#064e3b" rx="4" />
+                  <text x="161" y="308" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="17" fill="#ffffff">− ab (2)</text>
+                </g>
+
+                <g id="grp-corner-b2" class="geo-el" opacity="0">
+                  <rect id="rect-corner-b2" x="254" y="254" width="96" height="96" fill="#e11d48" stroke="#064e3b" stroke-width="2.5" />
+                  <rect id="hatch-corner-b2" x="254" y="254" width="96" height="96" fill="url(#diag-hatch)" opacity="0.3" />
+                  <rect x="264" y="280" width="76" height="44" fill="#064e3b" stroke="#ffffff" stroke-width="1.5" rx="4" />
+                  <text id="lbl-corner-top" x="302" y="299" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="15" fill="#ffffff">b²</text>
+                  <text id="lbl-corner-sub" x="302" y="317" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-weight="700" font-size="11" fill="#a7f3d0">2 बार घटा!</text>
+                </g>
+
+                <g id="grp-restore-b2" class="geo-el" opacity="0">
+                  <rect x="254" y="254" width="96" height="96" fill="#059669" stroke="#064e3b" stroke-width="2.5" />
+                  <text x="302" y="298" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="22" fill="#ffffff">+ b²</text>
+                  <text x="302" y="320" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-weight="700" font-size="12" fill="#ffffff">1 बार जोड़ा</text>
+                </g>
+
+                <g id="split-lines" class="geo-el" opacity="0">
+                  <line x1="254" y1="70" x2="254" y2="350" stroke="#065f46" stroke-width="2.5" />
+                  <line x1="70" y1="254" x2="350" y2="254" stroke="#065f46" stroke-width="2.5" />
+                </g>
+              </svg>
+            </div>
+
+            <div class="eq-readout" aria-live="polite">
+              <div class="eq-readout-formula" id="eq-readout-formula">कुल क्षेत्रफल = a²</div>
+              <p class="eq-readout-note" id="eq-readout-note">भुजा a वाले वर्ग का क्षेत्रफल a × a = a² होता है।</p>
+            </div>
+          </div>
+        </figure>
+
+        <div class="steps" id="scrolly-steps"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE GEOMETRY SANDBOX -->
+    <section class="section-block" aria-labelledby="sec-sandbox-title">
+      <div class="section-open section-open--yellow">
+        <span class="kicker">भाग 2 · संवादात्मक ज्यामिति प्रयोगशाला</span>
+        <h2 id="sec-sandbox-title">खुद भुजाएँ बदलकर सत्यापित करें कि <span class="math">(a − b)² = a² − 2ab + b²</span></h2>
+        <p>नीचे स्लाइडर से <span class="math">a</span> और <span class="math">b</span> के मान बदलें। आकृति के किसी भी भाग पर क्लिक करके उसका क्षेत्रफल देखें।</p>
+      </div>
+
+      <div class="sandbox-grid">
+        <div class="control-stack">
+          <div class="block">
+            <div class="slider-field">
+              <label class="slider-label" for="sb-a-slider">बड़े वर्ग की भुजा (a)</label>
+              <div class="slider-row">
+                <input type="range" id="sb-a-slider" min="5" max="16" step="1" value="10" oninput="syncAFromSlider(this.value)">
+                <input type="number" id="sb-a-num" class="num-input" min="5" max="16" step="1" value="10" oninput="syncAFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="slider-field" style="margin-top: var(--space-md);">
+              <label class="slider-label" for="sb-b-slider">घटाई जाने वाली दूरी (b, जहाँ b &lt; a)</label>
+              <div class="slider-row">
+                <input type="range" id="sb-b-slider" min="1" max="9" step="1" value="3" oninput="syncBFromSlider(this.value)">
+                <input type="number" id="sb-b-num" class="num-input" min="1" max="9" step="1" value="3" oninput="syncBFromNumber(this.value)">
+              </div>
+              <div class="field-msg" id="sb-msg" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="block">
+            <table class="account-table">
+              <thead>
+                <tr>
+                  <th>क्षेत्रफल का भाग</th>
+                  <th>गणना</th>
+                  <th>मान</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>पूर्ण वर्ग (<span class="math">a²</span>)</td>
+                  <td id="tbl-a2-expr">10 × 10</td>
+                  <td id="tbl-a2-val">100</td>
+                </tr>
+                <tr>
+                  <td>पहला आयत घटाया (<span class="math">−ab</span>)</td>
+                  <td id="tbl-ab1-expr">−(10 × 3)</td>
+                  <td id="tbl-ab1-val">−30</td>
+                </tr>
+                <tr>
+                  <td>दूसरा आयत घटाया (<span class="math">−ab</span>)</td>
+                  <td id="tbl-ab2-expr">−(10 × 3)</td>
+                  <td id="tbl-ab2-val">−30</td>
+                </tr>
+                <tr>
+                  <td>दो बार घटा कोना जोड़ा (<span class="math">+b²</span>)</td>
+                  <td id="tbl-b2-expr">+(3 × 3)</td>
+                  <td id="tbl-b2-val">+9</td>
+                </tr>
+                <tr class="total-row">
+                  <td>शेष वर्ग <span class="math">(a − b)²</span></td>
+                  <td id="tbl-res-expr">7 × 7</td>
+                  <td id="tbl-res-val">49</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="block sandbox-canvas-box">
+          <div class="sandbox-toolbar">
+            <button type="button" class="btn is-selected" id="mode-all-btn" onclick="setSandboxMode('all')">सभी भाग देखें</button>
+            <button type="button" class="btn" id="mode-only-btn" onclick="setSandboxMode('only')">केवल शेष (a − b)² देखें</button>
+          </div>
+
+          <div class="sandbox-svg-wrap">
+            <svg id="sandbox-svg" viewBox="0 0 380 380" role="img" aria-labelledby="sandbox-svg-title">
+              <title id="sandbox-svg-title">संवादात्मक (a − b)² क्षेत्रफल आकृति</title>
+            </svg>
+          </div>
+
+          <div class="inspector-bar" id="sandbox-inspector" aria-live="polite">
+            <strong>विवरण:</strong> किसी भी रंगीन भाग पर क्लिक करें (या मान बदलें) ताकि उसका ठीक क्षेत्रफल दिखाई दे।
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ALGEBRAIC PROOF -->
+    <section class="section-block" aria-labelledby="sec-alg-title">
+      <div class="section-open section-open--red">
+        <span class="kicker">भाग 3 · बीजगणितीय प्रमाण</span>
+        <h2 id="sec-alg-title">समान चिह्नों का गुणा धनात्मक और विपरीत चिह्नों का गुणा ऋणात्मक होता है</h2>
+        <p>ज्यामिति के बाद आइए इसे बीजगणित के गुणा नियमों से सिद्ध करें। कोष्ठक में लिखी संख्या <span class="math-inline">(a − b)</span> के दो भाग हैं—इसलिए आपस में कुल चार गुणा होते हैं।</p>
+      </div>
+
+      <div class="algebra-layout">
+        <div class="block">
+          <h3 style="margin-bottom: var(--space-sm);">2 × 2 गुणा सारणी (किसी भी खंड पर क्लिक करें)</h3>
+          <p style="font-size: 0.95rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+            <span class="math">(a − b)² = (a − b) × (a − b)</span> में पहले कोष्ठक के प्रत्येक पद का गुणा दूसरे कोष्ठक के प्रत्येक पद से होता है:
+          </p>
+
+          <div class="mult-matrix" role="grid" aria-label="बीजगणितीय गुणा सारणी">
+            <div class="matrix-head matrix-corner">×</div>
+            <div class="matrix-head">a</div>
+            <div class="matrix-head">−b</div>
+
+            <div class="matrix-head">a</div>
+            <button type="button" class="matrix-cell is-active" onclick="selectAlgCell(0)" id="alg-cell-0">
+              <span class="matrix-cell-expr">+ a²</span>
+              <span class="matrix-cell-sub">(+a) × (+a)</span>
+            </button>
+            <button type="button" class="matrix-cell" onclick="selectAlgCell(1)" id="alg-cell-1">
+              <span class="matrix-cell-expr">− ab</span>
+              <span class="matrix-cell-sub">(+a) × (−b)</span>
+            </button>
+
+            <div class="matrix-head">−b</div>
+            <button type="button" class="matrix-cell" onclick="selectAlgCell(2)" id="alg-cell-2">
+              <span class="matrix-cell-expr">− ab</span>
+              <span class="matrix-cell-sub">(−b) × (+a) = −ba</span>
+            </button>
+            <button type="button" class="matrix-cell" onclick="selectAlgCell(3)" id="alg-cell-3">
+              <span class="matrix-cell-expr">+ b²</span>
+              <span class="matrix-cell-sub">(−b) × (−b)</span>
+            </button>
+          </div>
+
+          <div class="algebra-summary-eq" aria-label="विस्तार समीकरण">
+            <span>(a − b)² =</span>
+            <span class="term-chip is-lit" id="term-chip-0">a²</span>
+            <span class="term-chip" id="term-chip-1">− ab</span>
+            <span class="term-chip" id="term-chip-2">− ab</span>
+            <span class="term-chip" id="term-chip-3">+ b²</span>
+            <span>=</span>
+            <span class="term-chip">a² − 2ab + b²</span>
+          </div>
+        </div>
+
+        <div class="control-stack">
+          <div class="block block-yellow" id="alg-detail-box" aria-live="polite">
+            <span class="kicker">चयनित पद का तर्क</span>
+            <h3 id="alg-detail-title" style="margin-top: var(--space-sm);">(+a) × (+a) = +a²</h3>
+            <p id="alg-detail-body" style="margin-top: var(--space-xs);">
+              दोनों पद धनात्मक (समान चिह्न) हैं। समान चिह्नों का गुणा सदैव धनात्मक होता है, और <span class="math">a × a = a²</span> बनता है।
+            </p>
+          </div>
+
+          <div class="block">
+            <h3>चिह्नों का गुणा नियम एवं क्रम विनिमय</h3>
+            <div class="sign-grid">
+              <div class="sign-tile sign-tile--pos">
+                <span class="math">(+) × (+) = +</span>
+                <span style="font-size: 0.9rem;">समान चिह्न → उत्तर धनात्मक</span>
+              </div>
+              <div class="sign-tile sign-tile--pos">
+                <span class="math">(−) × (−) = +</span>
+                <span style="font-size: 0.9rem;">समान चिह्न → उत्तर धनात्मक</span>
+              </div>
+              <div class="sign-tile sign-tile--neg">
+                <span class="math">(+) × (−) = −</span>
+                <span style="font-size: 0.9rem;">विपरीत चिह्न → उत्तर ऋणात्मक</span>
+              </div>
+              <div class="sign-tile sign-tile--neg">
+                <span class="math">(−) × (+) = −</span>
+                <span style="font-size: 0.9rem;">विपरीत चिह्न → उत्तर ऋणात्मक</span>
+              </div>
+            </div>
+            <p style="margin-top: var(--space-md); font-size: 0.95rem;">
+              <strong>क्रम विनिमय नियम:</strong> गुणा में क्रम बदलने से मान नहीं बदलता, इसलिए <span class="math-inline">−ba</span> को <span class="math-inline">−ab</span> लिखा जाता है। फिर <span class="math-inline">−ab − ab</span> मिलकर <span class="math-inline">−2ab</span> बन जाते हैं।
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: NUMERICAL VERIFICATION -->
+    <section class="section-block" aria-labelledby="sec-verify-title">
+      <div class="section-open section-open--black">
+        <span class="kicker kicker-yellow">भाग 4 · संख्यात्मक जाँच</span>
+        <h2 id="sec-verify-title">क्या ऋणात्मक मान पर भी सूत्र सही है? <span class="math">a = 1, b = 2</span> रखकर जाँचें</h2>
+        <p>कक्षा में विद्यार्थियों द्वारा चुना गया उदाहरण <span class="math-inline">a = 1, b = 2</span> या कोई भी अन्य संख्या रखकर बाएँ पक्ष (LHS) और दाएँ पक्ष (RHS) की बराबरी परखें।</p>
+      </div>
+
+      <div class="preset-row" role="group" aria-label="जाँच के उदाहरण चुनें">
+        <button type="button" class="btn btn-primary" onclick="loadVerifyPreset(1, 2)">कक्षा उदाहरण: a = 1, b = 2</button>
+        <button type="button" class="btn" onclick="loadVerifyPreset(8, 3)">सामान्य मान: a = 8, b = 3</button>
+        <button type="button" class="btn" onclick="loadVerifyPreset(5, 5)">बराबर मान: a = 5, b = 5</button>
+        <button type="button" class="btn" onclick="loadVerifyPreset(10, 4)">बड़ा मान: a = 10, b = 4</button>
+      </div>
+
+      <div class="verify-controls">
+        <div class="input-group">
+          <label for="ver-a">मान a</label>
+          <input type="number" id="ver-a" class="num-input" value="1" step="1" oninput="updateVerification()">
+        </div>
+        <div class="input-group">
+          <label for="ver-b">मान b</label>
+          <input type="number" id="ver-b" class="num-input" value="2" step="1" oninput="updateVerification()">
+        </div>
+      </div>
+
+      <div class="compare-grid">
+        <div class="side-card">
+          <span class="kicker">बायाँ पक्ष (LHS)</span>
+          <div class="math" style="font-size: 1.2rem;">(a − b)²</div>
+          <div class="side-result" id="lhs-result">1</div>
+          <ul class="step-list" id="lhs-steps"></ul>
+        </div>
+
+        <div class="side-card">
+          <span class="kicker kicker-blue">दायाँ पक्ष (RHS)</span>
+          <div class="math" style="font-size: 1.2rem;">a² − 2ab + b²</div>
+          <div class="side-result" id="rhs-result">1</div>
+          <ul class="step-list" id="rhs-steps"></ul>
+        </div>
+      </div>
+
+      <div class="verdict-banner" id="verify-verdict" aria-live="polite">
+        <span id="verify-verdict-text">बायाँ पक्ष (1) = दायाँ पक्ष (1) — सर्वसमिका सत्यापित!</span>
+        <span class="math" id="verify-verdict-eq">(1 − 2)² = 1</span>
+      </div>
+    </section>
+
+    <!-- SECTION 5: PRACTICAL MENTAL MATH APPLICATION -->
+    <section class="section-block" aria-labelledby="sec-app-title">
+      <div class="section-open section-open--blue">
+        <span class="kicker">भाग 5 · तेज़ गणना में उपयोग</span>
+        <h2 id="sec-app-title">100 के आधार पर <span class="math">103²</span> और <span class="math">95²</span> को बिना कैलकुलेटर के हल करें</h2>
+        <p>सीधे <span class="math-inline">103 × 103</span> या <span class="math-inline">95 × 95</span> करने के बजाय संख्या को <span class="math-inline">100 + b</span> या <span class="math-inline">100 − b</span> में तोड़ें—क्योंकि 100 का वर्ग करना बेहद आसान है (केवल शून्य बढ़ते हैं)।</p>
+      </div>
+
+      <div class="examples-duo">
+        <div class="block">
+          <span class="kicker kicker-blue">उदाहरण 1 · योग सर्वसमिका (a + b)²</span>
+          <h3 style="margin-top: var(--space-sm);"><span class="math">103²</span> की गणना</h3>
+          <ul class="step-list" style="margin-top: var(--space-md);">
+            <li><span class="math">103² = (100 + 3)²</span> — यहाँ <span class="math">a = 100, b = 3</span></li>
+            <li><span class="math">= 100² + 3² + 2 × 100 × 3</span></li>
+            <li><span class="math">= 10,000 + 9 + 600</span></li>
+            <li><strong>उत्तर = <span class="math">10,609</span></strong></li>
+          </ul>
+        </div>
+
+        <div class="block block-yellow">
+          <span class="kicker">उदाहरण 2 · अंतर सर्वसमिका (a − b)²</span>
+          <h3 style="margin-top: var(--space-sm);"><span class="math">95²</span> की गणना</h3>
+          <ul class="step-list" style="margin-top: var(--space-md);">
+            <li><span class="math">95² = (100 − 5)²</span> — <span class="math">90 + 5</span> से आसान क्योंकि <span class="math">100</span> का वर्ग सरल है</li>
+            <li><span class="math">= 100² + 5² − 2 × 100 × 5</span></li>
+            <li><span class="math">= 10,000 + 25 − 1,000 = 9,000 + 25</span></li>
+            <li><strong>उत्तर = <span class="math">9,025</span></strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="block calc-panel">
+        <div>
+          <span class="kicker">वर्ग विभाजक प्रयोगशाला</span>
+          <h3 style="margin-top: var(--space-sm);">कोई भी संख्या चुनें और सर्वसमिका से वर्ग निकालें</h3>
+        </div>
+
+        <div class="preset-row">
+          <button type="button" class="btn btn-primary" onclick="setCalcNum(103)">103²</button>
+          <button type="button" class="btn" onclick="setCalcNum(95)">95²</button>
+          <button type="button" class="btn" onclick="setCalcNum(98)">98²</button>
+          <button type="button" class="btn" onclick="setCalcNum(107)">107²</button>
+          <button type="button" class="btn" onclick="setCalcNum(996)">996²</button>
+        </div>
+
+        <div class="calc-top-bar">
+          <div class="input-group">
+            <label for="calc-n">संख्या (11 से 9999)</label>
+            <input type="number" id="calc-n" class="num-input" min="11" max="9999" value="95" oninput="updateSquareCalc()">
+          </div>
+          <div class="field-msg" id="calc-msg" aria-live="polite"></div>
+        </div>
+
+        <div class="calc-steps-grid" id="calc-steps-grid"></div>
+
+        <p style="font-size: 0.92rem; color: var(--on-surface-variant);">
+          <strong>अल्पविराम (Comma) नोट:</strong> भारतीय संख्या पद्धति में इकाई, दहाई, सैकड़ा (तीन अंकों) के बाद पहला अल्पविराम और उसके बाद हर दो-दो अंक पर अल्पविराम लगता है—जैसे <span class="math-inline">10,609</span> या <span class="math-inline">9,92,016</span>।
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 6: QUICK CHECK QUIZ -->
+    <section class="section-block" aria-labelledby="sec-quiz-title">
+      <div class="section-open section-open--red">
+        <span class="kicker">भाग 6 · समझ की जाँच</span>
+        <h2 id="sec-quiz-title">3 प्रश्नों से जांचें कि अवधारणा कितनी पक्की हुई</h2>
+        <p>प्रत्येक प्रश्न के लिए सही विकल्प चुनें और तुरंत व्याख्या पढ़ें।</p>
+      </div>
+
+      <div class="quiz-grid" id="quiz-container"></div>
+    </section>
+
+    <footer class="page-footer">
+      <div><strong>स्रोत एवं संदर्भ:</strong> कक्षा 8–9 बीजगणितीय सर्वसमिकाएँ — <em>"सर्वसमिका (a-b)² = a² + b² - 2ab का ज्यामितीय और बीजगणितीय प्रमाण"</em> (YouTube चैनल: slevelcc) पर आधारित संवादात्मक हिंदी पाठ।</div>
+      <div>सभी ज्यामितीय आकृतियाँ, मान और मानसिक गणना चरण प्रत्यक्ष सूत्र सत्यापन पर आधारित हैं।</div>
+    </footer>
+  </div>
+
+  <script>
+    // ═══ 1. SCROLLYTELLING DATA & ENGINE ════════════════════════════════════
+    const STEPS = [
+      {
+        title: `चरण 1: भुजा a का पूर्ण वर्ग बनाएँ`,
+        body: `मान लीजिए हमारे पास भुजा a वाला एक बड़ा वर्ग है। चूँकि वर्ग का क्षेत्रफल भुजा × भुजा होता है, इसलिए इस पूरे वर्ग का क्षेत्रफल a² होगा।`,
+        formula: `कुल क्षेत्रफल = a × a = a²`,
+        note: `अभी पूरा वर्ग हल्के हरे रंग में है जिसकी हर भुजा की लंबाई a है।`
+      },
+      {
+        title: `चरण 2: दोनों भुजाओं से b घटाकर (a − b) का वर्ग बनाएँ`,
+        body: `भुजा a में से b दूरी कम करने पर शेष लंबाई (a − b) बचती है। दोनों ओर से b घटाने पर अंदर जो छोटा हरा वर्ग बनता है, उसका क्षेत्रफल (a − b)² है—हमें यही ज्ञात करना है।`,
+        formula: `लक्ष्य क्षेत्रफल = (a − b)²`,
+        note: `ऊपर और बाईं ओर की भुजाएँ (a − b) और b भागों में बँट गई हैं।`
+      },
+      {
+        title: `चरण 3: बचे आयतों की गणना सरल कैसे करें?`,
+        body: `बाकी बचे दो हिस्सों में लंबाई (a − b) और चौड़ाई b है। लेकिन (a − b) × b से गुणा करना थोड़ा उलझाऊ होगा—इसलिए हम पूरी लंबाई a और चौड़ाई b वाले पूरे आयत का उपयोग करते हैं।`,
+        formula: `सरल उपाय: (a − b) × b के बजाय पूरा a × b आयत लें`,
+        note: `आयत का क्षेत्रफल = लंबाई × चौड़ाई = a × b = ab।`
+      },
+      {
+        title: `चरण 4: बड़े वर्ग a² में से पहला ab आयत घटाएँ`,
+        body: `दाहिनी ओर का पूरा ऊर्ध्वाधर (Vertical) आयत, जिसकी लंबाई a और चौड़ाई b है, उसका क्षेत्रफल ab है। हम इसे पूरे वर्ग a² में से घटा देते हैं।`,
+        formula: `शेष = a² − ab`,
+        note: `पहला आयत ab बड़े वर्ग में से हटाया जा रहा है।`
+      },
+      {
+        title: `चरण 5: अब दूसरा ab आयत भी घटाएँ—पर कोने पर ध्यान दें!`,
+        body: `अब नीचे का पूरा क्षैतिज (Horizontal) आयत ab भी घटाते हैं। ध्यान से देखें: नीचे-दाएँ कोने का b × b वर्ग (b²) दोनों आयतों में आ रहा है—यानी वह दो बार घट गया!`,
+        formula: `a² − ab − ab (यहाँ b² दो बार घट गया!)`,
+        note: `लाल रंग वाला कोना (b²) पहली बार भी घटा था और दूसरी बार भी घट गया।`
+      },
+      {
+        title: `चरण 6: संतुलन के लिए +b² एक बार वापस जोड़ें`,
+        body: `चूँकि हमें कोने का b² केवल एक बार घटाना था पर वह दो बार घट गया, इसलिए हिसाब बराबर करने के लिए हम +b² एक बार वापस जोड़ देते हैं। यही कारण है कि सूत्र में +b² आता है!`,
+        formula: `(a − b)² = a² − 2ab + b² = a² + b² − 2ab`,
+        note: `दो बार घटा हुआ b² एक बार वापस जोड़ने पर सटीक (a − b)² का क्षेत्रफल मिलता है।`
+      }
+    ];
+
+    let currentStep = 0;
+
+    function setElOpacity(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.setAttribute(`opacity`, String(val));
+    }
+
+    function renderGraphic(i) {
+      currentStep = i;
+      const s = STEPS[i];
+      if (!s) return;
+
+      const tagEl = document.getElementById(`scrolly-step-tag`);
+      const formEl = document.getElementById(`eq-readout-formula`);
+      const noteEl = document.getElementById(`eq-readout-note`);
+
+      if (tagEl) tagEl.textContent = `चरण ${i + 1} / ${STEPS.length}`;
+      if (formEl) formEl.textContent = s.formula;
+      if (noteEl) noteEl.textContent = s.note;
+
+      const dotBtns = document.querySelectorAll(`.step-dot-btn`);
+      dotBtns.forEach((btn, idx) => {
+        if (idx === i) btn.classList.add(`is-active`);
+        else btn.classList.remove(`is-active`);
+      });
+
+      setElOpacity(`dim-split`, i >= 1 ? 1 : 0);
+      setElOpacity(`split-lines`, i >= 1 ? 1 : 0);
+      setElOpacity(`grp-target-sq`, i >= 1 ? 1 : 0);
+      setElOpacity(`grp-awkward`, i === 2 ? 1 : 0);
+      setElOpacity(`grp-strip-1`, i >= 3 ? (i === 5 ? 0.55 : 0.92) : 0);
+      setElOpacity(`grp-strip-2`, i >= 4 ? (i === 5 ? 0.55 : 0.92) : 0);
+      setElOpacity(`grp-corner-b2`, i === 4 ? 1 : 0);
+      setElOpacity(`grp-restore-b2`, i === 5 ? 1 : 0);
+
+      const baseLbl = document.getElementById(`lbl-base-a2`);
+      if (baseLbl) baseLbl.setAttribute(`opacity`, i === 0 ? `1` : `0`);
+    }
+
+    function jumpToStep(idx) {
+      const target = document.querySelector(`.scrolly .step[data-step="${idx}"]`);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `center` });
+      }
+      activateStep(idx);
+    }
+
+    const stepsContainer = document.getElementById(`scrolly-steps`);
+    if (stepsContainer) {
+      STEPS.forEach((s, i) => {
+        stepsContainer.insertAdjacentHTML(
+          `beforeend`,
+          `<div class="step" data-step="${i}">` +
+            `<div class="step-card">` +
+              `<span class="step-badge">चरण ${i + 1} / ${STEPS.length}</span>` +
+              `<h3>${s.title}</h3>` +
+              `<p>${s.body}</p>` +
+            `</div>` +
+          `</div>`
+        );
+      });
+    }
+
+    const stepNodes = document.querySelectorAll(`.scrolly .step`);
+    function activateStep(i) {
+      stepNodes.forEach((n) => n.classList.remove(`is-active`));
+      if (stepNodes[i]) stepNodes[i].classList.add(`is-active`);
+      renderGraphic(i);
+    }
+
+    activateStep(0);
+
+    if (window.scrollama) {
+      const sc = scrollama();
+      sc.setup({ step: `.scrolly .step`, offset: 0.55 })
+        .onStepEnter(({ index }) => activateStep(index));
+      window.addEventListener(`resize`, sc.resize);
+    } else {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) activateStep(Number(e.target.dataset.step));
+          });
+        },
+        { rootMargin: `-45% 0px -45% 0px`, threshold: 0 }
+      );
+      stepNodes.forEach((n) => io.observe(n));
+    }
+
+    // ═══ 2. INTERACTIVE GEOMETRY SANDBOX ════════════════════════════════════
+    let sbA = 10;
+    let sbB = 3;
+    let sbMode = `all`;
+
+    function setSandboxMessage(text) {
+      const msg = document.getElementById(`sb-msg`);
+      if (msg) msg.textContent = text;
+    }
+
+    function clampAndRenderSandbox() {
+      const bSlider = document.getElementById(`sb-b-slider`);
+      const bNum = document.getElementById(`sb-b-num`);
+      if (bSlider) bSlider.max = String(sbA - 1);
+      if (bNum) bNum.max = String(sbA - 1);
+
+      if (sbB >= sbA) {
+        sbB = sbA - 1;
+        if (bSlider) bSlider.value = String(sbB);
+        if (bNum) bNum.value = String(sbB);
+        setSandboxMessage(`ज्यामितीय वर्ग के लिए b को a से छोटा रखा गया है (b = ${sbB})।`);
+      } else {
+        setSandboxMessage(``);
+      }
+
+      updateSandboxTable();
+      drawSandboxSVG();
+    }
+
+    function syncAFromSlider(val) {
+      const num = parseInt(val, 10);
+      if (Number.isNaN(num)) return;
+      sbA = Math.max(5, Math.min(16, num));
+      const aNum = document.getElementById(`sb-a-num`);
+      if (aNum) aNum.value = String(sbA);
+      clampAndRenderSandbox();
+    }
+
+    function syncAFromNumber(val) {
+      const num = parseInt(val, 10);
+      if (Number.isNaN(num)) return;
+      sbA = Math.max(5, Math.min(16, num));
+      const aSlider = document.getElementById(`sb-a-slider`);
+      if (aSlider) aSlider.value = String(sbA);
+      clampAndRenderSandbox();
+    }
+
+    function syncBFromSlider(val) {
+      const num = parseInt(val, 10);
+      if (Number.isNaN(num)) return;
+      sbB = Math.max(1, num);
+      const bNum = document.getElementById(`sb-b-num`);
+      if (bNum) bNum.value = String(sbB);
+      clampAndRenderSandbox();
+    }
+
+    function syncBFromNumber(val) {
+      const num = parseInt(val, 10);
+      if (Number.isNaN(num)) return;
+      sbB = Math.max(1, num);
+      const bSlider = document.getElementById(`sb-b-slider`);
+      if (bSlider) bSlider.value = String(sbB);
+      clampAndRenderSandbox();
+    }
+
+    function setSandboxMode(mode) {
+      sbMode = mode;
+      const allBtn = document.getElementById(`mode-all-btn`);
+      const onlyBtn = document.getElementById(`mode-only-btn`);
+      if (allBtn && onlyBtn) {
+        if (mode === `all`) {
+          allBtn.classList.add(`is-selected`);
+          onlyBtn.classList.remove(`is-selected`);
+        } else {
+          onlyBtn.classList.add(`is-selected`);
+          allBtn.classList.remove(`is-selected`);
+        }
+      }
+      drawSandboxSVG();
+    }
+
+    function handleRegionKey(e, key) {
+      if (e.key === `Enter` || e.key === ` `) {
+        e.preventDefault();
+        inspectRegion(key);
+      }
+    }
+
+    function inspectRegion(key) {
+      const insp = document.getElementById(`sandbox-inspector`);
+      if (!insp) return;
+      const diff = sbA - sbB;
+      const messages = {
+        target: `<strong>हरा वर्ग (a − b)²:</strong> भुजा = ${sbA} − ${sbB} = ${diff}। क्षेत्रफल = ${diff} × ${diff} = <strong>${diff * diff}</strong>।`,
+        right: `<strong>दायाँ भाग (a − b) × b:</strong> ऊँचाई ${diff} और चौड़ाई ${sbB}। पूरे दाएँ आयत (a × b = ${sbA * sbB}) का ऊपरी हिस्सा।`,
+        bottom: `<strong>नीचे का भाग (a − b) × b:</strong> चौड़ाई ${diff} और ऊँचाई ${sbB}। पूरे निचले आयत (a × b = ${sbA * sbB}) का बायाँ हिस्सा।`,
+        corner: `<strong>कोने का वर्ग b²:</strong> भुजा ${sbB} × ${sbB} = <strong>${sbB * sbB}</strong>। दोनों ab आयत घटाने पर यह दो बार घट जाता है, इसलिए इसे एक बार वापस जोड़ा जाता है!`
+      };
+      insp.innerHTML = messages[key] || messages.target;
+    }
+
+    function updateSandboxTable() {
+      const diff = sbA - sbB;
+      const a2 = sbA * sbA;
+      const ab = sbA * sbB;
+      const b2 = sbB * sbB;
+      const res = diff * diff;
+
+      const setTxt = (id, t) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = t;
+      };
+
+      setTxt(`tbl-a2-expr`, `${sbA} × ${sbA}`);
+      setTxt(`tbl-a2-val`, `${a2}`);
+      setTxt(`tbl-ab1-expr`, `−(${sbA} × ${sbB})`);
+      setTxt(`tbl-ab1-val`, `−${ab}`);
+      setTxt(`tbl-ab2-expr`, `−(${sbA} × ${sbB})`);
+      setTxt(`tbl-ab2-val`, `−${ab}`);
+      setTxt(`tbl-b2-expr`, `+(${sbB} × ${sbB})`);
+      setTxt(`tbl-b2-val`, `+${b2}`);
+      setTxt(`tbl-res-expr`, `${diff} × ${diff} = ${a2} − ${2 * ab} + ${b2}`);
+      setTxt(`tbl-res-val`, `${res}`);
+    }
+
+    function drawSandboxSVG() {
+      const svg = document.getElementById(`sandbox-svg`);
+      if (!svg) return;
+
+      const totalPx = 270;
+      const x0 = 60;
+      const y0 = 60;
+      const ratioDiff = (sbA - sbB) / sbA;
+      const wDiff = Math.round(totalPx * ratioDiff);
+      const wB = totalPx - wDiff;
+      const diffVal = sbA - sbB;
+
+      const dimOpacity = sbMode === `only` ? 0.22 : 1;
+
+      svg.innerHTML = `
+        <line x1="${x0}" y1="30" x2="${x0 + totalPx}" y2="30" stroke="#065f46" stroke-width="2" />
+        <text x="${x0 + totalPx / 2}" y="22" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="#064e3b">a = ${sbA}</text>
+
+        <line x1="${x0}" y1="48" x2="${x0 + wDiff}" y2="48" stroke="#0d9488" stroke-width="2" />
+        <text x="${x0 + wDiff / 2}" y="43" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="#0d9488">${diffVal}</text>
+
+        <line x1="${x0 + wDiff}" y1="48" x2="${x0 + totalPx}" y2="48" stroke="#065f46" stroke-width="2" />
+        <text x="${x0 + wDiff + wB / 2}" y="43" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="#064e3b">${sbB}</text>
+
+        <line x1="30" y1="${y0}" x2="30" y2="${y0 + totalPx}" stroke="#065f46" stroke-width="2" />
+        <text x="20" y="${y0 + totalPx / 2}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="#064e3b">${sbA}</text>
+
+        <g class="region-hit" tabindex="0" role="button" aria-label="हरा वर्ग (a − b)²" onclick="inspectRegion('target')" onkeydown="handleRegionKey(event, 'target')">
+          <rect x="${x0}" y="${y0}" width="${wDiff}" height="${wDiff}" fill="#6ee7b7" stroke="#065f46" stroke-width="2.5" />
+          ${wDiff > 54 ? `<text x="${x0 + wDiff / 2}" y="${y0 + wDiff / 2 + 5}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="${wDiff > 110 ? 20 : 14}" fill="#064e3b">${diffVal * diffVal}</text>` : ``}
+        </g>
+
+        <g class="region-hit" tabindex="0" role="button" aria-label="दायाँ आयत भाग" opacity="${dimOpacity}" onclick="inspectRegion('right')" onkeydown="handleRegionKey(event, 'right')">
+          <rect x="${x0 + wDiff}" y="${y0}" width="${wB}" height="${wDiff}" fill="#0d9488" stroke="#065f46" stroke-width="2.5" />
+          ${wB > 42 && wDiff > 42 ? `<text x="${x0 + wDiff + wB / 2}" y="${y0 + wDiff / 2 + 5}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="#ffffff">${diffVal * sbB}</text>` : ``}
+        </g>
+
+        <g class="region-hit" tabindex="0" role="button" aria-label="निचला आयत भाग" opacity="${dimOpacity}" onclick="inspectRegion('bottom')" onkeydown="handleRegionKey(event, 'bottom')">
+          <rect x="${x0}" y="${y0 + wDiff}" width="${wDiff}" height="${wB}" fill="#0d9488" stroke="#065f46" stroke-width="2.5" />
+          ${wDiff > 42 && wB > 36 ? `<text x="${x0 + wDiff / 2}" y="${y0 + wDiff + wB / 2 + 5}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="#ffffff">${diffVal * sbB}</text>` : ``}
+        </g>
+
+        <g class="region-hit" tabindex="0" role="button" aria-label="कोने का वर्ग b²" opacity="${dimOpacity}" onclick="inspectRegion('corner')" onkeydown="handleRegionKey(event, 'corner')">
+          <rect x="${x0 + wDiff}" y="${y0 + wDiff}" width="${wB}" height="${wB}" fill="#e11d48" stroke="#065f46" stroke-width="2.5" />
+          ${wB > 34 ? `
+            <rect x="${x0 + wDiff + wB / 2 - 18}" y="${y0 + wDiff + wB / 2 - 11}" width="36" height="22" fill="#064e3b" rx="4" />
+            <text x="${x0 + wDiff + wB / 2}" y="${y0 + wDiff + wB / 2 + 5}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="#ffffff">+${sbB * sbB}</text>
+          ` : ``}
+        </g>
+      `;
+    }
+
+    // ═══ 3. ALGEBRAIC PROOF MATRIX ══════════════════════════════════════════
+    const ALG_DETAILS = [
+      {
+        title: `(+a) × (+a) = +a²`,
+        body: `दोनों पद धनात्मक (समान चिह्न) हैं। समान चिह्नों का गुणा सदैव धनात्मक होता है, और a × a = a² बनता है।`
+      },
+      {
+        title: `(+a) × (−b) = −ab`,
+        body: `यहाँ एक पद धनात्मक (+) और दूसरा ऋणात्मक (−) है। विपरीत चिह्नों का गुणा करने पर उत्तर सदैव ऋणात्मक होता है, इसलिए मान −ab आता है।`
+      },
+      {
+        title: `(−b) × (+a) = −ba = −ab`,
+        body: `विपरीत चिह्नों के कारण मान −ba आता है। गुणा में क्रम बदलने से मान पर फर्क नहीं पड़ता (क्रम विनिमय नियम), इसलिए इसे −ab लिखते हैं। दोनों −ab जुड़कर −2ab बनाते हैं।`
+      },
+      {
+        title: `(−b) × (−b) = +b²`,
+        body: `दोनों पद ऋणात्मक हैं—अर्थात समान चिह्न! समान चिह्नों का गुणा सदैव धनात्मक (+) होता है, और b × b = b² बनता है। इसलिए सूत्र में +b² आता है।`
+      }
+    ];
+
+    function selectAlgCell(idx) {
+      for (let k = 0; k < 4; k += 1) {
+        const cell = document.getElementById(`alg-cell-${k}`);
+        const chip = document.getElementById(`term-chip-${k}`);
+        if (cell) {
+          if (k === idx) cell.classList.add(`is-active`);
+          else cell.classList.remove(`is-active`);
+        }
+        if (chip) {
+          if (k === idx) chip.classList.add(`is-lit`);
+          else chip.classList.remove(`is-lit`);
+        }
+      }
+
+      const d = ALG_DETAILS[idx];
+      const titleEl = document.getElementById(`alg-detail-title`);
+      const bodyEl = document.getElementById(`alg-detail-body`);
+      if (d && titleEl && bodyEl) {
+        titleEl.textContent = d.title;
+        bodyEl.textContent = d.body;
+      }
+    }
+
+    // ═══ 4. NUMERICAL VERIFIER ══════════════════════════════════════════════
+    function formatNum(n) {
+      return Number(n).toLocaleString(`en-IN`);
+    }
+
+    function loadVerifyPreset(a, b) {
+      const aEl = document.getElementById(`ver-a`);
+      const bEl = document.getElementById(`ver-b`);
+      if (aEl) aEl.value = String(a);
+      if (bEl) bEl.value = String(b);
+      updateVerification();
+    }
+
+    function updateVerification() {
+      const aEl = document.getElementById(`ver-a`);
+      const bEl = document.getElementById(`ver-b`);
+      if (!aEl || !bEl) return;
+
+      const a = Number(aEl.value);
+      const b = Number(bEl.value);
+      if (Number.isNaN(a) || Number.isNaN(b)) return;
+
+      const diff = a - b;
+      const lhsVal = diff * diff;
+
+      const a2 = a * a;
+      const twoAb = 2 * a * b;
+      const b2 = b * b;
+      const rhsVal = a2 - twoAb + b2;
+
+      const lhsResEl = document.getElementById(`lhs-result`);
+      const rhsResEl = document.getElementById(`rhs-result`);
+      const lhsStepsEl = document.getElementById(`lhs-steps`);
+      const rhsStepsEl = document.getElementById(`rhs-steps`);
+      const verdictTxt = document.getElementById(`verify-verdict-text`);
+      const verdictEq = document.getElementById(`verify-verdict-eq`);
+
+      if (lhsResEl) lhsResEl.textContent = formatNum(lhsVal);
+      if (rhsResEl) rhsResEl.textContent = formatNum(rhsVal);
+
+      if (lhsStepsEl) {
+        const extraDebt = a === 1 && b === 2
+          ? ` (₹2 कर्ज में ₹1 मिलने पर ₹1 कर्ज अर्थात् −1 बचता है)`
+          : ``;
+        lhsStepsEl.innerHTML = `
+          <li>मान रखने पर: <span class="math">(${a} − ${b})²</span></li>
+          <li>अंतर: <span class="math">(${diff})²</span>${extraDebt}</li>
+          <li>दो बार गुणा: <span class="math">(${diff}) × (${diff}) = <strong>${formatNum(lhsVal)}</strong></span></li>
+        `;
+      }
+
+      if (rhsStepsEl) {
+        rhsStepsEl.innerHTML = `
+          <li>सूत्र में रखने पर: <span class="math">${a}² − 2(${a})(${b}) + ${b}²</span></li>
+          <li>प्रत्येक पद: <span class="math">${formatNum(a2)} − (${formatNum(twoAb)}) + ${formatNum(b2)}</span></li>
+          <li>हल करने पर: <span class="math">${formatNum(a2 - twoAb)} + ${formatNum(b2)} = <strong>${formatNum(rhsVal)}</strong></span></li>
+        `;
+      }
+
+      if (verdictTxt && verdictEq) {
+        verdictTxt.textContent = `बायाँ पक्ष (${formatNum(lhsVal)}) = दायाँ पक्ष (${formatNum(rhsVal)}) — सर्वसमिका सत्यापित!`;
+        verdictEq.textContent = `(${a} − ${b})² = ${formatNum(lhsVal)}`;
+      }
+    }
+
+    // ═══ 5. MENTAL MATH SQUARE SPLITTER ═════════════════════════════════════
+    function setCalcNum(n) {
+      const inp = document.getElementById(`calc-n`);
+      if (inp) inp.value = String(n);
+      updateSquareCalc();
+    }
+
+    function updateSquareCalc() {
+      const inp = document.getElementById(`calc-n`);
+      const grid = document.getElementById(`calc-steps-grid`);
+      const msg = document.getElementById(`calc-msg`);
+      if (!inp || !grid) return;
+
+      const n = parseInt(inp.value, 10);
+      if (Number.isNaN(n) || n < 11 || n > 9999) {
+        if (msg) msg.textContent = `कृपया 11 से 9999 के बीच कोई पूर्ण संख्या लिखें।`;
+        return;
+      }
+      if (msg) msg.textContent = ``;
+
+      let base = 100;
+      if (n >= 900) {
+        base = Math.round(n / 1000) * 1000;
+        if (Math.abs(n - base) > 100) base = Math.round(n / 100) * 100;
+      } else if (n >= 80) {
+        base = Math.round(n / 100) * 100;
+      } else {
+        base = Math.round(n / 10) * 10;
+      }
+
+      const diff = n - base;
+      const isPlus = diff >= 0;
+      const b = Math.abs(diff);
+      const op = isPlus ? `+` : `−`;
+      const identityName = isPlus ? `(a + b)²` : `(a − b)²`;
+
+      const a2 = base * base;
+      const b2 = b * b;
+      const twoAb = 2 * base * b;
+      const total = n * n;
+
+      grid.innerHTML = `
+        <div class="calc-step-box">
+          <div class="calc-step-num">चरण 1 · आधार विभाजन (${identityName})</div>
+          <div class="calc-step-val">${n}² = (${formatNum(base)} ${op} ${b})²</div>
+          <div>यहाँ a = ${formatNum(base)} और b = ${b}</div>
+        </div>
+        <div class="calc-step-box">
+          <div class="calc-step-num">चरण 2 · सूत्र विस्तार</div>
+          <div class="calc-step-val">${formatNum(base)}² + ${b}² ${op} 2×${formatNum(base)}×${b}</div>
+          <div>100 या 1000 का वर्ग शून्य बढ़ाकर तुरंत मिलता है</div>
+        </div>
+        <div class="calc-step-box">
+          <div class="calc-step-num">चरण 3 · सरल मान</div>
+          <div class="calc-step-val">${formatNum(a2)} + ${formatNum(b2)} ${op} ${formatNum(twoAb)}</div>
+          <div>क्रम से जोड़ें और घटाएँ</div>
+        </div>
+        <div class="calc-step-box calc-step-box--final">
+          <div class="calc-step-num">चरण 4 · अंतिम उत्तर</div>
+          <div class="calc-step-val">${formatNum(total)}</div>
+          <div>${formatNum(n)} × ${formatNum(n)} की सटीक जाँच</div>
+        </div>
+      `;
+    }
+
+    // ═══ 6. PRACTICE QUIZ ═══════════════════════════════════════════════════
+    const QUIZ_DATA = [
+      {
+        q: `1. (a − b)² के ज्यामितीय प्रमाण में अंतिम सूत्र में +b² क्यों जोड़ा जाता है?`,
+        options: [
+          `क्योंकि b² का क्षेत्रफल कभी घटता ही नहीं है`,
+          `क्योंकि दो ab आयत घटाने पर कोने का b² दो बार घट जाता है`,
+          `क्योंकि वर्ग का परिमाप 4a होता है`
+        ],
+        answer: 1,
+        explanation: `जब आप बड़े वर्ग a² में से दो ab आयत घटाते हैं, तो उनके मिलने वाले कोने का b² वर्ग दो बार घट जाता है। उसे एक ही बार घटाना था, इसलिए संतुलन के लिए +b² वापस जोड़ा जाता है।`
+      },
+      {
+        q: `2. बीजगणितीय विस्तार (a − b)(a − b) में (−b) × (−b) का मान क्या होगा?`,
+        options: [
+          `−b², क्योंकि दोनों में ऋण चिह्न है`,
+          `0, क्योंकि दोनों आपस में कट जाते हैं`,
+          `+b², क्योंकि समान चिह्नों का गुणा सदैव धनात्मक होता है`
+        ],
+        answer: 2,
+        explanation: `गुणा के चिह्न नियम के अनुसार, समान चिह्नों—चाहे (+) × (+) हो या (−) × (−)—का गुणनफल हमेशा धनात्मक (+) होता है। अतः (−b) × (−b) = +b²।`
+      },
+      {
+        q: `3. सर्वसमिका से 98² का मान मानसिक रूप से निकालने का सबसे सरल तरीका क्या है?`,
+        options: [
+          `(100 − 2)² = 10,000 + 4 − 400 = 9,604`,
+          `(90 + 8)² = 8,100 + 64 + 1,440 = 9,604`,
+          `(50 + 48)²`
+        ],
+        answer: 0,
+        explanation: `100 का वर्ग (10,000) और 2 से गुणा बहुत सरल है। (100 − 2)² का उपयोग करने से बिना कठिन पहाड़ों के सेकंडों में 9,604 मिल जाता है।`
+      }
+    ];
+
+    function buildQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      QUIZ_DATA.forEach((item, qIdx) => {
+        const optsHtml = item.options
+          .map(
+            (opt, oIdx) =>
+              `<button type="button" class="quiz-opt" data-q="${qIdx}" data-o="${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})">${opt}</button>`
+          )
+          .join(``);
+
+        container.insertAdjacentHTML(
+          `beforeend`,
+          `<div class="quiz-card" id="quiz-card-${qIdx}">` +
+            `<h3>${item.q}</h3>` +
+            `<div class="quiz-options">${optsHtml}</div>` +
+            `<div class="quiz-feedback" id="quiz-fb-${qIdx}" aria-live="polite"></div>` +
+          `</div>`
+        );
+      });
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      const item = QUIZ_DATA[qIdx];
+      if (!item) return;
+
+      const btns = document.querySelectorAll(`.quiz-opt[data-q="${qIdx}"]`);
+      btns.forEach((btn, idx) => {
+        btn.classList.remove(`is-correct`, `is-wrong`);
+        if (idx === item.answer) {
+          btn.classList.add(`is-correct`);
+        } else if (idx === oIdx && oIdx !== item.answer) {
+          btn.classList.add(`is-wrong`);
+        }
+      });
+
+      const fb = document.getElementById(`quiz-fb-${qIdx}`);
+      if (fb) {
+        const prefix = oIdx === item.answer ? `सही उत्तर! ` : `सही उत्तर विकल्प ${item.answer + 1} है। `;
+        fb.textContent = prefix + item.explanation;
+        fb.classList.add(`is-visible`);
+      }
+    }
+
+    clampAndRenderSandbox();
+    selectAlgCell(0);
+    updateVerification();
+    updateSquareCalc();
+    buildQuiz();
+  </script>
+</body>
+</html>
