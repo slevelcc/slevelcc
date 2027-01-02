@@ -1,12 +1,12 @@
-const CACHE_NAME = "slevelcc-pwa-v2";
+const CACHE_NAME = "slevelcc-pwa-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./favicon.svg",
-  "./logo.svg",
-  "./icon-192.svg",
-  "./icon-512.svg"
+  "./assets/favicon.svg",
+  "./assets/logo.svg",
+  "./assets/icon-192.svg",
+  "./assets/icon-512.svg"
 ];
 
 self.addEventListener("install", event => {
